@@ -220,17 +220,16 @@
     if (key !== 'planning' && key !== 'pms') open(key);
   };
 
+  /* Each gate shows its sidebar icon */
+  const GATE_IC = Object.fromEntries(UI.nav.filter(Array.isArray).map(n => [n[0], n[2]]));
+  const lvlBtn = (k, name, l, label) => `<button type="button" class="dm-lvl" data-act="demo.gate" data-g="${k}" data-l="${l}" title="Load ${esc(name)} ${LVL[l]}: ${LVL_SUB[l]}">${label}</button>`;
   menuView('demo', () => `<div class="menu demo-menu" data-menu>
-    <div class="mh">Demo data · stored in this browser</div>
-    <button type="button" class="mi" data-act="demo.reset">${DC.ic('refresh')}<div><b>Reset to the starting state</b><small>Empty project · no records in any gate</small></div></button>
-    <button type="button" class="mi" data-act="demo.clear">${DC.ic('trash')}<div><b>Clear browser storage</b><small>Delete everything this app saved here and reload</small></div></button>
-    <div class="mh">Load demo data per gate</div>
-    ${GATES.map(([k, name]) => `<div class="mrow"><span>${esc(name)}</span>
-      <button type="button" class="mb" data-act="demo.gate" data-g="${k}" data-l="records" title="Load ${esc(name)} ${LVL.records}: ${LVL_SUB.records}">Records</button>
-      <button type="button" class="mb" data-act="demo.gate" data-g="${k}" data-l="review" title="Load ${esc(name)} ${LVL.review}: ${LVL_SUB.review}">Review data</button>${OWN_GATE.includes(k) ? `
-      <button type="button" class="mb" data-act="demo.gate" data-g="${k}" data-l="approval" title="Load ${esc(name)} ${LVL.approval}: ${LVL_SUB.approval}">Approval</button>` : ''}</div>`).join('')}
-    <div class="mh">Full sample</div>
-    <button type="button" class="mi" data-act="demo.sample">${DC.ic('folder')}<div><b>Load the sample project</b><small>Every gate part-way through</small></div></button>
+    <div class="dm-head"><b>Demo data</b><small>Fictional records, stored in this browser</small></div>
+    <button type="button" class="dm-card" data-act="demo.sample"><span class="dm-ic">${DC.ic('folder')}</span><span class="dm-tx"><b>Load the sample project</b><small>Every gate part-way through</small></span>${DC.ic('chev')}</button>
+    <div class="mh">Load one gate</div>
+    ${GATES.map(([k, name]) => `<div class="dm-row" role="group" aria-label="${esc(name)}">${DC.ic(GATE_IC[k])}<span class="dm-name">${esc(name)}</span>
+      <div class="dm-lvls">${lvlBtn(k, name, 'records', 'Records')}${lvlBtn(k, name, 'review', 'Review data')}${OWN_GATE.includes(k) ? lvlBtn(k, name, 'approval', 'Approval') : ''}</div></div>`).join('')}
+    <div class="dm-foot"><button type="button" class="mi" data-act="demo.reset">${DC.ic('refresh')}<div><b>Reset to the starting state</b><small>Empty project · no records in any gate</small></div></button></div>
   </div>`);
 
   act('demo.gate', d => {
@@ -266,15 +265,6 @@
     V.menu = null;
     confirmBox({ title: 'Load the sample project?', body: 'Replaces everything in this browser with a project part-way through: plan out for signature, inputs and outputs in progress. Other open tabs pick this up too.', ok: 'Load sample', icon: 'folder',
       onOk: () => { replaceState(clone(UI.sample)); DC.V.f = {}; save(); location.hash = 'dashboard'; toast('Sample project loaded', { kind: 'ok' }); } });
-  });
-  act('demo.clear', () => {
-    V.menu = null;
-    confirmBox({ title: 'Clear browser storage?', body: 'Deletes the saved demo data, the person you are acting as and the clean view setting from this browser, then reloads with an empty project. Close other tabs of this app first, or they may save their copy again.', ok: 'Clear and reload', icon: 'trash',
-      onOk: () => {
-        try { localStorage.removeItem('dc-ui-state'); sessionStorage.removeItem('dc-ui-me'); sessionStorage.removeItem('dc-ui-clean'); } catch { /* storage blocked */ }
-        location.hash = 'dashboard';
-        location.reload();
-      } });
   });
 
   /* ---------- Start links ----------

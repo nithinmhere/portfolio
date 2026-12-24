@@ -276,19 +276,21 @@
 
   /* ---------- Interactive demo (homepage) ----------
      The task links point at the demo itself, so without this script, or with
-     ctrl/cmd-click, they open it in a new tab instead. */
+     ctrl/cmd-click, they open it in a new tab instead. "Explore a full
+     project" (.try-main) always opens in a new tab. */
   const tryApp = document.getElementById("tryApp");
   if (tryApp) {
     const DESIGN_W = 1280; // narrowest width the app is laid out for
+    const ZOOM = 0.8; // zoom inside the tablet only; the demo itself is untouched
     const MIN_SCALE = 0.6; // below this its text is unreadable: scroll sideways instead
     const frame = document.getElementById("tryFrame");
     const poster = document.getElementById("tryPoster");
     const full = document.getElementById("tryFull");
-    const tasks = [...document.querySelectorAll("#tryTasks a")];
+    const tasks = [...document.querySelectorAll("#tryTasks a:not(.try-main)")];
 
     const fitDemo = () => {
       const w = tryApp.clientWidth;
-      const scale = Math.min(1, Math.max(MIN_SCALE, w / DESIGN_W));
+      const scale = Math.min(ZOOM, Math.max(MIN_SCALE, w / DESIGN_W));
       const frameW = Math.max(DESIGN_W, w / scale);
       frame.style.width = frameW + "px";
       frame.style.height = tryApp.clientHeight / scale + "px";
@@ -310,7 +312,8 @@
         else t.removeAttribute("aria-current");
       });
       frame.focus({ preventScroll: true });
-      tryApp.scrollIntoView({ block: "end", behavior: reduceMotion ? "auto" : "smooth" });
+      const fits = tryApp.offsetHeight + 120 < window.innerHeight; // 120: top bar, bezels and a little air
+      tryApp.scrollIntoView({ block: fits ? "end" : "start", behavior: reduceMotion ? "auto" : "smooth" });
     };
 
     [...tasks, poster.querySelector("a")].forEach((a) => a.addEventListener("click", openTask));

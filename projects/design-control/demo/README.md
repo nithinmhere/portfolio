@@ -51,7 +51,7 @@ A new gate file registers its views, actions and forms with these. `main.js` loa
 - **Demo data** (bottom bar):
   - Reset to the starting state: an empty project. The project manager fills in the plan (project plan, milestones, responsibilities, risk planning, governing plans) and the stage approvers; every other record is created in the app.
   - The app always starts with no records in any gate.
-  - Load demo data per gate: each gate (Planning, Inputs, Outputs, Verification, Validation, Transfer, Post-market) has two or three buttons:
+  - Load one gate: each gate (Planning, Inputs, Outputs, Verification, Validation, Transfer, Post-market) has two or three buttons:
     - **Records**: the gate's records in Level 1 · Record entry, not yet submitted.
     - **Review data**: the gate's records in Level 2 · Review and approval, some signed, some waiting, and some returned or flagged.
     - **Approval** (Inputs, Outputs and Transfer): the gate is in approval, every reviewer has confirmed and Quality has signed.

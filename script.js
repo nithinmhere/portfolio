@@ -52,7 +52,7 @@ addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("projects").innerHTML = projects.map(p => `
     <article class="card">
-      <a href="${esc(p.href || "#work")}" aria-label="${esc(p.name)}${p.href ? " case study" : ""}">
+      <a href="${esc(p.href || "#work")}"${p.href ? ` target="_blank" rel="noopener"` : ""} aria-label="${esc(p.name)}${p.href ? " case study" : ""}">
         <div class="shot"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">${p.href ? `<span class="open-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5.5 14.5l9-9M7 5.5h7.5V13"/></svg></span>` : ""}</div>
       </a>
       <div class="meta">

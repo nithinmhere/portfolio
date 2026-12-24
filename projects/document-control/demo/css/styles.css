@@ -8,8 +8,8 @@
 
 /* ---------- Fonts (SIL Open Font License, see assets/fonts) ---------- */
 @font-face {
-  font-family: "Outfit";
-  src: url("../assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-family: "Geist";
+  src: url("../assets/fonts/Geist-Variable.woff2") format("woff2");
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* Neutrals */

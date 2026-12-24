@@ -31,7 +31,7 @@
   --appr: #b83280;
   --appr-soft: #fbe8f3;
   --radius: 14px;
-  --font: "Urbanist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 }
 
@@ -57,7 +57,7 @@ svg.i { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none;
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16.5px; padding: 4px 6px 16px; letter-spacing: -.01em; }
 .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; }
 .proj { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 14px; background: #fff; }
-.proj b { display: block; font-size: 13.5px; font-weight: 600; }
+.proj b { display: block; font-size: 13px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
 .proj small { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
 .proj .i { margin-left: auto; color: var(--muted); }
 .thumb { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #dcd7ff, #f4efe9); flex: none; }
@@ -714,12 +714,7 @@ a.stage { display: block; }
 /* ---------- Menus ---------- */
 .menu { position: absolute; z-index: 40; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.16); padding: 6px; width: 300px; color: var(--ink); }
 .role-menu { left: 14px; bottom: 78px; max-height: calc(100% - 100px); overflow-y: auto; }
-.demo-menu { position: absolute; bottom: 44px; right: 0; width: 380px; max-height: calc(100vh - 80px); overflow-y: auto; }
-.menu .mrow { display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 10px; border-radius: 9px; font-size: 14px; font-weight: 500; }
-.menu .mrow:hover { background: #fafafb; }
-.menu .mrow span { flex: 1; }
-.menu .mb { height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; }
-.menu .mb:hover { background: var(--soft); }
+.demo-menu { bottom: 44px; right: 0; width: 460px; max-width: calc(100vw - 36px); max-height: calc(100vh - 80px); overflow-y: auto; padding: 8px; border-radius: 16px; }
 .menu .mh { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); padding: 10px 10px 6px; }
 .menu .mi { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 9px; width: 100%; text-align: left; font-size: 14px; color: var(--ink); height: auto; }
 .menu .mi:hover { background: var(--soft); }
@@ -730,9 +725,31 @@ a.stage { display: block; }
 .menu .mi .i { color: var(--muted); }
 .menu .mnote { font-size: 12px; color: var(--muted); padding: 8px 10px 6px; border-top: 1px solid var(--line); margin-top: 4px; }
 .proto { position: fixed; }
-.proto .demo-menu .mi { border-radius: 9px; justify-content: flex-start; }
-.proto .demo-menu .mb, .proto .demo-menu .mb:hover { color: var(--ink); }
-.proto .demo-menu .mb:hover { background: var(--soft); }
+/* Demo data menu. The .proto prefix outranks the bottom bar's own button styles */
+.dm-head { padding: 8px 10px 12px; }
+.dm-head b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.demo-menu small, .demo-menu .mi small { display: block; margin-top: 2px; font-size: 12.5px; color: #6e6e78; }
+.proto .demo-menu .dm-card { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; height: auto; padding: 12px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); text-align: left; }
+.proto .demo-menu .dm-card:hover { background: #e5e0ff; }
+.dm-card .dm-ic { width: 34px; height: 34px; border-radius: 9px; background: #fff; color: var(--accent); display: grid; place-items: center; flex: none; }
+.dm-card .dm-tx { flex: 1; min-width: 0; }
+.dm-card b { display: block; font-size: 14px; font-weight: 600; }
+.dm-card > .i { color: var(--accent); }
+.demo-menu .mh { padding: 16px 10px 6px; color: #6e6e78; }
+.dm-row { display: flex; align-items: center; gap: 10px; padding: 4px 4px 4px 10px; border-radius: 10px; }
+.dm-row:hover { background: #fafafb; }
+.dm-row > .i { color: var(--muted); }
+.dm-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; }
+/* Fixed columns, so each level lines up down the list */
+.dm-lvls { display: grid; grid-template-columns: 70px 92px 76px; gap: 4px; flex: none; }
+.proto .demo-menu .dm-lvl { height: 30px; min-width: 0; padding: 0; border-radius: 8px; background: var(--soft); color: var(--ink-2); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+.proto .demo-menu .dm-lvl:hover { background: var(--ink); color: #fff; }
+.dm-foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.proto .demo-menu .mi { border-radius: 10px; justify-content: flex-start; gap: 10px; }
+@media (max-width: 480px) {
+  .dm-row { flex-wrap: wrap; padding: 6px 10px; }
+  .dm-lvls { width: 100%; grid-template-columns: repeat(3, 1fr); }
+}
 
 /* ---------- Toasts ---------- */
 .toasts { position: fixed; right: 20px; bottom: 20px; z-index: 120; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; pointer-events: none; max-width: calc(100vw - 32px); }
