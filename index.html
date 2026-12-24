@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nithin Mohan portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean Apple-like style. A centered serif headline rises in word by word with a small pill-shaped portrait inside it, then a warm peach spotlight section embeds an animated, video-like walkthrough of a medical device design-controls app with steps, arrows and captions, followed by key figures, notes on complexity, more projects, an about section with a portrait, and contact. Also known as a designer portfolio, personal site or case study page.">
+<meta name="description" content="Nithin Mohan — UI/UX designer and front-end developer creating experiences with code and creativity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/humble-signation.regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Nithin Mohan, back to top">Nithin</a>
+    <ul>
+      <li><a href="#design-control">Design Control</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <span class="hero-photo"><img src="assets/images/Thoughtful%20Pose%20Before%20a%20Colorful%20Mural.png" alt="Portrait of Nithin Mohan" fetchpriority="high"></span>
+    <h1 aria-label="Creating Experiences with Code and Creativity."><span class="w"><span style="--i:0">Creating</span></span> <span class="w"><span style="--i:1">Experiences</span></span> <span class="w"><span style="--i:2">with</span></span><br><span class="w"><span style="--i:3">Code</span></span> <span class="w"><span style="--i:4">and</span></span> <span class="w"><span style="--i:5">Creativity.</span></span></h1>
+    <div class="hero-foot">
+      <!-- Placeholder links, same as the Contact section: swap in the real email and profile URLs -->
+      <ul class="social" aria-label="Contact and profiles">
+        <li><a href="#contact" aria-label="Email"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3.2 5.6 10 10.8l6.8-5.2"/></svg></a></li>
+        <li><a href="#contact" aria-label="LinkedIn"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3.2"/><path d="M6.6 8.8v5M6.6 6.2v.1M9.8 13.8v-5M9.8 11.2c0-1.5 1-2.5 2.3-2.5s2.1 1 2.1 2.5v2.6"/></svg></a></li>
+        <li><a href="#contact" aria-label="Dribbble"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M3.4 7.4c3.6 1 8.3.5 11.7-2.4M2.6 11c4-1.9 9-1.6 13.1 1.5M7.1 3.1c2.9 3.2 4.9 8 5.5 13.8"/></svg></a></li>
+      </ul>
+      <div class="intro">
+        <p>I'm Nithin Mohan, a product designer and front-end developer. I craft seamless digital experiences across entertainment, fintech, edtech, healthcare and more: user-centric work that looks great and drives real business impact.</p>
+        <a class="discover" href="#design-control">Discover <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="fade" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section id="design-control" class="spot" aria-labelledby="dc-title">
+    <div class="wrap">
+      <div class="spot-head">
+        <p class="kicker">Major project</p>
+        <h2 id="dc-title">Design Control</h2>
+        <p class="spot-sub">From fragmented processes to a connected workflow</p>
+        <ul class="tags"><li>Healthcare</li><li>Web app</li><li>UI/UX</li></ul>
+      </div>
+
+      <!-- Reusable walkthrough component: see design-control-demo/README.md -->
+      <iframe class="dc-embed" scrolling="no" src="design-control-demo/index.html" title="Design Control walkthrough: an animated tour of the app, step by step"></iframe>
+
+      <ul class="figs">
+        <li><b>7</b><span>design-control phases</span></li>
+        <li><b>13</b><span>connected modules</span></li>
+        <li><b>1</b><span>audit trail for every change</span></li>
+      </ul>
+
+      <h3 class="cx-title">Understanding the challenges<br> and designing a structured solution.</h3>
+      <ul class="cx">
+        <li>
+          <div class="cx-q"><h3><span class="cx-n">01</span>Bringing fragmented workflows together</h3>
+          <p>Design activities were scattered across different processes, making it difficult to maintain continuity throughout product development.</p>
+          </div>
+          <p class="cx-how"><b>My approach</b>Structured the design-control process into seven distinct phases, breaking down a complex lifecycle into manageable stages that users can easily understand and navigate.</p>
+        </li>
+        <li>
+          <div class="cx-q"><h3><span class="cx-n">02</span>Making responsibilities explicit</h3>
+          <p>Multiple stakeholders participated in design activities, but ownership, permissions and approval responsibilities needed clear boundaries.</p>
+          </div>
+          <p class="cx-how"><b>My approach</b>Introduced role-based access, defined reviewer responsibilities and established clear ownership for reviews, flags and resolutions.</p>
+        </li>
+        <li>
+          <div class="cx-q"><h3><span class="cx-n">03</span>Making requirements traceable</h3>
+          <p>Requirements needed to be backed by evidence, with clear origins, associated risks and measurable acceptance criteria.</p>
+          </div>
+          <p class="cx-how"><b>My approach</b>Structured design inputs around their source categories, risk associations and acceptance criteria to maintain traceability throughout development.</p>
+        </li>
+        <li>
+          <div class="cx-q"><h3><span class="cx-n">04</span>Preventing gaps in approval</h3>
+          <p>Incomplete records and unresolved review comments could create gaps in the approval process.</p>
+          </div>
+          <p class="cx-how"><b>My approach</b>Introduced controlled review gates, record locking, mandatory checks and structured approval workflows to ensure completeness before progression.</p>
+        </li>
+        <li>
+          <div class="cx-q"><h3><span class="cx-n">05</span>Simplifying complex information</h3>
+          <p>The system involved dense information across requirements, risks, flags, comments and review statuses.</p>
+          </div>
+          <p class="cx-how"><b>My approach</b>Designed a consistent information hierarchy that makes critical information easy to scan, understand and act upon.</p>
+        </li>
+      </ul>
+      <!-- Placeholder: does nothing yet. When the case study is ready, swap it for
+           <a class="btn primary dc-more" href="(case study URL)">View details <span aria-hidden="true">→</span></a> -->
+      <div class="cta"><button type="button" class="btn primary dc-more">View details <span aria-hidden="true">→</span></button></div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title">More selected work</h2>
+        <p>Web, tablet and mobile, from first flows to finished interfaces.</p>
+      </div>
+      <div class="grid" id="projects"></div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <figure class="about-photo">
+        <img src="assets/images/Thoughtful%20Pose%20Before%20a%20Colorful%20Mural.png" alt="Nithin Mohan in sunglasses and a sage sweater, one hand at the collar, looking to the side, in front of a painted mural of a pink and orange fish on a blue wall" loading="lazy">
+      </figure>
+      <div>
+        <h2 id="about-title">Design and code, in one pair of hands.</h2>
+        <p>I combine product design with front-end development, so the idea that's tested is the one that ships.</p>
+        <div class="skills">
+          <div><h3>UI/UX design</h3><p>User flows, wireframes, interface design and prototypes.</p></div>
+          <div><h3>Front-end development</h3><p>Turning those designs into responsive, accessible interfaces.</p></div>
+        </div>
+        <ul class="fields" aria-label="Industries">
+          <li>Entertainment</li><li>Fintech</li><li>Edtech</li><li>Healthcare</li><li>Technology</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Have a product in mind? Let's build the experience.</h2>
+      <div class="cta">
+        <!-- TODO: replace these with your real email and profile links -->
+        <a class="btn primary" href="#contact">Email me</a>
+        <a class="btn ghost" href="#contact">LinkedIn</a>
+        <a class="btn ghost" href="#contact">Dribbble</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Nithin Mohan</span>
+    <span>Designed and built by hand</span>
+  </div>
+</footer>
+
+</body>
+</html>
