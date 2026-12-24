@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-page="login" data-auth="guest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Eventzy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/login.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+
+<main class="auth">
+  <section class="auth-panel">
+    <a class="auth-logo" href="../index.html"><img src="../assets/eventzy-logo.svg" width="549" height="149" alt="Eventzy home"></a>
+
+    <div class="auth-box">
+      <h1>Welcome back</h1>
+      <p class="auth-sub">Sign in to manage your events, tickets and payouts.</p>
+      <p class="auth-flash" id="flash" role="status" hidden></p>
+
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="username" maxlength="254" placeholder="you@example.com" required aria-describedby="emailErr">
+          <p class="err" id="emailErr" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw">
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required aria-describedby="pwErr">
+            <button class="pw-toggle" type="button" id="pwToggle" aria-controls="password" aria-pressed="false" aria-label="Show password"></button>
+          </div>
+          <p class="err" id="pwErr" hidden></p>
+        </div>
+
+        <label class="check"><input type="checkbox" id="remember" name="remember"> Keep me signed in on this device</label>
+
+        <button class="btn wide" type="submit" id="signIn">Sign in</button>
+      </form>
+
+      <p class="auth-demo"><b>Demo mode.</b> Sign-in isn’t connected to accounts yet: any email and a password of 8 or more characters will open the dashboard. Your password isn’t saved.</p>
+    </div>
+
+    <p class="auth-foot"><a href="../index.html">← Back to Eventzy</a></p>
+  </section>
+
+  <aside class="auth-art" aria-hidden="true">
+    <img src="../assets/hero-stage.jpg" width="1400" height="937" alt="">
+    <div class="auth-quote">
+      <p class="auth-kicker">For organizers</p>
+      <p class="auth-big">Host events people remember</p>
+      <div class="auth-tix">
+        <span class="auth-when"><b>312</b><span>sold</span></span>
+        <span class="auth-what"><b>Soul Under the Lights</b><span>78% of seats filled · sample</span></span>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script src="../assets/js/login.js"></script>
+</body>
+</html>

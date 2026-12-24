@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-page="bookings" data-auth="required">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookings · Eventzy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/events.css">
+<link rel="stylesheet" href="../assets/css/bookings.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+  <aside class="sb" id="sidebar" aria-label="Sidebar"></aside>
+
+  <div class="app-main">
+    <main class="page" id="main" tabindex="-1">
+      <div class="phead">
+        <div>
+          <h1>Bookings</h1>
+          <p>Everyone who has booked your events, and what they paid.</p>
+        </div>
+        <div class="bk-head"><span class="tag" title="The buyers and bookings are made up for this preview">Sample data</span><button class="btn quiet" type="button" id="export"></button></div>
+      </div>
+
+      <section class="bk-stats" id="stats" aria-label="Totals, all time"></section>
+
+      <div class="ev-tools bk-tools">
+        <label class="search"><span class="sr">Search bookings</span><span id="searchIc"></span><input class="input" id="q" type="search" placeholder="Search name, email or booking ID" autocomplete="off" maxlength="100"></label>
+        <div class="seg sm" id="stTabs" role="group" aria-label="Show bookings"></div>
+        <label class="sortsel bk-ev"><span class="sr">Event</span><select class="input" id="evSel"></select></label>
+        <label class="sortsel bk-sort"><span class="sr">Sort by</span>
+          <select class="input" id="sort">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="amount">Highest amount</option>
+          </select>
+        </label>
+      </div>
+
+      <section class="card bk-card" aria-label="Booking list">
+        <table class="bk" id="table" role="table" aria-label="Bookings">
+          <thead role="rowgroup">
+            <tr role="row"><th scope="col" role="columnheader">Buyer</th><th scope="col" role="columnheader">Event</th><th scope="col" role="columnheader">Tickets</th><th scope="col" role="columnheader">Booked</th><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader" class="num">Amount</th><th scope="col" role="columnheader"><span class="sr">Actions</span></th></tr>
+          </thead>
+          <tbody id="rows" role="rowgroup"></tbody>
+        </table>
+        <div class="evempty" id="empty" hidden></div>
+        <div class="bk-foot">
+          <p id="count" aria-live="polite"></p>
+          <nav class="bk-pages" id="pages" aria-label="Booking pages">
+            <button class="btn quiet sm" type="button" id="prev">Previous</button>
+            <span id="pageNo"></span>
+            <button class="btn quiet sm" type="button" id="next">Next</button>
+          </nav>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog class="bk-dlg" id="dlg" aria-labelledby="dName">
+  <button class="bk-x" type="button" id="dClose" aria-label="Close"></button>
+  <div id="dBody"></div>
+</dialog>
+
+<script src="../assets/js/event-data.js"></script>
+<script src="../assets/js/booking-data.js"></script>
+<script src="../assets/js/bookings.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Aimo</title>
+  <meta name="description" content="A calm learning friend that looks like you.">
+  <link rel="icon" href="assets/pictures/elephant.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <svg class="logo" viewBox="0 0 172 64" role="img" aria-label="Aimo">
+        <defs><linearGradient id="logoInk" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="168" y2="0">
+          <stop offset="0" stop-color="#c414d8"/><stop offset=".45" stop-color="#ee2f9b"/><stop offset=".75" stop-color="#f98a2b"/><stop offset="1" stop-color="#f7bd1f"/>
+        </linearGradient></defs>
+        <g fill="none" stroke="url(#logoInk)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 56V30a19 19 0 0 1 38 0v26M8 41h38"/>
+          <path d="M63 31v25M63 13.5v.1"/>
+          <path d="M80 56V40a10 10 0 0 1 20 0v16M100 40a10 10 0 0 1 20 0v16"/>
+          <circle cx="149" cy="43" r="13"/>
+        </g>
+      </svg>
+      <nav class="top-nav" aria-label="Main">
+        <button type="button" class="nav-btn" id="homeBtn">Home</button>
+        <button type="button" class="nav-btn" id="adultBtn">Grown-ups</button>
+        <button type="button" class="break-btn" id="breakBtn"><span class="sun" aria-hidden="true"></span>Break</button>
+      </nav>
+    </header>
+
+    <section class="stage" id="stage" aria-label="Your Aimo"></section>
+
+    <main class="board">
+      <p class="steps" id="steps" hidden></p>
+      <div class="ask">
+        <h1 id="ask" tabindex="-1" aria-live="polite"></h1>
+        <button type="button" class="hear" id="hearBtn" aria-label="Hear it again">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="content" id="content"></div>
+      <div class="actions" id="actions"></div>
+    </main>
+
+    <form class="talkbar" id="talkbar" autocomplete="off">
+      <label class="sr-only" for="talk">Type to Aimo</label>
+      <input id="talk" type="text" maxlength="120" placeholder="Type here">
+      <button type="button" class="speak" id="speakBtn">
+        <span id="speakLabel">Speak</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7.500 7v10M12 4v16M16.500 7v10M21 10v4" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <dialog id="adult" aria-labelledby="adultTitle">
+    <form id="gate" class="sheet">
+      <h2 id="adultTitle">For grown-ups</h2>
+      <label for="gateAnswer" id="gateQuestion"></label>
+      <input id="gateAnswer" inputmode="numeric" autocomplete="off">
+      <p class="note" id="gateNote" role="status"></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn quiet" data-close>Close</button>
+        <button type="submit" class="btn">Continue</button>
+      </div>
+    </form>
+
+    <div id="settings" class="sheet" hidden>
+      <h2>Settings</h2>
+      <label class="row"><span><b>Aimo talks out loud</b><small>Uses a voice already on this device.</small></span><input type="checkbox" data-setting="voice"></label>
+      <label class="row"><span><b>Movement</b><small>Blinking, waving and breathing. Always off if your device is set to reduce motion.</small></span><input type="checkbox" data-setting="motion"></label>
+      <label class="row"><span><b>Softer colours</b><small>Plain backgrounds with less colour.</small></span><input type="checkbox" data-setting="softColours"></label>
+      <label class="row"><span><b>Four pictures at a time</b><small>Turn off to show two.</small></span><input type="checkbox" data-setting="choices"></label>
+      <label class="row"><span><b>Microphone</b><small id="micNote">Lets your child answer by speaking. Your browser may send the recording to its maker (such as Google or Microsoft) to turn it into text. Aimo does not keep it.</small></span><input type="checkbox" data-setting="mic"></label>
+
+      <h3>Activities finished</h3>
+      <p class="note" id="stats"></p>
+      <p class="note">The name, avatar, settings and these counts are saved in this browser only.</p>
+      <div class="sheet-actions">
+        <button type="button" class="btn quiet" id="eraseBtn">Erase everything</button>
+        <button type="button" class="btn" data-close>Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>Aimo needs JavaScript to run.</noscript>
+  <script src="js/avatar.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

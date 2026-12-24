@@ -1,0 +1,88 @@
+/* Eventzy — shared foundation for every page: design tokens, base elements, buttons and form fields.
+   Page styles load after this file: styles.css (landing), login.css, app.css (signed-in shell),
+   dashboard.css, create-event.css. One dark palette in every theme, taken from the reference design. */
+:root{
+  color-scheme:dark;
+  --bg:#0c0606;
+  --bg2:#140c0b;
+  --card:#181010;
+  --card2:#221614;
+  --field:#100909;
+  --line:#2c2120;
+  --line2:#4a3a37;
+  --ink:#fff;
+  --ink2:#e7dcd9;
+  --mute:#b9adaa;
+  --faint:#8c807d;
+  --acc:#f4562a;
+  --acc-hi:#ff6c3f;
+  --acc-ink:#ff6c3f;       /* orange used as text: deeper in light mode so it stays readable */
+  --acc-soft:rgba(244,86,42,.14);
+  --quiet-hover:#2a1d1b;
+  --shadow:rgba(0,0,0,.5);
+  --up:#3fc35a;
+  --down:#f07071;
+  --display:Anton, Impact, "Arial Narrow", sans-serif;
+  --r:1.5rem;
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+/* Overall UI size. Sizes in every stylesheet are in rem, so this one number scales the whole site.
+   Laptops and desktops (mouse or trackpad) use a compact size so more fits on screen; phones and tablets keep 100%. */
+@media (min-width:961px) and (hover:hover) and (pointer:fine){
+  html{font-size:84.375%} /* 13.5px */
+}
+@media (min-width:1800px) and (hover:hover) and (pointer:fine){
+  html{font-size:93.75%} /* 15px on large monitors */
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:.75rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:min(1240px,calc(100% - 2*max(1rem,4vw)));margin-inline:auto}
+.i{width:1.375rem;height:1.375rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:100;padding:.625rem 1rem;border-radius:.75rem;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+.skip:focus{top:1rem}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:0 1.375rem;border-radius:999px;border:1.5px solid var(--acc);background:var(--acc);color:#fff;font-weight:500;font-size:1rem;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
+.btn:hover{background:var(--acc-hi);border-color:var(--acc-hi)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn.ghost:hover{background:rgba(244,86,42,.12)}
+.btn.quiet{background:var(--card2);border-color:var(--line);color:var(--ink)}
+.btn.quiet:hover{background:var(--quiet-hover);border-color:var(--line2)}
+.btn.sm{min-height:2.5rem;padding:0 1.125rem;font-size:.9375rem}
+.btn.wide{width:100%}
+.btn .i{width:1.25rem;height:1.25rem}
+
+/* Form fields */
+.field{display:grid;gap:.5rem;margin:0;padding:0;border:0}
+.field>label,.field>legend,.lbl{padding:0;font-size:max(12px,.875rem);font-weight:600;color:var(--ink)}
+.field>legend{margin-bottom:.5rem}
+.lblrow{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
+.req{color:var(--acc-ink)}
+.opt{font-weight:400;color:var(--mute)}
+.hint{margin:0;font-size:max(12px,.8125rem);color:var(--mute)}
+.count{font-size:max(11px,.75rem);color:var(--faint);font-variant-numeric:tabular-nums}
+.input{width:100%;min-height:3rem;padding:.75rem .875rem;border:1px solid var(--line);border-radius:.875rem;background:var(--field);font-size:1rem;line-height:1.4;transition:border-color .15s,box-shadow .15s}
+.input:hover{border-color:var(--line2)}
+.input:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.input::placeholder{color:var(--faint)}
+.input[aria-invalid=true]{border-color:var(--down)}
+.input:disabled{opacity:.5}
+textarea.input{resize:vertical;min-height:7.5rem;line-height:1.55}
+select.input{appearance:none;cursor:pointer;padding-right:2.625rem;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b9adaa' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right .875rem center/1.125rem no-repeat}
+select.input option{background:var(--card)}
+.err{display:flex;align-items:center;gap:.375rem;margin:0;font-size:max(12px,.8125rem);font-weight:500;color:var(--down)}
+.err::before{content:"!";display:grid;place-items:center;width:1rem;height:1rem;flex:none;border-radius:50%;background:var(--down);color:var(--card);font-size:max(11px,.6875rem);font-weight:800}
+.check{display:inline-flex;align-items:center;gap:.625rem;min-height:2.75rem;font-size:max(12px,.875rem);color:var(--mute);cursor:pointer}
+.check input{width:1.125rem;height:1.125rem;margin:0;accent-color:var(--acc);cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}

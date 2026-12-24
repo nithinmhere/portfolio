@@ -1,0 +1,53 @@
+/* Eventzy — checkout steps in the booking sheet. Loads after styles.css, which holds the sheet's layout. */
+.dpay .qty{margin-top:0}
+.dpay h4:focus{outline:0}
+.dsteps{display:flex;gap:.5rem;margin:.75rem 0 1.25rem;padding:0;list-style:none}
+.dsteps li{flex:1;padding-top:.5rem;border-top:3px solid var(--line2);font-size:max(12px,.8125rem);color:var(--mute)}
+.dsteps li.past{border-color:var(--acc)}
+.dsteps li[aria-current]{border-color:var(--acc);color:var(--ink);font-weight:600}
+.dmini{display:none;margin:0 0 1rem;font-size:max(12px,.875rem);color:var(--mute)}
+.dset{display:grid;gap:1rem;margin:0;padding:0;border:0}
+.dset .dline{margin-top:0}
+.dline span:last-child{text-align:right;overflow-wrap:anywhere}
+.pays{display:grid;gap:.5rem}
+.payopt{display:flex;align-items:center;gap:.75rem;min-height:3rem;padding:.5rem .875rem;border:1px solid var(--line);border-radius:.875rem;background:var(--field);cursor:pointer}
+.payopt:hover{border-color:var(--line2)}
+.payopt:has(:checked){border-color:var(--acc);background:var(--acc-soft)}
+.payopt:has(:focus-visible){outline:2px solid var(--acc);outline-offset:3px}
+.payopt input{width:1.125rem;height:1.125rem;margin:0;accent-color:var(--acc);outline:0}
+.testbox{display:grid;gap:.5rem;padding:.875rem;border:1px dashed var(--line2);border-radius:.875rem}
+.payerr{margin:0 0 1rem;padding:.75rem .875rem;border:1px solid var(--down);border-radius:.875rem;font-size:max(12px,.875rem)}
+.dback{width:100%;min-height:2.75rem;margin-top:.375rem;border:0;background:none;color:var(--mute);cursor:pointer}
+.dback:hover{color:var(--ink)}
+.dback:disabled{opacity:.5;cursor:default}
+.x:disabled{opacity:.4;cursor:default}
+
+/* Confirmed */
+.dpay .ticket{margin:1.25rem 0;border:1px solid var(--line2);border-radius:1.25rem;background:var(--card)}
+.tkid{padding:1rem 1.125rem;border-bottom:2px dashed var(--line2)}
+.tkid span{display:block;font-size:max(12px,.8125rem);color:var(--mute)}
+.tkid b{font-size:1.5rem;letter-spacing:.04em;color:var(--acc-ink)}
+.ticket dl{display:grid;gap:.625rem;margin:0;padding:1rem 1.125rem}
+.ticket dl>div{display:flex;justify-content:space-between;gap:1rem}
+.ticket dt{flex:none;color:var(--mute)}
+.ticket dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.okacts{display:grid;gap:.625rem;margin-top:1.25rem}
+
+@media (max-width:760px){
+  /* The event details make way for the checkout form after the first step. */
+  .dsheet:not([data-step=tickets]) .dinfo{display:none}
+  .dsheet:not([data-step=tickets]) .dorder{border-top:0}
+  .dmini{display:block}
+}
+
+/* Print only the ticket */
+@media print{
+  body:has(.dsheet[data-step=done])>:not(#dlg){display:none!important}
+  body:has(.dsheet[data-step=done]){background:#fff}
+  .book-dlg[open]{position:static;margin:0;width:100%;max-width:none;border:0;background:#fff;color:#000}
+  .book-dlg::backdrop,.book-dlg .x,.book-dlg .dinfo,.okacts{display:none!important}
+  .dsheet{display:block;max-height:none}
+  .dpay{border:0;background:#fff}
+  .dpay .ticket{border-color:#999;background:#fff}
+  .tkid b,.ticket dt,.tkid span,.oknote{color:#000}
+}

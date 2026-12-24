@@ -118,13 +118,34 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .dc-more:hover span{transform:translateX(3px)}
 .spot .cta{margin-top:clamp(28px,3vw,40px)}
 
+/* ---------- Document Control feature card ---------- */
+/* Second in the order: bigger than a work card, quieter than the spotlight above */
+#document-control{padding-top:clamp(64px,8vw,110px)}
+.feat{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);background:#f5f5f7;border-radius:28px;overflow:hidden}
+/* Outline drawn over the screenshot, so the card keeps its edge where the white screen meets the white page */
+.feat::after{content:"";position:absolute;inset:0;border:1px solid #dcdce1;border-radius:inherit;pointer-events:none}
+.feat-copy{padding:clamp(28px,4vw,52px) 0 clamp(28px,4vw,52px) clamp(24px,4vw,52px)}
+.feat .kicker{font-size:15px}
+.feat h2{font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.02em}
+.feat-sub{margin:14px 0 18px;font-size:17px;line-height:1.5}
+.feat-list{margin:26px 0 0;padding:0;list-style:none;color:var(--soft);font-size:16px}
+.feat-list li{padding:14px 0;border-top:1px solid var(--line)}
+.feat-list li:last-child{padding-bottom:0}
+.feat .dc-more{margin-top:28px}
+.feat-list b{display:block;font-weight:600;color:var(--ink)}
+/* The screen runs off the card's right and bottom edges */
+.feat-shot{display:block;margin-top:clamp(28px,4vw,52px);border-radius:16px 0 0;overflow:hidden;background:#fff;box-shadow:0 12px 40px #1d1d1f1f}
+.feat-shot img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+
 /* ---------- More work ---------- */
 #work{padding-block:clamp(64px,8vw,110px)}
 .section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin-bottom:24px}
 .section-head h2{font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.02em}
 .section-head p{margin:0;color:var(--soft);max-width:40ch;font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,40px) clamp(16px,2vw,28px)}
-.shot{overflow:hidden;border-radius:22px;background:var(--chip);aspect-ratio:4/3;display:block}
+.shot{position:relative;overflow:hidden;border-radius:22px;background:var(--chip);aspect-ratio:4/3;display:block}
+/* Hairline drawn over the image, so shots with a white background keep a visible edge */
+.shot::after{content:"";position:absolute;inset:0;border:1px solid #0000001a;border-radius:inherit;pointer-events:none}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 article a{text-decoration:none;display:block;border-radius:22px}
 article a:hover .shot img{transform:scale(1.03)}
@@ -133,6 +154,13 @@ article a:hover .shot img{transform:scale(1.03)}
 .card h3{font:600 clamp(21px,1.8vw,24px)/1.15 var(--body);letter-spacing:-.015em;margin-bottom:4px}
 .desc{margin:8px 0 0;color:var(--soft);font-size:16px;max-width:60ch}
 .card .note{text-align:left;margin-top:8px}
+/* Open button: round icon in the image's top right corner, orange while the card is hovered */
+.open-ico{position:absolute;z-index:1;top:16px;right:16px;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 0 0 1px #0000000f,0 4px 14px #0000001f}
+.open-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .open-ico,.card a:focus-visible .open-ico{background:var(--grad);color:#fff}
+/* Stretch the link over the whole card (only cards with a case study), so the text is clickable too */
+.card{position:relative}
+.card a:has(.open-ico)::after{content:"";position:absolute;inset:0;border-radius:22px}
 
 /* ---------- About ---------- */
 #about{background:#f5f5f7;padding-block:clamp(64px,8vw,110px)}
@@ -158,6 +186,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .cx{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cx li,.cx li:nth-child(n+4){grid-column:auto}
   .cx li:last-child{grid-column:1/-1}
+  .feat{grid-template-columns:minmax(0,1fr);gap:0}
+  .feat-copy{padding-right:clamp(24px,4vw,52px);padding-bottom:0}
+  .feat-shot{margin-left:clamp(24px,4vw,52px)}
+  .feat-shot img{height:auto}
   #about .wrap{grid-template-columns:minmax(0,1fr)}
   .about-photo{max-width:440px;aspect-ratio:4/5}
 }
@@ -169,6 +201,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .grid,.cx,.skills{grid-template-columns:minmax(0,1fr)}
   .figs{grid-template-columns:minmax(0,1fr);gap:24px}
   .dc-embed{aspect-ratio:1200/1100}
+  .feat-shot{aspect-ratio:1/1}
+  .feat-shot img{width:190%;max-width:none}
   nav ul li:nth-child(3){display:none}
 }
 @media (max-width:420px){

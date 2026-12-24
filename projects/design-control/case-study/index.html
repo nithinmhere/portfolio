@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Control · UX case study</title>
+  <meta name="description" content="UX case study: a structured, traceable Design Control experience within a medical eQMS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-root="">
+
+<main>
+
+  <!-- ============ 01 · Hero: oversized title behind a monitor showing the Design Inputs register ============ -->
+  <section class="hero hero-full" aria-label="Introduction">
+    <h1 class="hero-word">Design Control</h1>
+    <div class="monitor">
+      <div class="monitor-screen">
+        <img src="assets/screens/hero-design-inputs.webp" width="3200" height="1800" fetchpriority="high" alt="Design Inputs register for an infusion pump project: requirements with acceptance criteria, sources, linked hazards and approval status.">
+      </div>
+      <div class="monitor-stand" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="canvas canvas-flush">
+
+  <dl class="meta four">
+    <div><dt>Project</dt><dd>Medical eQMS – Design Control</dd></div>
+    <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+    <div><dt>Focus</dt><dd>Workflow design, information architecture, interaction design</dd></div>
+    <div><dt>Platform</dt><dd>Web application</dd></div>
+  </dl>
+
+  <!-- ============ 02 · Problem ============ -->
+  <section class="band" id="problem">
+    <span class="pill"><i class="cn">01</i>The problem</span>
+    <div class="sec-split">
+      <h2 class="h2 big reveal">The problem wasn't a lack of features. <b>It was a lack of structure and direction.</b></h2>
+      <p class="sec-desc reveal">Design teams lacked a centralized system to manage the design control lifecycle. Scattered workflows, unclear stakeholder responsibilities, and limited visibility into reviews and approvals made it difficult to coordinate activities and track development progress.</p>
+    </div>
+
+    <ol class="sec-rows reveal">
+      <li><div class="sr-t"><span class="sr-n">01</span><h3>Fragmented workflows</h3></div><p>Activities spread across separate processes.</p></li>
+      <li><div class="sr-t"><span class="sr-n">02</span><h3>Unclear responsibilities</h3></div><p>Ownership and approvals weren't defined.</p></li>
+      <li><div class="sr-t"><span class="sr-n">03</span><h3>Limited visibility</h3></div><p>Reviews, risks and approvals were hard to track.</p></li>
+    </ol>
+  </section>
+
+  <!-- ============ Showcase: product intro between problem and solution ============ -->
+  <section class="band showcase" aria-labelledby="showcase-title">
+    <div class="sc-head reveal">
+      <h2 class="sc-tag" id="showcase-title">Bringing <span class="sc-grad">structure, ownership, and visibility</span> to every stage of medical device development.</h2>
+    </div>
+
+    <div class="sc-bottom reveal">
+    <div class="sc-stage">
+      <figure class="shot sc-shot" data-src="assets/screens/projects-overview.png" data-alt="Design Control: all projects overview">
+        <div class="mock-fit">
+          <div class="ui" role="img" aria-label="All projects overview: nine device projects, each showing its current stage, progress across seven stages, open review flags and approvers.">
+            <div class="ui-chrome"><i></i><i></i><i></i><span>eqms.app / workspace / projects</span></div>
+            <div class="ui-app">
+              <aside class="dp-side">
+                <div class="dp-logo"><b>DC</b>Design Control</div>
+                <div class="dp-sl">Workspace</div>
+                <div class="dp-nav on"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4" height="4" rx="1"/><rect x="9.5" y="2.5" width="4" height="4" rx="1"/><rect x="2.5" y="9.5" width="4" height="4" rx="1"/><rect x="9.5" y="9.5" width="4" height="4" rx="1"/></svg>All projects</div>
+                <div class="dp-nav"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5.5 8l2 2 3-4"/></svg>My tasks<i class="dp-count">6</i></div>
+                <div class="dp-nav"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="5.5" r="2.5"/><path d="M2 13.5c.5-2.5 2.3-4 4.5-4s4 1.5 4.5 4M10.5 7.5l1.5 1.5 2.5-3"/></svg>Approvals<i class="dp-count warn">2</i></div>
+                <div class="dp-sl">Common</div>
+                <div class="dp-nav"><svg viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="1.5"/><circle cx="12" cy="3.5" r="1.5"/><circle cx="8" cy="12.5" r="1.5"/><path d="M4 5v1.5a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V5M8 8.5V11"/></svg>Traceability Matrix</div>
+                <div class="dp-nav"><svg viewBox="0 0 16 16"><path d="M2 4.5a1 1 0 0 1 1-1h3l1.5 1.5H13a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg>Design History File</div>
+                <div class="dp-nav"><svg viewBox="0 0 16 16"><path d="M8 2.5l6 10.5H2z M8 6.5v3M8 11.2v.1"/></svg>Risk log</div>
+                <div class="dp-nav"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Audit log</div>
+              </aside>
+              <div class="dp-main">
+                <div class="ui-top">
+                  <div><div class="ui-crumb">Workspace / Projects</div><div class="ui-h">All projects</div></div>
+                  <div class="ui-actions"><span class="ui-btn ghost">Filter</span><span class="ui-btn">+ New project</span></div>
+                </div>
+                <div class="ui-tabs"><span class="on">Active<i>9</i></span><span>In gate review<i>2</i></span><span>Archived<i>4</i></span></div>
+                <div class="pj-grid">
+                  <div class="pj-card">
+                    <div class="pj-hd"><div><b>VP-200 Infusion pump</b><small>DP-2026-0142</small></div><span class="st wip">Design Input</span></div>
+                    <div class="pj-bar"><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="pj-row"><span>Stage 2 of 7</span><span class="pj-flag">2 open flags</span></div>
+                  </div>
+                  <div class="pj-card">
+                    <div class="pj-hd"><div><b>GM-40 Glucose monitor</b><small>DP-2026-0157</small></div><span class="st rev">Gate review</span></div>
+                    <div class="pj-bar"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i></div>
+                    <div class="pj-row"><span>Stage 4 of 7</span><span>No open flags</span></div>
+                  </div>
+                  <div class="pj-card">
+                    <div class="pj-hd"><div><b>NB-12 Nebulizer</b><small>DP-2025-0098</small></div><span class="st ok">Validation</span></div>
+                    <div class="pj-bar"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i></div>
+                    <div class="pj-row"><span>Stage 5 of 7</span><span class="pj-flag">1 open flag</span></div>
+                  </div>
+                  <div class="pj-card">
+                    <div class="pj-hd"><div><b>CP-30 Cardiac patch</b><small>DP-2026-0163</small></div><span class="st plan">Planning</span></div>
+                    <div class="pj-bar"><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="pj-row"><span>Stage 1 of 7</span><span>No open flags</span></div>
+                  </div>
+                  <div class="pj-card">
+                    <div class="pj-hd"><div><b>SP-8 Syringe pump</b><small>DP-2025-0121</small></div><span class="st wip">Design Output</span></div>
+                    <div class="pj-bar"><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i></div>
+                    <div class="pj-row"><span>Stage 3 of 7</span><span class="pj-flag">3 open flags</span></div>
+                  </div>
+                  <div class="pj-card">
+                    <div class="pj-hd"><div><b>OX-5 Pulse oximeter</b><small>DP-2024-0077</small></div><span class="st ok">Post-market</span></div>
+                    <div class="pj-bar"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i></div>
+                    <div class="pj-row"><span>Stage 7 of 7</span><span>No open flags</span></div>
+                  </div>
+                  <div class="pj-card">
+                    <div class="pj-hd"><div><b>TH-2 Thermometer</b><small>DP-2026-0170</small></div><span class="st wip">Design Input</span></div>
+                    <div class="pj-bar"><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="pj-row"><span>Stage 2 of 7</span><span class="pj-flag">1 open flag</span></div>
+                  </div>
+                  <div class="pj-card">
+                    <div class="pj-hd"><div><b>VN-60 Ventilator</b><small>DP-2025-0109</small></div><span class="st rev">Gate review</span></div>
+                    <div class="pj-bar"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i></div>
+                    <div class="pj-row"><span>Stage 5 of 7</span><span>No open flags</span></div>
+                  </div>
+                  <div class="pj-card">
+                    <div class="pj-hd"><div><b>IN-4 Insulin pen</b><small>DP-2025-0134</small></div><span class="st ok">Transfer</span></div>
+                    <div class="pj-bar"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i></div>
+                    <div class="pj-row"><span>Stage 6 of 7</span><span>No open flags</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <p class="sc-cap">A stage-based Design Control workspace for medical device teams, connecting inputs, reviews, risks and approvals in one traceable flow.</p>
+    </div>
+  </section>
+
+  <!-- ============ 03 · Solution ============ -->
+  <section class="band" id="solution">
+    <span class="pill"><i class="cn">02</i>The solution</span>
+    <div class="sec-split stacked">
+      <h2 class="h2 big reveal">One connected workflow. <b>Clear ownership. Better visibility.</b></h2>
+      <p class="sec-desc reveal">I designed a stage-based Design Control experience that brings the entire development process into one structured environment.</p>
+    </div>
+
+    <ol class="sec-rows reveal">
+      <li><div class="sr-t"><span class="sr-n">01</span><div><h3>A guided development workflow</h3><small class="sr-fix">Solves fragmented workflows</small></div></div><p>Design activities organized into sequential stages, so users always know where they are and what happens next.</p></li>
+      <li><div class="sr-t"><span class="sr-n">02</span><div><h3>Role-based collaboration</h3><small class="sr-fix">Solves unclear responsibilities</small></div></div><p>Defined responsibilities for project managers, regulatory teams, R&amp;D representatives, EQR representatives and risk managers.</p></li>
+      <li><div class="sr-t"><span class="sr-n">03</span><div><h3>Connected review and approval</h3><small class="sr-fix">Solves limited visibility</small></div></div><p>One structured process to review inputs, capture feedback, identify risks, assign actions and manage approvals.</p></li>
+    </ol>
+  </section>
+
+  </div>
+  <!-- Dark bands run full width, outside the 1240px content column -->
+  <!-- ============ 04 · Key design decisions ============ -->
+  <section class="band dark full" id="decisions">
+    <span class="pill"><i class="cn">03</i>Key design decisions</span>
+    <h2 class="h2 big reveal"><span class="grad-text">Four decisions</span> that <b>turned the<br>process into a product.</b></h2>
+
+    <!-- D1 · Planning -->
+    <article class="decision-block">
+      <div class="db-head">
+        <div><span class="dn">01</span><h3 class="reveal">Structured project planning</h3></div>
+        <p class="reveal">A guided project setup that organizes design activities and gives teams visibility into stages, progress and responsibilities. Every required role has to be assigned before the plan can be routed, and Quality is locked onto every gate's approver list.</p>
+      </div>
+      <div class="screen-fig reveal">
+        <figure class="shot shot-scroll">
+          <div class="shot-pins">
+            <img src="assets/screens/decision-planning.webp" width="3200" height="2000" loading="lazy" alt="Design and development plan, Responsibilities tab: four required project roles with named people, and reviewers and approvers for each gate with Quality locked onto every one.">
+            <span class="pin" style="left:18.44%;top:25.45%" aria-hidden="true">1</span>
+            <span class="pin" style="left:18.56%;top:70.70%" aria-hidden="true">2</span>
+            <span class="pin" style="left:33.30%;top:70.70%" aria-hidden="true">3</span>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li><span class="pdot">1</span><span><b>Clear ownership from day one</b>Every role on the project is named, explained and filled from the org chart before design work begins.</span></li>
+          <li><span class="pdot">2</span><span><b>Approvals planned, not improvised</b>Each stage gate&#8217;s reviewers and approvers are set in the plan, so nobody has to chase sign-offs later.</span></li>
+          <li><span class="pdot">3</span><span><b>Quality can&#8217;t be skipped</b>Quality is locked onto every gate, so no stage moves forward without it.</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- D2 · Inputs -->
+    <article class="decision-block">
+      <div class="db-head">
+        <div><span class="dn">02</span><h3 class="reveal">Organized design inputs</h3></div>
+        <p class="reveal">Design inputs are structured into clear categories, including regulatory, user-derived, risk-derived, security and usability requirements. Each input is one testable record with its acceptance criteria beside it, so gaps show up before review, not during it.</p>
+      </div>
+      <div class="screen-fig reveal">
+        <figure class="shot shot-scroll">
+          <div class="shot-pins">
+            <img src="assets/screens/decision-inputs.webp" width="3200" height="2000" loading="lazy" alt="Add design input modal over the Design Inputs register: category, source, statement, an attached document, and the acceptance criteria field marked as required.">
+            <span class="pin" style="left:30.63%;top:30.50%" aria-hidden="true">1</span>
+            <span class="pin" style="left:30.63%;top:20.50%" aria-hidden="true">2</span>
+            <span class="pin" style="left:88.91%;top:40.55%" aria-hidden="true">3</span>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li><span class="pdot">1</span><span><b>Every input has a category</b>Regulatory, risk-derived, usability and more, so the register can be filtered and gaps spotted.</span></li>
+          <li><span class="pdot">2</span><span><b>One focused place to add an input</b>A modal holds the requirement, its pass/fail criteria and supporting documents, and won&#8217;t save without a measurable limit.</span></li>
+          <li><span class="pdot">3</span><span><b>Typed, linked IDs</b>Sources and hazards are chips, not free text.</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- D3 · Review -->
+    <article class="decision-block">
+      <div class="db-head">
+        <div><span class="dn">03</span><h3 class="reveal">Collaborative review experience</h3></div>
+        <p class="reveal">A review workspace where reviewers inspect inputs, add comments, raise flags and identify risks in one place. Feedback lives on the exact requirement instead of in email, and a hazard can be linked without leaving the register.</p>
+      </div>
+      <div class="screen-fig reveal">
+        <figure class="shot shot-scroll">
+          <div class="shot-pins">
+            <img src="assets/screens/decision-review.webp" width="3200" height="2000" loading="lazy" alt="Design Inputs in review with the drawer open on requirement REQ-014: an open Conflicting flag with a three-person comment thread, and tabs for details, risk and history.">
+            <span class="pin" style="left:41.90%;top:49.30%" aria-hidden="true">1</span>
+            <span class="pin" style="left:65.25%;top:21.15%" aria-hidden="true">2</span>
+            <span class="pin" style="left:78.83%;top:17.20%" aria-hidden="true">3</span>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li><span class="pdot">1</span><span><b>Feedback on the exact row</b>Flags are typed as ambiguous or conflicting.</span></li>
+          <li><span class="pdot">2</span><span><b>Resolve in context</b>The thread and its resolution stay on the record.</span></li>
+          <li><span class="pdot">3</span><span><b>Risk where it's noticed</b>Link or create a HAZ entry from the review.</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- D4 · Approvals -->
+    <article class="decision-block">
+      <div class="db-head">
+        <div><span class="dn">04</span><h3 class="reveal">Actionable approvals</h3></div>
+        <p class="reveal">Feedback connects to action items and the approval workflow, so project managers can track outstanding work and review status in one view. Signing stays locked until open items are closed, and the signature's meaning is stated before anyone signs.</p>
+      </div>
+      <div class="screen-fig reveal">
+        <figure class="shot shot-scroll">
+          <div class="shot-pins">
+            <img src="assets/screens/decision-approvals.webp" width="3200" height="2400" loading="lazy" alt="Design Inputs gate approval, approved: four approver signatures with date and meaning, four confirmed reviewers, and five readiness checks passed.">
+            <span class="pin" style="left:18.00%;top:21.38%" aria-hidden="true">1</span>
+            <span class="pin" style="left:18.00%;top:45.79%" aria-hidden="true">2</span>
+            <span class="pin" style="left:18.00%;top:69.63%" aria-hidden="true">3</span>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li><span class="pdot">1</span><span><b>Every signature on record</b>Who signed, in what role, when, and what the signature means.</span></li>
+          <li><span class="pdot">2</span><span><b>Review before approval</b>Each reviewer's scope, progress and confirmation sit beside the sign-off.</span></li>
+          <li><span class="pdot">3</span><span><b>Readiness is checked, not assumed</b>Complete records, covered categories, resolved flags and assessed risks, all in one list.</span></li>
+        </ol>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 05 · Workflow ============ -->
+  <section class="band dark workflow full" id="workflow">
+    <span class="pill"><i class="cn">04</i>The workflow</span>
+    <h2 class="h2 big reveal">From project initiation <b>to approval.</b></h2>
+    <p class="sec-intro reveal">A structured development sequence that connects individual design activities into one continuous workflow. Select a stage for its full deep dive.</p>
+    <div class="life reveal">
+      <div class="life-track" id="lifeTrack"></div>
+      <div class="legend">
+        <span><i class="lg-gate"></i>Gate review under Part 11 signature</span>
+        <span><i class="lg-open"></i>Closes on signed approval, or shares a gate</span>
+      </div>
+    </div>
+
+    <div class="concepts">
+      <div class="concept reveal">
+        <h3>Responsibility</h3>
+        <p>Who owns each activity?</p>
+        <ul class="own-list">
+          <li><b>Project Manager</b><span>Owns the plan and builds approver lists</span></li>
+          <li><b>R&amp;D representative</b><span>Approves the plan</span></li>
+          <li><b>Regulatory team</b><span>Approves the plan, joins gates by invite</span></li>
+          <li><b>EQR representative</b><span>Reviews and approves stage records</span></li>
+          <li><b>Risk Manager</b><span>Owns hazard links and risk reviews</span></li>
+        </ul>
+      </div>
+      <div class="concept reveal">
+        <h3>Traceability</h3>
+        <p>How are activities, requirements, reviews and decisions connected?</p>
+        <div class="chain">
+          <span class="id">UN-004</span><i>→</i><span class="id">REQ-012</span><i>→</i><span class="id haz">HAZ-004</span><i>→</i><span class="id">OUT-021</span><i>→</i><span class="id">VER-007</span><i>→</i><span class="id">VAL-002</span>
+        </div>
+        <div class="chain-legend">
+          <span><b>UN</b>User need</span><span><b>REQ</b>Design input</span><span><b>HAZ</b>Hazard</span>
+          <span><b>OUT</b>Design output</span><span><b>VER</b>Verification</span><span><b>VAL</b>Validation</span>
+        </div>
+        <p class="note">One live matrix, generated from these links and reachable from every stage. Reviews and signatures stay attached to each record.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Try it: the working prototype (../demo) runs inside the page. See "Interactive demo" in README.md ============ -->
+  <section class="band full try" id="demo" aria-labelledby="try-title">
+    <span class="pill"><i class="cn">05</i>Interactive demo</span>
+    <div class="sec-split">
+      <h2 class="h2 big reveal" id="try-title">Try the workflow <b>for yourself.</b></h2>
+      <p class="sec-desc reveal">This is the working prototype, not a recording. Pick a task and the app opens as the person it is waiting for. You can switch to anyone else on the project from the bottom of its sidebar.</p>
+    </div>
+
+    <ul class="try-tasks" id="tryTasks">
+      <li><a href="../demo/index.html?start=flag" target="_blank" rel="noopener"><b>Resolve a flag</b><span>A reviewer flagged conflicting acceptance criteria. Read the thread and resolve it.</span><small>You are Tom Becker, Senior Design Engineer</small></a></li>
+      <li><a href="../demo/index.html?start=review" target="_blank" rel="noopener"><b>Review design inputs</b><span>Eleven requirements need your review. Mark each one, or raise a flag.</span><small>You are Ana Costa, Independent reviewer</small></a></li>
+      <li><a href="../demo/index.html?start=sign" target="_blank" rel="noopener"><b>Sign a stage gate</b><span>Every reviewer has confirmed. Check the gate and add your e-signature.</span><small>You are Daniel Weiss, Risk Manager</small></a></li>
+      <li><a href="../demo/index.html?start=explore" target="_blank" rel="noopener"><b>Explore a full project</b><span>Open any stage, the risk log or the traceability matrix in a project part-way through.</span><small>You are Priya Nair, Project Manager</small></a></li>
+    </ul>
+
+    <div class="try-app" id="tryApp">
+      <div class="try-fit"><iframe id="tryFrame" title="Design Control interactive demo" hidden></iframe></div>
+      <div class="try-poster" id="tryPoster">
+        <img src="assets/screens/hero-design-inputs.webp" width="3200" height="1800" loading="lazy" alt="">
+        <a class="btn" href="../demo/index.html?start=flag" target="_blank" rel="noopener">Start with the first task <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="try-foot">
+      <p>All data is fictional and stays in this browser. Each task starts with fresh sample data. Signing accepts any text as a password, so don't enter a real one. <span class="try-small">The app is designed for desktop: on a small screen, scroll it sideways.</span></p>
+      <a id="tryFull" href="../demo/index.html?start=explore" target="_blank" rel="noopener">Open in a full window <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <div class="canvas canvas-cont">
+
+  <!-- ============ 06 · Design process & timeline ============ -->
+  <section class="band" id="process">
+    <span class="pill"><i class="cn">06</i>Design process &amp; timeline</span>
+    <div class="sec-split top">
+      <h2 class="h2 big reveal">Nine weeks <b>from the first draft to an approved,</b> 88&#8209;requirement spec.</h2>
+      <p class="sec-desc reveal">Every revision traced back to a meeting, a review or a directive. The field specification and screen set fed the final revision, and each screen decision was dispositioned in a review record.</p>
+    </div>
+
+    <div class="tl reveal" role="group" aria-label="Design timeline, weeks 1 to 10">
+      <div class="tl-phases" aria-hidden="true">
+        <span style="--c:1;--s:3">Discovery</span>
+        <span style="--c:4;--s:4">Definition</span>
+        <span style="--c:8;--s:3">Finalization</span>
+      </div>
+      <div class="tl-body">
+        <div class="tl-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <ol class="tl-items">
+          <li style="--c:1;--s:2;--r:1"><div><b>Initial URS issue</b><small>W1 · platform baseline</small></div><span class="tl-ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></li>
+          <li style="--c:3;--s:2;--r:2"><div><b>Requirement workshops</b><small>W3–W4 · gates, inputs, approvers</small></div><span class="tl-ico"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg></span></li>
+          <li style="--c:3;--s:2;--r:3"><div><b>Skeleton build review</b><small>W3 · as-built check</small></div><span class="tl-ico"><svg viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6z"/></svg></span></li>
+          <li style="--c:5;--s:2;--r:4"><div><b>Full re-review</b><small>W5 · gaps, locking, evidence</small></div><span class="tl-ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span></li>
+          <li style="--c:6;--s:2;--r:1"><div><b>Lifecycle meeting</b><small>W6 · post-market, change gateway</small></div><span class="tl-ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9 9-9z"/></svg></span></li>
+          <li style="--c:7;--s:2;--r:2"><div><b>Stakeholder interview</b><small>W7 · data separation, export</small></div><span class="tl-ico"><svg viewBox="0 0 24 24"><path d="M8 10a4 4 0 0 1 8 0v2M5 12h3v6H5zM16 12h3v6h-3zM19 18c0 2-3 3-7 3"/></svg></span></li>
+          <li style="--c:7;--s:2;--r:3"><div><b>Requirements + screens</b><small>W7 · risk model, status set</small></div><span class="tl-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span></li>
+          <li class="key" style="--c:7;--s:4;--r:5"><div><b>Field spec &amp; screen set</b><small>W7–W9 · fields, screens, disposition</small></div><span class="tl-ico"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6z"/></svg></span></li>
+          <li style="--c:9;--s:2;--r:1"><div><b>Rev 1.0 final</b><small>W9 · all open items closed</small></div><span class="tl-ico"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></li>
+          <li style="--c:9;--s:2;--r:4"><div><b>Rev 1.1</b><small>W10 · lifecycle starts at Planning</small></div><span class="tl-ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5"/></svg></span></li>
+        </ol>
+      </div>
+      <div class="tl-axis" aria-hidden="true"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 07 · Outcome ============ -->
+  <section class="band" id="outcome">
+    <span class="pill"><i class="cn">07</i>The outcome</span>
+    <h2 class="h2 big reveal">A process people can understand. <b>A system that guides them through it.</b></h2>
+    <p class="sec-intro reveal">The design turned a complex Design Control process into a more structured, guided and collaborative experience.</p>
+    <div class="outcomes">
+      <div class="reveal"><span class="ok-ico">✓</span><h3>Clearer workflows</h3><p>Users can understand the development sequence and the activities involved.</p></div>
+      <div class="reveal"><span class="ok-ico">✓</span><h3>Defined responsibilities</h3><p>Role-based access and ownership help organize collaboration across teams.</p></div>
+      <div class="reveal"><span class="ok-ico">✓</span><h3>Connected decisions</h3><p>Reviews, comments, risks, action items and approvals become part of a connected workflow.</p></div>
+    </div>
+    <p class="closing reveal">“Good enterprise UX isn't just about simplifying interfaces. <b>It's about making complex systems easier to understand, navigate and execute.</b>”</p>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="band dark outro">
+    <h2 class="reveal">Complex processes.<br>Clear experiences.</h2>
+    <a class="btn reveal" href="gates/design-planning.html">Explore the stage deep dives →</a>
+    <p class="foot-note">Design Control · UX case study. Screens are HTML/CSS recreations with illustrative data only.<br>Confidential: get approval before sharing outside the company.</p>
+  </section>
+
+  </div>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

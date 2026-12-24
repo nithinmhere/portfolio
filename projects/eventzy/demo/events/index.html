@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-page="events" data-auth="required">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My events · Eventzy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/events.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+  <aside class="sb" id="sidebar" aria-label="Sidebar"></aside>
+
+  <div class="app-main">
+    <main class="page" id="main" tabindex="-1">
+      <div class="phead">
+        <div>
+          <h1>My events</h1>
+          <p>Every event you’ve created, newest first. The sample events used on the dashboard are listed too, marked “Sample”.</p>
+        </div>
+        <a class="btn" href="../create-event/index.html" id="createBtn"></a>
+      </div>
+
+      <div class="ev-tools">
+        <label class="search"><span class="sr">Search events</span><span id="searchIc"></span><input class="input" id="q" type="search" placeholder="Search by name, venue or city" autocomplete="off" maxlength="100"></label>
+        <div class="seg sm" id="stTabs" role="group" aria-label="Show events"></div>
+        <label class="sortsel"><span class="sr">Sort by</span>
+          <select class="input" id="sort">
+            <option value="added">Newest added</option>
+            <option value="date">Event date</option>
+            <option value="name">Name, A–Z</option>
+          </select>
+        </label>
+      </div>
+      <p class="ev-count" id="count" aria-live="polite"></p>
+
+      <ul class="egrid" id="grid" aria-label="Events"></ul>
+      <div class="evempty" id="empty" hidden></div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/event-data.js"></script>
+<script src="../assets/js/events.js"></script>
+</body>
+</html>

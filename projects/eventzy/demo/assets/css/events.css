@@ -1,0 +1,45 @@
+/* Eventzy — My events */
+
+/* Search, status tabs, sort: one row above the cards */
+.ev-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-bottom:.75rem}
+.search{position:relative;flex:1 1 17.5rem;max-width:26.25rem}
+.search .i{position:absolute;top:50%;left:1rem;width:1.25rem;height:1.25rem;color:var(--mute);transform:translateY(-50%);pointer-events:none}
+.search .input{min-height:2.875rem;padding-left:2.875rem;border-radius:999px;background-color:var(--card)}
+.sortsel{width:12.5rem;margin-left:auto}
+.sortsel .input{min-height:2.875rem;border-radius:999px;background-color:var(--card);font-size:.9375rem}
+.ev-count{margin:0 0 1rem;font-size:max(12px,.875rem);color:var(--mute)}
+
+/* Event cards */
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18.125rem),1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.ecard{display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:1.25rem;background:var(--card);box-shadow:var(--card-shadow);transition:border-color .2s}
+.ecard:hover{border-color:var(--line2)}
+.ecard-img{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(135deg,var(--pv-from),var(--pv-to));color:var(--pv-icon)}
+.ecard-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ecard-img>.i{width:3rem;height:3rem;stroke-width:1.4}
+/* Labels sitting on the photo get a solid backing so they stay readable */
+.ecard .ecard-img .pill{position:absolute;top:.75rem;left:.75rem;background:var(--card);box-shadow:0 2px .5rem rgba(0,0,0,.2)}
+.ecard-tag{position:absolute;top:.75rem;right:.75rem;padding:.25rem .625rem;border-radius:999px;background:var(--card);box-shadow:0 2px .5rem rgba(0,0,0,.2);color:var(--mute);font-size:max(11px,.75rem);font-weight:600}
+.ecard-body{display:flex;flex:1;flex-direction:column;padding:1.125rem 1.25rem 1.25rem}
+.ecard-top{display:flex;align-items:start;justify-content:space-between;gap:.75rem;margin-bottom:.875rem}
+.dblock{display:flex;align-items:center;gap:.625rem}
+.dblock b{font:400 2.5rem/1 var(--display)}
+.dblock span{font-size:max(12px,.8125rem);line-height:1.35;color:var(--mute)}
+.kind{display:inline-flex;align-items:center;gap:.375rem;font-size:max(12px,.8125rem);color:var(--mute);white-space:nowrap}
+.kind .i{width:1.125rem;height:1.125rem}
+.ecard-t{margin:0;font-size:1.125rem;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.ecard-meta{margin:.375rem 0 1.125rem;font-size:max(12px,.875rem);color:var(--mute);overflow-wrap:anywhere}
+.ecard-sold{display:flex;justify-content:space-between;gap:.75rem;margin-top:auto;font-size:max(12px,.875rem);color:var(--mute);font-variant-numeric:tabular-nums}
+.ecard-sold b{font-weight:600;color:var(--ink)}
+.ecard .meter{height:.375rem;margin-top:.5rem}
+.ecard-foot{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:1rem;padding-top:.875rem;border-top:1px solid var(--line)}
+.ecard-price{font-size:1rem;font-weight:700}
+
+.evempty{display:grid;justify-items:center;gap:.875rem;padding:3.5rem 1rem;border:1px dashed var(--line2);border-radius:1.25rem;text-align:center;color:var(--mute)}
+.evempty p{margin:0}
+
+@media (max-width:640px){
+  .search{flex-basis:100%;max-width:none}
+  .ev-tools .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .sortsel{flex:1 1 100%;width:auto;margin-left:0}
+  .phead .btn{width:100%}
+}

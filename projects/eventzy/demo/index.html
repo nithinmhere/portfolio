@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventzy landing page</title>
+<meta name="claude:search" content="A dark, poster-style landing page for Eventzy, an event booking and event management platform. Visitors search events by city, browse categories such as concerts, plays, hobbies, food events, meetups and exhibitions, flick through a fanned carousel of featured nights, filter this week&#39;s events in a sliding rail of photo cards and open a ticket booking sheet. A partner section walks organizers through creating events, managing bookings and getting paid beside a sales dashboard preview, and an orange panel holds a contact form. Near-black ground, soft orange glows and bold two-tone headlines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/common.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/checkout.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#"><img src="assets/eventzy-logo.svg" width="549" height="149" alt="eventzy home"></a>
+    <nav class="links" id="mainNav" aria-label="Main">
+      <a href="#events">Explore</a>
+      <a href="#categories">Categories</a>
+      <a href="#hire">Find an organizer</a>
+      <a href="#organizers">For organizers</a>
+      <a href="#footer">Help</a>
+      <a class="links-cta" href="create-event/index.html">Create Event</a>
+    </nav>
+    <div class="acts">
+      <a class="btn acts-create" href="create-event/index.html">Create Event</a>
+      <a class="btn ghost" href="login/index.html">Login</a>
+      <button class="navbtn" id="navBtn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="copy">
+      <h1>Book <span class="hl">moments</span><br>not just tickets</h1>
+      <p class="lede">Find amazing events around you — from workshops and meetups to concerts and experiences. Book instantly, connect with people, and turn your time into unforgettable moments.</p>
+      <form class="find" id="find" role="search">
+        <label class="f fq"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr">Search events</span><input id="q" name="q" type="search" placeholder="Search events" autocomplete="off"></label>
+        <label class="f fc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="sr">City</span>
+          <select id="city" name="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Pune</option><option>Chennai</option></select></label>
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <p class="trend">Trending: <button type="button" data-q="Live music">Live music</button><button type="button" data-q="Theatre">Theatre</button><button type="button" data-q="Pottery">Pottery</button><button type="button" data-q="Night market">Night market</button></p>
+    </div>
+
+    <div class="art">
+      <figure class="main">
+        <img src="assets/hero-stage.jpg" width="1400" height="937" alt="A singer performing into a microphone under violet stage light">
+        <div class="tix">
+          <div class="when"><b>Tonight</b><span>8:00 PM</span></div>
+          <div class="what"><b>Midnight Static — live</b><span>The Loft · 14 seats left</span></div>
+          <button class="btn sm" type="button" data-book="0">Book</button>
+        </div>
+      </figure>
+      <img class="side" src="assets/hero-spotlight.jpg" width="560" height="726" alt="Silhouette of a singer in a golden spotlight">
+    </div>
+  </section>
+
+  <section class="feat" id="featured" aria-labelledby="featT">
+    <div class="wrap">
+      <h2 class="big" id="featT">Pick your <span class="hl">next<br>night</span> out</h2>
+      <div class="fan" id="fan" role="group" aria-roledescription="carousel" aria-labelledby="featT">
+        <div class="slides" id="slides"></div>
+        <div class="dots" id="dots" role="group" aria-label="Choose a featured event"></div>
+      </div>
+      <p class="sr" id="fanStatus" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="categories">
+    <h2>Browse <span class="hl">categories</span></h2>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="week" id="events">
+    <div class="bigword" aria-hidden="true">Book<br>Meet<br>Go</div>
+    <div class="panel">
+    <div class="head">
+      <div>
+        <h2 class="stagger"><span>Happening</span> <span class="hl">this week</span></h2>
+        <p class="sub">In <span id="cityName">Bengaluru</span> · events, prices and figures on this page are sample content</p>
+      </div>
+      <div class="arrows" id="arrows">
+        <button class="prev" id="prev" type="button" aria-label="Earlier events"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6c0 3.5-2.5 6-6 6 3.5 0 6 2.5 6 6"/></svg></button>
+        <button class="next" id="next" type="button" aria-label="More events"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6c0 3.5 2.5 6 6 6-3.500 0-6 2.500-6 6"/></svg></button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="When">
+        <button type="button" data-w="all" aria-pressed="true">Any time</button>
+        <button type="button" data-w="today" aria-pressed="false">Today</button>
+        <button type="button" data-w="weekend" aria-pressed="false">This weekend</button>
+        <button type="button" data-w="free" aria-pressed="false">Free</button>
+        <button type="button" class="clear" id="clearCat" hidden></button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden></p>
+    <div class="more"><button class="btn ghost" type="button" id="moreBtn" hidden>Show all events</button></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="hire" aria-labelledby="hireT">
+    <div class="hhead">
+      <h2 class="big" id="hireT">Your event, <span class="hl"><br>their expertise</span></h2>
+      <p class="lede">Planning a wedding, a launch or a birthday? Tell us what you have in mind and contact an organizer who can run it for you.</p>
+    </div>
+    <form class="brief" id="brief">
+      <label><span>I’m planning</span><select id="hType"></select></label>
+      <label><span>in</span><select id="hCity"><option value="">any city</option></select></label>
+      <label><span>for</span><select id="hSize"><option value="0">any number of guests</option><option value="50">up to 50 guests</option><option value="200">up to 200 guests</option><option value="1000">up to 1,000 guests</option></select></label>
+    </form>
+    <p class="sub hcount"><span id="hCount" role="status"></span> · sample organizers</p>
+    <ul class="orgs" id="orgs"></ul>
+    <div class="nomatch">
+      <p><b>Can’t find the right fit?</b> Describe your event and leave the search to us.</p>
+      <button class="btn ghost" type="button" data-hire="any">Describe your event</button>
+    </div>
+  </section>
+
+  <section class="org" id="organizers">
+    <div class="wrap orgin">
+      <div class="ocopy">
+        <h2>Partner with <span class="hl">Eventzy</span></h2>
+        <p class="lede">Create, promote, and manage events effortlessly with Eventzy.</p>
+        <ol class="steps">
+          <li>
+            <span class="num">01</span>
+            <div>
+              <h3>Create &amp; Customize Events Easily</h3>
+              <p>Launch your events in minutes with Eventzy’s simple event builder. Add schedules, ticket types, pricing, and event details all from one clean dashboard.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <div>
+              <h3>Manage Tickets &amp; Bookings</h3>
+              <p>Stay in control with real-time booking management. Track attendees, manage ticket sales, and handle bookings from one centralized dashboard.</p>
+              <ul class="ticks"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ticket Management</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Booking Dashboard</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Attendee Tracking</li></ul>
+            </div>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <div>
+              <h3>Receive Payments Directly to Your Bank</h3>
+              <p>Get paid seamlessly when people book your events. Secure payments and smooth payouts ensure your earnings reach your bank without complications.</p>
+              <ul class="ticks"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Secure Payments</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Instant Booking Confirmation</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Direct Bank Payouts</li></ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="dash" aria-label="Organizer dashboard preview">
+        <div class="dtop">
+          <svg class="mark" viewBox="-2 22 128 126" aria-hidden="true"><path fill="#F25427" d="M66.165 28.46C73.8248 23.0965 84.3827 24.9584 89.7461 32.6182L95.2578 40.4893C88.737 46.0926 87.405 55.8388 92.4404 63.0303C97.4761 70.2215 107.089 72.301 114.585 68.0898L120.178 76.0781C125.541 83.7379 123.678 94.2949 116.019 99.6582L57.0742 140.932C49.4145 146.295 38.8575 144.433 33.4941 136.773L27.9014 128.786C34.4224 123.183 35.7562 113.438 30.7207 106.246C25.6851 99.0546 16.0709 96.9742 8.5752 101.186L3.06348 93.3135C-2.29951 85.6539 -0.438523 75.0968 7.2207 69.7334L66.165 28.46ZM63.7666 54.8047C49.6179 54.8047 38.6846 66.8405 38.6846 84.4805C38.6847 102.028 49.8014 114.063 64.2256 114.063C72.4942 114.063 84.3464 109.746 84.3467 101.661C84.3467 97.2512 81.5901 93.9434 76.6289 93.9434C69.6464 93.9434 66.3388 100.559 59.54 100.559C52.9251 100.559 48.1479 94.77 47.5967 86.1338C51.5473 87.8794 56.6921 89.166 61.7451 89.166C71.6676 89.166 84.0703 84.2043 84.0703 73.6387C84.0701 62.3383 74.6076 54.8048 63.7666 54.8047ZM60.8262 68.3105C65.6955 68.3105 70.1054 71.8934 70.1055 75.5684C70.1055 80.3458 63.95 81.6318 61.9287 81.6318C57.1631 81.6318 52.5805 79.9863 48.9102 76.9688C51.0338 71.5896 55.4289 68.3106 60.8262 68.3105Z"/></svg>
+          <div class="tabs"><span class="on">Overview</span><span>Tickets</span><span>Guests</span><span>Payouts</span></div>
+          <span class="tagS">Sample data</span>
+        </div>
+        <div class="dhead">
+          <div><h3>Soul Under the Lights</h3><p class="meta"><span id="dDate">Saturday</span> · 9:00 PM · Northside Courtyard</p></div>
+          <span class="live">On sale</span>
+        </div>
+        <div class="kpis">
+          <div><span>Tickets sold</span><b>312<small> / 400</small></b><i class="meter"><i style="width:78%"></i></i></div>
+          <div><span>Gross sales</span><b>₹4,65,688</b></div>
+          <div><span>Event day</span><b id="dLeft">In 3 days</b></div>
+        </div>
+        <div class="chart">
+          <div class="chd"><span>Tickets sold per day</span><span>Last 14 days</span></div>
+          <div class="bars" id="bars"></div>
+        </div>
+        <div class="tiers" id="tiers"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap ctin">
+      <div class="bigword" aria-hidden="true">Host</div>
+      <div class="cthead">
+        <h2>Contact Us</h2>
+        <p>to learn more about event hosting</p>
+      </div>
+      <form class="cform" id="cform">
+        <label class="sr" for="cName">Your Name</label>
+        <input id="cName" name="name" type="text" placeholder="Your Name" autocomplete="name" maxlength="100" required>
+        <label class="sr" for="cEmail">Your Email</label>
+        <input id="cEmail" name="email" type="email" placeholder="Your Email" autocomplete="email" maxlength="254" required>
+        <label class="sr" for="cMsg">Your Message</label>
+        <textarea id="cMsg" name="message" rows="5" placeholder="Your Message..." maxlength="2000" required></textarea>
+        <button class="btn wide" type="submit">Send message</button>
+        <p class="cnote" id="cNote" role="status" hidden></p>
+        <p class="priv">We’ll only use these details to reply to you. <a href="#">Privacy policy</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="footer">
+  <div class="wrap fgrid">
+    <div class="fbrand">
+      <a class="logo" href="#"><img src="assets/eventzy-logo.svg" width="549" height="149" alt="eventzy home"></a>
+      <p>Find events, book tickets and host your own — all in one place.</p>
+    </div>
+    <nav aria-label="Explore"><h4>Explore</h4><a href="#events">Concerts</a><a href="#events">Theatre</a><a href="#events">Workshops</a><a href="#events">Food events</a><a href="#events">Meetups</a><a href="#events">Exhibitions</a></nav>
+    <nav aria-label="Organizers"><h4>Organizers</h4><a href="#hire">Find an organizer</a><a href="#organizers">Create an event</a><a href="#organizers">Ticketing</a><a href="#organizers">Check-in app</a><a href="#organizers">Payouts</a></nav>
+    <nav aria-label="Company"><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Legal"><h4>Legal</h4><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Refund policy</a></nav>
+  </div>
+  <div class="wrap fbase"><span>© <span id="yr">2026</span> Eventzy</span><span>Design preview</span></div>
+</footer>
+
+<dialog id="dlg" class="book-dlg" aria-labelledby="dT">
+  <button class="x" type="button" id="dX" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="dsheet" id="dSheet">
+    <section class="dinfo" id="dInfo" aria-label="Event details">
+      <img class="dimg" id="dImg" src="assets/events/midnight-static.jpg" width="900" height="600" alt="">
+      <div class="dcopy">
+        <div class="dposter" id="dP"></div>
+        <h3 id="dT"></h3>
+        <p class="dabout" id="dAbout"></p>
+        <dl class="dfacts">
+          <div><dt>Date</dt><dd id="dDay"></dd></div>
+          <div><dt>Time</dt><dd id="dTime"></dd></div>
+          <div><dt>Venue</dt><dd id="dVenue"></dd></div>
+          <div><dt>Availability</dt><dd id="dAvail"></dd></div>
+        </dl>
+        <h4>What to expect</h4>
+        <ul class="dlist" id="dList"></ul>
+      </div>
+    </section>
+    <form class="dpay" id="dForm" aria-labelledby="dPayT" novalidate>
+      <div class="dorder">
+        <h4 id="dPayT" tabindex="-1">Your order</h4>
+        <ol class="dsteps" id="dSteps" aria-label="Checkout steps"></ol>
+        <p class="dmini" id="dMini" hidden></p>
+
+        <div data-panel="tickets">
+          <div class="qty"><span>Tickets</span>
+            <div class="step"><button type="button" id="minus" aria-label="One fewer ticket">−</button><output id="n" aria-live="polite">1</output><button type="button" id="plus" aria-label="One more ticket">+</button></div>
+          </div>
+          <p class="meta" id="dMax"></p>
+          <div class="dline"><span>Price per ticket</span><span id="dPrice"></span></div>
+        </div>
+
+        <div data-panel="details" hidden>
+          <fieldset class="dset">
+            <legend class="sr">Who is booking</legend>
+            <div class="field"><label for="bName">Full name</label><input class="input" id="bName" name="name" autocomplete="name" maxlength="100" required aria-describedby="bNameErr"><p class="err" id="bNameErr" hidden></p></div>
+            <div class="field"><label for="bEmail">Email</label><input class="input" id="bEmail" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="bEmailErr bEmailHint"><p class="err" id="bEmailErr" hidden></p><p class="hint" id="bEmailHint">Used for your ticket and updates about this event.</p></div>
+            <p class="hint">We’ll only use these details for this booking. <a href="#">Privacy policy</a></p>
+          </fieldset>
+        </div>
+
+        <div data-panel="payment" hidden>
+          <fieldset class="dset">
+            <legend class="sr">Payment method</legend>
+            <div class="dline"><span>Tickets</span><span id="sumQty"></span></div>
+            <div class="dline"><span>Ticket for</span><span id="sumTo"></span></div>
+            <div class="pays">
+              <label class="payopt"><input type="radio" name="method" value="upi" checked>UPI</label>
+              <label class="payopt"><input type="radio" name="method" value="card">Credit or debit card</label>
+              <label class="payopt"><input type="radio" name="method" value="netbanking">Net banking</label>
+            </div>
+            <div class="testbox"><label class="lbl" for="testResult">Test mode: no money will be taken</label>
+              <select class="input" id="testResult"><option value="success">Payment succeeds</option><option value="declined">Payment is declined</option></select>
+            </div>
+          </fieldset>
+        </div>
+
+        <div data-panel="done" hidden>
+          <div class="ticket">
+            <div class="tkid"><span>Booking ID</span><b id="okId"></b></div>
+            <dl>
+              <div><dt>Event</dt><dd id="okEvent"></dd></div>
+              <div><dt>When</dt><dd id="okWhen"></dd></div>
+              <div><dt>Venue</dt><dd id="okVenue"></dd></div>
+              <div><dt>Name</dt><dd id="okName"></dd></div>
+              <div><dt>Tickets</dt><dd id="okQty"></dd></div>
+              <div><dt>Total</dt><dd id="okPaid"></dd></div>
+            </dl>
+          </div>
+          <p class="hint oknote">Design preview: this is a test booking. No money was taken and no email was sent.</p>
+          <div class="okacts">
+            <button class="btn wide" type="button" id="okPrint">Print or save ticket</button>
+            <button class="btn wide ghost" type="button" id="okCal">Add to calendar</button>
+            <button class="btn wide quiet" type="button" id="okDone">Done</button>
+          </div>
+        </div>
+      </div>
+      <div class="dfoot" id="dFoot">
+        <p class="payerr" id="payErr" role="alert" hidden></p>
+        <div class="tot"><span>Total</span><b id="tot"></b></div>
+        <button class="btn wide" type="submit" id="go">Continue</button>
+        <button class="dback" type="button" id="dBack" hidden>Back</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="reqDlg" class="req-dlg" aria-labelledby="rT">
+  <form class="dbody rform" id="rForm">
+    <button class="x" type="button" id="rX" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div><h3 id="rT"></h3><p class="meta" id="rM"></p></div>
+    <div class="field"><label for="rName">Your name</label><input class="input" id="rName" name="name" autocomplete="name" maxlength="100" required></div>
+    <div class="field"><label for="rEmail">Your email</label><input class="input" id="rEmail" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+    <div class="field"><label for="rDate">Event date <span class="opt">(optional)</span></label><input class="input" id="rDate" name="date" type="date"></div>
+    <div class="field"><label for="rMsg">What do you have in mind?</label><textarea class="input" id="rMsg" name="message" rows="4" maxlength="2000" placeholder="The occasion, the venue, your budget, anything that matters" required></textarea></div>
+    <button class="btn wide" type="submit">Send request</button>
+    <p class="cnote" id="rNote" role="status" hidden></p>
+    <p class="priv">We’ll only use these details for this request. <a href="#">Privacy policy</a></p>
+  </form>
+</dialog>
+
+<script src="assets/js/checkout.js"></script>
+<script src="assets/js/main.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

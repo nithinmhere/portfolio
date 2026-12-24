@@ -14,21 +14,15 @@
 }
 
 addEventListener("DOMContentLoaded", () => {
-  /* More selected work */
+  /* More selected work. Add href to a project once it has a case study to open. */
   const projects = [
     {
-      name: "Bukup",
+      name: "Eventzy",
+      href: "projects/eventzy/case-study/index.html",
       img: "assets/images/bukup_app_casestudy.png",
-      alt: "Bukup event booking site on a desktop monitor, headline Book moments not just tickets",
+      alt: "Eventzy event booking site on a desktop monitor, headline Book moments not just tickets",
       tags: ["Entertainment", "Web"],
       desc: "An event-booking experience built around the moment, not the ticket. Browse concerts, theatre, gaming, food events and meetups by category, and book in a few taps."
-    },
-    {
-      name: "Aimo",
-      img: "assets/images/aimo_casestudy.png",
-      alt: "Aimo learning app on a tablet: an animated boy asks children to find his elephant friend among four animal cards",
-      tags: ["Edtech", "Tablet", "AI"],
-      desc: "A voice-first learning companion for children. A friendly animated guide asks questions, and kids answer by speaking or tapping."
     },
     {
       name: "Focus",
@@ -36,6 +30,13 @@ addEventListener("DOMContentLoaded", () => {
       alt: "Focus app on a phone, showing the New Community screen with members being added",
       tags: ["Technology", "Mobile"],
       desc: "A community app for goal-driven groups, from weight-loss challenges to study circles, with AI chats alongside."
+    },
+    {
+      name: "Aimo",
+      img: "assets/images/aimo_casestudy.png",
+      alt: "Aimo learning app on a tablet: an animated boy asks children to find his elephant friend among four animal cards",
+      tags: ["Edtech", "Tablet", "AI"],
+      desc: "A voice-first learning companion for children. A friendly animated guide asks questions, and kids answer by speaking or tapping."
     },
     {
       name: "Temporary groups",
@@ -51,8 +52,8 @@ addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("projects").innerHTML = projects.map(p => `
     <article class="card">
-      <a href="#work" aria-label="${esc(p.name)}">
-        <div class="shot"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy"></div>
+      <a href="${esc(p.href || "#work")}" aria-label="${esc(p.name)}${p.href ? " case study" : ""}">
+        <div class="shot"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">${p.href ? `<span class="open-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5.5 14.5l9-9M7 5.5h7.5V13"/></svg></span>` : ""}</div>
       </a>
       <div class="meta">
         <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>

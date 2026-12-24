@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document Control · Demo</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Document Control navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">DC</span>
+        <span class="brand-name">Document Control</span>
+      </div>
+
+      <div class="workspace">
+        <span class="workspace-swatch" aria-hidden="true"></span>
+        <div>
+          <b>Demo workspace</b>
+          <span class="mono">SAMPLE DATA</span>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <nav class="nav" id="nav-root" aria-label="Documents"></nav>
+        <p class="eyebrow nav-label">Common</p>
+        <nav class="nav modules" id="modules-root" aria-label="Other modules"></nav>
+      </div>
+
+      <div class="sidebar-foot" id="acting-root"></div>
+    </aside>
+
+    <main class="main" id="main-root"></main>
+  </div>
+
+  <div class="demo-dock" id="demo-root"></div>
+  <div id="drawer-root"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <!-- Classic scripts (not ES modules) so the page also works when opened straight from disk. Order matters. -->
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

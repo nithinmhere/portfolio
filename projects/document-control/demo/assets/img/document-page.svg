@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 440" fill="none">
+  <!-- Decorative page used as the document preview placeholder. -->
+  <rect x="0.5" y="0.5" width="339" height="439" rx="6" fill="#ffffff" stroke="#e4e4e9"/>
+
+  <!-- Header block -->
+  <rect x="28" y="28" width="22" height="22" rx="5" fill="#111114"/>
+  <rect x="58" y="31" width="92" height="7" rx="3.5" fill="#d9d9df"/>
+  <rect x="58" y="43" width="60" height="5" rx="2.5" fill="#ececf0"/>
+  <rect x="246" y="30" width="66" height="18" rx="5" fill="#edf2ff"/>
+  <rect x="254" y="36.5" width="50" height="5" rx="2.5" fill="#9fb3ee"/>
+  <line x1="28" y1="66" x2="312" y2="66" stroke="#ececf0"/>
+
+  <!-- Title -->
+  <rect x="28" y="84" width="188" height="11" rx="5.5" fill="#2a2a31"/>
+  <rect x="28" y="103" width="128" height="6" rx="3" fill="#c9c9d1"/>
+
+  <!-- Meta table -->
+  <rect x="28" y="124" width="284" height="54" rx="6" fill="#f7f7f9" stroke="#ececf0"/>
+  <line x1="122" y1="124" x2="122" y2="178" stroke="#ececf0"/>
+  <line x1="216" y1="124" x2="216" y2="178" stroke="#ececf0"/>
+  <rect x="40" y="136" width="44" height="5" rx="2.5" fill="#c9c9d1"/>
+  <rect x="40" y="151" width="62" height="7" rx="3.5" fill="#6b6b75"/>
+  <rect x="134" y="136" width="44" height="5" rx="2.5" fill="#c9c9d1"/>
+  <rect x="134" y="151" width="54" height="7" rx="3.5" fill="#6b6b75"/>
+  <rect x="228" y="136" width="44" height="5" rx="2.5" fill="#c9c9d1"/>
+  <rect x="228" y="151" width="66" height="7" rx="3.5" fill="#6b6b75"/>
+
+  <!-- Section 1 -->
+  <rect x="28" y="198" width="10" height="7" rx="3.5" fill="#6a5af9"/>
+  <rect x="44" y="198" width="96" height="7" rx="3.5" fill="#3a3a42"/>
+  <rect x="28" y="216" width="284" height="5" rx="2.5" fill="#e1e1e6"/>
+  <rect x="28" y="228" width="270" height="5" rx="2.5" fill="#e1e1e6"/>
+  <rect x="28" y="240" width="284" height="5" rx="2.5" fill="#e1e1e6"/>
+  <rect x="28" y="252" width="180" height="5" rx="2.5" fill="#e1e1e6"/>
+
+  <!-- Section 2 with steps -->
+  <rect x="28" y="276" width="10" height="7" rx="3.5" fill="#6a5af9"/>
+  <rect x="44" y="276" width="120" height="7" rx="3.5" fill="#3a3a42"/>
+  <circle cx="34" cy="299" r="5" fill="#e7e3ff"/>
+  <rect x="46" y="296.5" width="230" height="5" rx="2.5" fill="#e1e1e6"/>
+  <circle cx="34" cy="315" r="5" fill="#e7e3ff"/>
+  <rect x="46" y="312.5" width="200" height="5" rx="2.5" fill="#e1e1e6"/>
+  <circle cx="34" cy="331" r="5" fill="#e7e3ff"/>
+  <rect x="46" y="328.5" width="250" height="5" rx="2.5" fill="#e1e1e6"/>
+  <circle cx="34" cy="347" r="5" fill="#e7e3ff"/>
+  <rect x="46" y="344.5" width="150" height="5" rx="2.5" fill="#e1e1e6"/>
+
+  <!-- Signature block -->
+  <rect x="28" y="370" width="132" height="34" rx="6" stroke="#ececf0"/>
+  <path d="M40 392c8-12 14 6 22-4s10 4 18-2" stroke="#9a9aa5" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="180" y="370" width="132" height="34" rx="6" stroke="#ececf0"/>
+  <rect x="192" y="383" width="70" height="6" rx="3" fill="#e1e1e6"/>
+
+  <!-- Footer -->
+  <line x1="28" y1="418" x2="312" y2="418" stroke="#ececf0"/>
+  <rect x="28" y="424" width="70" height="4" rx="2" fill="#ececf0"/>
+  <rect x="282" y="424" width="30" height="4" rx="2" fill="#ececf0"/>
+</svg>

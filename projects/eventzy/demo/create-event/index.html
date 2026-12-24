@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-page="create-event" data-auth="required">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create event · Eventzy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/create-event.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+  <aside class="sb" id="sidebar" aria-label="Sidebar"></aside>
+
+  <div class="app-main">
+    <main class="page" id="main" tabindex="-1">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../dashboard/index.html" id="backLink">Dashboard</a><span aria-hidden="true">/</span><span aria-current="page">Create event</span>
+      </nav>
+      <div class="phead">
+        <div>
+          <h1>Create event</h1>
+          <p>Add the details people need to find and book your event. Fields marked <span class="req">*</span> are needed to publish; you can save a draft at any point.</p>
+        </div>
+      </div>
+
+      <div class="ce">
+        <form class="ce-form" id="ceForm" novalidate>
+          <div class="formerr" id="formErr" role="alert" hidden></div>
+
+          <!-- 01 Basic details -->
+          <section class="card fs" aria-labelledby="s1">
+            <div class="fs-h"><span class="fs-n" aria-hidden="true">01</span><div><h2 id="s1">Basic details</h2><p>What’s happening and what kind of event it is.</p></div></div>
+
+            <div class="field">
+              <div class="lblrow"><label for="title">Event name <span class="req" aria-hidden="true">*</span></label><span class="count" id="titleCount" aria-hidden="true">0 / 100</span></div>
+              <input class="input" id="title" name="title" type="text" maxlength="100" autocomplete="off" placeholder="e.g. Soul Under the Lights" aria-describedby="titleErr" required>
+              <p class="err" id="titleErr" hidden></p>
+            </div>
+
+            <fieldset class="field" aria-describedby="catErr">
+              <legend>Category <span class="req" aria-hidden="true">*</span></legend>
+              <div class="chips" id="catPick"></div>
+              <p class="err" id="catErr" hidden></p>
+            </fieldset>
+
+            <div class="field">
+              <div class="lblrow"><label for="desc">Description <span class="opt">(optional)</span></label><span class="count" id="descCount" aria-hidden="true">0 / 2000</span></div>
+              <textarea class="input" id="desc" name="desc" rows="5" maxlength="2000" placeholder="Tell people what to expect: line-up, agenda, what’s included."></textarea>
+            </div>
+          </section>
+
+          <!-- 02 Cover image -->
+          <section class="card fs" aria-labelledby="s2">
+            <div class="fs-h"><span class="fs-n" aria-hidden="true">02</span><div><h2 id="s2">Cover image <span class="opt">(optional)</span></h2><p>Shown on your event page and in search. A wide 16:9 photo works best.</p></div></div>
+            <label class="drop" id="drop" for="cover">
+              <input class="sr" id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="coverHint coverErr">
+              <span class="drop-ic" id="dropIc"></span>
+              <span class="drop-t"><b>Choose an image</b> or drag it here</span>
+              <span class="hint" id="coverHint">JPG, PNG or WebP, up to 5 MB</span>
+            </label>
+            <div class="cover-prev" id="coverPrev" hidden>
+              <img id="coverImg" alt="Cover image preview" width="640" height="360">
+              <button class="btn quiet sm" type="button" id="coverRm"></button>
+            </div>
+            <p class="err" id="coverErr" hidden></p>
+          </section>
+
+          <!-- 03 Date & time -->
+          <section class="card fs" aria-labelledby="s3">
+            <div class="fs-h"><span class="fs-n" aria-hidden="true">03</span><div><h2 id="s3">Date &amp; time</h2><p id="tzNote">When your event starts and ends.</p></div></div>
+            <div class="row2">
+              <div class="field">
+                <label for="sDate">Start date <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="sDate" name="sDate" type="date" aria-describedby="sDateErr" required>
+                <p class="err" id="sDateErr" hidden></p>
+              </div>
+              <div class="field">
+                <label for="sTime">Start time <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="sTime" name="sTime" type="time" aria-describedby="sTimeErr" required>
+                <p class="err" id="sTimeErr" hidden></p>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="eDate">End date <span class="opt">(optional)</span></label>
+                <input class="input" id="eDate" name="eDate" type="date" aria-describedby="eDateErr">
+                <p class="err" id="eDateErr" hidden></p>
+              </div>
+              <div class="field">
+                <label for="eTime">End time <span class="opt">(optional)</span></label>
+                <input class="input" id="eTime" name="eTime" type="time" aria-describedby="eTimeErr">
+                <p class="err" id="eTimeErr" hidden></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 04 Location -->
+          <section class="card fs" aria-labelledby="s4">
+            <div class="fs-h"><span class="fs-n" aria-hidden="true">04</span><div><h2 id="s4">Location</h2><p>Where people should go, or where to join online.</p></div></div>
+            <fieldset class="field">
+              <legend>Event type</legend>
+              <div class="chips" id="modePick"></div>
+            </fieldset>
+            <div class="fs-sub" id="venueFields">
+              <div class="field">
+                <label for="venue">Venue name <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="venue" name="venue" type="text" maxlength="120" autocomplete="off" placeholder="e.g. Northside Courtyard" aria-describedby="venueErr" required>
+                <p class="err" id="venueErr" hidden></p>
+              </div>
+              <div class="field">
+                <label for="address">Address <span class="opt">(optional)</span></label>
+                <input class="input" id="address" name="address" type="text" maxlength="200" autocomplete="off" placeholder="Street, area">
+              </div>
+              <div class="field">
+                <label for="city">City <span class="req" aria-hidden="true">*</span></label>
+                <select class="input" id="city" name="city" aria-describedby="cityErr" required></select>
+                <p class="err" id="cityErr" hidden></p>
+              </div>
+            </div>
+            <div class="fs-sub" id="onlineFields" hidden>
+              <div class="field">
+                <label for="link">Event link <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="link" name="link" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://" aria-describedby="linkHint linkErr" required disabled>
+                <p class="hint" id="linkHint">Only people with a ticket see this link.</p>
+                <p class="err" id="linkErr" hidden></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 05 Tickets -->
+          <section class="card fs" aria-labelledby="s5">
+            <div class="fs-h"><span class="fs-n" aria-hidden="true">05</span><div><h2 id="s5">Tickets</h2><p>Add a ticket type for each price. Set the price to 0 for a free ticket.</p></div></div>
+            <ol class="tiers" id="tiers"></ol>
+            <div class="tiers-foot">
+              <button class="btn quiet sm" type="button" id="addTier"></button>
+              <p class="hint" id="capNote" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <!-- 06 Settings -->
+          <section class="card fs" aria-labelledby="s6">
+            <div class="fs-h"><span class="fs-n" aria-hidden="true">06</span><div><h2 id="s6">Settings</h2><p>Who can find the event and how many tickets one person can book.</p></div></div>
+            <fieldset class="field">
+              <legend>Visibility</legend>
+              <div class="opts">
+                <label class="optc"><input type="radio" name="visibility" value="public" checked><span><b>Public</b><span>Listed on Eventzy and in search.</span></span></label>
+                <label class="optc"><input type="radio" name="visibility" value="private"><span><b>Private</b><span>Only people with the link can book.</span></span></label>
+              </div>
+            </fieldset>
+            <div class="field narrow">
+              <label for="maxOrder">Most tickets per booking</label>
+              <select class="input" id="maxOrder" name="maxOrder"></select>
+            </div>
+          </section>
+
+          <div class="ce-actions">
+            <a class="btn quiet" href="../dashboard/index.html">Cancel</a>
+            <span class="grow"></span>
+            <button class="btn ghost" type="submit" name="intent" value="draft">Save draft</button>
+            <button class="btn" type="submit" name="intent" value="publish">Publish event</button>
+          </div>
+        </form>
+
+        <aside class="ce-side" aria-label="Preview">
+          <div class="ce-sticky">
+            <p class="ce-side-h">Preview</p>
+            <article class="pv" aria-hidden="true">
+              <div class="pv-img" id="pvImg"></div>
+              <div class="pv-body">
+                <div class="pv-top"><div class="pv-date" id="pvDate"></div><span class="pv-kind" id="pvKind"></span></div>
+                <h3 id="pvTitle"></h3>
+                <p class="pv-meta" id="pvMeta"></p>
+                <div class="pv-row"><span class="pv-price" id="pvPrice"></span><span class="pv-cap" id="pvCap"></span></div>
+              </div>
+            </article>
+            <div class="ready">
+              <p class="ce-side-h">Ready to publish</p>
+              <ul class="ready-list" id="ready"></ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/create-event.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventzy case study · Nithin Mohan</title>
+<meta name="description" content="Eventzy case study: an event-booking site for people going out, and a workspace for the organizers behind each event. With a working demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Portfolio styles first (tokens, top bar, buttons, footer), then this page's own -->
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="../../../index.html" aria-label="Nithin Mohan, portfolio home">Nithin</a>
+    <ul>
+      <li><a href="../../../index.html#work">All work</a></li>
+      <li><a href="../demo/index.html" target="_blank" rel="noopener">Eventzy demo <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="ez-hero">
+    <div class="wrap">
+      <img class="ez-logo" src="../demo/assets/eventzy-logo.svg" width="549" height="149" alt="Eventzy">
+      <h1>Booking a night out, and running one</h1>
+      <p class="ez-lede">Eventzy is an event platform with two sides: a public site where people find and book events, and a workspace where organizers create them and follow sales.</p>
+      <a class="btn primary" href="../demo/index.html" target="_blank" rel="noopener">Open the live demo <span aria-hidden="true">↗</span></a>
+      <a class="ez-shot" href="../demo/index.html" target="_blank" rel="noopener" aria-label="Open the Eventzy demo">
+        <img src="images/home.webp" width="2160" height="1215" fetchpriority="high" alt="Eventzy home page: the headline Book moments not just tickets, an event search, and a singer on stage with tonight's event ready to book">
+      </a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt>Role</dt><dd>UI/UX design and front-end development</dd></div>
+      <div><dt>Platform</dt><dd>Responsive web</dd></div>
+      <div><dt>Status</dt><dd>Working prototype with sample data</dd></div>
+    </dl>
+
+    <section class="block" aria-labelledby="brief-t">
+      <h2 id="brief-t">Two people, one event</h2>
+      <div class="prose">
+        <p>Someone choosing a Friday night wants to browse by mood, see what's on, and book before the feeling passes. The organizer of that same night needs dates, ticket types, prices and a clear view of what has sold.</p>
+        <p>I designed the two sides as one product. They share a look and the same event details, but each has its own pace: the public site is bold and image-led, and the workspace is calm and dense.</p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="find-t">
+      <h2 id="find-t">Finding something to do</h2>
+      <div class="prose">
+        <p>Visitors can search by name and city, start from a category, or scan what's happening this week. Every card answers the same questions in the same place: when, where, how much, and how many seats are left when it's close to selling out.</p>
+      </div>
+      <figure class="screen"><img src="images/discover.webp" width="2160" height="1350" loading="lazy" alt="Happening this week: a row of event cards with photo, date, venue, price and a Book button, with filters for today, this weekend and free events"></figure>
+    </section>
+
+    <section class="block" aria-labelledby="book-t">
+      <h2 id="book-t">Booking without leaving the page</h2>
+      <div class="prose">
+        <p>Checkout opens in a sheet over the page, with the event details beside it. It takes three short steps, and the total stays in view until you pay.</p>
+      </div>
+      <ol class="steps">
+        <li><img src="images/checkout-tickets.webp" width="528" height="1014" loading="lazy" alt="Step one, Tickets: a quantity control, the price per ticket and the total"><p>Choose tickets</p></li>
+        <li><img src="images/checkout-details.webp" width="528" height="1014" loading="lazy" alt="Step two, Details: name and email fields, with a note on how they are used"><p>Add a name and email</p></li>
+        <li><img src="images/checkout-payment.webp" width="528" height="1014" loading="lazy" alt="Step three, Payment: UPI, card or net banking, and a Pay button showing the amount"><p>Pay by UPI, card or net banking</p></li>
+        <li><img src="images/checkout-confirmed.webp" width="528" height="1014" loading="lazy" alt="Booking confirmed: a ticket with the booking ID, and buttons to print it or add it to a calendar"><p>Save the ticket or add it to a calendar</p></li>
+      </ol>
+      <ul class="points">
+        <li><h3>Free events skip payment</h3><p>With nothing to pay, checkout drops to two steps.</p></li>
+        <li><h3>A declined payment is explained</h3><p>The message says nothing was booked, and people can retry without starting again.</p></li>
+        <li><h3>Booking IDs are easy to read out</h3><p>They leave out 0, O, 1 and I, which are easy to mix up at the door or on the phone.</p></li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="create-t">
+      <h2 id="create-t">Setting up an event</h2>
+      <div class="prose">
+        <p>The form is long because events have a lot of detail, so it's split into six numbered sections. A preview shows the event card as it will appear, and a checklist shows what's still needed before publishing. A draft can be saved at any point.</p>
+      </div>
+      <figure class="screen"><img src="images/create-event.webp" width="2160" height="1350" loading="lazy" alt="Create event form filled in for a jazz evening, with a live preview of the event card and a completed Ready to publish checklist"></figure>
+    </section>
+
+    <section class="block" aria-labelledby="run-t">
+      <h2 id="run-t">Knowing how it's selling</h2>
+      <div class="prose">
+        <p>The dashboard opens with today's events, then the sales trend and the top events. Date range and event filters apply to the trend and breakdown together, and the chart can switch to a table for exact numbers.</p>
+      </div>
+      <figure class="screen"><img src="images/dashboard.webp" width="2160" height="1350" loading="lazy" alt="Organizer dashboard with sample data: today's event, seats filled, a 30-day sales trend, sales by event and top events"></figure>
+      <div class="prose">
+        <p>When a guest asks whether their booking went through, the Bookings page has the answer. Organizers can search by name, email or booking ID, filter by event or status, and export the list.</p>
+      </div>
+      <figure class="screen"><img src="images/bookings.webp" width="2160" height="1350" loading="lazy" alt="Bookings page with sample data: totals, search and filters above a table of buyers, events, tickets, status and amount"></figure>
+    </section>
+
+    <section class="block" aria-labelledby="mobile-t">
+      <h2 id="mobile-t">The same booking on a phone</h2>
+      <div class="prose">
+        <p>On small screens the layout becomes a single column, event cards scroll sideways, and the total and Continue button stay at the bottom of the booking sheet.</p>
+      </div>
+      <div class="phones">
+        <img src="images/mobile-home.webp" width="780" height="1688" loading="lazy" alt="Eventzy home page on a phone, with search and city stacked above a full-width Search button">
+        <img src="images/mobile-discover.webp" width="780" height="1688" loading="lazy" alt="This week's events on a phone, with cards that scroll sideways">
+        <img src="images/mobile-checkout.webp" width="780" height="1688" loading="lazy" alt="Booking sheet on a phone, with event details above the total and Continue button">
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="next-t">
+      <h2 id="next-t">What's real, and what's next</h2>
+      <div class="prose">
+        <p>The demo runs entirely in the browser. You can search, book, sign in, create an event and see it on the dashboard. Accounts and payments are simulated, no money moves, and all buyers and sales figures are made up.</p>
+        <p>Attendees, payouts and reports are marked "Soon" in the workspace. The next steps are to design those, connect real accounts and payments, and test the booking and event setup flows with people who go to events and people who run them.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="ez-end" aria-labelledby="end-t">
+    <div class="wrap">
+      <h2 id="end-t">Try Eventzy yourself</h2>
+      <p>To see the organizer side, choose Login and enter any email with a made-up password of 8 or more characters.</p>
+      <div class="cta">
+        <a class="btn primary" href="../demo/index.html" target="_blank" rel="noopener">Open the live demo <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="../../../index.html#work">Back to all work</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nithin Mohan</span>
+    <span>Event photos from Pexels</span>
+  </div>
+</footer>
+
+</body>
+</html>

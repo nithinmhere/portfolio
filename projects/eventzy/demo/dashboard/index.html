@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-page="dashboard" data-auth="required">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Eventzy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+  <aside class="sb" id="sidebar" aria-label="Sidebar"></aside>
+
+  <div class="app-main">
+    <main class="page" id="main" tabindex="-1">
+      <div class="phead">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="hello">Here’s how your events are selling.</p>
+        </div>
+        <div class="phead-act">
+          <span class="tag" title="The figures for the sample events are made up for this preview">Sample data</span>
+          <a class="btn" href="../create-event/index.html" id="createBtn"></a>
+        </div>
+      </div>
+
+      <!-- Filters scope the trend, the breakdown and the top events. The live card always shows today. -->
+      <div class="filters">
+        <div class="tabs" id="range" role="group" aria-label="Date range">
+          <button type="button" data-r="7" aria-pressed="false">Last 7 days</button>
+          <button type="button" data-r="30" aria-pressed="true">Last 30 days</button>
+          <button type="button" data-r="90" aria-pressed="false">Last 90 days</button>
+        </div>
+        <label class="evsel"><span class="sr">Event</span><select class="input" id="evSel"></select></label>
+        <button class="btn quiet" type="button" id="exportBtn"></button>
+      </div>
+
+      <div class="bento">
+        <section class="live" id="live" aria-label="Today’s events"></section>
+
+        <section class="card trend" aria-labelledby="chT">
+          <div class="card-h">
+            <div>
+              <h2 id="chT">Sales trend</h2>
+              <p class="card-sub" id="chSub"></p>
+            </div>
+            <div class="trend-tools">
+              <label><span class="sr">Show</span><select class="input" id="metric"><option value="g">Gross sales</option><option value="t">Tickets sold</option></select></label>
+              <button class="btn quiet sm" type="button" id="viewBtn" aria-pressed="false" aria-controls="plot dayTable"></button>
+            </div>
+          </div>
+          <div class="trend-top" id="kpis"></div>
+          <div class="plot" id="plot" tabindex="0" role="group" aria-roledescription="chart" aria-labelledby="chT chSub" aria-describedby="plotHelp"></div>
+          <p class="sr" id="plotHelp">Use the left and right arrow keys to read each bar.</p>
+          <p class="sr" id="plotLive" aria-live="polite"></p>
+          <div class="dtbl-wrap" id="dayTable" hidden></div>
+          <ul class="legend" id="legend"></ul>
+        </section>
+
+        <section class="card split" aria-labelledby="sideT">
+          <div class="card-h">
+            <div>
+              <h2 id="sideT"></h2>
+              <p class="card-sub" id="sideSub"></p>
+            </div>
+          </div>
+          <div id="side"></div>
+        </section>
+
+        <section class="card evcard" aria-labelledby="evT">
+          <div class="card-h">
+            <div>
+              <h2 id="evT">Top events</h2>
+              <p class="card-sub" id="evSub"></p>
+            </div>
+            <a class="viewall" href="../events/index.html" id="viewAll"></a>
+          </div>
+          <div class="seg sm" id="stTabs" role="group" aria-label="Show events"></div>
+          <div class="tbl-wrap">
+            <table class="evtbl" aria-labelledby="evT">
+              <thead>
+                <tr><th scope="col">Event</th><th scope="col" class="c-date">Date</th><th scope="col" class="num c-tix">Tickets</th><th scope="col" class="num">Gross</th><th scope="col" class="num">Growth</th></tr>
+              </thead>
+              <tbody id="evRows"></tbody>
+            </table>
+          </div>
+          <div class="evempty" id="evEmpty" hidden></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/event-data.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

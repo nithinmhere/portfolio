@@ -6,6 +6,9 @@
 <title>Nithin Mohan portfolio</title>
 <meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean Apple-like style. A centered serif headline rises in word by word with a small pill-shaped portrait inside it, then a warm peach spotlight section embeds an animated, video-like walkthrough of a medical device design-controls app with steps, arrows and captions, followed by key figures, notes on complexity, more projects, an about section with a portrait, and contact. Also known as a designer portfolio, personal site or case study page.">
 <meta name="description" content="Nithin Mohan — UI/UX designer and front-end developer creating experiences with code and creativity.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,7 +22,7 @@
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Nithin Mohan, back to top">Nithin</a>
     <ul>
-      <li><a href="#design-control">Design Control</a></li>
+      <li><a href="#design-control">Major project</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -99,9 +102,28 @@
           <p class="cx-how"><b>My approach</b>Designed a consistent information hierarchy that makes critical information easy to scan, understand and act upon.</p>
         </li>
       </ul>
-      <!-- Placeholder: does nothing yet. When the case study is ready, swap it for
-           <a class="btn primary dc-more" href="(case study URL)">View details <span aria-hidden="true">→</span></a> -->
-      <div class="cta"><button type="button" class="btn primary dc-more">View details <span aria-hidden="true">→</span></button></div>
+      <div class="cta"><a class="btn primary dc-more" href="projects/design-control/case-study/index.html">View Design Control case study <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- Second featured project: one compact card, deliberately lighter than the Design Control spotlight -->
+  <section id="document-control" aria-labelledby="doc-title">
+    <div class="wrap">
+      <div class="feat">
+        <div class="feat-copy">
+          <p class="kicker">Featured project</p>
+          <h2 id="doc-title">Document Control</h2>
+          <p class="feat-sub">A structured approval workflow that brings authors, quality managers, and document controllers together to review, revise, approve, and release controlled documents.</p>
+          <ul class="tags"><li>Quality</li><li>Web app</li><li>UI/UX</li></ul>
+          <ul class="feat-list">
+            <li><b>Three roles, one approval workflow</b>Authors prepare documents, Quality Managers review and approve them, and Document Controllers make the final release decision.</li>
+            <li><b>Every decision has a clear next step</b>Documents can move forward, return for rework, or go through another review cycle based on the responsible stakeholder's decision.</li>
+            <li><b>Collaboration throughout the lifecycle</b>Each stakeholder can participate in the approval process through structured handoffs, review feedback, and controlled revision cycles.</li>
+          </ul>
+          <a class="btn primary dc-more" href="projects/document-control/case-study/index.html">View case study <span aria-hidden="true">→</span></a>
+        </div>
+        <a class="feat-shot" href="projects/document-control/case-study/index.html" aria-label="Document Control case study"><img src="assets/images/document_control.png" width="2180" height="1600" alt="Document Control review screen: a procedure at the quality manager review step, with buttons to assign a reviewer, request a revision or approve" loading="lazy"></a>
+      </div>
     </div>
   </section>
 
