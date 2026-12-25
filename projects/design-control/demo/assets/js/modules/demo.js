@@ -273,7 +273,7 @@
      study page uses these links. Runs before DC.start(). */
   const START = {
     flag: { me: 'TB', route: 'inputs-review-flag', load: () => buildTo('inputs', 'review') },
-    review: { me: 'AC', route: 'inputs-review', load: () => buildTo('inputs', 'review') },
+    review: { me: 'AC', route: 'inputs', load: () => buildTo('inputs', 'review') },
     sign: { me: 'DW', route: 'inputs-approval', load: () => buildTo('inputs', 'approval') },
     explore: { me: 'PN', route: 'dashboard', load: () => replaceState(clone(UI.sample)) }
   };

@@ -157,7 +157,10 @@
   <!-- ============ 04 · Key design decisions ============ -->
   <section class="band dark full" id="decisions">
     <span class="pill"><i class="cn">03</i>Key design decisions</span>
-    <h2 class="h2 big reveal"><b>Four decisions</b> that <b>turned the<br>process into a product.</b></h2>
+    <div class="band-row">
+      <h2 class="h2 big reveal"><b>Four decisions</b> that <b>turned the<br>process into a product.</b></h2>
+      <a class="btn band-cta reveal" href="#demo">Try it yourself <span aria-hidden="true">↓</span></a>
+    </div>
 
     <!-- D1 · Planning -->
     <article class="decision-block">
@@ -175,7 +178,7 @@
           </div>
         </figure>
         <ol class="notes">
-          <li><span class="pdot">1</span><span><b>Clear ownership from day one</b>Every role on the project is named, explained and filled from the org chart before design work begins.</span></li>
+          <li><span class="pdot">1</span><span><b>Clear ownership from start</b>Every role on the project is named, explained and filled from the org chart before design work begins.</span></li>
           <li><span class="pdot">2</span><span><b>Approvals planned, not improvised</b>Each stage gate&#8217;s reviewers and approvers are set in the plan, so nobody has to chase sign-offs later.</span></li>
           <li><span class="pdot">3</span><span><b>Quality can&#8217;t be skipped</b>Quality is locked onto every gate, so no stage moves forward without it.</span></li>
         </ol>
@@ -255,8 +258,13 @@
   <!-- ============ 05 · Workflow ============ -->
   <section class="band dark workflow full" id="workflow">
     <span class="pill"><i class="cn">04</i>The workflow</span>
-    <h2 class="h2 big reveal">From project initiation <b>to approval.</b></h2>
-    <p class="sec-intro reveal">A structured development sequence that connects individual design activities into one continuous workflow. Select a stage for its full deep dive.</p>
+    <div class="band-row">
+      <div class="band-text">
+        <h2 class="h2 big reveal">From project initiation<br><b>to approval.</b></h2>
+        <p class="sec-intro reveal">A structured development sequence that connects individual design activities into one continuous workflow. Select a stage for its full deep dive.</p>
+      </div>
+      <a class="btn band-cta reveal" href="gates/design-planning.html">Explore full case study →</a>
+    </div>
     <div class="life reveal">
       <div class="life-track" id="lifeTrack"></div>
       <div class="legend">
@@ -318,11 +326,12 @@
             <a class="btn" href="../demo/index.html?start=flag" target="_blank" rel="noopener">Start with the first task <span aria-hidden="true">→</span></a>
           </div>
         </div>
+        <div class="try-load" id="tryLoad" role="status"><span></span></div>
       </div>
     </div>
 
     <div class="try-foot">
-      <p>All data is fictional and stays in this browser. Each task starts with fresh sample data. Signing accepts any text as a password, so don't enter a real one. <span class="try-small">The app is designed for desktop: on a small screen, scroll it sideways.</span></p>
+      <p class="try-small">The app is designed for desktop: on a small screen, scroll it sideways.</p>
       <a id="tryFull" href="../demo/index.html?start=explore" target="_blank" rel="noopener">Open in a full window <span aria-hidden="true">↗</span></a>
     </div>
   </section>
@@ -372,17 +381,17 @@
       <div class="reveal"><span class="ok-ico">✓</span><h3>Defined responsibilities</h3><p>Role-based access and ownership help organize collaboration across teams.</p></div>
       <div class="reveal"><span class="ok-ico">✓</span><h3>Connected decisions</h3><p>Reviews, comments, risks, action items and approvals become part of a connected workflow.</p></div>
     </div>
-    <p class="closing reveal">“Good enterprise UX isn't just about simplifying interfaces. <b>It's about making complex systems easier to understand, navigate and execute.</b>”</p>
-  </section>
-
-  <!-- ============ CTA ============ -->
-  <section class="band dark outro">
-    <h2 class="reveal">Complex processes.<br>Clear experiences.</h2>
-    <a class="btn reveal" href="gates/design-planning.html">Explore the stage deep dives →</a>
-    <p class="foot-note">Design Control · UX case study. Screens are HTML/CSS recreations with illustrative data only.<br>Confidential: get approval before sharing outside the company.</p>
+    <p class="closing reveal">“Good enterprise UX isn't just about making pretty interfaces. <b>It's about making complex systems easier to understand, navigate and execute.</b>”</p>
   </section>
 
   </div>
+
+  <!-- ============ CTA ============ -->
+  <section class="band dark outro">
+    <h2 class="reveal">Complex processes. Clear experiences.</h2>
+    <a class="btn reveal" href="gates/design-planning.html">Explore full case study →</a>
+    <p class="foot-note">Recreated screens with illustrative data. Confidential: get approval before sharing outside the company.</p>
+  </section>
 </main>
 
 <script src="assets/js/data.js"></script>

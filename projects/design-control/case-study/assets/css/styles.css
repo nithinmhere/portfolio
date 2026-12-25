@@ -160,7 +160,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .life-node:hover { background: #fff; color: var(--ink); transform: translateY(-3px); }
 .life-node:hover small { color: var(--muted); }
-.life-node .n { font-family: var(--mono); font-size: 11px; color: var(--dark-muted); }
+.life-node .n { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--dark-muted); }
+/* Orange arrow, top right: shows the card is a link */
+.life-go { width: 18px; height: 18px; margin: -2px -3px -2px 0; fill: none; stroke: var(--accent-hi); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.life-node:hover .life-go { stroke: var(--accent); transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) { .life-node:hover .life-go { transform: none; } }
 .life-node b { font-size: 14px; font-weight: 600; line-height: 1.25; display: block; }
 .life-node small { font-size: 11px; color: var(--dark-muted); line-height: 1.4; }
 .life-edge { flex: 0 0 26px; position: relative; align-self: center; height: 1px; background: #44444c; }
@@ -207,14 +211,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .step p { font-size: 13px; line-height: 1.55; color: var(--ink-2); }
 
 /* ---------- Footer CTA ---------- */
-.outro { text-align: center; padding: 120px 40px 100px; }
-.outro h2 { font-size: clamp(48px, 8vw, 104px); font-weight: 400; letter-spacing: -.04em; line-height: .96; margin: 26px 0 34px; }
+.outro { text-align: center; padding: 88px 40px 48px; }
+.outro h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 500; letter-spacing: -.02em; line-height: 1.14; margin: 0 0 28px; text-wrap: balance; }
 .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; padding: 14px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; transition: transform .25s; }
 .btn:hover { transform: translateY(-2px); }
 .dark .btn { background: #fff; color: var(--ink); }
+.outro .btn { background: var(--accent-grad); color: #fff; }
 .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 .dark .btn.ghost { color: #fff; border-color: #3a3a42; }
-.foot-note { margin-top: 56px; font-size: 12px; line-height: 1.7; color: var(--dark-muted); }
+.foot-note { margin-top: 64px; font-size: 12px; line-height: 1.7; color: var(--dark-muted); }
 
 /* ==========================================================
    Gate pages
@@ -431,6 +436,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .sec-intro { font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 62ch; margin-top: 20px; }
 .dark .sec-intro { color: #a4a4ac; }
 .h2.big { font-size: clamp(32px, 4vw, 52px); line-height: 1.08; max-width: 18em; }
+/* Text on the left, orange button on the right, level with the first line of the title; it drops below when there is no room */
+.band-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 28px 40px; }
+.btn.band-cta { flex: none; margin-top: 5px; background: var(--accent-grad); color: #fff; }
 
 /* Problem + Solution: headline left, description right; points as rows on the same two columns */
 .sec-split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 72px; align-items: end; }
@@ -513,6 +521,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .dark .screen-fig::before { color: var(--dark-muted); }
 
 /* Workflow */
+/* As wide as the "Four decisions" title, which scales the same way */
+.band-text { max-width: clamp(431px, 53.85vw, 700px); }
+.band-text .sec-intro { max-width: none; }
 .workflow .life { margin-top: 48px; }
 .workflow .life-node small { font-size: 11.5px; line-height: 1.45; }
 .concepts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
@@ -896,8 +907,8 @@ table.ui-t { width: 100%; border-collapse: collapse; font-size: 11.5px; }
 .try-tasks small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: #6b6b74; transition: color .2s; }
 .try-go { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--soft); transition: background .2s, color .2s; }
 .try-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
-.try-tasks a:hover { border-color: var(--ink); box-shadow: 0 8px 20px -8px rgba(14, 14, 16, .25); transform: translateY(-2px); }
-.try-tasks a:hover .try-go { background: var(--ink); color: #fff; }
+.try-tasks a:hover { border-color: var(--accent); box-shadow: 0 8px 20px -8px rgba(14, 14, 16, .25); transform: translateY(-2px); }
+.try-tasks a:hover .try-go { background: var(--accent); color: #fff; }
 .try-tasks a:hover .try-go svg { transform: translateX(2px); }
 .try-tasks a:active { box-shadow: none; transform: scale(.98); }
 .try-tasks a:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 2px; }
@@ -941,13 +952,23 @@ table.ui-t { width: 100%; border-collapse: collapse; font-size: 11.5px; }
 .try-poster { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
 .try-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; opacity: .4; }
 .try-poster .btn { position: relative; padding: 16px 24px; font-size: 16px; }
+/* Covers the screen while the demo loads. The ring waits a moment, so quick loads don't flash it */
+.try-load { position: absolute; inset: var(--bezel); display: grid; place-items: center; border-radius: var(--r); background: #fff; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.try-load.on { opacity: 1; visibility: visible; transition: none; }
+.try-load.on::before { content: ""; width: 28px; height: 28px; border: 2.5px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: try-spin .8s linear infinite, try-in .2s .15s backwards; }
+.try-load span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@keyframes try-spin { to { transform: rotate(1turn); } }
+@keyframes try-in { from { opacity: 0; } }
+@keyframes try-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .try-load.on::before { animation: try-pulse 1.6s ease-in-out infinite; } }
 .try-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 40px; margin-top: 20px; font-size: 14px; line-height: 1.6; color: #6b6b74; }
 .try-foot p { max-width: 72ch; }
-.try-foot a { flex: none; color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.try-foot a { flex: none; margin-left: auto; color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .try-small { display: none; }
 @media (max-width: 980px) {
   .try-tasks { grid-template-columns: 1fr 1fr; margin-top: 40px; }
   .try-foot { flex-direction: column; }
+  .try-foot a { margin-left: 0; }
 }
 @media (max-width: 800px) { .try-small { display: inline; } }
 @media (max-width: 640px) {

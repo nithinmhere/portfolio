@@ -62,7 +62,7 @@
       if (key === "open" || key === "join") return `<span class="life-edge open" aria-hidden="true"></span>`;
       const { g } = bySlug[key];
       stageNo += 1;
-      return `<a class="life-node" href="${gateHref(g)}"><span class="n">${pad(stageNo)}</span><span><b>${esc(g.title)}</b><small>${esc(sub)}</small></span></a>`;
+      return `<a class="life-node" href="${gateHref(g)}"><span class="n">${pad(stageNo)}<svg class="life-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span><span><b>${esc(g.title)}</b><small>${esc(sub)}</small></span></a>`;
     }).join("");
 
     const lanes = document.getElementById("lifeLanes");
@@ -286,6 +286,7 @@
     const frame = document.getElementById("tryFrame");
     const poster = document.getElementById("tryPoster");
     const full = document.getElementById("tryFull");
+    const loader = document.getElementById("tryLoad");
     const tasks = [...document.querySelectorAll("#tryTasks a:not(.try-main)")];
 
     const fitDemo = () => {
@@ -298,6 +299,11 @@
       frame.parentElement.style.width = frameW * scale + "px";
     };
 
+    const setLoading = (on) => {
+      loader.classList.toggle("on", on);
+      loader.firstElementChild.textContent = on ? "Loading the demo" : ""; // read out by screen readers
+    };
+
     const openTask = (e) => {
       const link = e.currentTarget;
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -305,6 +311,7 @@
       frame.hidden = false;
       poster.hidden = true;
       fitDemo();
+      setLoading(true);
       frame.contentWindow.location.replace(link.href); // replace: the Back button still leaves the page
       full.href = link.href;
       tasks.forEach((t) => {
@@ -317,6 +324,7 @@
     };
 
     [...tasks, poster.querySelector("a")].forEach((a) => a.addEventListener("click", openTask));
+    frame.addEventListener("load", () => setLoading(false)); // fires once the demo has drawn its first screen
     window.addEventListener("resize", fitDemo, { passive: true });
   }
 
