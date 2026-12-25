@@ -1,5 +1,8 @@
 "use strict";
 
+// Inside a frame (the case study) the page is already scaled to fit: skip the 90% display scale.
+if (window.self !== window.top) document.documentElement.classList.add("embedded");
+
 /* ═════════════════════════════ Navigation ═════════════════════════════ */
 
 function go(view) {

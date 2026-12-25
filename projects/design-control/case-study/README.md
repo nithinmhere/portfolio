@@ -17,7 +17,7 @@ assets/screens/             Your UI screenshots go here
 ## Interactive demo
 
 The "Interactive demo" section on the homepage runs `../demo` in an iframe, so the `demo` folder must be published next to `case-study`.
-Each task card is a start link (`../demo/index.html?start=flag|review|sign|explore`), defined in `../demo/assets/js/modules/demo.js`.
+The button on the tablet opens `../demo/index.html?start=explore`: an empty project, as the project manager. Start links are defined in `../demo/assets/js/modules/demo.js`.
 The tablet around it is drawn in CSS (`.tablet` in `styles.css`), landscape on desktop and upright on phones; there is no image to replace.
 `main.js` shows the app at 80% inside the tablet (`ZOOM`), and smaller still on narrow screens. The demo itself is not changed.
 

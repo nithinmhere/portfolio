@@ -3,20 +3,19 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Working demo ----------
-     The task links point at the demo itself, so without this script (or with ctrl/cmd-click)
-     they open it in a new tab instead. "Explore the full module" (.try-main) always does. */
+     The button on the tablet points at the demo itself, so without this script
+     (or with ctrl/cmd-click) it opens in a new tab instead. */
   const app = document.getElementById("try-app");
   const frame = document.getElementById("try-frame");
   const poster = document.getElementById("try-poster");
   const loader = document.getElementById("try-load");
-  const tasks = [...document.querySelectorAll("#try-tasks a:not(.try-main)")];
 
   const setLoading = on => {
     loader.classList.toggle("on", on);
     loader.firstElementChild.textContent = on ? "Loading the demo" : ""; // read out by screen readers
   };
 
-  const openTask = event => {
+  const openDemo = event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     const { href } = event.currentTarget;
@@ -24,14 +23,12 @@
     poster.hidden = true;
     setLoading(true);
     frame.contentWindow.location.replace(href); // replace: the Back button still leaves the page
-    document.getElementById("try-full").href = href;
-    tasks.forEach(task => task.href === href ? task.setAttribute("aria-current", "true") : task.removeAttribute("aria-current"));
     frame.focus({ preventScroll: true });
     const fits = app.offsetHeight + 120 < innerHeight; // 120: top bar, bezels and a little air
     app.scrollIntoView({ block: fits ? "end" : "start", behavior: reduceMotion ? "auto" : "smooth" });
   };
 
-  [...tasks, poster.querySelector("a")].forEach(link => link.addEventListener("click", openTask));
+  poster.querySelector("a").addEventListener("click", openDemo);
   frame.addEventListener("load", () => setLoading(false));
 
   /* ---------- Top bar: background, reading progress and current section ---------- */

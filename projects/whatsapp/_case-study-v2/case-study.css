@@ -1,0 +1,189 @@
+/* Temporary groups case study, told as a temporary group chat.
+   Loads after the portfolio's style.css. Sections are a chat list on the left; the story is the conversation.
+   Colors carry meaning: white = how things are today, deep green = what the concept adds, orange = time. */
+:root{
+  --wall:#d3ead9;
+  --deep:#0b5136;
+  --green:#1dab61;
+  --mint:#e6f5ea;
+  --time:#f36b00;
+  --ink:#10241a;
+  --soft:#50645a;
+  --body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:clamp(22px,2.2vw,32px);
+  --bar:68px;
+}
+
+/* ---------- Base ---------- */
+html{scroll-padding-top:calc(var(--bar) + 24px)}
+body{background:var(--wall);font-size:18px;line-height:1.5}
+h1,h2,h3,h4{font-family:var(--body);text-wrap:balance}
+h2{font-size:clamp(34px,3.6vw,52px);font-weight:500;line-height:1.05;letter-spacing:-.025em}
+h3{font-size:clamp(24px,2.3vw,34px);font-weight:500;line-height:1.12;letter-spacing:-.02em}
+h4{margin:0;font-size:18px;font-weight:500;line-height:1.3}
+main p{margin:0;text-wrap:pretty}
+strong{font-weight:600}
+a:focus-visible,.btn:focus-visible{outline-color:var(--deep)}
+@media (min-width:1000px){body{display:grid;grid-template-columns:clamp(280px,23vw,340px) minmax(0,1fr)}}
+
+/* ---------- Chat list ---------- */
+nav{display:flex;flex-direction:column;background:#fff;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav-top{display:flex;align-items:center;justify-content:space-between;padding:12px 22px}
+.back{padding:12px 0;color:var(--soft);font-size:15px;text-decoration:none}
+.back:hover{color:var(--ink)}
+.chats{display:grid;gap:2px;margin:12px 0 0;padding:0 10px;list-style:none}
+.chats a{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 14px;padding:12px 34px 12px 12px;border-radius:18px;text-decoration:none;line-height:1.35}
+.chats a:hover{background:#f2f8f4}
+.chats a.on{background:var(--mint)}
+.av{grid-row:span 2;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--deep);color:#fff}
+.av svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chats b{align-self:end;font-weight:500}
+.chats a>span:last-child{overflow:hidden;color:var(--soft);font-size:15px;white-space:nowrap;text-overflow:ellipsis}
+.js .chats a:not(.read)::after{content:"";position:absolute;right:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--green)}
+.nav-note{margin:auto 0 0;padding:20px 22px;color:var(--soft);font-size:14px;line-height:1.45}
+@media (min-width:1000px){nav{height:100svh;overflow-y:auto}}
+
+/* ---------- Chat header and its timer ---------- */
+.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;height:var(--bar);padding-inline:clamp(16px,3vw,40px);background:#fff;box-shadow:-1px 0 #dfe9e2,0 1px #dfe9e2}
+.ring{--p:0;flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(#fff 54%,#0000 56%),conic-gradient(#e4ebe6 calc(var(--p)*1turn),var(--time) 0)}
+.permanent .ring{background:radial-gradient(#fff 54%,#0000 56%),var(--green)}
+.bar p{flex:1;line-height:1.25}
+.bar b{display:block;font-weight:500}
+.bar p span{color:#a84700;font-size:15px;font-variant-numeric:tabular-nums}
+.permanent .bar p span{color:#0f6b3f}
+.bar a{padding:10px 0;color:var(--deep);font-size:15px;font-weight:500;text-underline-offset:4px}
+
+/* ---------- Messages ---------- */
+.thread{display:grid;gap:clamp(72px,8vw,120px);max-width:1180px;margin-inline:auto;padding:clamp(12px,2vw,28px) clamp(12px,3vw,40px) clamp(48px,6vw,88px)}
+.msg{border-radius:var(--r);background:#fff}
+.sys{justify-self:center;width:fit-content;max-width:80ch;align-self:start;margin-inline:auto!important;padding:10px 18px;border-radius:14px;background:#ffffffb8;color:#33483d;font-size:16px;text-align:center}
+.cover+.sys{margin-top:calc(-1*clamp(48px,6vw,92px))!important}
+
+.cover{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;min-height:min(calc(100svh - var(--bar) - 110px),720px,64vw);overflow:hidden;border-top-left-radius:6px}
+/* The photo's white background would cover the title, so the text sits above it */
+.cover>div{position:relative;z-index:1;align-self:stretch;display:flex;flex-direction:column;padding:clamp(24px,3.4vw,48px)}
+.cover h1{font-size:clamp(50px,min(7.4vw,14vh),112px);font-weight:500;line-height:.95;letter-spacing:-.045em}
+.cover h1 small{display:block;margin-bottom:.5em;font-size:.3em;letter-spacing:-.02em}
+.cover em{display:block;color:var(--time);font-style:normal}
+.cover p{margin-top:clamp(20px,2.4vw,32px);max-width:26em;font-size:clamp(18px,1.5vw,21px);line-height:1.45}
+.cover .kind{margin-top:auto;padding-top:24px;color:var(--soft);font-size:16px}
+.cover img{width:auto;max-width:none;height:min(calc(100svh - var(--bar) - 140px),660px,50vw);justify-self:end;margin-right:clamp(0px,1.4vw,20px)}
+
+/* Problem arrives from the left in white, the solution answers from the right in green */
+.in,.out{display:grid;gap:8px;justify-items:start}
+.out{justify-items:end}
+:is(.in,.out) .msg{max-width:min(88%,680px);padding:clamp(18px,2vw,28px) clamp(20px,2.4vw,34px);font-size:clamp(18px,1.5vw,21px)}
+:is(.in,.out) h2{margin-bottom:14px}
+.in .msg{border-top-left-radius:6px;border-bottom-left-radius:6px}
+.in .msg:first-child{border-top-left-radius:var(--r)}
+.out .msg{border-top-right-radius:6px;border-bottom-right-radius:6px;background:var(--deep);color:#fff}
+.out .msg:first-child{border-top-right-radius:var(--r)}
+.out h2{color:#fff}
+:is(.in,.out) .loud{max-width:min(94%,860px);font-size:clamp(32px,4.4vw,64px);font-weight:500;line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+
+/* ---------- Try it ---------- */
+.try{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px}
+.try-head{grid-column:1/-1;margin-bottom:14px}
+.try-head p{margin-top:10px;font-size:clamp(18px,1.5vw,21px)}
+.dialog{padding:clamp(20px,2.4vw,34px)}
+fieldset{margin:0;padding:0;border:0}
+fieldset+fieldset{margin-top:20px;padding-top:20px;border-top:1px solid #dfe9e2;transition:opacity .2s}
+fieldset:disabled{opacity:.4}
+legend{padding:0 0 6px;font-weight:500}
+#spans legend{float:left;width:100%}
+#spans legend+label{clear:both}
+label{display:flex;align-items:center;gap:14px;min-height:48px;cursor:pointer}
+fieldset:disabled label{cursor:default}
+input[type=radio]{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid #7d9187;border-radius:50%;cursor:inherit}
+input[type=radio]:checked{border-color:var(--green);background:radial-gradient(var(--green) 48%,#0000 52%)}
+input[type=radio]:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.result{display:flex;flex-direction:column;padding:clamp(20px,2.4vw,34px);background:var(--time);color:#1c0c00;transition:background .3s}
+.permanent .result{background:#3fd685;color:#04240f}
+.date{padding-block:.12em .3em;font-size:clamp(52px,7.4vw,108px);font-weight:500;line-height:.95;letter-spacing:-.045em}
+.result .sys{align-self:stretch;width:auto;max-width:none;margin:auto 0 0!important;text-wrap:balance;background:#fff}
+
+/* ---------- Screens ---------- */
+#screens{display:grid;gap:12px}
+#screens h2{margin-bottom:14px}
+.album{padding:clamp(20px,2.8vw,40px)}
+.album-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 32px;align-items:end}
+.album-head p{color:var(--soft)}
+.album ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,36px);margin:clamp(24px,3vw,40px) 0 0;padding:0;list-style:none}
+.album img{width:100%;max-width:310px;height:auto;margin-inline:auto;filter:drop-shadow(0 6px 16px #10241a38)}
+.album li>:not(img){max-width:280px;margin-inline:auto;padding-inline:clamp(0px,.8vw,8px)}
+.album h4{margin-top:18px}
+.album li p{margin-top:4px;font-size:16px}
+/* Today's steps sit smaller; the new ones get the full width */
+.album:not(.new){width:min(100%,860px);border-top-left-radius:6px}
+.new.album{background:var(--deep);color:#fff;border-top-right-radius:6px}
+.new.album :is(h3,h4){color:#fff}
+.new.album p{color:#cfe8d9}
+
+/* ---------- User flow ---------- */
+.flow-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:36px clamp(24px,4vw,64px);padding:clamp(24px,3.4vw,52px)}
+.flow-copy p{margin-top:16px;max-width:34ch}
+.legend{display:grid;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:12px}
+.legend li::before{content:"";width:44px;height:24px;border:1.6px solid var(--ink);border-radius:12px}
+.legend .new::before{border-color:var(--deep);background:var(--deep)}
+.flow{display:block;width:100%;max-width:620px;height:auto;justify-self:end}
+.flow rect{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.flow text{fill:var(--ink);font:500 20px/1 var(--body);text-anchor:middle}
+.flow .new rect{fill:var(--deep);stroke:var(--deep)}
+.flow .new text{fill:#fff}
+.l,.a{fill:none;stroke:var(--ink);stroke-width:1.6}
+.a{stroke:var(--green);stroke-width:3}
+.tip{fill:var(--green)}
+
+/* ---------- End ---------- */
+.end{display:grid;justify-items:center;gap:16px;text-align:center}
+.end .sys{max-width:54ch;font-size:18px;text-wrap:balance;padding:14px 22px}
+.end h2{margin-top:clamp(32px,5vw,72px);font-size:clamp(60px,10vw,144px);line-height:.95;letter-spacing:-.05em}
+.btn{gap:8px;border:0;cursor:pointer}
+.btn[hidden]{display:none}
+.keep{background:#fff;color:var(--deep)}
+.keep:hover{background:var(--mint)}
+.go{background:var(--deep);color:#fff}
+.go:hover{background:#083d29}
+.fine{color:#33483d;font-size:14px}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .cover{transform-origin:0 0;animation:send .7s var(--ease) backwards}
+  .cover img{animation:raise 1s .15s var(--ease) backwards}
+}
+@keyframes send{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes raise{from{transform:translateY(16%)}}
+
+/* ---------- Responsive ---------- */
+/* No room for the chat list: the logo row scrolls away and the timer stays */
+@media (max-width:999px){
+  nav{position:static}
+  .chats,.nav-note{display:none}
+  .nav-top{padding:8px max(3vw,16px)}
+}
+@media (max-width:1180px){
+  .flow-row{grid-template-columns:minmax(0,1fr)}
+  .flow-copy p{max-width:56ch}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px}
+  .flow{justify-self:center}
+}
+@media (max-width:760px){
+  .cover{grid-template-columns:minmax(0,1fr);min-height:0}
+  .cover>div{padding-bottom:0}
+  .cover h1{font-size:clamp(50px,16.5vw,112px)}
+  .cover .kind{margin-top:0;padding-top:12px}
+  .cover img{width:min(100%,460px);height:auto;margin:20px 0 0;justify-self:center}
+  .try,.album-head{grid-template-columns:minmax(0,1fr)}
+  .result .sys{margin-top:20px!important}
+  .flow-row{padding-inline:10px}
+  .flow-copy{padding-inline:12px}
+  .flow text{font-size:21px}
+  /* Swipe through each set of screens instead of shrinking them */
+  .album{padding-inline:0}
+  .album-head{padding-inline:20px}
+  .album ol{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 16px;scroll-padding-inline:20px}
+  .album li{flex:none;width:min(260px,68vw);scroll-snap-align:start}
+  .album li>:not(img){margin-inline:5%}
+}
+@media (max-width:420px){.bar a{max-width:5.5em;font-size:14px;line-height:1.25;text-align:right}}

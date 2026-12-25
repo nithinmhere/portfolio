@@ -1,7 +1,7 @@
 /* ==========================================================================
    Qore eQMS · Document Control
    Visual language shared with the Design Control module.
-   Sections: fonts · tokens · base · layout · sidebar · page header ·
+   Sections: fonts · tokens · display scale · base · layout · sidebar · page header ·
    buttons · controls · chips · tables · cards · editor · modal · drawer ·
    popovers · toast · responsive
    ========================================================================== */
@@ -82,6 +82,14 @@
   --sidebar-w: 284px;
 }
 
+/* ---------- Display scale ----------
+   The whole app shows at 90% of the sizes written below. Change --zoom to resize it.
+   vw and vh ignore the scale, so use var(--vw) and var(--vh) for the full window size.
+   main.js adds .embedded inside a frame: the case study already scales the demo to fit. */
+:root { --zoom: .9; --vw: calc(100vw / var(--zoom)); --vh: calc(100vh / var(--zoom)); zoom: var(--zoom); }
+:root.embedded { --zoom: 1; }
+@media print { :root { --zoom: 1; } }
+
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -141,7 +149,7 @@ code, .mono { font-family: var(--font-mono); font-size: .9em; }
 .app {
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-  min-height: 100vh;
+  min-height: var(--vh);
 }
 .main { min-width: 0; padding: 34px 40px 96px; }
 .page { max-width: 1600px; }
@@ -155,7 +163,7 @@ code, .mono { font-family: var(--font-mono); font-size: .9em; }
 
 /* ---------- Sidebar ---------- */
 .sidebar {
-  position: sticky; top: 0; height: 100vh;
+  position: sticky; top: 0; height: var(--vh);
   display: flex; flex-direction: column;
   padding: 22px 16px 16px;
   background: var(--bg-sidebar);
@@ -900,7 +908,7 @@ select.input:disabled { cursor: not-allowed; }
   .sidebar-scroll .nav { flex-direction: row; overflow-x: auto; }
   .nav-item { width: auto; white-space: nowrap; }
   .sidebar-foot { margin: 0 0 0 auto; width: 260px; }
-  .role-pop { top: calc(100% + 8px); bottom: auto; left: auto; right: 0; width: min(300px, calc(100vw - 32px)); }
+  .role-pop { top: calc(100% + 8px); bottom: auto; left: auto; right: 0; width: min(300px, calc(var(--vw) - 32px)); }
   .main { padding: 22px 16px 96px; }
   h1 { font-size: 25px; }
 }
@@ -915,6 +923,6 @@ select.input:disabled { cursor: not-allowed; }
   .demo-dock { right: 12px; bottom: 12px; }
   /* Icon only, so it does not cover the action buttons. The label stays for screen readers. */
   .demo-pill { width: 42px; padding: 0; justify-content: center; gap: 0; font-size: 0; }
-  .demo-pop { width: calc(100vw - 24px); }
+  .demo-pop { width: calc(var(--vw) - 24px); }
   .dcr-grid { grid-template-columns: 1fr; }
 }

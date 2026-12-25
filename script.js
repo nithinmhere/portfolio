@@ -41,6 +41,7 @@ addEventListener("DOMContentLoaded", () => {
     },
     {
       name: "Temporary groups",
+      href: "projects/whatsapp/case-study/index.html",
       img: "assets/images/whatsapp_casestudy.png",
       alt: "Phone showing a New group screen with a Group type dialog: permanent, or temporary for 24 hours, 7 days or 90 days",
       tags: ["Concept", "Mobile"],

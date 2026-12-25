@@ -91,11 +91,9 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:clamp(40px,5vw,72px) 0 0;padding:0;list-style:none;text-align:center}
 .figs b{display:block;width:fit-content;margin-inline:auto;font:400 clamp(56px,6vw,84px)/1 var(--serif);color:var(--accent)}
 .figs span{color:var(--soft);font-size:16px}
-.cx-title{font:400 clamp(27px,3.4vw,46px)/1.1 var(--serif);letter-spacing:-.015em;text-align:center;text-wrap:balance;margin:clamp(56px,7vw,96px) auto clamp(28px,3.4vw,44px)}
-/* Five cards: three across the top, two wider ones below */
-.cx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
-.cx li{grid-column:span 2;display:flex;flex-direction:column;background:#fff;border-radius:20px;padding:24px 26px 26px}
-.cx li:nth-child(n+4){grid-column:span 3}
+/* Three cards in one row */
+.cx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:clamp(40px,5vw,72px) 0 0;padding:0;list-style:none}
+.cx li{display:flex;flex-direction:column;background:#fff;border-radius:20px;padding:24px 26px 26px}
 .cx-n{display:block;width:fit-content;font:400 30px/1 var(--serif);color:var(--accent);margin-bottom:14px}
 /* Large numbers in the orange gradient (solid deep orange where clipped text isn't supported) */
 @supports ((background-clip:text) or (-webkit-background-clip:text)){
@@ -105,8 +103,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .cx p{margin:0;color:var(--soft);font-size:16px}
 .cx h3 + p{margin-bottom:20px}
 .cx .cx-how{margin-top:auto;padding-top:18px;border-top:1px solid #f1e7e0;color:var(--ink)}
-.cx-how b{display:block;margin-bottom:4px;font:600 13px/1.3 var(--body);letter-spacing:.02em;color:var(--accent)}
-/* Cards in a row share two rows (title with challenge, then approach), so the dividers line up */
+/* Cards in a row share two rows (title with challenge, then solution), so the dividers line up */
 @supports (grid-template-rows:subgrid){
   .cx li{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0}
   .cx .cx-how{margin-top:0}
@@ -163,17 +160,22 @@ article a:hover .shot img{transform:scale(1.03)}
 
 /* ---------- About ---------- */
 #about{background:#f5f5f7;padding-block:clamp(64px,8vw,110px)}
-#about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
-.about-photo{margin:0;border-radius:28px;overflow:hidden;aspect-ratio:6/7;background:#a9cfd6}
+#about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+/* The text column is taller, so the photo stays in view (below the top bar) while it scrolls */
+.about-photo{position:sticky;top:100px;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:6/7;background:#a9cfd6}
 .about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-#about h2{font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.02em;max-width:13ch;margin-bottom:20px}
+#about h2{font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.02em;margin-bottom:20px}
 #about p{margin:0 0 20px;color:var(--soft);max-width:54ch}
-.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 24px}
-.skills div{background:#fff;border-radius:18px;padding:18px 20px}
-.skills h3{font:600 17px/1.3 var(--body);letter-spacing:-.01em;margin-bottom:4px}
-.skills p{font-size:15px!important;margin:0!important}
+/* Tools: one row per group, label left, logo pills right */
+.tools{display:grid;gap:14px;margin:0 0 24px;padding:20px 0;border-block:1px solid var(--line)}
+.tools>div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 16px}
+.tools h3{font:500 15px/40px var(--body);color:var(--soft);white-space:nowrap}
+.tools ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tools li{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 14px 0 11px;border-radius:12px;background:#fff;font:500 15px/1 var(--body)}
+.tools img{width:22px;height:22px;object-fit:contain}
 .fields{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .fields li{font:500 15px/1 var(--head);padding:11px 16px;border-radius:999px;background:#fff}
+.fields .on{background:var(--grad);color:#fff}
 
 /* ---------- Contact + footer ---------- */
 #contact{background:var(--peach-soft);padding-block:clamp(64px,8vw,110px);text-align:center}
@@ -183,21 +185,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 /* ---------- Responsive ---------- */
 @media (max-width:880px){
   .cx{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cx li,.cx li:nth-child(n+4){grid-column:auto}
   .cx li:last-child{grid-column:1/-1}
   .feat{grid-template-columns:minmax(0,1fr);gap:0}
   .feat-copy{padding-right:clamp(24px,4vw,52px);padding-bottom:0}
   .feat-shot{margin-left:clamp(24px,4vw,52px)}
   .feat-shot img{height:auto}
   #about .wrap{grid-template-columns:minmax(0,1fr)}
-  .about-photo{max-width:440px;aspect-ratio:4/5}
+  .about-photo{position:static;max-width:440px;aspect-ratio:4/5}
 }
 @media (max-width:700px){
   .hero-foot{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:600px){
   h1{font-size:clamp(31px,8.6vw,50px)}
-  .grid,.cx,.skills{grid-template-columns:minmax(0,1fr)}
+  .grid,.cx,.tools>div{grid-template-columns:minmax(0,1fr)}
+  .tools h3{line-height:1.3}
   .figs{grid-template-columns:minmax(0,1fr);gap:24px}
   .dc-embed{aspect-ratio:1200/1100}
   .feat-shot{aspect-ratio:1/1}

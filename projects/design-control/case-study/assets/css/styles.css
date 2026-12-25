@@ -900,30 +900,7 @@ table.ui-t { width: 100%; border-collapse: collapse; font-size: 11.5px; }
   .shot-pins .pin { width: 26px; height: 26px; font-size: 12px; }
 }
 
-/* ---------- Interactive demo: task cards above the live app ---------- */
-.try-tasks { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 56px; }
-.try-tasks a { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 100%; padding: 14px 14px 14px 18px; border: 1px solid #dcdce1; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(14, 14, 16, .06); transition: border-color .2s, background .2s, color .2s, box-shadow .2s, transform .2s; }
-.try-tasks b { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
-.try-tasks small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: #6b6b74; transition: color .2s; }
-.try-go { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--soft); transition: background .2s, color .2s; }
-.try-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
-.try-tasks a:hover { border-color: var(--accent); box-shadow: 0 8px 20px -8px rgba(14, 14, 16, .25); transform: translateY(-2px); }
-.try-tasks a:hover .try-go { background: var(--accent); color: #fff; }
-.try-tasks a:hover .try-go svg { transform: translateX(2px); }
-.try-tasks a:active { box-shadow: none; transform: scale(.98); }
-.try-tasks a:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 2px; }
-/* "Explore a full project" stands out in the theme orange and opens in a new tab */
-.try-tasks a.try-main { border-color: transparent; background: var(--accent-grad) border-box; color: #fff; }
-.try-tasks a.try-main small { color: #fff; }
-.try-tasks a.try-main .try-go { background: rgba(255, 255, 255, .24); color: #fff; }
-.try-tasks a.try-main:hover .try-go { background: #fff; color: var(--accent-focus); }
-.try-tasks a.try-main:hover .try-go svg { transform: translate(1px, -1px); }
-/* The task that is open in the tablet */
-.try-tasks a[aria-current]:not(.try-main) { border-color: var(--ink); background: var(--ink); color: #fff; }
-.try-tasks a[aria-current]:not(.try-main) small { color: #b4b4bc; }
-.try-tasks a[aria-current]:not(.try-main) .try-go { background: #fff; color: var(--ink); }
-@media (prefers-reduced-motion: reduce) { .try-tasks a, .try-tasks a:hover, .try-tasks a:active, .try-tasks a:hover .try-go svg, .try-tasks a.try-main:hover .try-go svg { transform: none; transition: none; } }
-
+/* ---------- Interactive demo: the live app in a tablet ---------- */
 /* Tablet around the live app, as wide as the layout (.canvas, 1240px). The app needs 1280px,
    so main.js scales it down to the screen. Every part is sized from --tw, the tablet's width. */
 .tablet {
@@ -932,7 +909,7 @@ table.ui-t { width: 100%; border-collapse: collapse; font-size: 11.5px; }
   --bezel: clamp(7px, var(--tw) * .0105, 13px); /* black glass around the screen */
   --r: clamp(12px, var(--tw) * .015, 19px);     /* screen corner; the outer corners follow it */
   --metal: #b9bbc0;
-  position: relative; left: 50%; width: var(--tw); aspect-ratio: 1.52; margin-top: 40px; padding: var(--rim); transform: translateX(-50%);
+  position: relative; left: 50%; width: var(--tw); aspect-ratio: 1.52; margin-top: 56px; padding: var(--rim); transform: translateX(-50%);
   border-radius: calc(var(--r) + var(--bezel) + var(--rim));
   background: linear-gradient(135deg, #f4f5f7 0%, #a9abb1 14%, #d3d5d9 32%, #9a9ca2 55%, #d0d2d6 78%, #85878d 100%);
   box-shadow: 0 0 0 .5px rgba(30, 31, 36, .45), 0 2px 4px rgba(14, 14, 16, .14), 0 18px 32px -14px rgba(14, 14, 16, .28), 0 60px 90px -40px rgba(14, 14, 16, .42);
@@ -951,7 +928,9 @@ table.ui-t { width: 100%; border-collapse: collapse; font-size: 11.5px; }
 .try-fit iframe[hidden], .try-poster[hidden] { display: none; }
 .try-poster { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
 .try-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; opacity: .4; }
-.try-poster .btn { position: relative; padding: 16px 24px; font-size: 16px; }
+.try-poster .btn { position: relative; gap: 20px; padding: 14px 28px; border: 0; background: var(--accent-grad); color: #fff; font-size: 16px; line-height: 1.35; }
+.try-poster .btn:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 3px; }
+.try-poster small { display: block; font-size: 13px; font-weight: 400; }
 /* Covers the screen while the demo loads. The ring waits a moment, so quick loads don't flash it */
 .try-load { position: absolute; inset: var(--bezel); display: grid; place-items: center; border-radius: var(--r); background: #fff; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
 .try-load.on { opacity: 1; visibility: visible; transition: none; }
@@ -961,18 +940,15 @@ table.ui-t { width: 100%; border-collapse: collapse; font-size: 11.5px; }
 @keyframes try-in { from { opacity: 0; } }
 @keyframes try-pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .try-load.on::before { animation: try-pulse 1.6s ease-in-out infinite; } }
-.try-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 40px; margin-top: 20px; font-size: 14px; line-height: 1.6; color: #6b6b74; }
-.try-foot p { max-width: 72ch; }
-.try-foot a { flex: none; margin-left: auto; color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
-.try-small { display: none; }
+.try-foot { display: none; max-width: 72ch; margin-top: 20px; font-size: 14px; line-height: 1.6; color: #6b6b74; }
+/* "Open in a full window", above the tablet */
+.try-full { margin-top: 20px; font-size: 15px; line-height: 1.4; }
+.try-full:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 3px; }
 @media (max-width: 980px) {
-  .try-tasks { grid-template-columns: 1fr 1fr; margin-top: 40px; }
-  .try-foot { flex-direction: column; }
-  .try-foot a { margin-left: 0; }
+  .tablet { margin-top: 40px; }
 }
-@media (max-width: 800px) { .try-small { display: inline; } }
+@media (max-width: 800px) { .try-foot { display: block; } }
 @media (max-width: 640px) {
-  .try-tasks { grid-template-columns: 1fr; }
   /* Held upright on phones: the buttons and camera turn with it */
   .tablet { --tw: calc(100vw - 32px); aspect-ratio: 1 / 1.52; margin-top: 28px; }
   .tab-cam { top: 50%; left: calc(100% - var(--bezel) / 2); width: 4px; height: 4px; }

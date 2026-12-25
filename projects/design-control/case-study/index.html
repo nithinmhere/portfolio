@@ -303,17 +303,13 @@
   <!-- ============ Try it: the working prototype (../demo) runs inside the page. See "Interactive demo" in README.md ============ -->
   <section class="band full try" id="demo" aria-labelledby="try-title">
     <span class="pill"><i class="cn">05</i>Interactive demo</span>
-    <div class="sec-split">
+    <div class="sec-split top">
       <h2 class="h2 big reveal" id="try-title">Try the workflow <b>for yourself.</b></h2>
-      <p class="sec-desc reveal">This is the working prototype, not a recording. Pick a task and the app opens as the person it is waiting for. You can switch to anyone else on the project from the bottom of its sidebar.</p>
+      <div class="sec-desc reveal">
+        <p>This is the working prototype, not a recording. You start as the project manager, and you can switch to anyone else on the project from the bottom of its sidebar.</p>
+        <a class="btn try-full" href="../demo/index.html?start=explore" target="_blank" rel="noopener">Open in a full window <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
-
-    <ul class="try-tasks" id="tryTasks">
-      <li><a href="../demo/index.html?start=flag" target="_blank" rel="noopener"><span><b>Resolve a flag</b><small>As the design engineer</small></span><i class="try-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></i></a></li>
-      <li><a href="../demo/index.html?start=review" target="_blank" rel="noopener"><span><b>Review design inputs</b><small>As an independent reviewer</small></span><i class="try-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></i></a></li>
-      <li><a href="../demo/index.html?start=sign" target="_blank" rel="noopener"><span><b>Sign a stage gate</b><small>As the risk manager</small></span><i class="try-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></i></a></li>
-      <li><a class="try-main" aria-label="Explore a full project, as the project manager (opens in a new tab)" href="../demo/index.html?start=explore" target="_blank" rel="noopener"><span><b>Explore a full project</b><small>As the project manager</small></span><i class="try-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></i></a></li>
-    </ul>
 
     <div class="tablet">
       <i class="tab-btn tab-power" aria-hidden="true"></i><i class="tab-btn tab-vol" aria-hidden="true"></i><i class="tab-btn tab-vol two" aria-hidden="true"></i>
@@ -323,17 +319,14 @@
           <div class="try-fit"><iframe id="tryFrame" title="Design Control interactive demo" hidden></iframe></div>
           <div class="try-poster" id="tryPoster">
             <img src="assets/screens/hero-design-inputs.webp" width="3200" height="1800" loading="lazy" alt="">
-            <a class="btn" href="../demo/index.html?start=flag" target="_blank" rel="noopener">Start with the first task <span aria-hidden="true">→</span></a>
+            <a class="btn" href="../demo/index.html?start=explore" target="_blank" rel="noopener"><span>Explore a full project <small>As the project manager</small></span><span aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="try-load" id="tryLoad" role="status"><span></span></div>
       </div>
     </div>
 
-    <div class="try-foot">
-      <p class="try-small">The app is designed for desktop: on a small screen, scroll it sideways.</p>
-      <a id="tryFull" href="../demo/index.html?start=explore" target="_blank" rel="noopener">Open in a full window <span aria-hidden="true">↗</span></a>
-    </div>
+    <p class="try-foot">The app is designed for desktop: on a small screen, scroll it sideways.</p>
   </section>
 
   <div class="canvas canvas-cont">

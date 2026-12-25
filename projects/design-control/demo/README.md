@@ -3,6 +3,7 @@
 A working, in-browser prototype of the Design Control module (eQMS). Records can be created,
 edited, routed for review, flagged, signed and approved, with each person's role enforced.
 There is no build step and no server. Open `index.html` in a browser. It is designed at 1600 × 1000.
+The app shows at 90% scale (`--zoom` at the top of `styles.css`), except inside the case study frame and in print.
 
 ## Structure
 

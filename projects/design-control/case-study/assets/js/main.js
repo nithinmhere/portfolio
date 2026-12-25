@@ -275,9 +275,8 @@
   }
 
   /* ---------- Interactive demo (homepage) ----------
-     The task links point at the demo itself, so without this script, or with
-     ctrl/cmd-click, they open it in a new tab instead. "Explore a full
-     project" (.try-main) always opens in a new tab. */
+     The button on the tablet points at the demo itself, so without this script,
+     or with ctrl/cmd-click, it opens in a new tab instead. */
   const tryApp = document.getElementById("tryApp");
   if (tryApp) {
     const DESIGN_W = 1280; // narrowest width the app is laid out for
@@ -285,9 +284,7 @@
     const MIN_SCALE = 0.6; // below this its text is unreadable: scroll sideways instead
     const frame = document.getElementById("tryFrame");
     const poster = document.getElementById("tryPoster");
-    const full = document.getElementById("tryFull");
     const loader = document.getElementById("tryLoad");
-    const tasks = [...document.querySelectorAll("#tryTasks a:not(.try-main)")];
 
     const fitDemo = () => {
       const w = tryApp.clientWidth;
@@ -304,7 +301,7 @@
       loader.firstElementChild.textContent = on ? "Loading the demo" : ""; // read out by screen readers
     };
 
-    const openTask = (e) => {
+    const openDemo = (e) => {
       const link = e.currentTarget;
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
@@ -313,17 +310,12 @@
       fitDemo();
       setLoading(true);
       frame.contentWindow.location.replace(link.href); // replace: the Back button still leaves the page
-      full.href = link.href;
-      tasks.forEach((t) => {
-        if (t.href === link.href) t.setAttribute("aria-current", "true");
-        else t.removeAttribute("aria-current");
-      });
       frame.focus({ preventScroll: true });
       const fits = tryApp.offsetHeight + 120 < window.innerHeight; // 120: top bar, bezels and a little air
       tryApp.scrollIntoView({ block: fits ? "end" : "start", behavior: reduceMotion ? "auto" : "smooth" });
     };
 
-    [...tasks, poster.querySelector("a")].forEach((a) => a.addEventListener("click", openTask));
+    poster.querySelector("a").addEventListener("click", openDemo);
     frame.addEventListener("load", () => setLoading(false)); // fires once the demo has drawn its first screen
     window.addEventListener("resize", fitDemo, { passive: true });
   }

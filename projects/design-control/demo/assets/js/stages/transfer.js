@@ -334,7 +334,7 @@
      ====================================================== */
   const ring = (n, total) => {
     const c = 2 * Math.PI * 18;
-    return `<svg class="ring" viewBox="0 0 44 44" role="img" aria-label="${n} of ${total} lines verified"><circle cx="22" cy="22" r="18" class="bg"/><circle cx="22" cy="22" r="18" class="fg" stroke-dasharray="${(total ? n / total : 0) * c} ${c}" transform="rotate(-90 22 22)"/><text x="22" y="25.5" text-anchor="middle">${n}/${total}</text></svg>`;
+    return `<svg class="ring" viewBox="0 0 44 44" role="img" aria-label="${n} of ${total} lines verified"><circle cx="22" cy="22" r="18" class="bg"/><circle cx="22" cy="22" r="18" class="fg" stroke-dasharray="${(total ? n / total : 0) * c} ${c}" transform="rotate(-90 22 22)"/><text x="22" y="24.6" text-anchor="middle">${n}/${total}</text></svg>`;
   };
   const evChip = e => `<span class="id ${e.kind === 'doc' ? 'doc' : ''} ${obsolete(e) ? 'obs' : ''}" title="${esc(e.title)}${e.rev ? ` · rev ${esc(e.rev)}` : ''} · ${esc(KIND[e.kind])}${obsolete(e) ? ' · obsolete' : ''}">${esc(e.ref)}${e.rev ? ` rev ${esc(e.rev)}` : ''}</span>`;
   const siteList = () => `<datalist id="tr-sites">${SITES.map(([n]) => `<option value="${esc(n)}"></option>`).join('')}</datalist>`;
@@ -372,16 +372,21 @@
      ====================================================== */
   const trCard = t => {
     const v = t.lines.filter(l => l.status === 'Verified').length;
+    const fact = (k, val) => `<div><dt>${k}</dt><dd>${val}</dd></div>`;
     return `<div class="trcard" data-act="tr.open" data-id="${t.id}" role="link" tabindex="0" aria-label="Open ${t.id}">
       <div class="trc-main">
         <div class="row" style="gap:8px"><b class="mono">${t.id}</b>${tag(esc(t.type), 'type')}${st(stateLabel(t), 1)}${t.rev > 1 ? tag(`rev ${t.rev}`) : ''}${t.supersededBy ? tag(`Superseded by ${t.supersededBy}`) : ''}</div>
         <h4>${t.title ? esc(t.title) : '<span class="muted">Untitled transfer</span>'}</h4>
         ${t.desc ? `<p class="small">${esc(t.desc)}</p>` : ''}
-        <div class="row small muted" style="gap:12px">${t.site ? `<span class="row" style="gap:5px">${ic('truck')}${esc(t.site)}</span>` : tag('No receiving site', 'amber')}<span>Created by ${esc(pname(t.by))} · ${d8(t.at)}</span><span>${t.lines.length ? `${t.lines.length} lines · ` : ''}${t.outputs.length} output${t.outputs.length === 1 ? '' : 's'} in scope</span></div>
         ${t.type === 'Pilot run' ? `<div class="small" style="color:var(--amber)">Pilot – not released for commercial production${t.qty ? ` · ${t.qty} units planned` : ''}</div>` : ''}
-        ${t.state === 'Approved' && t.pkg ? `<div class="row" style="gap:10px;margin-top:4px">${btn('Summary', 'file', 'sm', 'tr.past', { id: t.id })}<span class="small muted">Package ${esc(t.pkg.name)} · approved ${d8(t.approvedAt)}</span></div>` : ''}
+        <dl class="trc-facts">
+          ${fact('Receiving site', t.site ? esc(t.site) : tag('No receiving site', 'amber'))}
+          ${fact('Created by', `${esc(pname(t.by))} · ${d8(t.at)}`)}
+          ${fact('Scope', `${t.outputs.length} output${t.outputs.length === 1 ? '' : 's'}${t.lines.length ? ` · ${t.lines.length} checklist line${t.lines.length === 1 ? '' : 's'}` : ''}`)}
+        </dl>
+        ${t.state === 'Approved' && t.pkg ? `<div class="trc-foot"><span class="small muted">Package ${esc(t.pkg.name)} · approved ${d8(t.approvedAt)}</span>${btn('Summary', 'file', 'sm', 'tr.past', { id: t.id })}</div>` : ''}
       </div>
-      <div class="trc-side">${t.state !== 'Open' && t.lines.length ? ring(v, t.lines.length) : ''}<span class="small muted">Outcome</span>${st(t.outcome, 1)}</div>
+      <div class="trc-side">${t.state !== 'Open' && t.lines.length ? ring(v, t.lines.length) : ''}<div class="trc-out"><span class="small muted">Outcome</span>${st(t.outcome, 1)}</div></div>
     </div>`;
   };
   const listView = () => {

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporary groups case study · Nithin Mohan</title>
+<meta name="description" content="Temporary groups case study: an unofficial WhatsApp feature concept for group chats that delete themselves after a set time.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Portfolio styles first (tokens, logo, buttons), then this page's own -->
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="case-study.css">
+<script src="case-study.js" defer></script>
+</head>
+<body>
+
+<!-- The sections, as a chat list. A green dot marks the ones not read yet. -->
+<nav aria-label="Main">
+  <div class="nav-top">
+    <a class="logo" href="../../../index.html" aria-label="Nithin Mohan, portfolio home">Nithin</a>
+    <a class="back" href="../../../index.html#work">All work</a>
+  </div>
+  <ol class="chats">
+    <li><a href="#problem"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H11l-4 4v-4H5z"/><path d="M12 7.5v3M12 12.6v.1"/></svg></span><b>Problem</b><span>Permanent by default</span></a></li>
+    <li><a href="#solution"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 7.5V12l3 2"/></svg></span><b>Solution</b><span>A set lifespan</span></a></li>
+    <li><a href="#try"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/></svg></span><b>Try it</b><span>Choose how long</span></a></li>
+    <li><a href="#screens"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3.5" width="10" height="17" rx="2.5"/><path d="M11 17.5h2"/></svg></span><b>Screens</b><span>Six steps, start to end</span></a></li>
+    <li><a href="#flow"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="5" rx="1.5"/><rect x="3.5" y="15.5" width="6" height="5" rx="1.5"/><rect x="14.5" y="15.5" width="6" height="5" rx="1.5"/><path d="M12 8.5V12M6.5 15.5V12h11v3.5"/></svg></span><b>User flow</b><span>Where it fits in</span></a></li>
+  </ol>
+  <p class="nav-note">Unofficial concept, not affiliated with WhatsApp.</p>
+</nav>
+
+<main>
+  <div class="bar">
+    <span class="ring" aria-hidden="true"></span>
+    <p><b>Temporary Groups</b><span id="left">Lasts 7 days</span></p>
+    <a href="#try">Change lifespan</a>
+  </div>
+
+  <div class="thread">
+    <header class="msg cover">
+      <div>
+        <h1><small>Introducing</small> <em>Temporary</em> Groups</h1>
+        <p>A WhatsApp feature concept for group chats that delete themselves when their time is up.</p>
+        <p class="kind">UI/UX feature concept</p>
+      </div>
+      <img src="images/cover-hand.webp" width="1420" height="1683" fetchpriority="high" alt="A hand holding a phone. On the New group screen, a Group type dialog offers Permanent or Temporary, with Temporary selected and a list of durations below it">
+    </header>
+
+    <p class="sys">This page works like a temporary group. Its <span data-span>7 days</span> run out as you scroll.</p>
+
+    <section id="problem" class="in" aria-labelledby="problem-t">
+      <div class="msg"><h2 id="problem-t">Problem</h2>
+        <p>People often create WhatsApp groups for something temporary, such as planning an event, coordinating a short project or organizing a social activity.</p></div>
+      <p class="msg loud">But groups are permanent by default.</p>
+      <p class="msg">This often leads to <strong>cluttered group lists</strong>, reduced focus, and privacy concerns once the group is no longer needed.</p>
+    </section>
+
+    <section id="solution" class="out" aria-labelledby="solution-t">
+      <div class="msg"><h2 id="solution-t">Solution</h2>
+        <p>I introduced a <strong>Temporary Group</strong> feature. People can create a group for a set time, like 7 or 90 days.</p></div>
+      <p class="msg loud">When the time is up, the group deletes itself.</p>
+      <p class="msg">Every member is notified, and a temporary group can be made permanent at any point. This keeps the <strong>group chat list clean</strong>, protects privacy, and gives people control over <span style="white-space:nowrap">short-term</span> conversations.</p>
+    </section>
+
+    <section id="try" class="try" aria-labelledby="try-t">
+      <div class="try-head">
+        <h2 id="try-t">Try it</h2>
+        <p>Pick a type and a lifespan. It changes this page’s timer too.</p>
+      </div>
+      <form class="msg dialog">
+        <fieldset>
+          <legend>Group type</legend>
+          <label><input type="radio" name="type" value="permanent"> Permanent</label>
+          <label><input type="radio" name="type" value="temporary" checked> Temporary</label>
+        </fieldset>
+        <fieldset id="spans">
+          <legend>Delete this group after</legend>
+          <label><input type="radio" name="span" value="7" checked> 7 days</label>
+          <label><input type="radio" name="span" value="30"> 30 days</label>
+          <label><input type="radio" name="span" value="90"> 90 days</label>
+        </fieldset>
+      </form>
+      <div class="msg result" aria-live="polite">
+        <p id="r-label">Created today, this group would be deleted in</p>
+        <p class="date" id="r-date">7 days</p>
+        <p class="sys" id="r-msg">The lifetime of this group chat is set to 7 days. Afterward, all messages and this group will be deleted.</p>
+      </div>
+    </section>
+
+    <section id="screens" aria-labelledby="screens-t">
+      <h2 id="screens-t">Screens</h2>
+      <div class="msg album">
+        <div class="album-head"><h3>The first three steps stay the same</h3><p>People start a group the way they already know.</p></div>
+        <ol>
+          <li><img src="images/chats.webp" width="802" height="1556" loading="lazy" alt="WhatsApp chat list, with the green floating new chat button enlarged in the bottom corner"><h4>Tap the floating button</h4></li>
+          <li><img src="images/select-contact.webp" width="802" height="1556" loading="lazy" alt="Select Contact screen, with the New group row enlarged at the top"><h4>Create a new group</h4></li>
+          <li><img src="images/members.webp" width="802" height="1556" loading="lazy" alt="New group, Add members screen, with the two selected members enlarged above the contact list"><h4>Select members</h4></li>
+        </ol>
+      </div>
+      <div class="msg album new">
+        <div class="album-head"><h3>The next three add the lifespan</h3><p>One new setting, one dialog, and one message that tells everyone.</p></div>
+        <ol start="4">
+          <li><img src="images/group-type.webp" width="802" height="1556" loading="lazy" alt="New group screen, with a new Group type row enlarged between Disappearing messages and Group permissions. It is set to Permanent"><h4>Open Group type</h4><p>It sits with the existing settings, and starts on Permanent.</p></li>
+          <li><img src="images/lifespan.webp" width="802" height="1556" loading="lazy" alt="Group type dialog with Temporary selected, and a choice of 7 days, 30 days or 90 days. 7 days is selected"><h4>Pick the lifespan</h4><p>Choosing Temporary reveals the durations in the same dialog.</p></li>
+          <li><img src="images/created.webp" width="802" height="1556" loading="lazy" alt="New group chat with an enlarged system message: The lifetime of this group chat is set to 7 days. Afterward, all messages and this group will be deleted"><h4>Group created</h4><p>The chat says how long the group will last, and what happens after.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="flow" class="msg flow-row" aria-labelledby="flow-t">
+      <div class="flow-copy">
+        <h2 id="flow-t">User flow</h2>
+        <p>The new steps branch off Group info and rejoin at Create group. Anyone who skips them gets a permanent group, as before.</p>
+        <ul class="legend"><li>Existing step</li><li class="new">Added step</li></ul>
+      </div>
+      <svg class="flow" viewBox="0 0 620 948" role="img" aria-label="User flow. Existing steps: open the app, go to the chat section, then New group, directly or through the kebab menu or the floating button. Select contacts, tap the proceed button, and reach Group info, which holds Group name and Disappearing messages, then create the group. Added steps: Group info also holds Group type. Choose Permanent, or choose Temporary and set a duration, then create the group.">
+          <defs>
+            <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker>
+            <marker id="add" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0L10 5L0 10Z"/></marker>
+          </defs>
+          <g class="l" marker-end="url(#ink)">
+            <path d="M265 56V98"/>
+            <path d="M265 152V194"/>
+            <path d="M175 126H94Q80 126 80 140V194"/><path d="M355 126H508Q522 126 522 140V194"/>
+            <path d="M154 222H193"/><path d="M434 222H337"/>
+            <path d="M265 248V290"/><path d="M265 344V386"/><path d="M265 440V482"/>
+            <path d="M340 510H358Q372 510 372 496V428Q372 414 386 414H403"/><path d="M340 510H403"/>
+            <path d="M265 536V866"/>
+          </g>
+          <g class="a" marker-end="url(#add)">
+            <path d="M358 510Q372 510 372 524V592Q372 606 386 606H403"/>
+            <path d="M440 632V643Q440 657 426 657H389Q375 657 375 671V674"/>
+            <path d="M532 632V674"/>
+            <path d="M375 728V770"/>
+            <path d="M532 728V880Q532 894 518 894H352"/>
+          </g>
+          <path class="a" d="M375 824V880Q375 894 361 894"/>
+          <g><rect x="180" y="4" width="170" height="52" rx="26"/><text x="265" y="37">Open app</text></g>
+          <g><rect x="175" y="100" width="180" height="52" rx="26"/><text x="265" y="133">Chat section</text></g>
+          <g><rect x="6" y="196" width="148" height="52" rx="26"/><text x="80" y="229">Kebab menu</text></g>
+          <g><rect x="195" y="196" width="140" height="52" rx="26"/><text x="265" y="229">New group</text></g>
+          <g><rect x="436" y="196" width="178" height="52" rx="26"/><text x="525" y="229">Floating button</text></g>
+          <g><rect x="168" y="292" width="194" height="52" rx="26"/><text x="265" y="325">Select contacts</text></g>
+          <g><rect x="168" y="388" width="194" height="52" rx="26"/><text x="265" y="421">Proceed button</text></g>
+          <g><rect x="190" y="484" width="150" height="52" rx="26"/><text x="265" y="517">Group info</text></g>
+          <g><rect x="405" y="388" width="180" height="52" rx="26"/><text x="495" y="421">Group name</text></g>
+          <g><rect x="405" y="478" width="180" height="64" rx="32"/><text x="495" y="505">Disappearing</text><text x="495" y="529">messages</text></g>
+          <g class="new"><rect x="405" y="580" width="180" height="52" rx="26"/><text x="495" y="613">Group type</text></g>
+          <g class="new"><rect x="296" y="676" width="158" height="52" rx="26"/><text x="375" y="709">Temporary</text></g>
+          <g class="new"><rect x="462" y="676" width="154" height="52" rx="26"/><text x="539" y="709">Permanent</text></g>
+          <g class="new"><rect x="301" y="772" width="148" height="52" rx="26"/><text x="375" y="805">Duration</text></g>
+          <g><rect x="180" y="868" width="170" height="52" rx="26"/><text x="265" y="901">Create group</text></g>
+        </svg>
+    </section>
+
+    <section id="end" class="end" aria-labelledby="end-t">
+      <p class="sys" id="e-msg">The <span data-span>7 days</span> are up. In the app, this group would now be deleted and every member notified.</p>
+      <button type="button" class="btn keep" id="keep" hidden>Make this group permanent</button>
+      <h2 id="end-t">Thank you</h2>
+      <a class="btn go" href="../../../index.html#work"><span aria-hidden="true">←</span> Back to all work</a>
+      <p class="fine">© 2026 Nithin Mohan. Unofficial concept, not affiliated with WhatsApp.</p>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>

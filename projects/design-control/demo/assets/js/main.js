@@ -18,6 +18,9 @@
     return;
   }
 
+  /* Inside a frame (the case study) the page is already scaled to fit: skip the 90% display scale */
+  if (window.self !== window.top) document.documentElement.classList.add('embedded');
+
   const base = (document.currentScript && document.currentScript.src.replace(/[^/]*$/, '')) || 'assets/js/';
   const FILES = [
     'common.js',
