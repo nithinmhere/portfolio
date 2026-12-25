@@ -125,7 +125,6 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 /* Outline drawn over the screenshot, so the card keeps its edge where the white screen meets the white page */
 .feat::after{content:"";position:absolute;inset:0;border:1px solid #dcdce1;border-radius:inherit;pointer-events:none}
 .feat-copy{padding:clamp(28px,4vw,52px) 0 clamp(28px,4vw,52px) clamp(24px,4vw,52px)}
-.feat .kicker{font-size:15px}
 .feat h2{font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.02em}
 .feat-sub{margin:14px 0 18px;font-size:17px;line-height:1.5}
 .feat-list{margin:26px 0 0;padding:0;list-style:none;color:var(--soft);font-size:16px}

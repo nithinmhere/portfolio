@@ -268,7 +268,7 @@
 
     /* The story, chapter by chapter: [time in ms, action] */
     const C = [
-      { l: "Phases", t: "Seven phases, one sidebar", d: "Every design-control phase shows its status at a glance. Finished phases get a green check.", dur: 5000, s: [
+      { l: "Phases", t: "Seven phases", d: "Every design-control phase shows its status at a glance. Finished phases get a green check.", dur: 5000, s: [
         [150, () => add("st-on")],
         [1300, () => call(".phases", "r", 300, 250)]
       ]},
@@ -282,7 +282,7 @@
         [1750, () => submit()],
         [3000, () => call(".bn", "b", 640, 540)]
       ]},
-      { l: "Raise a flag", t: "Reviewers raise flags", d: "A reviewer flags what needs fixing and says why. Reviewers can comment and confirm, but they can't resolve a flag.", dur: 7600, s: [
+      { l: "Raise a flag", t: "Reviewers raise flags (for demo)", d: "A reviewer flags what needs fixing and says why. Reviewers can comment and confirm, but they can't resolve a flag.", dur: 7600, s: [
         [200, () => { role("rv"); add("reviewer"); }],
         [800, () => call(".act", "r", 300, 545)],
         [2200, () => add("flag")],

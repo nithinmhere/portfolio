@@ -78,7 +78,7 @@
 .dcd .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .dcd .h4{font:600 25px/1.1 var(--dc-head);display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
 .dcd .pill-s{font:500 11.5px/1 var(--dc-body);padding:6px 10px;border-radius:999px;background:#ececf0;color:#3a3a3c;letter-spacing:0;transition:background .4s,color .4s}
-.dcd .pill-s[data-s=review]{background:#1d1d1f;color:#fff}
+.dcd .pill-s[data-s=review]{background:#6b5cf6;color:#fff}
 .dcd .pill-s[data-s=ok]{background:#22a861;color:#fff}
 .dcd .pill-s.soft{background:#f2f2f5;color:#3a3a3c}
 .dcd .sub{color:#8e8e93;font-size:12px;margin-top:7px}
