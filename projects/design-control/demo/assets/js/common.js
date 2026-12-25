@@ -357,6 +357,8 @@
   const meter = (pct, cls = '') => `<div class="meter ${cls}"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>`;
   const fileRow = (icon, name, sub, end = 'lock') => `<div class="file"><span class="ic">${ic(icon)}</span><div><b>${name}</b><small>${sub}</small></div>${ic(end, 'end')}</div>`;
   const manifest = (k, when, meaning) => `<div class="manifest">${av(k, 26)}<div><b>${esc(pname(k))}</b> · ${esc(prole(k))}<br><span class="muted">${when} · Meaning: ${esc(meaning)}</span></div>${ic('pen', 'right')}</div>`;
+  /* The risk management file linked in the plan's governing plans, or '' */
+  const rmf = () => (S.plan.governing.find(g => /risk management/i.test(g.title)) || {}).ref || '';
   const empty = (t, action = '') => `<div class="empty">${t}${action ? `<div style="margin-top:12px">${action}</div>` : ''}</div>`;
   const kv = pairs => `<dl class="kv">${pairs.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
 
@@ -649,15 +651,12 @@
   </div>`;
   const MENUS = { role: roleMenu };
   const menuView = (name, fn) => { MENUS[name] = fn; };
+  /* A floating panel over every page: the demo data panel (?demo) */
+  let panel = () => '';
+  const panelView = fn => { panel = fn; };
 
   /* Screen tour bar */
   const SCREENS = UI.screens;
-  /* Minimal bottom-right bar: demo data menu and hide */
-  const proto = () => `<div class="proto">
-      <button type="button" data-act="menu" data-v="demo" data-menu title="Demo data">${ic('data')}Demo data</button>
-      ${V.menu === 'demo' && MENUS.demo ? MENUS.demo() : ''}
-    </div>`;
-
   /* ---------------- Render loop ---------------- */
   let app;
   const fieldKey = (el) => {
@@ -698,13 +697,13 @@
     const focus = ae && ae.id && app.contains(ae) ? { id: ae.id, s: ae.selectionStart, e: ae.selectionEnd } : null;
     const v = VIEWS[V.route] || VIEWS.notfound;
     let out;
-    try { out = v.fn(V.params) || {}; } catch (err) { console.error(err); out = { main: banner(`This screen hit an error: ${esc(err.message)}. Try Demo data → Reset.`, 'red') }; }
+    try { out = v.fn(V.params) || {}; } catch (err) { console.error(err); out = { main: banner(`This screen hit an error: ${esc(err.message)}. Open the dashboard to continue.`, 'red') }; }
     let over = '';
     try {
       if (V.drawer && DRAWERS[V.drawer.kind]) over += DRAWERS[V.drawer.kind](V.drawer);
       if (V.modal && MODALS[V.modal.kind]) over += MODALS[V.modal.kind](V.modal);
     } catch (err) { console.error(err); over = ''; V.modal = null; }
-    app.innerHTML = `<div class="app">${side(typeof v.nav === 'function' ? v.nav(V.params) : v.nav)}<main class="main">${out.main || ''}</main>${over}${V.menu && V.menu !== 'demo' && MENUS[V.menu] ? MENUS[V.menu]() : ''}</div>${proto()}`;
+    app.innerHTML = `<div class="app">${side(typeof v.nav === 'function' ? v.nav(V.params) : v.nav)}<main class="main">${out.main || ''}</main>${over}${V.menu && MENUS[V.menu] ? MENUS[V.menu]() : ''}</div>${panel()}`;
     document.body.classList.toggle('overlay', !!(V.modal || V.drawer));
     restore(snap);
     reflectAll();
@@ -784,8 +783,6 @@
         if (V.modal) { close(); render(); return; }
         if (V.drawer) { ACT['drawer.close']({}); render(); return; }
       }
-      if (e.target.matches('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey || V.modal) return;
-      if (e.key.toLowerCase() === 'h') { setClean(!document.body.classList.contains('clean')); }
     });
     window.addEventListener('hashchange', () => { parse(); render(); });
     /* Another tab changed the data: pick it up */
@@ -798,9 +795,6 @@
       toast('Updated from another tab', { sub: S.audit[0] ? `${pname(S.audit[0].who)} ${S.audit[0].action} ${S.audit[0].target}` : '' });
     });
   };
-
-  const CLEAN_KEY = 'dc-ui-clean';
-  const setClean = on => { document.body.classList.toggle('clean', on); try { sessionStorage.setItem(CLEAN_KEY, on ? '1' : '0'); } catch { /* ignore */ } };
 
   /* Built-in actions */
   act('close', () => close());
@@ -820,7 +814,6 @@
   act('menu', d => { V.menu = V.menu === d.v ? null : d.v; });
   act('idx', () => { V.idx = true; });
   act('idx.close', (d, el, e) => { if (e.target.closest('[data-stop]')) return 'skip'; V.idx = false; });
-  act('hide', () => { setClean(true); return 'skip'; });
   act('go', d => { location.hash = d.to; return 'skip'; });
 
   view('notfound', () => ({ main: `${head('Not found', 'This record or screen does not exist.')}${empty('Nothing here.', go('Back to the dashboard', 'grid', 'dark', 'dashboard'))}` }), '');
@@ -838,8 +831,6 @@
   const start = () => {
     app = document.getElementById('app');
     if (!app) return;
-    if (/[?&]clean/.test(location.search)) setClean(true);
-    else { try { document.body.classList.toggle('clean', sessionStorage.getItem(CLEAN_KEY) === '1'); } catch { /* ignore */ } }
     bind();
     parse();
     render();
@@ -859,6 +850,6 @@
     E, fld, inp, txa, sel, radios, checkbox, picks, personOpts, sbtn, formVals,
     view, act, form, modalView, drawerView, alias, open, close, modal, foot, drawer, xbtn,
     openSign, prompt, confirmBox, approvalCard, resultCard, comments, historyList,
-    toast, taskSource, tasksFor, badge, menuView, render, commit, download, csv, start
+    toast, taskSource, tasksFor, badge, menuView, panelView, rmf, render, commit, download, csv, start
   });
 })();

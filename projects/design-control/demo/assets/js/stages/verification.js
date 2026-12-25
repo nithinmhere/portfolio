@@ -232,11 +232,7 @@
   });
 
   /* ---------- Tour aliases ---------- */
-  alias('verification-protocol', 'ver/VER-016', () => { PF().tab = 'protocol'; });
-  alias('verification-runs', 'ver/VER-008', () => { PF().tab = 'runs'; });
-  alias('verification-fail', 'ver/VER-014', () => {
-    PF().tab = 'runs';
-    const p = rec('VER-014'); const l = latest(p);
-    if (l && l.outcome === 'Fail' && !l.disposition) { if (can('disposition')) open('ver.dispo', { id: p.id, n: l.n }); else setTimeout(() => toast('Quality records the disposition for this failed run', { who: 'LO' }), 0); }
-  });
+  alias('verification-protocol', 'vv/ver');
+  alias('verification-runs', 'vv/ver');
+  alias('verification-fail', 'vv/ver');
 })();

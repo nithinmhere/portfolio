@@ -30,7 +30,7 @@
     };
     return `${head('Risk log', `<b>${PROJECT.code}</b> · ${S.hazards.length} entries · Source data for the risk module`,
         btn('Export CSV', 'dl', '', 'haz.export') + btn('Sync now', 'refresh', '', 'haz.sync') + btn('Add risk entry', 'plus', 'dark', 'haz.new', {}, 'risk.edit'))}
-      ${banner(`Synced to the risk module ${ago(S.riskSync)} · ${S.hazards.length} entries. The log isn't a DHF chapter; the DHF references the RMF (DOC-0301 rev C).`, 'info', 'refresh')}
+      ${banner(`${S.riskSync ? `Synced to the risk module ${ago(S.riskSync)}` : 'Not synced to the risk module yet'} · ${S.hazards.length} entries. The log isn't a DHF chapter; the DHF references the risk management file.`, 'info', 'refresh')}
       <div class="grid4" style="margin-bottom:14px">
         <div class="stat"><div class="k">Entries</div><div class="v">${S.hazards.length}</div></div>
         <div class="stat"><div class="k">Mitigated</div><div class="v" style="color:var(--ok)">${n('Mitigated')}</div></div>
@@ -39,7 +39,7 @@
       </div>
       <div class="toolbar">${searchBox('hazq', f.q, 'Search hazards, situations or IDs…', 'haz.q')}</div>
       <table class="tbl"><thead><tr><th>ID</th><th>Hazard</th><th>Hazardous situation</th><th>Origin</th><th>Mitigated by</th><th>Coverage</th></tr></thead><tbody>${grp('Design Inputs')}${grp('Design Outputs')}</tbody></table>
-      ${list.length ? '' : empty('No risk entries match.')}
+      ${list.length ? '' : empty(S.hazards.length ? 'No risk entries match.' : 'No risk entries yet.')}
       <div class="small muted" style="margin-top:12px;display:flex;gap:8px;align-items:center">${ic('info')}No severity, probability or RPN fields in this module. Partial means a mitigating output is not yet approved.</div>`;
   };
   view('risk', p => ({ main: page(p[0]), after: root => { if (p[0]) root.querySelector(`#row-${p[0]}`)?.scrollIntoView({ block: 'center' }); } }), 'risk', 'Risk log');
@@ -52,7 +52,7 @@
   act('haz.new', () => open('haz', { id: null }));
   act('haz.edit', d => open('haz', { id: d.id }));
   modalView('haz', m => {
-    const h = m.id ? rec(m.id) : { hazard: '', situation: '', origin: 'REQ-018', mitigations: [] };
+    const h = m.id ? rec(m.id) : { hazard: '', situation: '', origin: '', mitigations: [] };
     const ro = !can('risk.edit');
     return modal({
       form: 'haz', title: m.id ? `${m.id} · ${esc(h.hazard)}` : 'Add risk entry', sub: m.id ? `Origin ${h.origin} · ${hazStage(h)} · added by ${esc(pname(h.by))} ${dt(h.at)}` : 'Qualitative capture on a design input or output',

@@ -1121,48 +1121,12 @@
     }
   });
 
-  /* ---------- Demo states (used by modules/demo.js) ----------
-     review   — submitted two days ago: Quality has confirmed, the
-                design lead is half way, the independent reviewer has
-                not started, the Risk Manager has assessed two outputs.
-     approval — every reviewer confirmed, the gate in approval with
-                Quality's signature.
-     approved — the gate approved with every signature. */
-  const demoGate = level => {
-    const g = S.outputGate = fresh(1);
-    const outs = activeOutputs();
-    const t0 = Date.now() - 2 * 864e5;
-    const at = h => new Date(t0 + h * 36e5).toISOString();
-    outs.forEach(o => { Object.assign(o, { status: 'Under Review', review: null, signs: [] }); delete o.returned; delete o.comments; delete o.approvedAt; });
-    const rv = reviewersNow();
-    Object.assign(g, { phase: 'review', submitted: { by: pmKey(), at: at(0) }, reviewers: rv });
-    S.stages.outputs.status = 'In Review';
-    const full = level !== 'review';
-    const rm = riskMgr();
-    const markList = (k, list, h) => { g.marks[k] ||= {}; list.forEach((o, i) => { g.marks[k][o.id] = { at: at(h + i * 0.1), v: ver(o) }; }); };
-    rv.filter(k => k !== rm || !riskOnly(k)).forEach((k, i) => {
-      const sc = scopeOf(k);
-      const n = full || i === 0 ? sc.length : i === 1 ? Math.ceil(sc.length / 2) : 0;
-      markList(k, sc.slice(0, n), 3 + i * 4);
-      if (n === sc.length) g.confirms[k] = { at: at(6 + i * 4) };
-    });
-    const rr = outs.filter(riskRel);
-    rr.slice(0, full ? rr.length : 2).forEach((o, i) => {
-      g.risk[o.id] = { verdict: 'Acceptable', note: 'The output implements the linked risk controls, and verification covers them.', by: rm, at: at(20 + i * 0.2), v: ver(o) };
-      (g.marks[rm] ||= {})[o.id] = { at: at(20 + i * 0.2), v: ver(o) };
-    });
-    if (full && rv.includes(rm)) g.confirms[rm] = { at: at(24) };
-    if (!full) return;
-    const ap = uniq([...approversFor('outputs'), ...rv]);
-    Object.assign(g, { phase: 'approval', toApproval: { by: pmKey(), at: at(26) }, approvers: ap, signs: [{ who: ap[0], meaning: 'Approval', at: at(30) }] });
-    S.stages.outputs.status = 'In Approval';
-    if (level === 'approved') { g.signs = ap.map((k, i) => ({ who: k, meaning: 'Approval', at: at(30 + i) })); approveGate(); }
-  };
-  DC.outputGateDemo = demoGate;
+  /* Used by modules/demo-panel.js (?demo) */
+  (DC.gateKit ||= {}).outputs = { fresh, pmKey, riskMgr, riskRel, reviewersNow, scopeOf, ver };
 
   /* ---------- Tour aliases ---------- */
   alias('outputs-register', 'outputs', () => { Object.assign(F(), { seg: 'all', cov: false, gate: false, inp: '' }); });
   alias('outputs-coverage', 'outputs', () => { Object.assign(F(), { cov: true, gate: false }); });
   alias('outputs-linking', 'linking', () => { LF().mode = 'in'; LF().unl = true; });
-  alias('outputs-locked', 'output/OUT-007', () => { V.drawer = { kind: 'output', id: 'OUT-007', tab: 'details', back: 'outputs' }; });
+  alias('outputs-locked', 'outputs');
 })();

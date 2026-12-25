@@ -42,7 +42,7 @@
           ['Verification', `${c.ver} protocols · ${S.ver.reduce((a, p) => a + p.runs.length, 0)} runs`],
           ['Validation', `${c.val} protocols · ${S.val.reduce((a, p) => a + p.runs.length, 0)} runs`],
           ['Traceability matrix snapshot', d.snapshots.length ? `${d.snapshots.length} stored · latest ${d8(d.snapshots[d.snapshots.length - 1].at)}` : 'Generated at compile'],
-          ['Risk management file reference', 'DOC-0301 rev C'],
+          ['Risk management file reference', DC.rmf() ? esc(DC.rmf()) : 'Not linked yet'],
           ['Design changes', `${S.changes.filter(x => x.status === 'Completed').length} implemented`],
           ['Signature manifest', `${c.signatures} signatures`]
         ].map(([a, b]) => `<tr><td>${a}</td><td class="m" style="text-align:right">${b}</td></tr>`).join('')}</tbody></table>`)}

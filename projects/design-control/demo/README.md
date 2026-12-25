@@ -9,13 +9,14 @@ There is no build step and no server. Open `index.html` in a browser. It is desi
 ```
 index.html                     The app (hash routes, e.g. index.html#inputs, #output/OUT-007)
 screens/<screen>.html          Old per-screen pages: each redirects to index.html#<screen>
-assets/js/data.js              People, project, nav, screen list, the empty seed and the sample project
+assets/js/data.js              People, project, nav, screen list and the empty seed
+assets/js/demo-data.js         Fictional records for the demo data panel (?demo)
 assets/js/main.js              Loader: loads common.js, then each stage and module, then starts
 assets/js/common.js            Reusable functions (see below)
 assets/js/stages/<gate>.js     One file per gate:
                                  planning, inputs, outputs, verification, validation, transfer, pms
 assets/js/modules/<name>.js    Cross-stage modules:
-                                 gate-review, risk, traceability, changes, dhf, audit, dashboard, demo
+                                 gate-review, risk, traceability, changes, dhf, audit, dashboard, demo, demo-panel
 assets/css/styles.css          Design tokens and components
 _static-backup/                The earlier static version, kept for reference
 ```
@@ -48,19 +49,14 @@ A new gate file registers its views, actions and forms with these. `main.js` loa
   - An action your role can't take explains why when you click it, and offers "Act as …" for someone who can.
 - **Waiting on you**: the dashboard and sidebar badges list each person's pending reviews, signatures and tasks.
 - **Signing**: the e-signature dialog asks for a password. It accepts any text and never stores it. Never type a real password.
-- **Demo data** (bottom bar):
-  - Reset to the starting state: an empty project. The project manager fills in the plan (project plan, milestones, responsibilities, risk planning, governing plans) and the stage approvers; every other record is created in the app.
-  - The app always starts with no records in any gate.
-  - Load one gate: each gate (Planning, Inputs, Outputs, Verification, Validation, Transfer, Post-market) has two or three buttons:
-    - **Records**: the gate's records in Level 1 · Record entry, not yet submitted.
-    - **Review data**: the gate's records in Level 2 · Review and approval, some signed, some waiting, and some returned or flagged.
-    - **Approval** (Inputs, Outputs and Transfer): the gate is in approval, every reviewer has confirmed and Quality has signed.
-    - Loading a gate replaces the project data. Earlier gates get their demo data and are approved with the required signatures; later gates stay empty.
-  - Load the sample project: every gate part-way through.
-- **Start links**: `index.html?start=flag|review|sign|explore` loads fresh demo data, picks the person and opens the screen. The case study's "Interactive demo" section uses them. They replace whatever project data is saved in the browser. The list is `START` in `assets/js/modules/demo.js`.
-- **Bottom bar** (bottom right): the Demo data menu and a hide button.
-  - Press H to hide or show the bar.
-  - Add `?clean` to the URL to start with the bar hidden.
+- **Starting state**: an empty project with no records in any gate. Design Planning is the only gate in progress; the others are planned. The project manager fills in the plan (project plan, milestones, responsibilities, risk planning, governing plans) and the stage approvers; every other record is created in the app.
+- **Start links**: `index.html?start=flag|review|sign|explore` resets to the empty project and opens the dashboard as the project manager. The case study's "Interactive demo" section uses them. They replace whatever project data is saved in the browser. They are handled in `assets/js/modules/demo.js`.
+- **Demo data panel**: a "Demo data" button at the bottom right, for presenting. It always shows on your own computer (Live Server or the file itself). On the published site it only shows with `index.html?demo`; the normal link never shows or loads it. It is hidden, not secured. Add `?demo=off` to see what visitors see.
+  - Each gate has three boxes: **Records**, **In review** and **Approved**. Ticking one also fills the steps before it and opens that page. Unticking goes back one step.
+  - Boxes show the real state of the project, so a gate signed by hand is ticked too.
+  - A gate is locked until the one before it is approved. Taking back an approval clears the later gates, after a warning.
+  - Unticking Records removes demo records only. Records you made stay. Your own incomplete records have to be completed before a gate can go to review.
+  - The records are in `assets/js/demo-data.js`, one block per gate. The logic is in `assets/js/modules/demo-panel.js`.
 
 ### What you can do
 
@@ -87,7 +83,7 @@ A new gate file registers its views, actions and forms with these. `main.js` loa
   - Each approver signs.
 - **Transfer**: the project manager creates a transfer record (Full, Partial, Pilot run or Retransfer) and picks the output scope. Design Owners assign an owner and verifier to each readiness checklist (MRC) line; the project manager sets due dates and sends the lines. Owners link evidence or mark a line N/A, verifiers accept or return it. Once every line is verified, the record goes to gate review (reviewers mark lines, comment, add risk assessments; the project manager chairs, reopens lines for rework or sends for approval), then the approvers e-sign with the project manager last. The last signature freezes the handover package.
 - **Post-market**:
-  - Refresh monitoring data. A trend over its trigger raises a design flag.
+  - Refresh monitoring data (simulated values, one month at a time). A trend over its trigger raises a design flag.
   - Start a design change from the flag and run periodic reviews.
 - **Design changes**:
   - A change goes through classify, impact, regulatory evaluation, approve and implement.
@@ -101,7 +97,7 @@ A new gate file registers its views, actions and forms with these. `main.js` loa
 
 - **Where data lives**: data is kept in the browser's localStorage (`dc-ui-state`), so changes survive a reload.
   - Open tabs stay in sync.
-  - The app opens on an empty project. "Reset" in the Demo data menu returns to it.
+  - The app opens on an empty project. A start link (see above) returns to it.
   - The acting role is per tab (sessionStorage `dc-ui-me`).
 - **It's a prototype**: there is no backend, no real authentication, and nothing leaves the browser. Signatures and permissions are simulated. They show the intended flow and are not a validated Part 11 control.
 - **Fictional data**: all people, products, document numbers and records are fictional. Use only fictional or anonymised data here, never real patient, client or personal data.

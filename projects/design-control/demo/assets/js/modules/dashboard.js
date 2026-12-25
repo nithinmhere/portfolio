@@ -24,14 +24,14 @@
       const now = ['Open', 'In Progress', 'Under Review', 'In Review', 'In Approval'].includes(status);
       return `<a class="stage ${now ? 'now' : ''}" href="#${s.route}"><div class="k">Stage ${i + 1}</div><b>${s.name}</b>${st(status, 1)}${meter(pr.total ? pr.done / pr.total * 100 : 0, stageOk(s.key) ? 'ok' : 'acc')}<div class="d">${esc(pr.label)}</div></a>`;
     };
-    return `${head(`${esc(PROJECT.name)} ${tag('Active', 'ok')}`, `<b>${PROJECT.code}</b> · New design · Risk level High · Project manager Priya Nair · Regulatory lead Sam Okafor`,
+    return `${head(`${esc(PROJECT.name)} ${tag('Active', 'ok')}`, `<b>${PROJECT.code}</b> · New design · Project manager ${esc(pname(S.plan.roles.pm))}${P[S.plan.roles.reg] ? ` · Regulatory lead ${esc(pname(S.plan.roles.reg))}` : ''}`,
         go('Traceability', 'trace', '', 'trace') + btn('Raise design change', 'chg', 'dark', 'change.new', {}, 'change.raise'))}
       <div class="track">${STAGES.map(stageCard).join('')}</div>
       <div class="grid4" style="margin-top:14px">
         <div class="stat"><div class="k">${ic('check')}Compliance</div><div class="v">${recs.length ? Math.round(appr / recs.length * 100) : 0}% <small>${appr} of ${recs.length} records</small></div><div class="s">Approved records across inputs, outputs and protocols</div></div>
         <a class="stat ${gaps.length ? 'alert' : ''}" href="#traceability-gaps"><div class="k" style="${gaps.length ? 'color:var(--risk)' : ''}">${ic('risk')}Open gaps</div><div class="v">${gaps.length} <small>${gaps.length ? 'block a gate' : 'none'}</small></div><div class="s">From the live traceability matrix</div></a>
         <div class="stat"><div class="k">${ic('list')}Open action items</div><div class="v">${openAI.length} <small>${openAI.filter(a => a.status === 'Deferred').length} deferred</small></div><div class="s">From gate reviews</div></div>
-        <a class="stat" href="#risk"><div class="k">${ic('shield')}Risk entries</div><div class="v">${S.hazards.length} <small>${noMit} without mitigation</small></div><div class="s">Synced to the risk module ${ago(S.riskSync)}</div></a>
+        <a class="stat" href="#risk"><div class="k">${ic('shield')}Risk entries</div><div class="v">${S.hazards.length} <small>${noMit} without mitigation</small></div><div class="s">${S.riskSync ? `Synced to the risk module ${ago(S.riskSync)}` : 'Not synced yet'}</div></a>
       </div>
       <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px">
         <div>

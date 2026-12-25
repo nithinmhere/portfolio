@@ -1666,133 +1666,13 @@
     if (e.key === 'Enter' && e.target.matches && e.target.matches('.trcard')) { e.preventDefault(); location.hash = `tr/${e.target.dataset.id}`; }
   }, true);
 
+  /* Used by modules/demo-panel.js (?demo) */
+  DC.transferKit = { MRC, reqFor, mkLine, evFrom, pkgName };
+
   /* ---------- Tour aliases (screens/<id>.html) ---------- */
   const toRec = view_ => () => { const t = current(); if (t) { V.route = 'tr'; V.params = [t.id, view_]; } };
   alias('transfer-overview', 'transfer');
   alias('transfer-readiness', 'transfer', toRec('mrc'));
   alias('transfer-freeze', 'transfer', toRec('approval'));
   alias('transfer-approval', 'transfer', toRec('approval'));
-
-  /* ======================================================
-     Demo data (fictional), used by modules/demo.js and the sample project.
-     records  — TR-001 in its readiness checklist, part-way through
-     review   — every line verified, the gate review part-way
-     approval — every reviewer confirmed, outcome Ready, Quality has signed
-     approved — approved and the package frozen
-     ====================================================== */
-  /* id: [owner, verifier, due in days, status at the records level, evidence, extra] */
-  const DEMO_PLAN = {
-    L01: ['TB', 'LO', 5, 'Verified', ['equipment:EQ-0121', 'equipment:EQ-0112']],
-    L02: ['RK', 'LO', 5, 'Verified', ['equipment:EQ-0118', 'doc:DOC-0533']],
-    L03: ['TB', 'LO', 6, 'Verified', ['doc:DOC-0530']],
-    L04: ['TB', 'LO', 8, 'Verified', ['doc:DOC-0531']],
-    L05: ['TB', 'LO', 10, 'Awaiting Verification', ['doc:DOC-0532']],
-    L06: ['RK', 'LO', 7, 'In Progress', ['doc:DOC-0228'], { ret: 'WI-12 is linked at an obsolete revision. Link SOP-230 rev B instead.' }],
-    L07: ['TB', 'LO', 12, 'In Progress', []],
-    L08: ['MC', 'LO', 6, 'Verified', ['supplier:SUP-031', 'supplier:SUP-044']],
-    L09: ['RK', 'LO', 9, 'Blocked', ['training:TRN-221'], { block: 'Waiting on the SOP-224 training session for the night shift.' }],
-    L10: ['LO', 'TB', 8, 'Open', []],
-    L11: ['MC', 'SO', 10, 'Awaiting Verification', ['doc:DOC-0470']],
-    L13: ['TB', 'DW', 4, 'Verified', ['doc:DOC-0301']],
-    L14: ['RK', 'DW', 0, 'Open', [], { unsent: 1 }],
-    L15: ['', '', 0, 'Open', [], { unsent: 1 }],
-    L17: ['MC', 'TB', 6, 'Verified', ['doc:DOC-0575'], { added: 1 }],
-    L20: ['MC', 'LO', 0, 'Open', [], { unsent: 1 }]
-  };
-  const DEMO_DONE = { L06: ['doc:DOC-0230'], L07: ['doc:DOC-0570'], L09: ['training:TRN-221', 'training:TRN-224'], L10: ['doc:DOC-0550'], L14: ['doc:DOC-0545'], L15: ['doc:DOC-0560'], L20: ['doc:DOC-0565'] };
-  const DEMO_FILL = { L15: ['LO', 'TB'] };
-  const demoTransfer = (level, st0) => {
-    const at = h => new Date(Date.now() + h * 3600000).toISOString();
-    const day = n => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
-    const full = level !== 'records';
-    const pm = (st0.plan && st0.plan.roles && st0.plan.roles.pm) || 'PN';
-    const entries = [];
-    const add = (h, by, action, o = {}) => entries.push({ at: at(h), who: by, rev: 1, action, line: o.line || '', reason: o.reason || '', from: o.from || '', to: o.to || '' });
-    const t = {
-      id: 'TR-001', rev: 1, type: 'Full', title: 'VP-200 release to Line 3',
-      desc: 'Transfer of the approved VP-200 design to Line 3, including firmware 2.4.1, pairing service 1.3.0 and labeling rev B.',
-      site: 'Site A · Line 3', qty: null, change: '', supersedes: '', by: pm, at: at(-240), state: 'MRC',
-      outputs: st0.outputs.filter(o => o.status === 'Approved').map(o => o.id), lines: [], outcome: 'Pending', hold: null, review: null, approval: null,
-      revisions: [], log: [], approvedAt: null, pkg: null
-    };
-    add(-240, pm, 'created the transfer record', { to: 'Full' });
-    add(-236, pm, 'proceeded to MRC: checklist generated', { to: `${Object.keys(DEMO_PLAN).length - 1} lines` });
-    MRC.forEach(x => {
-      const p = DEMO_PLAN[x.id];
-      if (!p) return;
-      const [o, ver, due, status, ev, ex = {}] = p;
-      const l = mkLine(x, reqFor(x, 'Full'));
-      const fill = full && DEMO_FILL[x.id] ? DEMO_FILL[x.id] : [o, ver];
-      l.owner = fill[0];
-      l.verifier = fill[1];
-      l.due = full ? day(due || 9) : due ? day(due) : '';
-      if (ex.added) { l.addedAt = at(-230); add(-230, pm, 'added the conditional line', { line: x.id }); }
-      if (full || !ex.unsent) { l.sent = { by: pm, at: at(-200) }; add(-200, pm, 'sent the line to its owner: owner, verifier and due date fixed', { line: x.id, to: pname(l.owner) }); }
-      const evs = full ? DEMO_DONE[x.id] || ev : ev;
-      l.evidence = evs.map(s => { const [k, r] = s.split(':'); return { ...evFrom(k, r), by: l.owner, at: at(-150) }; });
-      evs.forEach(s => add(-150, l.owner, 'linked evidence', { line: x.id, to: s.split(':')[1] }));
-      l.status = full ? 'Verified' : status;
-      if (l.status === 'Verified') {
-        l.verified = { by: l.verifier, at: at(-90) };
-        add(-120, l.owner, 'submitted the line for verification', { line: x.id, from: 'In Progress', to: 'Awaiting Verification' });
-        add(-90, l.verifier, 'accepted the line', { line: x.id, from: 'Awaiting Verification', to: 'Verified' });
-      }
-      if (l.status === 'Awaiting Verification') add(-30, l.owner, 'submitted the line for verification', { line: x.id, from: 'In Progress', to: 'Awaiting Verification' });
-      if (!full && ex.ret) {
-        l.returned = { by: l.verifier, at: at(-20), text: ex.ret };
-        l.comments.push({ who: l.verifier, at: at(-20), text: ex.ret, kind: 'Returned' });
-        add(-40, l.owner, 'submitted the line for verification', { line: x.id, from: 'In Progress', to: 'Awaiting Verification' });
-        add(-20, l.verifier, 'returned the line to its owner', { line: x.id, reason: ex.ret, from: 'Awaiting Verification', to: 'In Progress' });
-      }
-      if (!full && ex.block) { l.block = { reason: ex.block, by: l.owner, at: at(-10) }; add(-10, l.owner, 'blocked the line', { line: x.id, reason: ex.block, from: 'In Progress', to: 'Blocked' }); }
-      t.lines.push(l);
-    });
-    if (full) {
-      const rv = uniq([pm, 'LO', 'SO', 'TB', 'DW']);
-      const allIn = level !== 'review';
-      t.state = 'Review';
-      t.review = { at: at(-48), by: pm, reviewers: rv, marks: {}, confirms: {}, comments: [], cseq: 1, risk: [], rework: {}, actions: [], aseq: 0 };
-      add(-48, pm, 'submitted for review', { to: andJoin(rv.map(pname)) });
-      const mark = (k, n) => { t.review.marks[k] = Object.fromEntries(t.lines.slice(0, n).map(l => [l.id, { at: at(-40) }])); };
-      const n = t.lines.length;
-      mark('LO', n);
-      mark('TB', allIn ? n : 9);
-      mark('DW', allIn ? n : 6);
-      mark('SO', allIn ? n : 0);
-      mark(pm, allIn ? n : 0);
-      t.review.confirms.LO = { at: at(-30) };
-      add(-30, 'LO', 'confirmed the review');
-      t.review.comments.push({ id: 'C1', line: 'L09', who: 'TB', at: at(-36), text: 'Confirm the training records cover the night shift before release.', flag: true });
-      add(-36, 'TB', 'flagged the line in review', { line: 'L09', reason: 'Confirm the training records cover the night shift before release.' });
-      if (allIn) {
-        rv.forEach(k => { t.review.confirms[k] ||= { at: at(-20) }; });
-        t.review.risk.push({ who: 'DW', verdict: 'Acceptable', text: 'The process FMEA covers Line 3. No new production risks; residual risk is unchanged.', at: at(-26) });
-        t.review.actions.push({ id: 'AI-1', text: 'Attach the night shift training records to L09.', owner: 'RK', src: 'c:C1', status: 'Resolved', by: pm, at: at(-18), note: 'TRN-224 records for the night shift linked.', doneBy: pm, doneAt: at(-12) });
-        t.review.aseq = 1;
-        add(-18, pm, 'created an action item', { to: 'AI-1 · Ravi Kumar' });
-        add(-12, pm, 'resolved the action item', { to: 'AI-1', reason: 'TRN-224 records for the night shift linked.' });
-        add(-10, pm, 'set the transfer outcome', { from: 'Pending', to: 'Ready' });
-        t.outcome = 'Ready';
-        const ap = uniq([...uniq(['LO', ...((st0.cfg.transfer && st0.cfg.transfer.approvers) || [])]).filter(k => k !== pm), pm]);
-        t.state = 'Approval';
-        t.approval = { at: at(-6), by: pm, approvers: ap, signs: [{ who: 'LO', meaning: 'Approval', at: at(-2), note: '' }] };
-        add(-6, pm, 'sent the review for approval', { to: andJoin(ap.map(pname)) });
-        add(-2, 'LO', 'signed (Approval)');
-      }
-    }
-    if (level === 'approved') {
-      t.approval.signs = t.approval.approvers.map(k => t.approval.signs.find(s => s.who === k) || { who: k, meaning: 'Approval', at: at(-1), note: '' });
-      t.state = 'Approved';
-      t.approvedAt = at(-1);
-      t.closedStage = true;
-      t.pkg = { name: pkgName(t), at: at(-1), outputs: t.outputs.map(id => { const o = st0.outputs.find(x => x.id === id) || {}; return { id, title: o.title || '', identity: o.identity || '' }; }) };
-      add(-1, pm, 'approved the transfer record: last signature');
-      add(-1, pm, 'froze the handover package', { to: t.pkg.name });
-    }
-    t.log = entries.sort((a, b) => b.at.localeCompare(a.at));
-    return { seq: 1, records: [t] };
-  };
-  DC.transferDemo = level => { S.transfer = demoTransfer(level, S); };
-  /* The sample project's transfer: TR-001 part-way through its checklist */
-  UI.sample.transfer = demoTransfer('records', UI.sample);
 })();

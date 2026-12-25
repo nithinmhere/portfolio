@@ -512,7 +512,7 @@
     form: 'input.create', title: 'Add design input', sub: `${nextId('REQ', S.inputs)} · ${PROJECT.code}`,
     body: `<div class="fields">
       ${fld('Category', sel('cat', catNames(), m.cat || 'Performance & safety'))}
-      ${fld('Source', sel('src', srcOpts(), 'UN-004'))}
+      ${fld('Source', sel('src', srcOpts()))}
       ${fld('Statement', txa('stmt', '', { rows: 2, ph: 'The device shall…', err: E('input.create', 'stmt') }), { full: 1, req: 1, err: E('input.create', 'stmt') })}
       ${fld('Acceptance criteria', txa('crit', '', { rows: 2, ph: 'Measurable criteria', err: E('input.create', 'crit') }), { full: 1, req: 1, err: E('input.create', 'crit'), hint: 'Required. Verification tests against it.' })}
       ${attachField(m.files || [])}
@@ -602,68 +602,6 @@
       ${opt.length ? `<div class="small muted covp-lbl">Other categories</div><div class="covp-opt">${opt.map(chip).join('')}</div>` : ''}
     </section>`;
   };
-  /* ---------- Demo records (fictional) ----------
-     Added as drafts in record entry, covering every required category. */
-  const DEMO = [
-    ['Performance & safety', 'Deliver programmed flow rate', '±5% over 72 h at 1–999 mL/h', 'Customer'],
-    ['Risk-derived', 'Detect downstream occlusion', 'Alarm within 30 s at 15 psi', 'Risk file'],
-    ['Usability', 'Rate readable at bedside', 'Legible at 1 m, 100–1000 lux', 'Customer'],
-    ['Security', 'Authenticated pairing only', 'Rejects unsigned and replayed pairing requests', 'Regulatory'],
-    ['Environmental', 'Withstand hospital disinfectants', 'No cracking after 2,000 wipe cycles', 'Standards'],
-    ['Labeling', 'Units shown with every value', '100% of dose screens show units', 'Standards']
-  ];
-  const demoLeft = () => DEMO.filter(([, stmt]) => !S.inputs.some(r => r.stmt === stmt));
-  /* The user need each demo requirement traces to (needs come from the sample project) */
-  const DEMO_NEED = {
-    'Deliver programmed flow rate': 'UN-001', 'Detect downstream occlusion': 'UN-004', 'Rate readable at bedside': 'UN-002',
-    'Authenticated pairing only': 'UN-005', 'Withstand hospital disinfectants': 'UN-003', 'Units shown with every value': 'UN-002'
-  };
-  /* Fictional supporting documents (name, size in bytes): details only, as for any attachment */
-  const DEMO_DOCS = {
-    'Deliver programmed flow rate': [['Flow accuracy rationale.pdf', 421888], ['Flow rate benchmark.xlsx', 90112]],
-    'Detect downstream occlusion': [['Occlusion hazard analysis extract.pdf', 241664]],
-    'Rate readable at bedside': [['Bedside lighting survey.pdf', 1258291]],
-    'Run on battery during transport': [['Transport duration survey.pdf', 352256]],
-    'Withstand hospital disinfectants': [['Disinfectant compatibility list.pdf', 317440]],
-    'Authenticated pairing only': [['Pairing threat model.docx', 157696]],
-    'Fluid path is biocompatible': [['Biocompatibility evaluation plan.pdf', 610304]],
-    'Units shown with every value': [['Dose screen units checklist.xlsx', 47104]],
-    'Alarm audible across a ward bay': [['Ward noise measurements.xlsx', 72704]],
-    'Decimal point unambiguous on rate entry': [['Rate entry use-error summary.pdf', 198656]]
-  };
-  const demoDocs = (stmt, at = now()) => (DEMO_DOCS[stmt] || []).map(([name, size]) => ({
-    name, size, type: name.endsWith('.pdf') ? 'application/pdf' : name.endsWith('.docx') ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    by: DC.firstDO(), at
-  }));
-  DC.demoInputDocs = demoDocs; // used by modules/demo.js for the sample project
-  const linkDemoNeed = (id, stmt) => {
-    const nid = DEMO_NEED[stmt];
-    if (!nid) return;
-    let n = S.needs.find(x => x.id === nid);
-    if (!n) {
-      const src = (UI.sample.needs || []).find(x => x.id === nid);
-      if (!src) return;
-      n = { id: nid, stmt: src.stmt, inputs: [] };
-      S.needs.push(n);
-      S.needs.sort((a, b) => a.id.localeCompare(b.id));
-    }
-    if (!n.inputs.includes(id)) n.inputs.push(id);
-  };
-  act('input.demo', () => {
-    const add = demoLeft();
-    if (!add.length || !canEnter()) return;
-    const srcs = S.sources.length ? S.sources : ['Customer'];
-    add.forEach(([cat, stmt, crit, src]) => {
-      const id = nextId('REQ', S.inputs);
-      S.inputs.push({ id, cat, stmt, crit, src: srcs.includes(src) ? src : srcs[0], risks: [], status: 'In Progress', review: null, signs: [], docs: demoDocs(stmt) });
-      linkDemoNeed(id, stmt);
-      log('created', id, `${stmt} (demo record)`);
-    });
-    Object.assign(F(), { add: false, seg: 'all', q: '', cat: '' });
-    G();
-    toast(`${plural(add.length, 'demo requirement')} added`, { sub: 'In record entry. The project manager submits the gate for review.', kind: 'ok' });
-  });
-
   /* One status banner, as on Design Outputs: where the gate is and what happens next */
   /* Confirm my review, for a reviewer who has not confirmed yet; disabled until every record in scope is reviewed */
   /* Resolve flags: for the project manager only, while open flags exist on design inputs.
@@ -728,7 +666,7 @@
       ${f.cat ? banner(`Showing <b>${esc(f.cat)}</b> records only.`, 'lock', 'filter', btn('Show all', 'x', 'sm ghost', 'input.catclear')) : ''}
       <table class="tbl"><thead><tr><th>ID</th><th>Category</th><th>Statement</th><th>Acceptance criteria</th><th>Source</th><th>${ic('lock')} Risk</th><th>${myCol() ? 'My review' : 'Record status'}</th></tr></thead>
       <tbody>${rows.map(row).join('') || (!S.inputs.length
-        ? `<tr><td colspan="7" style="text-align:center;padding:96px 40px">${gateOpen() ? `<span class="inline-cta"><span class="muted">No design inputs yet.</span>${btn('Add records', 'plus', 'ghost bold textbtn', 'input.demo', {}, !demoLeft().length ? need(false, 'The demo records are already in the register.') : eg)}</span>` : '<span class="muted">The gate opens when Design Planning is approved.</span>'}</td></tr>`
+        ? `<tr><td colspan="7" style="text-align:center;padding:96px 40px">${gateOpen() ? `<span class="inline-cta"><span class="muted">No design inputs yet.</span>${btn('Add input', 'plus', 'ghost bold textbtn', 'input.new', {}, eg)}</span>` : '<span class="muted">The gate opens when Design Planning is approved.</span>'}</td></tr>`
         : `<tr><td colspan="7" class="m" style="text-align:center;padding:30px">No inputs match. ${btn('Clear filters', '', 'sm ghost', 'input.clear')}</td></tr>`)}</tbody></table>`}`;
   };
 
@@ -1130,48 +1068,12 @@
   });
   act('cat.unna', d => { if (!canEnter()) return; const c = S.categories.find(x => x.name === d.c); c.na = null; log('removed N/A for category', c.name); toast(`${c.name} is applicable again`); });
 
-  /* ---------- Demo states (used by modules/demo.js) ----------
-     review   — submitted two days ago: Quality has confirmed, the
-                design lead is half way, the independent reviewer has
-                not started, the Risk Manager has assessed two inputs.
-     approval — every reviewer confirmed, flags resolved, the gate in
-                approval with Quality's signature.
-     approved — the gate approved with every signature. */
-  const demoGate = level => {
-    const g = S.inputGate = fresh(1);
-    const ins = activeInputs();
-    const t0 = Date.now() - 2 * 864e5;
-    const at = h => new Date(t0 + h * 36e5).toISOString();
-    ins.forEach(r => { Object.assign(r, { status: 'Under Review', review: null, signs: [] }); delete r.returned; delete r.comments; delete r.approvedAt; });
-    const rv = reviewersNow();
-    Object.assign(g, { phase: 'review', submitted: { by: pmKey(), at: at(0) }, reviewers: rv });
-    S.stages.inputs.status = 'In Review';
-    const full = level !== 'review';
-    const rm = riskMgr();
-    const markList = (k, list, h) => { g.marks[k] ||= {}; list.forEach((r, i) => { g.marks[k][r.id] = { at: at(h + i * 0.1), v: ver(r) }; }); };
-    rv.filter(k => k !== rm || !riskOnly(k)).forEach((k, i) => {
-      const sc = scopeOf(k);
-      const n = full || i === 0 ? sc.length : i === 1 ? Math.ceil(sc.length / 2) : 0;
-      markList(k, sc.slice(0, n), 3 + i * 4);
-      if (n === sc.length) g.confirms[k] = { at: at(6 + i * 4) };
-    });
-    const rr = ins.filter(riskRel);
-    rr.slice(0, full ? rr.length : 2).forEach((r, i) => {
-      g.risk[r.id] = { verdict: 'Acceptable', note: 'Risk controls in the risk file cover this input. Acceptance criteria are verifiable.', by: rm, at: at(20 + i * 0.2), v: ver(r) };
-      (g.marks[rm] ||= {})[r.id] = { at: at(20 + i * 0.2), v: ver(r) };
-    });
-    if (full && rv.includes(rm)) g.confirms[rm] = { at: at(24) };
-    if (!full) return;
-    const ap = uniq([...approversFor('inputs'), ...rv]);
-    Object.assign(g, { phase: 'approval', toApproval: { by: pmKey(), at: at(26) }, approvers: ap, signs: [{ who: ap[0], meaning: 'Approval', at: at(30) }] });
-    S.stages.inputs.status = 'In Approval';
-    if (level === 'approved') { g.signs = ap.map((k, i) => ({ who: k, meaning: 'Approval', at: at(30 + i) })); approveGate(); }
-  };
-  DC.inputGateDemo = demoGate;
+  /* Used by modules/demo-panel.js (?demo) */
+  (DC.gateKit ||= {}).inputs = { fresh, pmKey, riskMgr, riskRel, reviewersNow, scopeOf, ver };
 
   /* ---------- Tour aliases ---------- */
   alias('inputs-register', 'inputs', () => { F().seg = 'all'; if (can('author') && canEnter()) open('input.new'); });
   alias('inputs-coverage', 'inputs', () => { F().cov = true; const c = S.categories.find(x => x.name === 'Packaging & sterilization'); if (c && !c.na && can('author') && canEnter()) open('catna', { c: c.name }); });
-  alias('inputs-review-flag', 'input/REQ-014', () => { F().seg = 'flag'; V.drawer = { kind: 'input', id: 'REQ-014', tab: 'flags', back: 'inputs' }; });
-  alias('risk-inline-capture', 'input/REQ-018', () => { F().seg = 'risk'; V.drawer = { kind: 'input', id: 'REQ-018', tab: 'risk', back: 'inputs' }; });
+  alias('inputs-review-flag', 'inputs');
+  alias('risk-inline-capture', 'inputs');
 })();

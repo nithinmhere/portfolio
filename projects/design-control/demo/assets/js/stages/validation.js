@@ -185,6 +185,6 @@
 
   /* ---------- Tour aliases ---------- */
   alias('validation-tabs', 'vv/val');
-  alias('validation-protocol', 'val/VAL-002');
-  alias('validation-coverage', 'coverage/UN-002');
+  alias('validation-protocol', 'vv/val');
+  alias('validation-coverage', 'coverage');
 })();

@@ -110,7 +110,7 @@
         ${card('Action items', `<table class="tbl compact"><tbody>${g.actions.map(aiRow).join('') || '<tr><td class="m">No action items</td></tr>'}</tbody></table>
           ${g.status === 'Open' ? `<div style="margin-top:12px">${btn('Add action item', 'plus', 'sm', 'gate.ainew', { stage: key }, 'gate.actions')}</div>` : ''}`)}
         ${risk.length ? card(`${ic('shield')} Risk checkpoint`, `
-          ${kv([['In scope', `${risk.length} risk entries &nbsp;${ids(risk)}`], ['Risk management file', `${idc('DOC-0301')} rev C · Released · Risk module status ${tag('Current', 'ok')}`]])}
+          ${kv([['In scope', `${risk.length} risk entries &nbsp;${ids(risk)}`], ['Risk management file', DC.rmf() ? esc(DC.rmf()) : 'Not linked in the plan yet']])}
           <div style="margin-top:16px">${g.riskConfirmed
             ? `<div class="opt on"><span class="r box"></span><div>The risk management file has been reviewed and is current for the records in scope.<small>Confirmed by ${esc(pname(g.riskConfirmed.who))} · ${dt(g.riskConfirmed.at)}</small></div>${g.status === 'Open' && can('risk.confirm') ? btn('Undo', 'undo', 'sm ghost', 'gate.risk', { stage: key, v: '0' }) : ''}</div>`
             : `<button type="button" class="opt optbtn" ${can('risk.confirm') && g.status === 'Open' ? `data-act="gate.risk" data-stage="${key}" data-v="1"` : `data-deny="${esc(DC.deny('risk.confirm').why)}" data-deny-who="DW"`}><span class="r box"></span><div>I confirm the risk management file has been reviewed and is current for the records in scope.<small>Required before anyone can sign this gate</small></div></button>`}</div>`, '', '', 'card-risk') : ''}

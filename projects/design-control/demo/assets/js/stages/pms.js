@@ -17,9 +17,11 @@
   const M = () => S.pms;
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const active = () => S.stages.pms.status !== 'Planned';
-  const cur = key => { const s = M().series[key]; return s[s.length - 1]; };
+  /* Latest monthly value, or null before the first refresh */
+  const cur = key => { const s = M().series[key]; return s.length ? s[s.length - 1] : null; };
+  const review = () => M().reviews[M().reviews.length - 1] || null;
   const openFlag = () => M().flags.find(f => f.status === 'Open');
-  const fmt = (key, v) => (key === 'capa' || key === 'mdr' ? String(v) : v.toFixed(2));
+  const fmt = (key, v) => (v == null ? '—' : key === 'capa' || key === 'mdr' ? String(v) : v.toFixed(2));
 
   stageDef('pms', {
     ownSignoff: 'pms',
@@ -43,26 +45,26 @@
   const src = s => `<div class="small muted" style="margin-top:12px;display:flex;gap:6px;align-items:center">${ic('data')}${s} · ${M().lastRefresh ? `refreshed ${dt(M().lastRefresh)}` : 'not refreshed yet'}</div>`;
 
   const pmsHead = () => head(`Commercialization and Post-Market Monitoring ${st(active() ? 'In Progress' : 'Planned', 1)}`, `<b>${PROJECT.code}</b> · ${active() ? `Monitoring since ${d8(M().since || S.stages.transfer.at)}` : 'Starts after Design Transfer'} · No gate review`,
-    btn('Settings', 'gear', '', 'pms.settings', {}, 'pms.edit') + btn('Refresh now', 'refresh', 'dark', 'pms.refresh', {}, active() ? 'pms.edit' : need(false, 'Monitoring starts when Design Transfer is signed. Use Demo data → Jump to post-market to try it.')));
+    btn('Settings', 'gear', '', 'pms.settings', {}, 'pms.edit') + btn('Refresh now', 'refresh', 'dark', 'pms.refresh', {}, active() ? 'pms.edit' : need(false, 'Monitoring starts when Design Transfer is signed.')));
 
   const pmsPage = () => {
     const m = M();
     const f = openFlag();
     const tr = m.triggers;
     const occ = tr.find(t => t.key === 'occl');
+    const noData = '<p class="small muted">No monitoring data yet.</p>';
     const flagBanner = f ? banner(`<b>Design flag · re-evaluation required.</b> ${esc(f.name)} reached ${fmt(f.key, f.value)} ${esc(f.unit)}, above the ${f.thr} trigger. Notified ${esc(andJoin(f.notified.map(pname)))}.`, 'flag', 'flag',
       `<span class="row" style="margin-left:auto">${f.change ? `<a class="btn accent" href="#change/${f.change}">${ic('chg')}Open ${f.change}</a>` : btn('Start design change', 'chg', 'accent', 'pms.change', { id: f.id }, 'change.raise')}${btn('Close flag', 'check', 'ghost', 'pms.close', { id: f.id }, 'pms.edit')}</span>`) : '';
     return `${flagBanner}${pmsHead()}
       ${!active() ? banner('Monitoring is not active yet. It starts automatically when a Full transfer, or the Partial that covers the last output, is approved and its package frozen.', 'info', 'info') : ''}
-      <div class="row" style="margin-bottom:16px">${tag(`Part numbers ${esc(m.parts)}`, 'type')}${tag(`${esc(m.cadence)}`, 'type', 'clock')}${tag(m.lastRefresh ? `Last refresh ${d8(m.lastRefresh)}` : 'Not refreshed yet', 'type', 'refresh')}</div>
+      <div class="row" style="margin-bottom:16px">${tag(m.parts ? `Part numbers ${esc(m.parts)}` : 'Part numbers not set', 'type')}${tag(`${esc(m.cadence)}`, 'type', 'clock')}${tag(m.lastRefresh ? `Last refresh ${d8(m.lastRefresh)}` : 'Not refreshed yet', 'type', 'refresh')}</div>
       <div class="grid3">
-        ${card('Complaint trend', `<div class="bignum">${fmt('occl', cur('occl'))} <span>occlusion alarm / 1,000 units / month</span></div>${bars(m.series.occl.slice(-6), occ.thr, occ.thr)}${src('Complaints · MOD-08')}`, '', '', cur('occl') > occ.thr ? 'stat alert' : '')}
-        ${card('CAPA trend', `<div class="bignum">${cur('capa')} <span>design-related CAPAs this month</span></div>${bars(m.series.capa.slice(-6), 3, null)}${src('CAPA module')}`)}
-        ${card('Reports', `<div class="stackv">${fileRow('doc', 'PMS report', 'PMS-RPT-2027-01 · Released', 'link')}${fileRow('doc', 'PSUR', 'PSUR-2027-01 · due Nov 2027', 'link')}
-          ${m.reviews.map(r => `<a href="#pmr" class="file"><span class="ic">${ic('clock')}</span><div><b>Periodic review</b><small>${r.id} · ${r.status} · due ${d8(r.due)}</small></div>${ic('chev', 'end')}</a>`).join('')}</div>${src('Risk documentation · MOD-11')}`)}
+        ${card('Complaint trend', `<div class="bignum">${fmt('occl', cur('occl'))} <span>occlusion alarm / 1,000 units / month</span></div>${m.series.occl.length ? bars(m.series.occl.slice(-6), occ.thr, occ.thr) : noData}${src('Complaints · MOD-08')}`, '', '', cur('occl') > occ.thr ? 'stat alert' : '')}
+        ${card('CAPA trend', `<div class="bignum">${fmt('capa', cur('capa'))} <span>design-related CAPAs this month</span></div>${m.series.capa.length ? bars(m.series.capa.slice(-6), 3, null) : noData}${src('CAPA module')}`)}
+        ${card('Reports', `<div class="stackv">${m.reviews.map(r => `<a href="#pmr" class="file"><span class="ic">${ic('clock')}</span><div><b>Periodic review</b><small>${r.id} · ${r.status} · due ${d8(r.due)}</small></div>${ic('chev', 'end')}</a>`).join('') || `<p class="small muted">No reports or periodic reviews yet.</p>${active() ? '<a class="link small" href="#pmr">Periodic review →</a>' : ''}`}</div>${src('Risk documentation · MOD-11')}`)}
       </div>
       ${card('Trigger criteria', `<table class="tbl compact"><thead><tr><th>Indicator</th><th>Trigger</th><th>Current</th><th>Status</th></tr></thead><tbody>
-        ${tr.map(t => { const c = cur(t.key); const over = c > t.thr; return `<tr class="${over ? 'sel' : ''}"><td>${esc(t.name)}</td><td class="m">&gt; ${t.thr} ${esc(t.unit)}</td><td style="${over ? 'color:var(--red);font-weight:600' : ''}">${fmt(t.key, c)}</td><td>${over ? tag('Exceeded', 'red', 'risk') : tag('Within', 'ok')}</td></tr>`; }).join('')}
+        ${tr.map(t => { const c = cur(t.key); const over = c > t.thr; return `<tr class="${over ? 'sel' : ''}"><td>${esc(t.name)}</td><td class="m">&gt; ${t.thr} ${esc(t.unit)}</td><td style="${over ? 'color:var(--red);font-weight:600' : ''}">${fmt(t.key, c)}</td><td>${c == null ? tag('No data') : over ? tag('Exceeded', 'red', 'risk') : tag('Within', 'ok')}</td></tr>`; }).join('')}
         </tbody></table>`, btn('Edit criteria', 'pen', 'sm ghost', 'pms.settings', {}, 'pms.edit'), 'When a trigger is exceeded, the project gets a design flag and the team is notified.')}
       ${m.flags.length ? card('Design flag history', `<table class="tbl compact"><tbody>${m.flags.slice().reverse().map(x => `<tr><td>${x.id}</td><td>${esc(x.name)} · ${fmt(x.key, x.value)}</td><td class="m">${dt(x.at)}</td><td>${x.change ? idc(x.change) : ''}</td><td>${x.status === 'Open' ? tag('Open', 'red') : tag('Closed', 'ok')}</td></tr>`).join('')}</tbody></table>`) : ''}`;
   };
@@ -71,11 +73,10 @@
   act('pms.refresh', () => {
     const m = M();
     const last = m.months[m.months.length - 1];
-    m.months.push(MON[(MON.indexOf(last) + 1) % 12]);
+    m.months.push(last ? MON[(MON.indexOf(last) + 1) % 12] : MON[new Date().getUTCMonth()]);
     Object.keys(m.series).forEach(k => {
-      const q = m.next[k] || [];
-      const prev = m.series[k][m.series[k].length - 1];
-      const v = q.length ? q.shift() : Math.max(0, +(prev + (Math.random() - 0.4) * (k === 'occl' || k === 'flow' ? 0.06 : 1)).toFixed(k === 'occl' || k === 'flow' ? 2 : 0));
+      const prev = cur(k) ?? 0;
+      const v = Math.max(0, +(prev + (Math.random() - 0.4) * (k === 'occl' || k === 'flow' ? 0.06 : 1)).toFixed(k === 'occl' || k === 'flow' ? 2 : 0));
       m.series[k].push(v);
     });
     m.lastRefresh = now();
@@ -93,7 +94,7 @@
   });
   act('pms.change', d => {
     const f = M().flags.find(x => x.id === d.id);
-    DC.openChange({ title: f.key === 'occl' ? 'Louder occlusion alarm in ICU mode' : `Address ${f.name.toLowerCase()} trend`, reason: 'Trend signal', desc: `${f.name} reached ${fmt(f.key, f.value)} ${f.unit}, above the ${f.thr} trigger (${f.id}).`, records: f.key === 'occl' ? ['REQ-022', 'OUT-007'] : [], pmsFlag: f.id });
+    DC.openChange({ title: `Address ${f.name.toLowerCase()} trend`, reason: 'Trend signal', desc: `${f.name} reached ${fmt(f.key, f.value)} ${f.unit}, above the ${f.thr} trigger (${f.id}).`, records: [], pmsFlag: f.id });
   });
   act('pms.close', d => {
     const f = M().flags.find(x => x.id === d.id);
@@ -105,7 +106,7 @@
   modalView('pms.settings', () => {
     const m = M();
     return modal({
-      form: 'pms.settings', title: 'Monitoring settings and trigger criteria', sub: 'Cadence from the PMS plan DOC-0302',
+      form: 'pms.settings', title: 'Monitoring settings and trigger criteria', sub: 'Cadence as set in the PMS plan',
       body: `<div class="fields">${fld('Part numbers', inp('parts', m.parts))}${fld('Cadence', sel('cadence', ['Every month', 'Every 3 months', 'Every 6 months'], m.cadence))}
         ${m.triggers.map(t => fld(`${esc(t.name)} · trigger`, inp(`thr_${t.key}`, t.thr, { type: 'number', attrs: 'step="0.01" min="0"' }), { hint: `Above this ${esc(t.unit)} raises a design flag` })).join('')}</div>`,
       foot: foot('Saved to the audit log', sbtn('Save settings', 'check'))
@@ -123,13 +124,15 @@
   /* ---------- Periodic review ---------- */
   const pmrPage = () => {
     const m = M();
-    const r = m.reviews[m.reviews.length - 1];
+    const r = review();
+    const mayStart = can('pms.edit');
+    const startBtn = () => btn('Start review', 'arrow', 'dark sm', 'pmr.start', {}, !active() ? need(false, 'Periodic reviews start when Design Transfer is signed.') : mayStart ? null : DC.deny('pms.edit'));
+    if (!r) return `${head('Periodic risk and PMS review', `<b>${PROJECT.code}</b>`, '', `<a href="#pms">Post-Market Monitoring</a>${ic('chev')}Periodic review`)}${empty('No periodic reviews yet.', startBtn())}`;
     const counts = { occl: m.series.occl.slice(-6).reduce((a, b) => a + b, 0) };
     const over = m.triggers.filter(t => cur(t.key) > t.thr);
-    const mayStart = can('pms.edit');
-    return `${head(`Periodic risk and PMS review ${st(r.status)}`, `<b>${r.id}</b> · Due ${d8(r.due)} · Cadence from PMS plan DOC-0302`, btn('Export', 'dl', '', 'pmr.export'),
+    return `${head(`Periodic risk and PMS review ${st(r.status)}`, `<b>${r.id}</b> · Due ${d8(r.due)} · Cadence as set in the PMS plan`, btn('Export', 'dl', '', 'pmr.export'),
         `<a href="#pms">Post-Market Monitoring</a>${ic('chev')}${r.id}`)}
-      ${r.status === 'Planned' ? banner('This review has not started. Starting it pre-fills everything since the last review.', 'info', 'info', btn('Start review', 'arrow', 'dark sm', 'pmr.start', {}, mayStart ? null : DC.deny('pms.edit'))) : banner(`Pre-filled with everything since the last review${m.lastRefresh ? `. Sources refreshed ${dt(m.lastRefresh)}` : ''}.`, 'info', 'refresh')}
+      ${r.status === 'Planned' ? banner('This review has not started. Starting it pre-fills everything since the last review.', 'info', 'info', startBtn()) : banner(`Pre-filled with everything since the last review${m.lastRefresh ? `. Sources refreshed ${dt(m.lastRefresh)}` : ''}.`, 'info', 'refresh')}
       <div class="with-rail"><div class="stackv">
         <div class="grid2">
           ${card('Complaints', `<table class="tbl compact"><tbody>${m.triggers.slice(0, 2).map(t => `<tr><td>${esc(t.name)}</td><td style="text-align:right">${fmt(t.key, cur(t.key))}</td></tr>`).join('')}<tr><td>Occlusion-alarm rate, 6-month sum</td><td style="text-align:right">${counts.occl.toFixed(2)}</td></tr></tbody></table>`)}
@@ -139,7 +142,7 @@
           ${card('Trend signals', `<ul class="checks">${over.length ? over.map(t => chk('bad', `${esc(t.name)} above trigger`, `${fmt(t.key, cur(t.key))} vs ${t.thr}`)).join('') : chk('ok', 'All indicators within limits')}</ul>`)}
           ${card('Design flags', m.flags.length ? `<ul class="checks">${m.flags.map(f => chk(f.status === 'Open' ? 'bad' : 'ok', `${f.id} · ${esc(f.name)}`, `${f.status}${f.change ? ` · ${f.change}` : ''}`)).join('')}</ul>` : '<p class="small muted">No design flags this period.</p>')}
         </div>
-        ${card('Risk management file', fileRow('doc', 'Risk management file', 'DOC-0301 · rev C · Released · linked HAZ-003', 'link'))}
+        ${card('Risk management file', DC.rmf() ? fileRow('doc', 'Risk management file', esc(DC.rmf()), 'link') : '<p class="small muted">Not linked in the plan yet.</p>')}
       </div><div class="rail">
         ${card('Review outcome', r.status === 'Approved'
           ? `${kv([['Outcome', esc(r.outcome)], ['Signed', r.signs.map(s => `${esc(pname(s.who))} · ${dt(s.at)}`).join('<br>')]])}${r.change ? `<div style="margin-top:10px">${idc(r.change)} created</div>` : ''}`
@@ -150,7 +153,12 @@
       </div></div>`;
   };
   view('pmr', () => ({ main: pmrPage() }), 'pms', 'Periodic review');
-  act('pmr.start', () => { const r = M().reviews[M().reviews.length - 1]; r.status = 'Under Review'; log('started periodic review', r.id); toast(`${r.id} started`, { sub: 'Quality, Regulatory or the Risk Manager signs it', who: 'LO' }); });
+  act('pmr.start', () => {
+    if (!active()) return;
+    if (!review()) M().reviews.push({ id: `PMR-${new Date().getUTCFullYear()}-01`, due: '', status: 'Planned', outcome: null, signs: [] });
+    const r = review();
+    r.status = 'Under Review'; log('started periodic review', r.id); toast(`${r.id} started`, { sub: 'Quality, Regulatory or the Risk Manager signs it', who: 'LO' });
+  });
   form('pmr.sign', v => {
     if (!v.pw) return { pw: 'Enter your password to sign.' };
     const m = M();
@@ -162,13 +170,13 @@
       r.change = id;
       toast(`${r.id} signed · ${id} drafted`, { sub: 'Quality classifies the change next', who: 'LO' });
     } else toast(`${r.id} signed · no change required`, { kind: 'ok' });
-    const d = new Date(r.due); d.setUTCMonth(d.getUTCMonth() + 6);
+    const d = r.due ? new Date(r.due) : new Date(); d.setUTCMonth(d.getUTCMonth() + 6);
     m.reviews.push({ id: `PMR-${d.getUTCFullYear()}-${String(m.reviews.length + 1).padStart(2, '0')}`, due: d.toISOString().slice(0, 10), status: 'Planned', outcome: null, signs: [] });
   });
-  act('pmr.export', () => { const r = M().reviews[M().reviews.length - 1]; DC.download(`${r.id}.json`, JSON.stringify({ review: r, triggers: M().triggers, series: M().series, months: M().months, flags: M().flags }, null, 2), 'application/json'); });
+  act('pmr.export', () => { const r = review(); DC.download(`${r.id}.json`, JSON.stringify({ review: r, triggers: M().triggers, series: M().series, months: M().months, flags: M().flags }, null, 2), 'application/json'); });
 
   /* ---------- Tour aliases ---------- */
   alias('pms-overview', 'pms');
-  alias('pms-design-flag', 'pms', () => { if (!openFlag()) setTimeout(() => toast(active() ? 'No open design flag. Press "Refresh now" until a trigger is exceeded.' : 'Monitoring starts after Transfer. Demo data → Jump to post-market to try it.'), 0); });
+  alias('pms-design-flag', 'pms', () => { if (!openFlag()) setTimeout(() => toast(active() ? 'No open design flag. Press "Refresh now" until a trigger is exceeded.' : 'Monitoring starts after Design Transfer.'), 0); });
   alias('pms-periodic-review', 'pmr');
 })();
