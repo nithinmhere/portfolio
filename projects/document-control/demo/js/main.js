@@ -339,7 +339,7 @@ document.addEventListener("drop", event => {
 
 /* ═════════════════════════════ Start links ═════════════════════════════ */
 
-// index.html#start=author|quality-manager|controller opens the demo as that role, on a document waiting for them.
+// index.html?start=author|quality-manager|controller opens the demo as that role, on a document waiting for them.
 // The case study page uses these links.
 const START_LINKS = {
   "author":          { role: "CHAMPION",   docId: "d7" },
@@ -348,7 +348,7 @@ const START_LINKS = {
 };
 
 function startFromLink() {
-  const start = START_LINKS[location.hash.replace("#start=", "")];
+  const start = START_LINKS[new URLSearchParams(location.search).get("start")];
   if (!start) return false;
   state.role = start.role;
   state.tab = "drafts";

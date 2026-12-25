@@ -3,21 +3,36 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Working demo ----------
-     The start links point at the demo itself, so without this script (or with ctrl/cmd-click)
-     they open it in a new tab instead. */
-  const frame = document.getElementById("demo-frame");
-  const start = document.getElementById("demo-start");
-  start.addEventListener("click", event => {
-    const link = event.target.closest("a");
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+     The task links point at the demo itself, so without this script (or with ctrl/cmd-click)
+     they open it in a new tab instead. "Explore the full module" (.try-main) always does. */
+  const app = document.getElementById("try-app");
+  const frame = document.getElementById("try-frame");
+  const poster = document.getElementById("try-poster");
+  const loader = document.getElementById("try-load");
+  const tasks = [...document.querySelectorAll("#try-tasks a:not(.try-main)")];
+
+  const setLoading = on => {
+    loader.classList.toggle("on", on);
+    loader.firstElementChild.textContent = on ? "Loading the demo" : ""; // read out by screen readers
+  };
+
+  const openTask = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    frame.src = link.href;
+    const { href } = event.currentTarget;
     frame.hidden = false;
-    start.hidden = true;
+    poster.hidden = true;
+    setLoading(true);
+    frame.contentWindow.location.replace(href); // replace: the Back button still leaves the page
+    document.getElementById("try-full").href = href;
+    tasks.forEach(task => task.href === href ? task.setAttribute("aria-current", "true") : task.removeAttribute("aria-current"));
     frame.focus({ preventScroll: true });
-    // Bring the whole app into view, below the sticky top bar.
-    document.getElementById("demo-app").scrollIntoView({ block: "end", behavior: reduceMotion ? "auto" : "smooth" });
-  });
+    const fits = app.offsetHeight + 120 < innerHeight; // 120: top bar, bezels and a little air
+    app.scrollIntoView({ block: fits ? "end" : "start", behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
+  [...tasks, poster.querySelector("a")].forEach(link => link.addEventListener("click", openTask));
+  frame.addEventListener("load", () => setLoading(false));
 
   /* ---------- Top bar: background, reading progress and current section ---------- */
   const topbar = document.getElementById("topbar");
