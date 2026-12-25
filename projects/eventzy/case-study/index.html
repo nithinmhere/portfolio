@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eventzy case study · Nithin Mohan</title>
-<meta name="description" content="Eventzy case study: designing and developing an end-to-end event discovery, ticket booking and event management platform. With a working demo.">
+<meta name="description" content="Eventzy case study: an event platform connecting event discovery, ticket booking, and organizer management. With a working demo.">
 <meta name="theme-color" content="#0c0606">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Portfolio styles first (tokens, top bar, buttons, footer), then this page's own -->
 <link rel="stylesheet" href="../../../style.css">
 <link rel="stylesheet" href="case-study.css">
@@ -26,17 +26,18 @@
 </nav>
 
 <main>
-  <header class="ez-hero">
+  <header class="hero">
     <div class="wrap">
-      <div class="ez-intro">
+      <div class="hero-intro">
         <div>
-          <img class="ez-logo" src="../demo/assets/eventzy-logo.svg" width="549" height="149" alt="Eventzy">
-          <h1>Designing an <span class="keep">end-to-end</span> event discovery and management platform</h1>
-          <p class="ez-lede">Eventzy brings event discovery, ticket booking, and event management into one connected platform. I designed and developed both sides of the experience, creating a seamless journey for attendees while giving organizers the tools to create events, manage bookings, and track sales.</p>
-          <a class="btn primary" href="../demo/index.html" target="_blank" rel="noopener">Open the live demo <span aria-hidden="true">↗</span></a>
+          <h1><span class="row">One platform.</span> <span class="row">Every event</span> <span class="row hl">experience.</span></h1>
+          <div class="hero-foot">
+            <p>An event platform connecting event discovery, ticket booking, and organizer management through two seamless experiences.</p>
+            <a class="btn primary" href="../demo/index.html" target="_blank" rel="noopener">Open the live demo <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <!-- Decorative: a fan of tickets in the shape of the Eventzy mark. The front stub's barcode is also a rising sales chart. -->
-        <svg class="ez-art" viewBox="0 0 480 430" aria-hidden="true" focusable="false">
+        <svg class="hero-art" viewBox="0 0 480 430" aria-hidden="true" focusable="false">
           <defs>
             <clipPath id="ez-ticket"><path d="M22 0H178a22 22 0 0 1 22 22V222a14 14 0 0 0 0 28V308a22 22 0 0 1-22 22H22a22 22 0 0 1-22-22V250a14 14 0 0 0 0-28V22A22 22 0 0 1 22 0Z"/></clipPath>
             <linearGradient id="ez-orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0471c"/><stop offset="1" stop-color="#ff8a3a"/></linearGradient>
@@ -66,227 +67,304 @@
           </g>
         </svg>
       </div>
-      <a class="ez-shot" href="../demo/index.html" target="_blank" rel="noopener" aria-label="Open the Eventzy demo">
+      <a class="device" href="../demo/index.html" target="_blank" rel="noopener" aria-label="Open the Eventzy demo">
         <img src="images/home.webp" width="2160" height="1215" fetchpriority="high" alt="Eventzy home page: the headline Book moments not just tickets, an event search, and a singer on stage with tonight's event ready to book">
       </a>
     </div>
   </header>
 
-  <div class="wrap">
-    <dl class="facts">
+  <div class="facts-band">
+    <dl class="wrap facts">
       <div><dt>Role</dt><dd>UI/UX Designer &amp; Front-end Developer</dd></div>
-      <div><dt>Platform</dt><dd>Responsive Web Application</dd></div>
-      <div><dt>Responsibilities</dt><dd>Product thinking, UX research, Information Architecture, Wireframing, UI Design, Prototyping &amp; React Development</dd></div>
-      <div><dt>Status</dt><dd>Functional prototype with simulated accounts and payments</dd></div>
+      <div><dt>Platform</dt><dd>Responsive Web</dd></div>
+      <div><dt>Deliverable</dt><dd>End-to-end working prototype</dd></div>
     </dl>
-
-    <section class="block" aria-labelledby="problem-t">
-      <h2 id="problem-t">The problem statement</h2>
-      <div class="prose">
-        <p>The client wanted a unified event platform that makes event discovery and ticket booking simple for attendees while helping organizers efficiently create events, manage bookings, and track sales.</p>
-        <h3>The objective</h3>
-        <p>Design and develop a seamless, responsive platform that brings both experiences together.</p>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="challenge-t">
-      <div class="block-head">
-        <p class="kicker">The challenge</p>
-        <h2 id="challenge-t"><span class="keep">Two different users.</span> <span class="keep">One connected platform.</span></h2>
-      </div>
-      <div class="prose">
-        <p>Attendees and event organizers interact with the same event, but their expectations are fundamentally different.</p>
-        <p>Attendees want to discover relevant events, evaluate their options, and secure tickets without unnecessary friction.</p>
-        <p>Organizers need a structured workspace to create events, configure ticket types, manage bookings, and understand how their events are performing.</p>
-        <p>The challenge was to bring these two experiences together without compromising the simplicity of either.</p>
-      </div>
-      <div class="approach">
-        <h3>My approach</h3>
-        <p>Design Eventzy as one connected product with two distinct experiences, each optimized around its users, priorities, and workflows.</p>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="strategy-t">
-      <div class="block-head">
-        <p class="kicker">Product strategy</p>
-        <h2 id="strategy-t">Designing around two user journeys</h2>
-      </div>
-      <div class="prose">
-        <p>Rather than treating Eventzy as a collection of independent pages, I approached it as two interconnected product experiences.</p>
-        <p>The underlying event information connects both experiences, ensuring consistency between what organizers publish and what attendees see.</p>
-      </div>
-      <div class="pair">
-        <div>
-          <h3>The attendee experience</h3>
-          <p class="pair-sub">Discover and book</p>
-          <ul class="list">
-            <li>Find events through search, categories, and curated listings.</li>
-            <li>Compare event details, venues, dates, and ticket availability.</li>
-            <li>Complete a guided booking process.</li>
-            <li>Receive a booking confirmation with accessible ticket information.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>The organizer experience</h3>
-          <p class="pair-sub">Create and manage</p>
-          <ul class="list">
-            <li>Create and configure events through a structured workflow.</li>
-            <li>Define ticket categories, pricing, and availability.</li>
-            <li>Monitor sales performance through a centralized dashboard.</li>
-            <li>Search, manage, and export booking records.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="process-t">
-      <div class="block-head">
-        <p class="kicker">Design process</p>
-        <h2 id="process-t">From understanding the problem to building the product</h2>
-      </div>
-      <div class="prose">
-        <p>I followed a structured design and development process, moving from product understanding and experience architecture to visual design, prototyping, and implementation.</p>
-      </div>
-      <ol class="process">
-        <li><span class="num" aria-hidden="true">01</span><h3>Research &amp; discovery</h3><p>Understand the event-booking landscape, identify the needs of attendees and organizers, and define the core problems the platform needs to solve.</p></li>
-        <li><span class="num" aria-hidden="true">02</span><h3>Requirements &amp; user flows</h3><p>Translate the identified needs into functional requirements and map the key journeys, including event discovery, checkout, event creation, and booking management.</p></li>
-        <li><span class="num" aria-hidden="true">03</span><h3>Information architecture</h3><p>Establish a clear content hierarchy and organize the platform into two experiences: the public event discovery website and the organizer workspace.</p></li>
-        <li><span class="num" aria-hidden="true">04</span><h3>Wireframing</h3><p>Explore page structures, navigation patterns, content placement, and workflow interactions through low-fidelity wireframes before committing to visual design.</p></li>
-        <li><span class="num" aria-hidden="true">05</span><h3>High-fidelity UI design</h3><p>Develop the visual language, component patterns, typography, color system, and responsive layouts. Apply consistent design principles across both experiences while maintaining their distinct purposes.</p></li>
-        <li><span class="num" aria-hidden="true">06</span><h3>Interactive prototyping</h3><p>Connect screens and interactions to validate the overall experience, including booking steps, event creation, navigation, and dashboard interactions.</p></li>
-        <li><span class="num" aria-hidden="true">07</span><h3>Front-end development</h3><p>Translate the approved designs into a functional React application, implementing reusable components, responsive layouts, and interactive user flows.</p></li>
-        <li><span class="num" aria-hidden="true">08</span><h3>Testing &amp; refinement</h3><p>Review the implemented experience, refine layouts and interactions, and address usability and responsive behavior before preparing the working prototype.</p></li>
-      </ol>
-    </section>
-
-    <section class="features" aria-labelledby="action-t">
-      <h2 id="action-t">The experience in action</h2>
-
-      <section class="feature" aria-labelledby="find-t">
-        <h3 id="find-t"><span class="num">01</span> Discovering events</h3>
-        <div class="prose">
-          <p>The public experience is designed to make event discovery intuitive and engaging.</p>
-          <p>Visitors can search by event name or city, explore categories, and browse events happening throughout the week. Event cards present essential information consistently, helping users evaluate options without opening every listing.</p>
-        </div>
-        <figure class="screen"><img src="images/discover.webp" width="2160" height="1350" loading="lazy" alt="Happening this week: a row of event cards with photo, date, venue, price and a Book button, with filters for today, this weekend and free events"></figure>
-      </section>
-
-      <section class="feature" aria-labelledby="book-t">
-        <h3 id="book-t"><span class="num">02</span> Booking without friction</h3>
-        <div class="prose">
-          <p>I designed checkout as a guided, three-step process that keeps the event context and booking total visible throughout the journey.</p>
-          <p>Free events skip the payment stage. Declined payments provide clear feedback without losing the user's progress, and booking IDs are designed for easy reading and communication.</p>
-        </div>
-        <ol class="steps">
-          <li><img src="images/checkout-tickets.webp" width="528" height="1014" loading="lazy" alt="Step one, Tickets: a quantity control, the price per ticket and the total"><h4>Tickets</h4><p>Select ticket quantities and review pricing.</p></li>
-          <li><img src="images/checkout-details.webp" width="528" height="1014" loading="lazy" alt="Step two, Details: name and email fields, with a note on how they are used"><h4>Details</h4><p>Enter attendee information.</p></li>
-          <li><img src="images/checkout-payment.webp" width="528" height="1014" loading="lazy" alt="Step three, Payment: UPI, card or net banking, and a Pay button showing the amount"><h4>Payment</h4><p>Choose a payment method and complete the simulated transaction.</p></li>
-          <li><img src="images/checkout-confirmed.webp" width="528" height="1014" loading="lazy" alt="Booking confirmed: a ticket with the booking ID, and buttons to print it or add it to a calendar"><h4>Confirmation</h4><p>Receive a booking ID and ticket information.</p></li>
-        </ol>
-      </section>
-
-      <section class="feature" aria-labelledby="create-t">
-        <h3 id="create-t"><span class="num">03</span> Creating and publishing events</h3>
-        <div class="prose">
-          <p>Event creation involves multiple details, so I organized the process into six numbered sections.</p>
-          <p>A live event preview helps organizers understand how their listing will appear to attendees, while a publishing checklist communicates outstanding requirements. Organizers can also save their progress as a draft.</p>
-        </div>
-        <figure class="screen"><img src="images/create-event.webp" width="2160" height="1350" loading="lazy" alt="Create event form filled in for a jazz evening, with a live preview of the event card and a completed Ready to publish checklist"></figure>
-      </section>
-
-      <section class="feature" aria-labelledby="run-t">
-        <h3 id="run-t"><span class="num">04</span> Understanding event performance</h3>
-        <div class="prose">
-          <p>The organizer dashboard brings essential sales information into one workspace.</p>
-          <p>It includes today's events, seat occupancy, sales trends, event-wise breakdowns, and top-performing events. Date-range and event filters work together, with a table view available for more precise figures.</p>
-        </div>
-        <figure class="screen"><img src="images/dashboard.webp" width="2160" height="1350" loading="lazy" alt="Organizer dashboard with sample data: today's event, seats filled, a 30-day sales trend, sales by event and top events"></figure>
-      </section>
-
-      <section class="feature" aria-labelledby="bookings-t">
-        <h3 id="bookings-t"><span class="num">05</span> Managing bookings</h3>
-        <div class="prose">
-          <p>The bookings workspace helps organizers quickly locate and understand individual transactions.</p>
-          <p>Search by attendee name, email, or booking ID, filter by event or booking status, and export booking records when needed.</p>
-        </div>
-        <figure class="screen"><img src="images/bookings.webp" width="2160" height="1350" loading="lazy" alt="Bookings page with sample data: totals, search and filters above a table of buyers, events, tickets, status and amount"></figure>
-      </section>
-
-      <section class="feature" aria-labelledby="mobile-t">
-        <h3 id="mobile-t"><span class="num">06</span> Designing for mobile</h3>
-        <div class="prose">
-          <p>The responsive experience adapts the platform to smaller screens without compromising its core workflows.</p>
-          <p>Event listings become horizontally scrollable, forms use a single-column layout, and the checkout sheet keeps the total and primary action accessible at the bottom.</p>
-        </div>
-        <div class="phones">
-          <img src="images/mobile-home.webp" width="780" height="1688" loading="lazy" alt="Eventzy home page on a phone, with search and city stacked above a full-width Search button">
-          <img src="images/mobile-discover.webp" width="780" height="1688" loading="lazy" alt="This week's events on a phone, with cards that scroll sideways">
-          <img src="images/mobile-checkout.webp" width="780" height="1688" loading="lazy" alt="Booking sheet on a phone, with event details above the total and Continue button">
-        </div>
-      </section>
-    </section>
-
-    <section class="block" aria-labelledby="dev-t">
-      <div class="block-head">
-        <p class="kicker">From design to development</p>
-        <h2 id="dev-t">Bringing the experience to life with React</h2>
-      </div>
-      <div class="prose">
-        <p>My involvement extended beyond the design phase. I also worked as the front-end developer, translating the designed experience into a functional web application using React.</p>
-        <p>The development process focused on maintaining consistency between the design intent and the implemented product.</p>
-        <h3>Key development responsibilities</h3>
-        <ul class="list">
-          <li>Translating high-fidelity designs into responsive React interfaces.</li>
-          <li>Building reusable UI components and consistent interaction patterns.</li>
-          <li>Implementing event discovery, search, and filtering interactions.</li>
-          <li>Developing multi-step booking and checkout flows.</li>
-          <li>Building organizer-side event creation and dashboard experiences.</li>
-          <li>Managing application states for bookings, drafts, and simulated authentication.</li>
-          <li>Refining responsive behavior across screen sizes.</li>
-        </ul>
-        <p>This design-to-development involvement allowed me to make decisions with implementation feasibility in mind and maintain greater control over the final user experience.</p>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="outcome-t">
-      <div class="block-head">
-        <p class="kicker">Outcome</p>
-        <h2 id="outcome-t">One connected experience, two distinct user journeys.</h2>
-      </div>
-      <div class="prose">
-        <p>Eventzy brings together the essential workflows of an event platform, from discovering and booking events to creating listings and monitoring sales.</p>
-        <p>The result is a functional, interactive prototype that demonstrates both the attendee-facing experience and the organizer workspace.</p>
-      </div>
-      <div class="pair">
-        <div>
-          <h3>What's functional</h3>
-          <ul class="list">
-            <li>Event discovery, search, and filtering.</li>
-            <li>Multi-step ticket booking.</li>
-            <li>Simulated payment and booking confirmation.</li>
-            <li>Organizer login and event creation.</li>
-            <li>Dashboard analytics using sample data.</li>
-            <li>Booking search, filtering, and export.</li>
-            <li>Responsive layouts.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>What's simulated</h3>
-          <p>The prototype runs entirely in the browser. Accounts, payments, buyers, and sales figures use sample data. No real transactions take place.</p>
-          <p>Attendee management, payouts, and reports are planned for future development.</p>
-        </div>
-      </div>
-    </section>
   </div>
 
-  <section class="ez-end" aria-labelledby="end-t">
+  <section class="sec" aria-labelledby="problem-t">
+    <div class="wrap split">
+      <h2 id="problem-t">The <span class="hl">problem</span></h2>
+      <div class="copy big">
+        <p>The client wanted a unified platform where attendees could easily discover and book events, while organizers could create events, manage bookings, and track sales.</p>
+        <h3>Objective</h3>
+        <p>Bring both experiences together in one intuitive, responsive product.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="market-t">
     <div class="wrap">
-      <h2 id="end-t">Try Eventzy yourself</h2>
-      <p>Experience both sides of the platform through the interactive demo. To explore the organizer workspace, select Login and enter any email address with a made-up password of at least eight characters.</p>
+      <div class="split">
+        <div>
+          <p class="label">Competitive analysis</p>
+          <h2 id="market-t">Learning from the <span class="hl">UK market</span></h2>
+        </div>
+        <div class="copy">
+          <p>Eventzy was designed primarily for events in the UK, so I compared four platforms available there. I looked at what each does well and where a new product could improve the experience.</p>
+        </div>
+      </div>
+      <table class="compare">
+        <thead><tr><th scope="col">Platform</th><th scope="col">What it does well</th><th scope="col">Opportunity for Eventzy</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Eventbrite</th><td data-label="What it does well">A public marketplace, with event creation, marketing and reporting tools in one place.</td><td data-label="Opportunity for Eventzy">Give first-time organizers a shorter, guided path to publishing.</td></tr>
+          <tr><th scope="row">Skiddle</th><td data-label="What it does well">A UK-wide What’s On guide, with sales tracking and audience insights for promoters.</td><td data-label="Opportunity for Eventzy">Booking fees are usually paid by the customer, so make the total clear from the first step.</td></tr>
+          <tr><th scope="row">DICE</th><td data-label="What it does well">Full prices upfront and tickets on your phone, for gigs, clubs and festivals.</td><td data-label="Opportunity for Eventzy">Bring the same clarity to more kinds of events, in the browser.</td></tr>
+          <tr><th scope="row">Ticket Tailor</th><td data-label="What it does well">A UK-based box office for organizers, with a flat fee per ticket and sales reports.</td><td data-label="Opportunity for Eventzy">Give attendee discovery the same weight as organizer tools.</td></tr>
+        </tbody>
+      </table>
+      <h3 class="sub">How Eventzy responds</h3>
+      <ul class="cards">
+        <li><h4>One clear total</h4><p>The price on the event card is the price at checkout, and the total stays in view until payment.</p></li>
+        <li><h4>No account to book</h4><p>Attendees enter a name and email, then print the ticket or add it to a calendar.</p></li>
+        <li><h4>Guided publishing</h4><p>Six sections, a live preview, and a checklist show organizers what is left to do.</p></li>
+        <li><h4>More than music</h4><p>Concerts, theatre, workshops, food, meetups, and exhibitions share one simple search.</p></li>
+      </ul>
+      <p class="source">Based on each platform’s public website and app listing, December 2026.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="audience-t">
+    <div class="wrap">
+      <h2 id="audience-t"><span class="keep">Two audiences.</span> <span class="keep"><span class="hl">Two experiences.</span></span></h2>
+      <div class="passes">
+        <div class="pass hot">
+          <h3>Attendees</h3>
+          <ul>
+            <li>Discover events</li>
+            <li>Compare and book tickets</li>
+            <li>Manage booking information</li>
+            <li>Get booking confirmation</li>
+          </ul>
+        </div>
+        <div class="pass">
+          <h3>Organizers</h3>
+          <ul>
+            <li>Create events</li>
+            <li>Configure tickets and pricing</li>
+            <li>Track sales and bookings</li>
+            <li>Manage event operations</li>
+          </ul>
+        </div>
+      </div>
+      <div class="approach">
+        <h3 class="label">My approach</h3>
+        <p>Build two distinct experiences connected by a shared event ecosystem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="process-t">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="process-t">From concept to <span class="hl">product</span></h2>
+        <div class="copy">
+          <p>A structured design process, from understanding user needs to delivering a functional application.</p>
+        </div>
+      </div>
+      <ol class="process">
+        <li><span class="num" aria-hidden="true">01</span><h3>Discover</h3><p>Research, user needs, and project requirements.</p></li>
+        <li><span class="num" aria-hidden="true">02</span><h3>Define</h3><p>User journeys, workflows, and information architecture.</p></li>
+        <li><span class="num" aria-hidden="true">03</span><h3>Explore</h3><p>Low-fidelity wireframes and layout exploration.</p></li>
+        <li><span class="num" aria-hidden="true">04</span><h3>Design</h3><p>High-fidelity UI, design system, and responsive layouts.</p></li>
+        <li><span class="num" aria-hidden="true">05</span><h3>Prototype</h3><p>Interactive flows and experience validation.</p></li>
+        <li><span class="num" aria-hidden="true">06</span><h3>Develop</h3><p>React implementation and reusable components.</p></li>
+        <li><span class="num" aria-hidden="true">07</span><h3>Refine</h3><p>Functional testing and responsive improvements.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec raised" aria-labelledby="flow-t">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="flow-t">User <span class="hl">flow</span></h2>
+        <div class="copy">
+          <p>Two journeys, mapped from the first click to the final screen, including what happens when tickets run out, a payment is declined, or details are missing.</p>
+        </div>
+      </div>
+      <h3 class="sub">Attendee: find and book</h3>
+        <div class="flow-scroll" tabindex="0" role="region" aria-label="Attendee flow diagram, scrolls sideways on small screens">
+          <svg class="flow" viewBox="0 0 1232 400" role="img" aria-label="Attendee flow: from the homepage, search or browse, open an event and pick tickets. If tickets are sold out, choose another event. Otherwise add a name and email. Free events are confirmed straight away. Paid events go to payment; a declined payment can be retried, and an accepted one confirms the booking.">
+            <defs><marker id="fa" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b9adaa"/></marker></defs>
+            <g style="--m:url(#fa)"><path class="l" d="M158 70H189"/><path class="l" d="M334 70H365"/><path class="l" d="M510 70H541"/><path class="l" d="M686 70H717"/><path class="l" d="M862 70H893"/><path class="l" d="M1038 70H1069"/><path class="l" d="M616 128V176"/><path class="l" d="M546 220H280Q264 220 264 204V114"/><path class="l" d="M968 128V176"/><path class="l" d="M1038 220H1069"/><path class="l" d="M1144 162V114"/><path class="l" d="M1144 278V306"/><path class="l" d="M1074 350H984Q968 350 968 334V264"/><g class="n s"><rect x="18" y="31" width="140" height="78" rx="39"/><text x="88" y="66">Lands on</text><text x="88" y="84">the homepage</text></g><g class="n "><rect x="194" y="31" width="140" height="78" rx="14"/><text x="264" y="66">Searches or</text><text x="264" y="84">browses events</text></g><g class="n "><rect x="370" y="31" width="140" height="78" rx="14"/><text x="440" y="66">Opens an event,</text><text x="440" y="84">picks tickets</text></g><g class="n q"><path d="M616 12L686 70L616 128L546 70Z"/><text x="616" y="66">Tickets</text><text x="616" y="84">left?</text></g><g class="n "><rect x="722" y="31" width="140" height="78" rx="14"/><text x="792" y="66">Adds name</text><text x="792" y="84">and email</text></g><g class="n q"><path d="M968 12L1038 70L968 128L898 70Z"/><text x="968" y="66">Free</text><text x="968" y="84">event?</text></g><g class="n e"><rect x="1074" y="31" width="140" height="78" rx="39"/><text x="1144" y="66">Booking</text><text x="1144" y="84">confirmed</text></g><g class="n "><rect x="546" y="181" width="140" height="78" rx="14"/><text x="616" y="216">Sold out: picks</text><text x="616" y="234">another event</text></g><g class="n "><rect x="898" y="181" width="140" height="78" rx="14"/><text x="968" y="216">Chooses how</text><text x="968" y="234">to pay</text></g><g class="n q"><path d="M1144 162L1214 220L1144 278L1074 220Z"/><text x="1144" y="216">Payment</text><text x="1144" y="234">accepted?</text></g><g class="n "><rect x="1074" y="311" width="140" height="78" rx="14"/><text x="1144" y="346">Nothing booked,</text><text x="1144" y="364">tries again</text></g><text class="t" x="704" y="61">Yes</text><text class="t" x="638" y="146">No</text><text class="t" x="1056" y="61">Yes</text><text class="t" x="990" y="146">No</text><text class="t" x="1166" y="139">Yes</text><text class="t" x="1166" y="296">No</text></g>
+          </svg>
+        </div>
+      <h3 class="sub">Organizer: create and track</h3>
+        <div class="flow-scroll" tabindex="0" role="region" aria-label="Organizer flow diagram, scrolls sideways on small screens">
+          <svg class="flow" viewBox="0 0 1232 330" role="img" aria-label="Organizer flow: choose Create event and log in if needed. Fill in six sections, then publish or save a draft. If required details are missing they are marked to fix. Published events and drafts both lead to the dashboard.">
+            <defs><marker id="fo" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b9adaa"/></marker></defs>
+            <g style="--m:url(#fo)"><path class="l" d="M158 118H189"/><path class="l" d="M334 118H365"/><path class="l" d="M510 118H541"/><path class="l" d="M686 118H717"/><path class="l" d="M862 118H893"/><path class="l" d="M1038 118H1069"/><path class="l" d="M264 176V224"/><path class="l" d="M334 268H424Q440 268 440 252V162"/><path class="l" d="M616 176V224"/><path class="l" d="M686 268H1128Q1144 268 1144 252V162"/><path class="l" d="M792 60V40Q792 24 776 24H456Q440 24 440 40V74"/><g class="n s"><rect x="18" y="79" width="140" height="78" rx="39"/><text x="88" y="114">Chooses</text><text x="88" y="132">Create event</text></g><g class="n q"><path d="M264 60L334 118L264 176L194 118Z"/><text x="264" y="114">Logged</text><text x="264" y="132">in?</text></g><g class="n "><rect x="370" y="79" width="140" height="78" rx="14"/><text x="440" y="114">Fills in six</text><text x="440" y="132">guided sections</text></g><g class="n q"><path d="M616 60L686 118L616 176L546 118Z"/><text x="616" y="114">Publish</text><text x="616" y="132">now?</text></g><g class="n q"><path d="M792 60L862 118L792 176L722 118Z"/><text x="792" y="114">Details</text><text x="792" y="132">missing?</text></g><g class="n "><rect x="898" y="79" width="140" height="78" rx="14"/><text x="968" y="114">Event</text><text x="968" y="132">published</text></g><g class="n e"><rect x="1074" y="79" width="140" height="78" rx="39"/><text x="1144" y="114">Tracks it on</text><text x="1144" y="132">the dashboard</text></g><g class="n "><rect x="194" y="229" width="140" height="78" rx="14"/><text x="264" y="273">Logs in</text></g><g class="n "><rect x="546" y="229" width="140" height="78" rx="14"/><text x="616" y="264">Saved as</text><text x="616" y="282">a draft</text></g><text class="t" x="352" y="109">Yes</text><text class="t" x="286" y="194">No</text><text class="t" x="704" y="109">Yes</text><text class="t" x="638" y="194">No</text><text class="t" x="880" y="109">No</text><text class="t" x="616" y="15">Yes: fields to fix are marked</text></g>
+          </svg>
+        </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="type-t">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="type-t">Typography</h2>
+        <div class="copy">
+          <p>Two typefaces with clear jobs. Anton gives headlines the punch of a gig poster. Inter keeps prices, forms, and tables easy to read.</p>
+        </div>
+      </div>
+      <div class="faces">
+        <div class="face anton">
+          <span class="aa" aria-hidden="true">Aa</span>
+          <div><h3>Anton</h3><p>Headlines, section titles, and event dates</p></div>
+        </div>
+        <div class="face inter">
+          <span class="aa" aria-hidden="true">Aa</span>
+          <div><h3>Inter</h3><p>Interface text, forms, and tables</p></div>
+          <ul aria-label="Inter weights">
+            <li style="font-weight:400">Regular</li><li style="font-weight:500">Medium</li><li style="font-weight:600">SemiBold</li><li style="font-weight:700">Bold</li><li style="font-weight:800">ExtraBold</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="color-t">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="color-t">Color <span class="hl">palette</span></h2>
+        <div class="copy">
+          <p>A warm near-black lets the event photos bring the color. One orange marks the main actions and highlights. Green and red are kept for status, such as sales going up or down.</p>
+        </div>
+      </div>
+      <ul class="swatches">
+        <li style="--c:#f4562a;--t:#1a0703"><b>Orange</b><span>Actions and highlights</span><code>#F4562A</code></li>
+        <li style="--c:#0c0606;--t:#fff"><b>Near-black</b><span>Background</span><code>#0C0606</code></li>
+        <li style="--c:#221614;--t:#fff"><b>Dark brown</b><span>Raised surfaces</span><code>#221614</code></li>
+        <li style="--c:#fff;--t:#0c0606"><b>White</b><span>Headings and text</span><code>#FFFFFF</code></li>
+        <li style="--c:#b9adaa;--t:#0c0606"><b>Warm grey</b><span>Supporting text</span><code>#B9ADAA</code></li>
+      </ul>
+      <ul class="status">
+        <li style="--c:#3fc35a">Up <code>#3FC35A</code></li>
+        <li style="--c:#f07071">Down <code>#F07071</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="features" aria-labelledby="action-t">
+    <div class="wrap"><h2 id="action-t">Designing the <span class="hl">experience</span></h2></div>
+
+    <section class="feature" aria-labelledby="find-t">
+      <div class="wrap">
+        <div class="feature-head">
+          <h3 id="find-t"><span class="num">01</span> Discover events</h3>
+          <div class="copy">
+            <p class="tagline">Making event discovery effortless.</p>
+            <p>Search by name or city, explore categories, and browse upcoming events with clear pricing, venue, and availability information.</p>
+          </div>
+        </div>
+        <figure class="frame"><a href="images/discover.webp" target="_blank" rel="noopener" aria-label="Event discovery: open full-size screenshot"><img src="images/discover.webp" width="2160" height="1350" loading="lazy" alt="Happening this week: a row of event cards with photo, date, venue, price and a Book button, with filters for today, this weekend and free events"></a></figure>
+      </div>
+    </section>
+
+    <section class="feature hot" aria-labelledby="book-t">
+      <div class="wrap">
+        <div class="feature-head">
+          <h3 id="book-t"><span class="num">02</span> Book with confidence</h3>
+          <div class="copy">
+            <p class="tagline">A guided checkout with fewer interruptions.</p>
+            <p>A three-step booking flow covering ticket selection, attendee details, and payment, with transparent pricing throughout.</p>
+          </div>
+        </div>
+        <ul class="sheets">
+          <li><a href="images/checkout-tickets.webp" target="_blank" rel="noopener" aria-label="Ticket selection: open full-size screenshot"><img src="images/checkout-tickets.webp" width="528" height="1014" loading="lazy" alt="Step one, Tickets: a quantity control, the price per ticket and the total"></a><p>Ticket selection</p></li>
+          <li><a href="images/checkout-details.webp" target="_blank" rel="noopener" aria-label="Attendee details: open full-size screenshot"><img src="images/checkout-details.webp" width="528" height="1014" loading="lazy" alt="Step two, Details: name and email fields, with a note on how they are used"></a><p>Attendee details</p></li>
+          <li><a href="images/checkout-payment.webp" target="_blank" rel="noopener" aria-label="Payment: open full-size screenshot"><img src="images/checkout-payment.webp" width="528" height="1014" loading="lazy" alt="Step three, Payment: UPI, card or net banking, and a Pay button showing the amount"></a><p>Payment</p></li>
+          <li><a href="images/checkout-confirmed.webp" target="_blank" rel="noopener" aria-label="Confirmation: open full-size screenshot"><img src="images/checkout-confirmed.webp" width="528" height="1014" loading="lazy" alt="Booking confirmed: a ticket with the booking ID, and buttons to print it or add it to a calendar"></a><p>Confirmation</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="feature" aria-labelledby="create-t">
+      <div class="wrap">
+        <div class="feature-head">
+          <h3 id="create-t"><span class="num">03</span> Create and publish</h3>
+          <div class="copy">
+            <p class="tagline">Making event setup structured and predictable.</p>
+            <p>Six guided sections, a live event preview, and a publishing checklist help organizers create events with confidence.</p>
+          </div>
+        </div>
+        <figure class="frame"><a href="images/create-event.webp" target="_blank" rel="noopener" aria-label="Event creation: open full-size screenshot"><img src="images/create-event.webp" width="2160" height="1350" loading="lazy" alt="Create event form filled in for a jazz evening, with a live preview of the event card and a completed Ready to publish checklist"></a></figure>
+      </div>
+    </section>
+
+    <section class="feature" aria-labelledby="run-t">
+      <div class="wrap">
+        <div class="feature-head">
+          <h3 id="run-t"><span class="num">04</span> Track performance</h3>
+          <div class="copy">
+            <p class="tagline">Turning sales data into useful insights.</p>
+            <p>A centralized dashboard showing event performance, seat occupancy, sales trends, and top-performing events.</p>
+          </div>
+        </div>
+        <figure class="frame"><a href="images/dashboard.webp" target="_blank" rel="noopener" aria-label="Dashboard: open full-size screenshot"><img src="images/dashboard.webp" width="2160" height="1350" loading="lazy" alt="Organizer dashboard with sample data: today's event, seats filled, a 30-day sales trend, sales by event and top events"></a></figure>
+      </div>
+    </section>
+
+    <section class="feature" aria-labelledby="bookings-t">
+      <div class="wrap">
+        <div class="feature-head">
+          <h3 id="bookings-t"><span class="num">05</span> Manage bookings</h3>
+          <div class="copy">
+            <p class="tagline">Keeping every booking accessible.</p>
+            <p>Search, filter, and export booking records through a centralized management workspace.</p>
+          </div>
+        </div>
+        <figure class="frame"><a href="images/bookings.webp" target="_blank" rel="noopener" aria-label="Booking management: open full-size screenshot"><img src="images/bookings.webp" width="2160" height="1350" loading="lazy" alt="Bookings page with sample data: totals, search and filters above a table of buyers, events, tickets, status and amount"></a></figure>
+      </div>
+    </section>
+  </section>
+
+  <section class="sec raised" aria-labelledby="mobile-t">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="mobile-t"><span class="keep">One product.</span> <span class="keep"><span class="hl">Every screen.</span></span></h2>
+        <div class="copy">
+          <p>A responsive experience designed to keep essential actions accessible across desktop and mobile.</p>
+        </div>
+      </div>
+      <ul class="phones">
+          <li><a href="images/mobile-home.webp" target="_blank" rel="noopener" aria-label="Mobile home: open full-size screenshot"><img src="images/mobile-home.webp" width="780" height="1688" loading="lazy" alt="Eventzy home page on a phone, with search and city stacked above a full-width Search button"></a><p>Mobile home</p></li>
+          <li><a href="images/mobile-discover.webp" target="_blank" rel="noopener" aria-label="Mobile discovery: open full-size screenshot"><img src="images/mobile-discover.webp" width="780" height="1688" loading="lazy" alt="This week's events on a phone, with cards that scroll sideways"></a><p>Mobile discovery</p></li>
+          <li><a href="images/mobile-checkout.webp" target="_blank" rel="noopener" aria-label="Mobile checkout: open full-size screenshot"><img src="images/mobile-checkout.webp" width="780" height="1688" loading="lazy" alt="Booking sheet on a phone, with event details above the total and Continue button"></a><p>Mobile checkout</p></li>
+        </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="dev-t">
+    <div class="wrap split">
+      <div>
+        <p class="label">Beyond design. Into development.</p>
+        <h2 id="dev-t"><span class="keep">Designed by me.</span> <span class="keep"><span class="hl">Built with React.</span></span></h2>
+      </div>
+      <div class="copy">
+        <p>I also took ownership of front-end development, translating the designs into a functional, responsive React application.</p>
+        <h3>My development contributions</h3>
+        <ul class="ticks">
+          <li>Responsive React interfaces.</li>
+            <li>Reusable components and UI patterns.</li>
+            <li>Interactive booking and checkout flows.</li>
+            <li>Event creation and management workflows.</li>
+            <li>Dashboard, search, and filtering functionality.</li>
+            <li>Application state and simulated authentication.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="end-t">
+    <div class="wrap">
+      <p class="label">Experience Eventzy</p>
+      <h2 id="end-t"><span class="keep">Don't just read about it.</span> <span class="stub">Explore it.</span></h2>
+      <p>Discover events, book tickets, and switch to the organizer workspace to experience the other side of the platform.</p>
       <div class="cta">
         <a class="btn primary" href="../demo/index.html" target="_blank" rel="noopener">Open the live demo <span aria-hidden="true">↗</span></a>
-        <a class="btn ghost" href="../../../index.html#work">Back to all work</a>
+        <a class="btn ghost" href="../../../index.html#work"><span aria-hidden="true">←</span> Back to all work</a>
       </div>
+      <p class="note">To access the organizer workspace, choose Login and use any email with a made-up password of at least eight characters.</p>
     </div>
   </section>
 </main>

@@ -1,127 +1,238 @@
-/* Eventzy case study. Loads after the portfolio's style.css, which holds the tokens, top bar, buttons and footer. */
+/* Eventzy case study. Loads after the portfolio's style.css, which holds the shared top bar, buttons and footer.
+   This page uses Eventzy's own look: Anton and Inter, orange on a warm near-black, and the notched ticket
+   shape from the logo as its main graphic. */
 :root{
-  --ez-bg:#0c0606;      /* Eventzy's own near-black, from the demo */
-  --ez-mute:#b9adaa;
+  color-scheme:dark;
+  --bg:#0c0606;
+  --raised:#181010;
+  --card:#221614;
+  --rule:#3a2b28;
+  --text:#fff;
+  --text2:#e7dcd9;
+  --mute:#b9adaa;
+  --orange:#f4562a;
+  --orange-text:#ff6c3f;   /* orange for text on dark */
+  --on-orange:#1a0703;
+  --display:Anton,Impact,"Arial Narrow",sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gap:clamp(24px,4vw,64px);
 }
 
-/* ---------- Top bar and footer: same dark ground as the hero and closing band ---------- */
-html{background:var(--ez-bg)}      /* no white flash when scrolling past the top or bottom */
-nav{background:var(--ez-bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
+/* ---------- Base ---------- */
+html,body{background:var(--bg)}
+body{color:var(--text2);font-size:18px;line-height:1.6}
+h1,h2,h3,h4{color:var(--text)}
+h1,h2,.feature h3,.pass h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.002em}
+h2{font-size:clamp(42px,5.2vw,75px);line-height:1.08;text-wrap:balance}
+.hl{color:var(--orange-text)}
+.keep{display:inline-block}   /* phrases that stay on one line when there is room */
+.label{margin:0 0 14px;color:var(--mute);font:600 16px/1.4 var(--body)}
+.num{font-family:var(--display);font-weight:400;color:var(--orange-text)}
+code{font:600 15px/1 var(--body);letter-spacing:.02em}
+main a:focus-visible,nav a:focus-visible,.flow-scroll:focus-visible{outline:3px solid #ff8a63;outline-offset:3px}
+
+/* ---------- Top bar, buttons, footer ---------- */
+nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
 .logo,nav ul a:hover{color:#fff}
-nav ul a,footer .wrap{color:var(--ez-mute)}
-nav a:focus-visible{outline-color:#ff8a3a}
-footer{background:var(--ez-bg);border-top:1px solid #3a2b28}
+nav ul a,footer .wrap{color:var(--mute)}
+footer{background:var(--bg);border-top:1px solid var(--rule)}
+.btn{gap:8px;font-weight:600}
+.btn.primary{background:var(--orange);color:var(--on-orange)}
+.btn.primary:hover{background:#ff6c3f;filter:none}
+.btn.ghost{border-color:#6a5d5a;color:#fff}
 
-/* ---------- Hero and closing band: Eventzy's dark ground ---------- */
-.ez-hero,.ez-end{background:var(--ez-bg);color:#fff}
-/* Sizes take the smaller of a width-based and a height-based value, so on short laptop screens
-   the heading, intro, button and the top of the product screenshot all fit on the first screen */
-.ez-hero{padding-top:clamp(28px,min(7vw,5.5vh),80px)}
-.ez-logo{width:clamp(130px,min(13vw,20vh),168px);height:auto;margin-bottom:clamp(18px,min(3vw,3vh),36px)}
-.ez-hero h1,.ez-end h2{color:#fff}
-.ez-hero h1{max-width:8.6em;font-size:clamp(38px,min(5.4vw,9vh),70px);text-wrap:balance}
-.keep{display:inline-block}   /* phrases in headings that stay on one line when there is room */
-.ez-lede{max-width:56ch;margin:clamp(14px,min(2vw,2.2vh),26px) 0 clamp(20px,3vh,30px);color:var(--ez-mute);font-size:clamp(17px,1.4vw,20px)}
-.ez-hero .btn,.ez-end .btn{gap:8px}
-.ez-hero a:focus-visible,.ez-end a:focus-visible{outline-color:#ff8a3a}
-.ez-shot{display:block;position:relative;margin-top:clamp(32px,min(5vw,5vh),64px);border:1px solid #3a2b28;border-bottom:0;border-radius:20px 20px 0 0;overflow:hidden}
-.ez-shot img{width:100%;height:auto}
+/* A word or panel cut to the ticket shape: --n is the notch size, --y its height */
+.stub,.pass,.swatches li{--n:12px;--y:50%;
+  --cut-l:radial-gradient(circle at 0 var(--y),#0000 var(--n),#000 calc(var(--n) + .6px)) 0 0/51% 100% no-repeat;
+  --cut-r:radial-gradient(circle at 100% var(--y),#0000 var(--n),#000 calc(var(--n) + .6px)) 100% 0/51% 100% no-repeat;
+  -webkit-mask:var(--cut-l),var(--cut-r);mask:var(--cut-l),var(--cut-r)}
+.stub{--n:.13em;display:inline-block;padding:.05em .34em .09em;border-radius:.13em;background:var(--orange);color:var(--on-orange);transform:rotate(-4deg)}
 
-/* Ticket graphic beside the heading */
-.ez-hero{overflow:clip}
-.ez-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.66fr);gap:clamp(20px,3vw,48px);align-items:center}
-.ez-art{width:100%;height:auto;max-height:max(340px,62vh);overflow:visible;pointer-events:none}
+/* ---------- Hero ---------- */
+/* Sizes use the smaller of a width and a height value, so the title, button and the top of the
+   product screen fit on the first screen of a short laptop */
+.hero{overflow:clip;padding-top:clamp(20px,min(4vw,4vh),56px)}
+.hero-intro{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero h1{font-size:clamp(42px,min(5.6vw,10.8vh),80px);line-height:1.12}
+.hero h1 .row{display:block;white-space:nowrap}
+.hero-foot{display:block;margin-top:clamp(12px,2.2vh,28px)}   /* replaces the homepage's two-column row */
+.hero-foot p{margin:0 0 clamp(16px,2.6vh,28px);max-width:48ch;font-size:clamp(17px,1.3vw,19px);line-height:1.5}
+.hero-art{width:100%;height:auto;max-height:max(340px,66vh);overflow:visible;pointer-events:none}
 .tk{transform-origin:100px 390px}
 .tk-l{transform:translate(-34px,16px) rotate(-15deg)}
 .tk-r{transform:translate(34px,16px) rotate(15deg)}
-.tk-name{font:400 31px/1 var(--serif);letter-spacing:-.01em}
+.tk-name{font:400 31px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
 .tk-meta{font:500 14px/1 var(--body)}
+.device{display:block;position:relative;z-index:2;margin-top:clamp(26px,4.6vh,56px);aspect-ratio:16/8.3;overflow:hidden;padding:clamp(7px,1vw,14px) clamp(7px,1vw,14px) 0;background:#2a1d1b;border:1px solid #6a5d5a;border-bottom:0;border-radius:clamp(16px,2.4vw,34px) clamp(16px,2.4vw,34px) 0 0}
+.device img{width:100%;height:auto;border-radius:clamp(10px,1.5vw,22px) clamp(10px,1.5vw,22px) 0 0}
 @media (prefers-reduced-motion:no-preference){
   .tk-l,.tk-r{animation:fan 1.1s .15s var(--ease) backwards}   /* the fan opens once on load */
 }
 @keyframes fan{from{transform:none}}
 
-/* ---------- Facts ---------- */
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;margin:0;padding-block:28px;border-bottom:1px solid var(--line)}
-.facts dt{color:var(--soft);font-size:14px}
-.facts dd{margin:2px 0 0;font-weight:500}
+/* ---------- Facts: one orange band ---------- */
+.facts-band{background:var(--orange);color:var(--on-orange)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px var(--gap);margin-block:0;padding-block:clamp(24px,3vw,38px)}
+.facts dt{font-size:15px}
+.facts dd{margin:2px 0 0;font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.35}
 
-/* ---------- Sections: heading left, text right, screens full width ---------- */
-.block{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,3.4vw,48px) clamp(24px,4vw,64px);padding-top:clamp(64px,8vw,112px)}
-.block:last-child{padding-bottom:clamp(64px,8vw,112px)}
-.block h2{font-size:clamp(34px,3.8vw,52px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
-.prose{grid-column:2}
-.prose p{margin:0 0 16px;max-width:62ch;color:#515156;font-size:clamp(17px,1.3vw,19px)}
-.prose p:last-child{margin-bottom:0}
-.prose h3{font:600 19px/1.3 var(--body);letter-spacing:-.01em;margin:32px 0 14px}
-.prose .list{margin-bottom:32px}
-.screen,.steps,.phones,.approach,.pair,.process{grid-column:1/-1;margin:0}
-.screen img{width:100%;height:auto;border-radius:clamp(10px,1.4vw,20px)}
+/* ---------- Sections ---------- */
+.sec{padding-block:clamp(72px,9vw,136px)}
+.sec+.sec:not(.raised){padding-top:0}
+.raised+.sec:not(.raised){padding-top:clamp(72px,9vw,136px)}
+.raised{background:var(--raised)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px var(--gap);align-items:start}
+.copy{padding-top:.5em}
+.copy p{margin:0;max-width:58ch}
+.copy h3{margin:32px 0 10px;font:600 18px/1.4 var(--body);color:var(--orange-text)}
+.copy.big p{font-size:clamp(20px,1.9vw,26px);line-height:1.45;color:#fff}
+.sub{margin:clamp(40px,4.6vw,64px) 0 20px;font:600 clamp(20px,1.7vw,24px)/1.3 var(--body)}
 
-.list{margin:0;padding:0;list-style:none;color:#515156}
-.list li{position:relative;padding-left:22px}
-.list li+li{margin-top:10px}
-.list li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.num{color:var(--accent);font-family:var(--serif);font-weight:400}
+/* ---------- Competitive analysis ---------- */
+.compare{width:100%;margin-top:clamp(36px,4.4vw,60px);border-collapse:collapse;text-align:left}
+.compare th,.compare td{width:39%;padding:22px 32px 22px 0;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:400}
+.compare tr>:first-child{width:22%}
+.compare tr>:last-child{padding-right:0}
+.compare thead th{padding-block:0 12px;font-size:15px;color:var(--mute)}
+.compare tbody th{font:400 27px/1.15 var(--display);text-transform:uppercase;color:#fff}
+.compare td{line-height:1.5;color:var(--mute)}
+.compare td:last-child{color:#fff}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.cards li{background:var(--raised);border-radius:18px;padding:24px}
+.cards h4{margin:0 0 8px;font:600 18px/1.3 var(--body)}
+.cards p{margin:0;color:var(--mute);font-size:16px;line-height:1.5}
+.source{margin:24px 0 0;color:var(--mute);font-size:14px}
 
-/* ---------- Approach statement ---------- */
-.approach{background:var(--peach-soft);border-radius:clamp(16px,2vw,28px);padding:clamp(28px,4vw,56px)}
-.approach h3{font:600 17px/1.3 var(--body);color:var(--accent);margin-bottom:12px}
-.approach p{margin:0;max-width:34ch;font:400 clamp(26px,3vw,40px)/1.18 var(--serif);letter-spacing:-.015em;text-wrap:pretty}
+/* ---------- Two audiences: a pair of tickets ---------- */
+.passes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(36px,4.4vw,60px)}
+.pass{--n:18px;--y:clamp(100px,10.4vw,142px);background:var(--card);border-radius:28px;padding:clamp(28px,3vw,42px)}
+.pass h3{height:calc(var(--y) - clamp(28px,3vw,42px));font-size:clamp(38px,4.6vw,66px);line-height:1.1;white-space:nowrap}
+.pass ul{margin:0;padding:clamp(24px,2.6vw,36px) 0 0;list-style:none;border-top:2px dashed #6a5d5a;font-size:clamp(18px,1.6vw,22px);font-weight:500;color:#fff}
+.pass li+li{margin-top:12px}
+.pass.hot{background:var(--orange)}
+.pass.hot h3,.pass.hot ul{color:var(--on-orange)}
+.pass.hot ul{border-color:var(--on-orange)}
+.approach{margin-top:clamp(48px,6vw,88px)}
+.approach .label{color:var(--orange-text)}
+.approach p{margin:0;max-width:24em;font-size:clamp(26px,3.2vw,44px);font-weight:500;line-height:1.22;letter-spacing:-.02em;color:#fff;text-wrap:balance}
 
-/* ---------- Side-by-side columns: user journeys, outcome ---------- */
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,4vw,64px)}
-.pair>div{border-top:1px solid var(--line);padding-top:24px}
-.pair h3{font:600 21px/1.3 var(--body);letter-spacing:-.01em}
-.pair-sub{margin:4px 0 0;color:var(--accent)}
-.pair .list{margin-top:18px}
-.pair p:not(.pair-sub){margin:18px 0 0;color:#515156}
+/* ---------- Process: four steps, then three wider ones ---------- */
+.process{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:44px 28px;margin:clamp(36px,4.4vw,60px) 0 0;padding:0;list-style:none}
+.process li{grid-column:span 3;border-top:1px solid var(--rule);padding-top:20px}
+.process li:nth-child(n+5){grid-column:span 4}
+.process .num{display:block;margin-bottom:16px;font-size:clamp(44px,4.4vw,60px);line-height:1.1}
+.process h3{margin-bottom:6px;font:600 20px/1.3 var(--body)}
+.process p{margin:0;color:var(--mute);font-size:16px;line-height:1.5}
 
-/* ---------- Design process ---------- */
-.process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px;padding:0;list-style:none}
-.process li{border-top:1px solid var(--line);padding-top:18px}
-.process .num{display:block;font-size:30px;line-height:1;margin-bottom:14px}
-.process h3{font:600 18px/1.3 var(--body);letter-spacing:-.01em;margin-bottom:8px}
-.process p{margin:0;color:var(--soft);font-size:16px}
+/* ---------- User flow ---------- */
+.flow-scroll{overflow-x:auto}
+.flow{display:block;width:100%;min-width:980px;height:auto}
+.flow text{fill:#fff;font:500 15px/1 var(--body);text-anchor:middle}
+.flow .n rect,.flow .n path{fill:var(--card);stroke:#6a5d5a;stroke-width:1.5}
+.flow .q path{fill:var(--raised);stroke:var(--orange);stroke-width:2;stroke-linejoin:round}
+.flow .s rect{fill:#fff;stroke:#fff}
+.flow .s text{fill:#0c0606}
+.flow .e rect{fill:var(--orange);stroke:var(--orange)}
+.flow .e text{fill:var(--on-orange);font-weight:600}
+.flow .l{fill:none;stroke:var(--mute);stroke-width:1.5;marker-end:var(--m)}
+.flow .t{fill:var(--mute);font-size:14px}
 
-/* ---------- The experience in action: numbered features under one heading ---------- */
-.features{padding-top:clamp(72px,9vw,128px)}
-.features>h2{font-size:clamp(40px,5vw,68px);line-height:1.02;letter-spacing:-.02em}
-.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,40px) clamp(24px,4vw,64px);padding-top:clamp(40px,5vw,64px)}
-.feature+.feature{padding-top:clamp(64px,7.5vw,104px)}
-.feature h3{display:flex;gap:.5em;font:400 clamp(28px,2.9vw,40px)/1.1 var(--serif);letter-spacing:-.015em}
+/* ---------- Typography ---------- */
+.faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(36px,4.4vw,60px);border-block:1px solid var(--rule)}
+.face{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(28px,3.4vw,48px) 0}
+.face.inter{border-left:1px solid var(--rule);padding-left:clamp(24px,4vw,56px)}
+.aa{font-size:clamp(150px,21vw,300px);line-height:1.12;color:#fff}
+.anton .aa,.anton h3{font-family:var(--display);font-weight:400}
+.anton .aa{color:var(--orange)}
+.inter .aa{font-weight:700;letter-spacing:-.05em}
+.face h3{font-size:28px;line-height:1.3}
+.inter h3{font-family:var(--body);font-weight:700}
+.face p{margin:4px 0 0;color:var(--mute)}
+.face ul{position:absolute;right:0;bottom:clamp(28px,3.4vw,48px);margin:0;padding:0;list-style:none;text-align:right;color:#fff;line-height:1.55}
 
-/* ---------- Checkout steps ---------- */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:0;list-style:none}
-.steps img{width:100%;height:auto;border-radius:16px}
-.steps h4{margin:14px 0 0;font:600 17px/1.3 var(--body)}
-.steps p{margin:4px 0 0;color:var(--soft);font-size:16px;line-height:1.45}
+/* ---------- Color: ticket swatches ---------- */
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin:clamp(36px,4.4vw,60px) 0 0;padding:clamp(16px,2.4vw,32px);background:var(--rule);border-radius:28px;list-style:none}
+.swatches li{display:flex;flex-direction:column;min-height:clamp(150px,15vw,200px);padding:20px 24px;border-radius:18px;background:var(--c);color:var(--t);font-size:15px;line-height:1.4}
+.swatches li:first-child{--n:18px;grid-column:span 2;grid-row:span 2;padding:28px 32px}
+.swatches b{font-size:18px;font-weight:600}
+.swatches li:first-child b{font:400 clamp(44px,5vw,72px)/1.15 var(--display);text-transform:uppercase}
+.swatches li:first-child span{font-size:18px}
+.swatches code{margin-top:auto}
+.swatches li:first-child code{font-size:22px}
+.status{display:flex;flex-wrap:wrap;gap:12px 36px;margin:24px 0 0;padding:0;list-style:none;color:#fff}
+.status li{display:flex;align-items:center;gap:10px}
+.status li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c)}
+.status code{color:var(--mute)}
+
+/* ---------- Designing the experience ---------- */
+.feature{padding-block:clamp(44px,5.4vw,80px)}
+.feature-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px var(--gap);align-items:start;margin-bottom:clamp(28px,3.4vw,48px)}
+.feature h3{display:flex;gap:.4em;font-size:clamp(34px,3.9vw,56px);line-height:1.12}
+.copy .tagline{margin-bottom:6px;color:#fff;font-size:clamp(19px,1.6vw,22px);font-weight:600;line-height:1.4}
+.feature .copy{padding-top:.2em}
+.frame a,.sheets a,.phones a{display:block;cursor:zoom-in}   /* screenshots open full size */
+.frame{margin:0}
+.frame a{padding:clamp(6px,.9vw,12px);background:#2a1d1b;border:1px solid #4a3a37;border-radius:clamp(14px,1.9vw,28px)}
+.frame img{width:100%;height:auto;border-radius:clamp(9px,1.2vw,18px)}
+/* Checkout sits on orange, with the four sheets stepping down like a hand of tickets */
+.feature.hot{margin-block:clamp(28px,3.4vw,52px);padding-block:clamp(56px,6.6vw,100px);background:var(--orange)}
+.hot h3,.hot .num,.hot .copy p{color:var(--on-orange)}
+.sheets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.7vw,22px);margin:0;padding:0;list-style:none}
+.sheets li:nth-child(even){margin-top:clamp(0px,3.4vw,48px)}
+.sheets img{width:100%;height:auto;border-radius:20px}
+.sheets p{margin:14px 0 0;font-weight:600;font-size:17px;color:var(--on-orange)}
+.hot a:focus-visible{outline-color:#0c0606}
 
 /* ---------- Phones ---------- */
-.phones{display:flex;justify-content:center;gap:clamp(16px,3vw,40px);background:var(--peach-soft);border-radius:clamp(16px,2vw,28px);padding:clamp(28px,5vw,72px) clamp(20px,4vw,56px)}
-.phones img{width:min(270px,30%);height:auto;border-radius:clamp(16px,2.2vw,30px)}
+.phones{display:flex;justify-content:center;gap:clamp(16px,4vw,56px);margin:clamp(40px,5vw,72px) 0 0;padding:0;list-style:none}
+.phones li{width:min(290px,30%)}
+.phones li:nth-child(2){margin-top:clamp(0px,5vw,72px)}
+.phones a{padding:clamp(5px,.7vw,9px);background:#33221f;border:1px solid #6a5d5a;border-radius:clamp(20px,3vw,42px)}
+.phones img{width:100%;height:auto;border-radius:clamp(16px,2.5vw,34px)}
+.phones p{margin:16px 0 0;text-align:center;color:#fff;font-weight:500}
 
-/* ---------- Closing band ---------- */
-.ez-end{padding-block:clamp(64px,8vw,110px);text-align:center}
-.ez-end h2{font-size:clamp(38px,4.8vw,68px);line-height:1.02;letter-spacing:-.02em}
-.ez-end p{max-width:52ch;margin:18px auto 0;color:var(--ez-mute)}
-.ez-end .btn.ghost{border-color:#5a4844;color:#fff}
+/* ---------- Development ---------- */
+.ticks{margin:0;padding:0;list-style:none}
+.ticks li{padding:14px 0;border-top:1px solid var(--rule);color:#fff}
+.ticks li:last-child{border-bottom:1px solid var(--rule)}
+
+/* ---------- Closing ---------- */
+.end{padding-block:clamp(72px,9vw,132px);background:var(--raised);text-align:center}
+.end h2{font-size:clamp(44px,7vw,104px);line-height:1.2}
+.end .stub{margin-top:.14em}
+.end p:not(.label){max-width:54ch;margin:24px auto 0}
+.end .note{color:var(--mute);font-size:15px}
 
 /* ---------- Responsive ---------- */
 @media (max-width:880px){
-  .block,.feature{grid-template-columns:minmax(0,1fr);gap:24px}
-  .prose{grid-column:1}
-  .facts,.steps,.process{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split,.feature-head{grid-template-columns:minmax(0,1fr)}
+  .copy{padding-top:0}
+  .cards,.sheets,.process{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .process li,.process li:nth-child(n+5){grid-column:auto}
+  .sheets li:nth-child(even){margin-top:0}
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .swatches li:first-child{grid-row:auto;min-height:210px}
+  .face ul{position:static;text-align:left}
 }
-@media (max-width:600px){
-  /* Tickets sit under the button and tuck behind the product screenshot */
-  .ez-intro{grid-template-columns:minmax(0,1fr)}
-  .ez-art{width:min(100%,330px);max-height:none;margin:8px auto -112px}
-  .facts,.pair,.process{grid-template-columns:minmax(0,1fr)}
+@media (max-width:700px){
+  .hero h1{font-size:clamp(42px,12.8vw,84px)}
+  .hero-intro{grid-template-columns:minmax(0,1fr)}
+  /* Tickets move under the button and tuck behind the product screen */
+  .hero-art{width:min(100%,340px);max-height:none;margin:6px auto -112px}
+  .facts,.passes,.faces,.cards,.process{grid-template-columns:minmax(0,1fr)}
   .process{gap:28px}
+  .face.inter{border-left:0;border-top:1px solid var(--rule);padding-left:0}
+  /* Each platform becomes a stacked entry with its own labels */
+  .compare,.compare tbody,.compare tr,.compare tbody th,.compare td{display:block}
+  .compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .compare tr{padding-block:24px;border-top:1px solid var(--rule)}
+  .compare tbody tr>:nth-child(n){width:auto;padding:0;border:0}
+  .compare td{margin-top:12px}
+  .compare td::before{content:attr(data-label);display:block;color:var(--mute);font-size:14px}
   /* Swipe through the phone screens instead of shrinking them */
-  .phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px}
-  .phones img{flex:none;width:210px;scroll-snap-align:start}
+  .phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scroll-padding-inline:max(4vw,16px)}
+  .phones li{flex:none;width:230px;scroll-snap-align:start}
+  .phones li:nth-child(2){margin-top:0}
 }
 /* The portfolio's style.css hides the 2nd menu link here; this page only has two short ones, so keep it */
 @media (max-width:420px){
