@@ -4,20 +4,45 @@
   --ez-mute:#b9adaa;
 }
 
+/* ---------- Top bar and footer: same dark ground as the hero and closing band ---------- */
+html{background:var(--ez-bg)}      /* no white flash when scrolling past the top or bottom */
+nav{background:var(--ez-bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
+.logo,nav ul a:hover{color:#fff}
+nav ul a,footer .wrap{color:var(--ez-mute)}
+nav a:focus-visible{outline-color:#ff8a3a}
+footer{background:var(--ez-bg);border-top:1px solid #3a2b28}
+
 /* ---------- Hero and closing band: Eventzy's dark ground ---------- */
 .ez-hero,.ez-end{background:var(--ez-bg);color:#fff}
-.ez-hero{padding-top:clamp(48px,7vw,96px)}
-.ez-logo{width:clamp(130px,13vw,176px);height:auto;margin-bottom:clamp(24px,3vw,40px)}
+/* Sizes take the smaller of a width-based and a height-based value, so on short laptop screens
+   the heading, intro, button and the top of the product screenshot all fit on the first screen */
+.ez-hero{padding-top:clamp(28px,min(7vw,5.5vh),80px)}
+.ez-logo{width:clamp(130px,min(13vw,20vh),168px);height:auto;margin-bottom:clamp(18px,min(3vw,3vh),36px)}
 .ez-hero h1,.ez-end h2{color:#fff}
-.ez-hero h1{font-size:clamp(42px,6.4vw,88px);max-width:14ch;text-wrap:balance}
-.ez-lede{max-width:56ch;margin:clamp(18px,2vw,26px) 0 28px;color:var(--ez-mute);font-size:clamp(17px,1.4vw,20px)}
+.ez-hero h1{max-width:8.6em;font-size:clamp(38px,min(5.4vw,9vh),70px);text-wrap:balance}
+.keep{display:inline-block}   /* phrases in headings that stay on one line when there is room */
+.ez-lede{max-width:56ch;margin:clamp(14px,min(2vw,2.2vh),26px) 0 clamp(20px,3vh,30px);color:var(--ez-mute);font-size:clamp(17px,1.4vw,20px)}
 .ez-hero .btn,.ez-end .btn{gap:8px}
 .ez-hero a:focus-visible,.ez-end a:focus-visible{outline-color:#ff8a3a}
-.ez-shot{display:block;margin-top:clamp(40px,5vw,72px);border:1px solid #3a2b28;border-bottom:0;border-radius:20px 20px 0 0;overflow:hidden}
+.ez-shot{display:block;position:relative;margin-top:clamp(32px,min(5vw,5vh),64px);border:1px solid #3a2b28;border-bottom:0;border-radius:20px 20px 0 0;overflow:hidden}
 .ez-shot img{width:100%;height:auto}
 
+/* Ticket graphic beside the heading */
+.ez-hero{overflow:clip}
+.ez-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.66fr);gap:clamp(20px,3vw,48px);align-items:center}
+.ez-art{width:100%;height:auto;max-height:max(340px,62vh);overflow:visible;pointer-events:none}
+.tk{transform-origin:100px 390px}
+.tk-l{transform:translate(-34px,16px) rotate(-15deg)}
+.tk-r{transform:translate(34px,16px) rotate(15deg)}
+.tk-name{font:400 31px/1 var(--serif);letter-spacing:-.01em}
+.tk-meta{font:500 14px/1 var(--body)}
+@media (prefers-reduced-motion:no-preference){
+  .tk-l,.tk-r{animation:fan 1.1s .15s var(--ease) backwards}   /* the fan opens once on load */
+}
+@keyframes fan{from{transform:none}}
+
 /* ---------- Facts ---------- */
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin:0;padding-block:28px;border-bottom:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;margin:0;padding-block:28px;border-bottom:1px solid var(--line)}
 .facts dt{color:var(--soft);font-size:14px}
 .facts dd{margin:2px 0 0;font-weight:500}
 
@@ -28,17 +53,49 @@
 .prose{grid-column:2}
 .prose p{margin:0 0 16px;max-width:62ch;color:#515156;font-size:clamp(17px,1.3vw,19px)}
 .prose p:last-child{margin-bottom:0}
-.screen,.steps,.points,.phones{grid-column:1/-1;margin:0}
+.prose h3{font:600 19px/1.3 var(--body);letter-spacing:-.01em;margin:32px 0 14px}
+.prose .list{margin-bottom:32px}
+.screen,.steps,.phones,.approach,.pair,.process{grid-column:1/-1;margin:0}
 .screen img{width:100%;height:auto;border-radius:clamp(10px,1.4vw,20px)}
+
+.list{margin:0;padding:0;list-style:none;color:#515156}
+.list li{position:relative;padding-left:22px}
+.list li+li{margin-top:10px}
+.list li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.num{color:var(--accent);font-family:var(--serif);font-weight:400}
+
+/* ---------- Approach statement ---------- */
+.approach{background:var(--peach-soft);border-radius:clamp(16px,2vw,28px);padding:clamp(28px,4vw,56px)}
+.approach h3{font:600 17px/1.3 var(--body);color:var(--accent);margin-bottom:12px}
+.approach p{margin:0;max-width:34ch;font:400 clamp(26px,3vw,40px)/1.18 var(--serif);letter-spacing:-.015em;text-wrap:pretty}
+
+/* ---------- Side-by-side columns: user journeys, outcome ---------- */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,4vw,64px)}
+.pair>div{border-top:1px solid var(--line);padding-top:24px}
+.pair h3{font:600 21px/1.3 var(--body);letter-spacing:-.01em}
+.pair-sub{margin:4px 0 0;color:var(--accent)}
+.pair .list{margin-top:18px}
+.pair p:not(.pair-sub){margin:18px 0 0;color:#515156}
+
+/* ---------- Design process ---------- */
+.process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px;padding:0;list-style:none}
+.process li{border-top:1px solid var(--line);padding-top:18px}
+.process .num{display:block;font-size:30px;line-height:1;margin-bottom:14px}
+.process h3{font:600 18px/1.3 var(--body);letter-spacing:-.01em;margin-bottom:8px}
+.process p{margin:0;color:var(--soft);font-size:16px}
+
+/* ---------- The experience in action: numbered features under one heading ---------- */
+.features{padding-top:clamp(72px,9vw,128px)}
+.features>h2{font-size:clamp(40px,5vw,68px);line-height:1.02;letter-spacing:-.02em}
+.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,40px) clamp(24px,4vw,64px);padding-top:clamp(40px,5vw,64px)}
+.feature+.feature{padding-top:clamp(64px,7.5vw,104px)}
+.feature h3{display:flex;gap:.5em;font:400 clamp(28px,2.9vw,40px)/1.1 var(--serif);letter-spacing:-.015em}
 
 /* ---------- Checkout steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:0;list-style:none}
 .steps img{width:100%;height:auto;border-radius:16px}
-.steps p{margin:12px 0 0;font-size:16px;font-weight:500;line-height:1.4}
-.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;padding:0;list-style:none}
-.points li{border-top:1px solid var(--line);padding-top:18px}
-.points h3{font:600 18px/1.3 var(--body);letter-spacing:-.01em;margin-bottom:6px}
-.points p{margin:0;color:var(--soft);font-size:16px}
+.steps h4{margin:14px 0 0;font:600 17px/1.3 var(--body)}
+.steps p{margin:4px 0 0;color:var(--soft);font-size:16px;line-height:1.45}
 
 /* ---------- Phones ---------- */
 .phones{display:flex;justify-content:center;gap:clamp(16px,3vw,40px);background:var(--peach-soft);border-radius:clamp(16px,2vw,28px);padding:clamp(28px,5vw,72px) clamp(20px,4vw,56px)}
@@ -52,12 +109,16 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width:880px){
-  .block{grid-template-columns:minmax(0,1fr);gap:24px}
+  .block,.feature{grid-template-columns:minmax(0,1fr);gap:24px}
   .prose{grid-column:1}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts,.steps,.process{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:600px){
-  .facts,.points{grid-template-columns:minmax(0,1fr)}
+  /* Tickets sit under the button and tuck behind the product screenshot */
+  .ez-intro{grid-template-columns:minmax(0,1fr)}
+  .ez-art{width:min(100%,330px);max-height:none;margin:8px auto -112px}
+  .facts,.pair,.process{grid-template-columns:minmax(0,1fr)}
+  .process{gap:28px}
   /* Swipe through the phone screens instead of shrinking them */
   .phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px}
   .phones img{flex:none;width:210px;scroll-snap-align:start}
