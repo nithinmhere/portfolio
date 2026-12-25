@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus case study · Nithin Mohan</title>
+<meta name="description" content="Focus case study: a mobile accountability app that helps people reach their goals through social support and goal tracking.">
+<meta name="theme-color" content="#1e47dd">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<!-- Portfolio styles first (tokens, top bar, buttons, footer), then this page's own -->
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="../../../index.html" aria-label="Nithin Mohan, portfolio home">Nithin</a>
+    <ul>
+      <li><a href="../../../index.html#work">All work</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="cover">
+    <div class="wrap">
+      <h1>focus</h1>
+      <img class="cover-phone" src="images/hero-phone.webp" width="750" height="796" fetchpriority="high" alt="Focus splash screen on a tilted phone: the blue F logo above a loading bar">
+      <p class="cover-intro">An accountability app that helps people reach their goals through social support and goal tracking.</p>
+      <p class="cover-type">UI/UX case study</p>
+    </div>
+  </header>
+
+  <dl class="wrap facts">
+    <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+    <div><dt>Scope</dt><dd>Research, design and prototyping</dd></div>
+    <div><dt>Platform</dt><dd>Mobile app, light and dark</dd></div>
+    <div><dt>Audience</dt><dd>Students and professionals, 18&nbsp;to&nbsp;35</dd></div>
+  </dl>
+
+  <section class="sec" aria-labelledby="problem-t">
+    <div class="wrap">
+      <h2 id="problem-t">The problem</h2>
+      <p class="statement">People struggle to stay committed to their goals. Habit apps track the habit, but often miss the people who keep you going.</p>
+      <div class="pair">
+        <div>
+          <h3>The goal</h3>
+          <p>Design an app that combines goal tracking with social interaction, so people can share their goals with friends or colleagues and support each other through challenges.</p>
+        </div>
+        <div>
+          <h3>Who it is for</h3>
+          <p>Young adults who are comfortable with technology, active on social media, and want tools that balance personal accountability with social motivation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec lined" aria-labelledby="market-t">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="market-t">Competitor analysis</h2>
+        <p>I compared three popular apps with similar features. Each solves one part of the problem well. None of them puts goals, progress and people at the center together.</p>
+      </div>
+      <table class="compare">
+        <thead><tr><th scope="col">App</th><th scope="col">What it does well</th><th scope="col">Where it falls short</th><th scope="col">What Focus does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Habitica</th><td data-label="What it does well">Turns habits into a game, with rewards, streaks and group tasks.</td><td data-label="Where it falls short">The role-playing interface can overwhelm people who want something simple or more serious.</td><td data-label="What Focus does">Keeps the social motivation, drops the heavy gamification, and gives goals more structure.</td></tr>
+          <tr><th scope="row">Forest</th><td data-label="What it does well">Makes focused time visible with a growing tree, in a simple, distraction-free interface.</td><td data-label="Where it falls short">Built for managing time, with little support for setting goals or sharing milestones.</td><td data-label="What Focus does">Goes beyond time spent, with goals, checkpoints and a community that can see them.</td></tr>
+          <tr><th scope="row">Todoist</th><td data-label="What it does well">Clean, flexible task management with subtasks, due dates and team sharing.</td><td data-label="Where it falls short">Centers on tasks more than long-term goals, and accountability stops at sharing a task.</td><td data-label="What Focus does">Centers on long-term goals, with challenges and support from a group.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="interview-t">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="interview-t">User interviews</h2>
+        <p>I spoke with friends who were learning to code, working on their fitness, or trying to move to their dream company. They all had a goal. <strong>Most of the time they got distracted, and ended up giving up.</strong></p>
+      </div>
+      <ol class="stairs">
+        <li><h3>What challenges do you face when setting up your goals in the app?</h3><p>To understand the difficulties people meet during goal setup.</p></li>
+        <li><h3>How easy is it for you to break down large goals into smaller, manageable tasks?</h3><p>To see if people struggle to turn goals into steps they can act on.</p></li>
+        <li><h3>Do you find it difficult to stay on track with your goals? If so, what usually causes you to lose focus?</h3><p>To uncover what distracts people or makes it hard to stay consistent.</p></li>
+        <li><h3>What additional support or reminders would help you stay accountable and motivated while achieving your goals?</h3><p>To learn which features, like reminders or progress checks, might help.</p></li>
+        <li><h3>Have you ever abandoned a goal in the app? If yes, what caused you to stop pursuing it?</h3><p>To identify why people give up, and find ways to prevent it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec tint" aria-labelledby="persona-t">
+    <div class="wrap">
+      <h2 id="persona-t">User personas</h2>
+      <div class="personas">
+        <article>
+          <h3>The career switcher</h3>
+          <p class="who">Associate engineer</p>
+          <dl>
+            <div><dt>Goal</dt><dd>Land a job at a dream company by building stronger programming and systems design skills.</dd></div>
+            <div><dt>Pain points</dt><dd>Demanding work hours leave little time for study, and motivation comes and goes.</dd></div>
+            <div><dt>Motivation</dt><dd>Personal growth, better work-life balance, and the feeling of reaching a clear milestone.</dd></div>
+            <div><dt>How Focus helps</dt><dd>Breaks career goals into manageable tasks, with reminders and people to answer to.</dd></div>
+          </dl>
+        </article>
+        <article>
+          <h3>The shift worker</h3>
+          <p class="who">Staff nurse</p>
+          <dl>
+            <div><dt>Goal</dt><dd>Follow a training and nutrition plan consistently alongside long hospital shifts.</dd></div>
+            <div><dt>Pain points</dt><dd>Irregular hours, uncertainty about the right plan, and low energy after work.</dd></div>
+            <div><dt>Motivation</dt><dd>Better health, more confidence, and progress that is easy to see.</dd></div>
+            <div><dt>How Focus helps</dt><dd>Sets weekly targets, fits reminders to changing shifts, and brings in friends for encouragement.</dd></div>
+          </dl>
+        </article>
+        <article>
+          <h3>The exam taker</h3>
+          <p class="who">Preparing for the GATE entrance exam</p>
+          <dl>
+            <div><dt>Goal</dt><dd>Earn a top rank and a place on a master's program at an IIT.</dd></div>
+            <div><dt>Pain points</dt><dd>A vast syllabus, college work to balance, and no clear sense of what to study first.</dd></div>
+            <div><dt>Motivation</dt><dd>A future in research or a top job, and a love of solving hard problems.</dd></div>
+            <div><dt>How Focus helps</dt><dd>Turns topics into daily tasks, suggests resources for weak areas, and connects a study group.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="works-t">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="works-t">How Focus works</h2>
+        <p>Meet Raj, an IT professional with long working hours and a coding certification to pass in three months. He needs a structured plan, and a reason to stick to it.</p>
+      </div>
+      <ol class="story">
+        <li><h3>Set a goal</h3><p>Raj adds “Pass coding certification in 3 months.” Focus prompts him to split it up: review syntax in week one, practice algorithms in week two.</p></li>
+        <li><h3>Ask AI for guidance</h3><p>Unsure where to begin with algorithms, he asks. The AI answers with a step-by-step guide and resources, and he can follow up whenever he gets stuck.</p></li>
+        <li><h3>Bring in friends</h3><p>He shares the goal with friends. They challenge each other to finish weekly tasks, and Focus checks in when someone falls behind.</p></li>
+        <li><h3>Stay on track</h3><p>Every Monday a reminder asks him to review the week. Progress on each task keeps him moving, even through busy ones.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec lined" aria-labelledby="flow-t">
+    <div class="wrap flow-row">
+      <div class="flow-copy">
+        <h2 id="flow-t">Major user flow</h2>
+        <p>The main path runs from first launch to a goal announced in front of a community.</p>
+        <p>Ask AI sits beside the challenge form as an optional step. People who know their plan can announce straight away, and people who don't can get help without losing their place.</p>
+      </div>
+      <svg class="flow" viewBox="0 0 520 890" role="img" aria-label="User flow: splash screen, onboarding, then log in or sign up, then home. From home: create a community, add members, tap New challenge, and fill in the challenge form. From the form, announce directly, or ask AI first and then announce.">
+        <defs><marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#060606" stroke-width="1.8"/></marker></defs>
+        <g class="l">
+          <path d="M220 67V108"/>
+          <path d="M220 167V229Q220 243 206 243H162"/><path d="M220 167V229Q220 243 234 243H278"/>
+          <path d="M70 272V334Q70 348 84 348H118"/><path d="M370 272V334Q370 348 356 348H322"/>
+          <path d="M220 377V418"/><path d="M220 477V518"/><path d="M220 577V618"/><path d="M220 677V718"/><path d="M220 777V818"/>
+          <path d="M321 748H388"/><path d="M450 777V834Q450 848 436 848H322"/>
+        </g>
+        <g><rect x="120" y="10" width="200" height="56" rx="28"/><text x="220" y="45">Splash screen</text></g>
+        <g><rect x="120" y="110" width="200" height="56" rx="28"/><text x="220" y="145">Onboarding</text></g>
+        <g><rect x="20" y="215" width="140" height="56" rx="28"/><text x="90" y="250">Log in</text></g>
+        <g><rect x="280" y="215" width="140" height="56" rx="28"/><text x="350" y="250">Sign up</text></g>
+        <g class="key"><rect x="120" y="320" width="200" height="56" rx="28"/><text x="220" y="355">Home</text></g>
+        <g><rect x="105" y="420" width="230" height="56" rx="28"/><text x="220" y="455">Create community</text></g>
+        <g><rect x="120" y="520" width="200" height="56" rx="28"/><text x="220" y="555">Add members</text></g>
+        <g class="key"><rect x="120" y="620" width="200" height="56" rx="28"/><text x="220" y="655">New challenge</text></g>
+        <g><rect x="120" y="720" width="200" height="56" rx="28"/><text x="220" y="755">Challenge form</text></g>
+        <g><rect x="390" y="720" width="120" height="56" rx="28"/><text x="450" y="755">Ask AI</text></g>
+        <g class="key"><rect x="120" y="820" width="200" height="56" rx="28"/><text x="220" y="855">Announce</text></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="sec blue" aria-labelledby="wire-t">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="wire-t">Wireframes</h2>
+        <p>I worked out structure and hierarchy in grayscale first. These four screens carry the core loop: find your community, create one, set a goal, and get help with it.</p>
+      </div>
+      <ul class="phones four">
+        <li><img src="images/wire-home.webp" width="377" height="794" loading="lazy" alt="Home wireframe: a list of communities with member avatars, an add button and Community and AI Chats tabs"><p>Home</p></li>
+        <li><img src="images/wire-community.webp" width="377" height="794" loading="lazy" alt="New Community wireframe: a sheet with name, description, member search and a Create button"><p>New community</p></li>
+        <li><img src="images/wire-goal.webp" width="377" height="794" loading="lazy" alt="Goal form wireframe: goal name, two checkpoints, a voice note and an Announce button"><p>Goal form</p></li>
+        <li><img src="images/wire-ai.webp" width="377" height="794" loading="lazy" alt="AI chat wireframe: a question about learning Python, answered with a card of weekly checkpoints"><p>AI chat</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="style-t">
+    <div class="wrap">
+      <h2 id="style-t">Typography and color</h2>
+      <div class="face">
+        <p class="face-name">Lato</p>
+        <p class="face-set">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 @#$%&amp;()^+=</p>
+      </div>
+      <div class="palette">
+        <div><ul>
+          <li style="--c:#4f75ff;--h:100%"><span></span><code>#4F75FF</code></li>
+          <li style="--c:#cad5ff;--h:84%"><span></span><code>#CAD5FF</code></li>
+        </ul><h3>Brand</h3></div>
+        <div><ul>
+          <li style="--c:#060606;--h:58%"><span></span><code>#060606</code></li>
+          <li style="--c:#f5f5f5;--h:76%"><span></span><code>#F5F5F5</code></li>
+        </ul><h3>Neutrals</h3></div>
+        <div><ul>
+          <li style="--c:#f8e71c;--h:68%"><span></span><code>#F8E71C</code></li>
+          <li style="--c:#ff1717;--h:58%"><span></span><code>#FF1717</code></li>
+        </ul><h3>Supporting</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint" aria-labelledby="final-t">
+    <div class="wrap">
+      <h2 id="final-t">Final design</h2>
+
+      <div class="show three">
+        <div class="show-copy">
+          <h3>Onboarding</h3>
+          <p>Three short screens introduce the three ideas behind the app: announce a goal, ask AI, and get reminders. Skip is always there.</p>
+        </div>
+        <ul class="phones">
+          <li><img src="images/onboarding-announce.webp" width="377" height="794" loading="lazy" alt="Onboarding screen one, Announce: share your goals with your community, with a megaphone illustration"></li>
+          <li><img src="images/onboarding-ai.webp" width="377" height="794" loading="lazy" alt="Onboarding screen two, Ask AI, with a friendly robot illustration"></li>
+          <li><img src="images/onboarding-reminders.webp" width="377" height="794" loading="lazy" alt="Onboarding screen three, Reminders: get reminders on your community to stay on track, with a calendar illustration"></li>
+        </ul>
+      </div>
+
+      <div class="show three flip">
+        <div class="show-copy">
+          <h3>Sign up and log in</h3>
+          <p>One thing per screen. New users enter their details, confirm a six-digit code, and they are in. Google, Facebook, X and Apple offer a shortcut.</p>
+        </div>
+        <ul class="phones">
+          <li><img src="images/signup.webp" width="377" height="794" loading="lazy" alt="Sign Up screen with name, email and password fields, and four social sign-up buttons"></li>
+          <li><img src="images/signup-otp.webp" width="377" height="794" loading="lazy" alt="Sign Up screen asking for a six-digit one-time code"></li>
+          <li><img src="images/login.webp" width="377" height="794" loading="lazy" alt="Log In screen with email and password fields"></li>
+        </ul>
+      </div>
+
+      <div class="show">
+        <div class="show-copy">
+          <h3>Home and new community</h3>
+          <p>Home lists every community with the people in it, so the group is the first thing you see.</p>
+          <dl>
+            <div><dt>Reminders on faces</dt><dd>Red and yellow rings around members work as reminders, without opening the chat.</dd></div>
+            <div><dt>One clear action</dt><dd>The plus button floats above the list and opens the community form.</dd></div>
+            <div><dt>A form in one sheet</dt><dd>Name, description and members fit in a single step.</dd></div>
+          </dl>
+        </div>
+        <ul class="phones">
+          <li><img src="images/home.webp" width="377" height="794" loading="lazy" alt="Home screen: UIUX Study, Weightloss Challenge and Python Study communities, with colored rings around some members"></li>
+          <li><img src="images/new-community.webp" width="377" height="794" loading="lazy" alt="New Community sheet for UIUX Study, with four members added and a Create button"></li>
+        </ul>
+      </div>
+
+      <div class="show flip">
+        <div class="show-copy">
+          <h3>Community chat and announcements</h3>
+          <p>Everyday conversation and commitments live in the same place, so a goal is always announced to people who will notice.</p>
+          <dl>
+            <div><dt>New, beside the message box</dt><dd>Announcing a goal is as close as sending a message.</dd></div>
+            <div><dt>Checkpoints with durations</dt><dd>Each step gets its own number of days, which makes the plan concrete.</dd></div>
+            <div><dt>Voice notes</dt><dd>People can explain a goal in their own voice.</dd></div>
+          </dl>
+        </div>
+        <ul class="phones">
+          <li><img src="images/chat.webp" width="377" height="794" loading="lazy" alt="UIUX Study community chat, with a New button beside the message box"></li>
+          <li><img src="images/announce.webp" width="377" height="794" loading="lazy" alt="Announce form: UI Study goal with Color Theory and Typography checkpoints at five days each, an Ask AI button and Announce"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec lilac" aria-labelledby="ai-t">
+    <div class="wrap ai-row">
+      <div>
+        <h2 id="ai-t">Chat with an AI assistant</h2>
+        <p>Big goals are hard to start. Describe one, and Ask AI breaks it into checkpoints, offers tailored advice and suggests resources.</p>
+        <p>The answer comes back as a plan, not a wall of text. One tap exports it to the community, ready to be announced.</p>
+      </div>
+      <img class="solo" src="images/ask-ai.webp" width="377" height="794" loading="lazy" alt="AI chat: asked how to learn UI/UX design in three months, the assistant replies with a card of weekly checkpoints and an Export this to Community link">
+    </div>
+  </section>
+
+  <section class="sec dark" aria-labelledby="dark-t">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="dark-t">Dark mode</h2>
+        <p>The same layouts on near-black surfaces. Brand blue still marks every main action.</p>
+      </div>
+      <ul class="phones four">
+        <li><img src="images/dark-home.webp" width="377" height="794" loading="lazy" alt="Home screen in dark mode"><p>Home</p></li>
+        <li><img src="images/dark-community.webp" width="377" height="794" loading="lazy" alt="New Community sheet in dark mode"><p>New community</p></li>
+        <li><img src="images/dark-goal.webp" width="377" height="794" loading="lazy" alt="Announce form in dark mode"><p>Announce</p></li>
+        <li><img src="images/dark-ai.webp" width="377" height="794" loading="lazy" alt="AI chat in dark mode, with a goal broken into three checkpoints"><p>Ask AI</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec lined end" aria-labelledby="end-t">
+    <div class="wrap">
+      <svg class="mark" viewBox="0 0 94 113" aria-hidden="true" focusable="false"><path d="M0 54h38v40a19 19 0 0 1-38 0Z" fill="#4f75ff"/><rect width="94" height="38" rx="19" fill="#4f75ff"/><rect y="35" width="81" height="34" rx="17" fill="#1e47dd"/></svg>
+      <h2 id="end-t">Thank you</h2>
+      <div class="cta">
+        <a class="btn primary" href="../../../index.html#work"><span aria-hidden="true">←</span> Back to all work</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nithin Mohan</span>
+    <span>Designed and built by hand</span>
+  </div>
+</footer>
+
+</body>
+</html>
