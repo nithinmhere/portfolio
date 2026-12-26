@@ -25,6 +25,10 @@
 /* ---------- Base ---------- */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
+/* While Lenis (script.js) runs the scrolling, the browser's own smoothing must stay out of its way */
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-smooth iframe{pointer-events:none}
+[tabindex="-1"]:focus{outline:none}   /* sections focused by in-page links */
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}

@@ -68,6 +68,47 @@ addEventListener("DOMContentLoaded", () => {
   document.getElementById("yr").textContent = new Date().getFullYear();
 });
 
+/* Smooth scrolling for the mouse wheel and the in-page links (Lenis, MIT, in assets/vendor/lenis).
+   Touch scrolling stays native, and Lenis steps aside when the visitor prefers reduced motion. */
+addEventListener("DOMContentLoaded", () => {
+  if (!window.Lenis) return;
+  const lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
+
+  /* In-page links. Lenis's own "anchors" option leaves the browser's jump in place, which flashes the
+     target before the glide starts, so cancel the jump here and keep what it did: URL hash and focus. */
+  document.addEventListener("click", e => {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a[href^="#"]');
+    const target = link && document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    lenis.scrollTo(target);
+  });
+
+  /* The walkthrough is an iframe, so the page never sees wheel events over it. Pass them on. */
+  const frame = document.querySelector(".dc-embed");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const passWheel = () => {
+    try {
+      frame.contentWindow.document.addEventListener("wheel", e => {
+        if (e.ctrlKey || reduced.matches) return;
+        e.preventDefault();
+        frame.dispatchEvent(new WheelEvent("wheel", {
+          deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode,
+          shiftKey: e.shiftKey, bubbles: true, cancelable: true
+        }));
+      }, { passive: false });
+    } catch { /* opened from disk (file://): the frame is off limits and scrolls natively */ }
+  };
+  if (frame) {
+    frame.addEventListener("load", passWheel);
+    try { if (frame.contentDocument.readyState === "complete" && frame.contentWindow.location.href !== "about:blank") passWheel(); } catch {}
+  }
+});
+
 /* Size the embedded Design Control walkthrough to its content */
 addEventListener("message", e => {
   const frame = document.querySelector(".dc-embed");
