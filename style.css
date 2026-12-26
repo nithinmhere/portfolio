@@ -162,6 +162,22 @@ article a:hover .shot img{transform:scale(1.03)}
 .card{position:relative}
 .card a:has(.open-ico)::after{content:"";position:absolute;inset:0;border-radius:22px}
 
+/* ---------- Process (teaser for the AI article) ---------- */
+#process{padding-bottom:clamp(64px,8vw,110px)}
+#process .wrap::before{content:"";display:block;height:1px;margin-bottom:clamp(64px,8vw,110px);background:var(--line)}
+.process-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:20px clamp(28px,5vw,80px);align-items:start}
+.process-head h2{font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.02em;max-width:13ch}
+.process-head p{margin:0 0 24px;color:var(--soft);max-width:48ch}
+#process .cycle{margin-top:clamp(40px,5vw,64px)}
+/* Five steps in a row. The line underneath runs from the last step back to the first, because it's a loop.
+   Shared with the article page. */
+.cycle{position:relative;display:flex;justify-content:space-between;margin:0;padding:0 0 46px;list-style:none;font:400 clamp(28px,4.2vw,58px)/1.1 var(--serif);letter-spacing:-.02em}
+.cycle li{display:flex;flex:none}
+.cycle li:not(:last-child){flex:1 0 auto}
+.cycle li:not(:last-child)::after{content:"→" / "";flex:1;text-align:center;font:400 .5em/2.3 var(--body);color:var(--accent)}
+.cycle::before{content:"";position:absolute;left:1.1em;right:1.4em;bottom:0;height:32px;border:1.5px solid var(--accent);border-top:0;border-radius:0 0 18px 18px}
+.cycle::after{content:"";position:absolute;left:calc(1.1em - 4px);bottom:24px;width:9px;height:9px;border:solid var(--accent);border-width:1.5px 0 0 1.5px;transform:rotate(45deg)}
+
 /* ---------- About ---------- */
 #about{background:#f5f5f7;padding-block:clamp(64px,8vw,110px)}
 #about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
@@ -194,7 +210,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .feat-copy{padding-right:clamp(24px,4vw,52px);padding-bottom:0}
   .feat-shot{margin-left:clamp(24px,4vw,52px)}
   .feat-shot img{height:auto}
-  #about .wrap{grid-template-columns:minmax(0,1fr)}
+  #about .wrap,.process-head{grid-template-columns:minmax(0,1fr)}
   .about-photo{position:static;max-width:440px;aspect-ratio:4/5}
 }
 @media (max-width:700px){
@@ -205,6 +221,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .grid,.cx,.tools>div{grid-template-columns:minmax(0,1fr)}
   .tools h3{line-height:1.3}
   .figs{grid-template-columns:minmax(0,1fr);gap:24px}
+  /* The cycle stands on end: steps stacked, the return line up the right side */
+  .cycle{flex-direction:column;width:fit-content;gap:2px;padding:0 64px 0 0;font-size:36px}
+  .cycle li:not(:last-child){flex-direction:column}
+  .cycle li:not(:last-child)::after{content:"↓" / "";flex:none;text-align:left;font-size:18px;line-height:1.5}
+  .cycle::before{left:auto;right:0;top:20px;bottom:18px;width:34px;height:auto;border:1.5px solid var(--accent);border-left:0;border-radius:0 18px 18px 0}
+  .cycle::after{left:auto;right:28px;top:16px;bottom:auto;transform:rotate(-45deg)}
   .dc-embed{aspect-ratio:1200/1100}
   .feat-shot{aspect-ratio:1/1}
   .feat-shot img{width:190%;max-width:none}

@@ -1,0 +1,53 @@
+/* "How AI changed the way I design". Loads after the portfolio's style.css, which holds the tokens,
+   top bar, buttons, footer and the prompt-to-validate cycle (also used on the homepage). */
+
+/* ---------- Layout ---------- */
+/* Heading left, text right: the same proportions as the homepage's About section */
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:start}
+.band{padding-block:clamp(64px,8vw,110px)}
+.peach{background:var(--peach-soft)}
+.grey{background:#f5f5f7}
+h2{font-size:clamp(36px,4vw,56px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.prose p{margin:0;max-width:60ch;color:var(--soft);font-size:18px;text-wrap:pretty}
+.prose p + p{margin-top:18px}
+.prose strong{font-weight:600;color:var(--ink)}
+
+/* ---------- Opening ---------- */
+.open{padding-block:clamp(48px,min(8vw,11vh),120px) 0}
+.open h1{max-width:12ch;font-size:clamp(46px,min(8vw,14vh),116px);line-height:.98;text-wrap:balance}
+.open .split{margin-top:clamp(32px,5vw,72px)}
+.open-sub{margin:0;max-width:22ch;font:400 clamp(24px,2.2vw,30px)/1.2 var(--serif);color:var(--accent)}
+.open .prose p:first-child{color:var(--ink)}
+
+/* ---------- Stage lists ---------- */
+.stages{margin:0}
+.prose .stages{margin-block:32px}
+.stages div{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:4px 20px;padding:15px 0;border-top:1px solid var(--line)}
+.prose .stages div:last-child{border-bottom:1px solid var(--line)}
+.stages dt{font-weight:600}
+.stages dd{margin:0;color:var(--soft)}
+.peach .stages div{border-color:#f0dfd3}
+
+/* ---------- AI's half and the designer's half ---------- */
+.halves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(40px,5vw,72px)}
+.halves h3{font:600 20px/1.3 var(--body);letter-spacing:-.01em;margin-bottom:18px}
+.mine{margin:0;padding:0;list-style:none}
+.mine li{padding:14px 0 16px;border-top:1px solid var(--accent);font:400 clamp(24px,2.2vw,30px)/1.18 var(--serif);text-wrap:balance}
+
+/* ---------- Cycle, outcome, closing ---------- */
+.band .cycle{margin-block:clamp(40px,5vw,72px)}
+.after-cycle{grid-column:2}
+.gains{margin:0;padding:0;list-style:none}
+.gains li{padding:15px 0;border-top:1px solid #dcdce1;font-size:18px}
+.gains li:last-child{border-bottom:1px solid #dcdce1}
+.closing{margin:clamp(56px,7vw,100px) 0 32px;font:400 clamp(38px,6vw,84px)/1.02 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.closing span{display:block;color:var(--accent)}
+
+@media (max-width:880px){
+  .split,.halves{grid-template-columns:minmax(0,1fr)}
+  .halves{gap:48px}
+  .after-cycle{grid-column:auto}
+}
+@media (max-width:600px){
+  .stages div{grid-template-columns:minmax(0,1fr)}
+}
