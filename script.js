@@ -4,7 +4,7 @@
 /* Hero loading animation: hold it until fonts are ready, so the headline doesn't jump */
 {
   const root = document.documentElement;
-  const go = () => root.classList.add("go");
+  const go = () => root.classList.add("ready");
   root.classList.add("anim");
   addEventListener("DOMContentLoaded", () => {
     if (document.fonts) document.fonts.ready.then(go, go);
@@ -14,59 +14,105 @@
 }
 
 addEventListener("DOMContentLoaded", () => {
-  /* More selected work. Add href to a project once it has a case study to open. */
-  const projects = [
-    {
-      name: "Eventzy",
-      href: "projects/eventzy/case-study/index.html",
-      img: "assets/images/bukup_app_casestudy.png",
-      alt: "Eventzy event booking site on a desktop monitor, headline Book moments not just tickets",
-      tags: ["Entertainment", "Web"],
-      desc: "An event-booking experience built around the moment, not the ticket. Browse concerts, theatre, gaming, food events and meetups by category, and book in a few taps."
-    },
-    {
-      name: "Focus",
-      href: "projects/focus/case-study/index.html",
-      img: "assets/images/focus_app_casestudy.png",
-      alt: "Focus app on a phone, showing the New Community screen with members being added",
-      tags: ["Technology", "Mobile"],
-      desc: "A community app for goal-driven groups, from weight-loss challenges to study circles, with AI chats alongside."
-    },
-    {
-      name: "Aimo",
-      img: "assets/images/aimo_casestudy.png",
-      alt: "Aimo learning app on a tablet: an animated boy asks children to find his elephant friend among four animal cards",
-      tags: ["Edtech", "Tablet", "AI"],
-      desc: "A voice-first learning companion for children. A friendly animated guide asks questions, and kids answer by speaking or tapping."
-    },
-    {
-      name: "Temporary groups",
-      href: "projects/whatsapp/case-study/index.html",
-      img: "assets/images/whatsapp_casestudy.png",
-      alt: "Phone showing a New group screen with a Group type dialog: permanent, or temporary for 24 hours, 7 days or 90 days",
-      tags: ["Concept", "Mobile"],
-      desc: "A feature concept for a messaging app: group chats that close themselves after 24 hours, 7 days or 90 days.",
-      note: "Unofficial concept, not affiliated with WhatsApp."
-    }
-  ];
-
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-  document.getElementById("projects").innerHTML = projects.map(p => `
-    <article class="card">
-      <a href="${esc(p.href || "#work")}"${p.href ? ` target="_blank" rel="noopener"` : ""} aria-label="${esc(p.name)}${p.href ? " case study" : ""}">
-        <div class="shot"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">${p.href ? `<span class="open-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5.5 14.5l9-9M7 5.5h7.5V13"/></svg></span>` : ""}</div>
-      </a>
-      <div class="meta">
-        <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-        <h3>${esc(p.name)}</h3>
-        <p class="desc">${esc(p.desc)}</p>
-        ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
-      </div>
-    </article>`).join("");
-
   /* Copyright year: 2027, then it keeps up by itself */
   document.getElementById("yr").textContent = Math.max(2027, new Date().getFullYear());
+
+  /* Full-width lettering: measure the text in ems so home.css can size it to fill the line exactly.
+     The width scales with the font size, so this only needs redoing when the font or the line breaks change. */
+  const measure = () => document.querySelectorAll(".fit > *").forEach(el => {
+    const size = parseFloat(getComputedStyle(el).fontSize);
+    const width = el.querySelector(".m").getBoundingClientRect().width;
+    if (size && width) el.style.setProperty("--k", (width / size).toFixed(4));
+  });
+  measure();
+  if (document.fonts) document.fonts.ready.then(measure);
+  matchMedia("(max-width: 600px)").addEventListener("change", measure);
+});
+
+/* Demo buttons: a short pulse the first time each one is fully on screen (home.css, .call) */
+addEventListener("DOMContentLoaded", () => {
+  const seen = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("call");
+      seen.unobserve(e.target);
+    }
+  }, { threshold: 1, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".btn.try").forEach(b => seen.observe(b));
+});
+
+/* Rows of ticks that lift around the pointer. Without a pointer (touch, or before it moves) the lift
+   rests near the right edge. Each row draws only while it's on screen and something is changing. */
+addEventListener("DOMContentLoaded", () => {
+  const rows = [...document.querySelectorAll("canvas.ticks")].map(canvas => ({ canvas, ctx: canvas.getContext("2d"), seen: false, lift: 1 }));
+  if (!rows.length) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const css = getComputedStyle(document.documentElement);
+  const accent = css.getPropertyValue("--accent").trim();
+  const pointer = { x: innerWidth * .82, y: null };
+  let x = pointer.x, frame = 0;
+
+  const draw = row => {
+    const { canvas, ctx } = row;
+    const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const step = w < 700 ? 30 : 62.5, len = 28, base = h - len / 2 - 2, reach = Math.max(110, w * .085);
+    for (let tx = .5; tx < w; tx += step) {
+      const near = Math.exp(-(((tx - x) / reach) ** 2)) * row.lift;
+      const y = base - near * (h - len - 6);
+      for (const [color, alpha] of [["#121210", .42 * (1 - near)], [accent, near]]) {
+        if (alpha < .02) continue;
+        const g = ctx.createLinearGradient(0, y - len / 2, 0, y + len / 2);
+        g.addColorStop(0, "transparent");
+        g.addColorStop(.5, color);
+        g.addColorStop(1, "transparent");
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = g;
+        ctx.fillRect(tx - .75, y - len / 2, 1.5, len);
+      }
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  const tick = () => {
+    frame = 0;
+    let moving = Math.abs(pointer.x - x) > .3;
+    x += (pointer.x - x) * .12;
+    for (const row of rows) {
+      if (!row.seen) continue;
+      /* Rows further from the pointer lift less */
+      const box = row.canvas.getBoundingClientRect();
+      const away = pointer.y === null ? 0 : (pointer.y - (box.top + box.height / 2)) / 320;
+      const goal = Math.exp(-(away ** 2));
+      if (Math.abs(goal - row.lift) > .004) moving = true;
+      row.lift += (goal - row.lift) * .12;
+      draw(row);
+    }
+    if (moving) wake();
+  };
+  const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
+
+  const seen = new IntersectionObserver(entries => {
+    for (const e of entries) rows.find(r => r.canvas === e.target).seen = e.isIntersecting;
+    wake();
+  }, { rootMargin: "80px" });
+  rows.forEach(r => seen.observe(r.canvas));
+  addEventListener("resize", () => {
+    if (pointer.y === null) x = pointer.x = innerWidth * .82;
+    wake();
+  });
+  addEventListener("pointermove", e => {
+    if (still.matches || e.pointerType === "touch") return;
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    wake();
+  }, { passive: true });
+  addEventListener("scroll", () => { if (pointer.y !== null) wake(); }, { passive: true });
 });
 
 /* Smooth scrolling for the mouse wheel and the in-page links (Lenis, MIT, in assets/vendor/lenis).

@@ -4,146 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nithin Mohan portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean Apple-like style. A centered serif headline rises in word by word with a small pill-shaped portrait inside it, then a warm peach spotlight section embeds an animated, video-like walkthrough of a medical device design-controls app with steps, arrows and captions, followed by key figures, notes on complexity, more projects, an about section with a portrait, and contact. Also known as a designer portfolio, personal site or case study page.">
-<meta name="description" content="Nithin Mohan — UI/UX designer and front-end developer creating experiences with code and creativity.">
+<meta name="claude:search" content="A personal portfolio website for a product designer and front-end developer, in an editorial grotesque style on warm off-white. Pill navigation, a job title set across the full width, a light introduction along the bottom of the first screen, rows of ticks that lift around the pointer, staggered project cards on coloured backdrops, an animated walkthrough of a medical device design-controls app, buttons that open working demos, and a design process drawn as a loop from prompt to validate. Also known as a designer portfolio, personal site or case study page.">
+<meta name="description" content="Nithin Mohan — product designer and front-end developer creating experiences with code and creativity.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" href="assets/fonts/humble-signation.regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
 <script src="assets/vendor/lenis/lenis.min.js" defer></script>
 <script src="script.js"></script>
 </head>
 <body>
 
 <nav aria-label="Main">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Nithin Mohan, back to top">Nithin</a>
-    <ul>
-      <li><a href="#design-control">Major project</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
+  <ul class="wrap">
+    <li><a href="#top" aria-label="Nithin Mohan, back to top">Nithin Mohan</a></li>
+    <li><a href="#work">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact"><span class="dot" aria-hidden="true"></span>Contact</a></li>
+  </ul>
 </nav>
 
 <header class="hero" id="top">
-  <div class="hero-copy">
-    <span class="hero-photo"><img src="assets/images/Thoughtful%20Pose%20Before%20a%20Colorful%20Mural.png" alt="Portrait of Nithin Mohan" fetchpriority="high"></span>
-    <h1 aria-label="Creating Experiences with Code and Creativity."><span class="w"><span style="--i:0">Creating</span></span> <span class="w"><span style="--i:1">Experiences</span></span> <span class="w"><span style="--i:2">with</span></span><br><span class="w"><span style="--i:3">Code</span></span> <span class="w"><span style="--i:4">and</span></span> <span class="w"><span style="--i:5">Creativity.</span></span></h1>
-    <div class="hero-foot">
-      <!-- Placeholder links, same as the Contact section: swap in the real email and profile URLs -->
-      <ul class="social" aria-label="Contact and profiles">
-        <li><a href="#contact" aria-label="Email"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3.2 5.6 10 10.8l6.8-5.2"/></svg></a></li>
-        <li><a href="#contact" aria-label="LinkedIn"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3.2"/><path d="M6.6 8.8v5M6.6 6.2v.1M9.8 13.8v-5M9.8 11.2c0-1.5 1-2.5 2.3-2.5s2.1 1 2.1 2.5v2.6"/></svg></a></li>
-        <li><a href="#contact" aria-label="Dribbble"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M3.4 7.4c3.6 1 8.3.5 11.7-2.4M2.6 11c4-1.9 9-1.6 13.1 1.5M7.1 3.1c2.9 3.2 4.9 8 5.5 13.8"/></svg></a></li>
-      </ul>
-      <div class="intro">
-        <p>I'm Nithin Mohan, a product designer and front-end developer. I craft seamless digital experiences across entertainment, fintech, edtech, healthcare and more: user-centric work that looks great and drives real business impact.</p>
-        <a class="discover" href="#design-control">Discover <span aria-hidden="true">↓</span></a>
-      </div>
+  <div class="wrap">
+    <div class="fit"><h1><span class="m"><span class="w"><span style="--i:0">Product</span></span> <span class="w"><span style="--i:1">Designer</span></span></span></h1></div>
+    <div class="under">
+      <a href="#contact">Get in touch</a>
+      <p class="caps">And front-end developer,<br>designing in code</p>
     </div>
   </div>
-  <div class="fade" aria-hidden="true"></div>
+  <canvas class="ticks" aria-hidden="true"></canvas>
+  <div class="wrap lead">
+    <p class="statement">I'm Nithin Mohan, a <b>product designer</b> and <b>front-end developer</b>. I craft seamless digital experiences across healthcare, entertainment, fintech, edtech, and more: user-centric work that looks great and drives real business impact.</p>
+    <div class="expertise">
+      <h2 class="caps">Expertise</h2>
+      <ul>
+        <li>Healthcare</li><li>Product design</li>
+        <li>Fintech</li><li>UI/UX design</li>
+        <li>Edtech</li><li>React and Vue</li>
+        <li>Entertainment</li><li>Design with AI</li>
+      </ul>
+    </div>
+  </div>
 </header>
 
 <main>
-  <section id="design-control" class="spot" aria-labelledby="dc-title">
-    <div class="wrap">
-      <div class="spot-head">
-        <p class="kicker">Major project</p>
-        <h2 id="dc-title">Design Control</h2>
-        <p class="spot-sub">From fragmented processes to a connected workflow</p>
-        <ul class="tags"><li>Healthcare</li><li>Web app</li><li>UI/UX</li></ul>
-      </div>
+  <section id="work" class="wrap block" aria-labelledby="work-title">
+    <div class="head"><h2 id="work-title">Selected<br>work</h2></div>
 
-      <!-- Reusable walkthrough component: see design-control-demo/README.md -->
-      <iframe class="dc-embed" scrolling="no" src="design-control-demo/index.html" title="Design Control walkthrough: an animated tour of the app, step by step"></iframe>
-
-      <ul class="figs">
-        <li><b>7</b><span>design-control phases</span></li>
-        <li><b>13</b><span>connected modules</span></li>
-        <li><b>1</b><span>audit trail for every change</span></li>
-      </ul>
-
-      <ul class="cx">
-        <li>
-          <div class="cx-q"><h3><span class="cx-n">01</span>Fragmented workflows</h3>
-          <p>Design activities lacked a structured process.</p>
+    <div class="work">
+      <article class="card dc" id="design-control">
+        <div class="card-top"><h3>Design Control</h3><p>From fragmented processes to a connected workflow.</p></div>
+        <!-- Reusable walkthrough component: see design-control-demo/README.md -->
+        <div class="media tint"><iframe class="dc-embed" scrolling="no" src="design-control-demo/index.html" title="Design Control walkthrough: an animated tour of the app, step by step"></iframe></div>
+        <div class="card-foot">
+          <div><span class="caps">Healthcare</span><p>Take a medical device from planning to post-market surveillance.</p></div>
+          <div class="ctas">
+            <a class="btn try" href="projects/design-control/demo/index.html?start=explore" target="_blank" rel="noopener" aria-label="Try the demo: Design Control">Try the demo <i aria-hidden="true">→</i></a>
+            <a class="btn quiet go" href="projects/design-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View case study: Design Control">View case study <i aria-hidden="true">↗</i></a>
           </div>
-          <p class="cx-how">Organised the lifecycle into seven clear phases.</p>
-        </li>
-        <li>
-          <div class="cx-q"><h3><span class="cx-n">02</span>Unclear responsibilities</h3>
-          <p>Roles, ownership and approval responsibilities needed clarity.</p>
-          </div>
-          <p class="cx-how">Introduced role-based access and defined responsibilities.</p>
-        </li>
-        <li>
-          <div class="cx-q"><h3><span class="cx-n">03</span>Gaps in traceability and approvals</h3>
-          <p>Requirements and reviews needed better tracking and control.</p>
-          </div>
-        </li>
-      </ul>
-      <div class="cta"><a class="btn primary dc-more" href="projects/design-control/case-study/index.html" target="_blank" rel="noopener">View Design Control case study <span aria-hidden="true">→</span></a></div>
-    </div>
-  </section>
-
-  <!-- Second featured project: one compact card, deliberately lighter than the Design Control spotlight -->
-  <section id="document-control" aria-labelledby="doc-title">
-    <div class="wrap">
-      <div class="feat">
-        <div class="feat-copy">
-          <h2 id="doc-title">Document Control</h2>
-          <p class="feat-sub">A role-based workflow for reviewing, approving, and releasing controlled documents with clear ownership at every stage.</p>
-          <ul class="tags"><li>Quality</li><li>Web App</li><li>UI/UX</li></ul>
-          <ul class="feat-list">
-            <li><b>Role-based approvals</b>Authors, Quality Managers, and Document Controllers work through one structured workflow.</li>
-            <li><b>Clear workflow progression</b>Documents move through review, rework, approval, and release.</li>
-            <li><b>Controlled revisions</b>Feedback and revision cycles maintain accountability throughout the document lifecycle.</li>
-          </ul>
-          <a class="btn primary dc-more" href="projects/document-control/case-study/index.html" target="_blank" rel="noopener">View case study <span aria-hidden="true">→</span></a>
         </div>
-        <a class="feat-shot" href="projects/document-control/case-study/index.html" target="_blank" rel="noopener" aria-label="Document Control case study"><img src="assets/images/document_control.png" width="2180" height="1600" alt="Document Control review screen: a procedure at the quality manager review step, with buttons to assign a reviewer, request a revision or approve" loading="lazy"></a>
-      </div>
-    </div>
-  </section>
+        <ul class="figs">
+          <li><b>7</b>design-control phases</li>
+          <li><b>13</b>connected modules</li>
+          <li><b>1</b>audit trail for every change</li>
+        </ul>
+      </article>
 
-  <section id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="work-title">More selected work</h2>
-      </div>
-      <div class="grid" id="projects"></div>
-    </div>
-  </section>
-
-  <section id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="about-me">
-        <figure class="about-photo">
-          <img src="assets/images/Thoughtful%20Pose%20Before%20a%20Colorful%20Mural.png" alt="Nithin Mohan in sunglasses and a sage sweater, one hand at the collar, looking to the side, in front of a painted mural of a pink and orange fish on a blue wall" loading="lazy">
-        </figure>
-        <div>
-          <h2 id="about-title">Design and code,<br>in one pair of hands.</h2>
-          <div class="about-text">
-            <p>I'm a UX designer, product designer and front-end developer. I take a product from first user flow to working interface, so the idea that's tested is the one that ships. I've worked across healthcare, entertainment, fintech, edtech and technology.</p>
-            <p>I'm proficient in <b>Figma</b> and <b>Claude</b> for design and AI, and in <b>React</b>, <b>Vue.js</b>, <b>JavaScript</b>, <b>HTML</b> and <b>CSS</b> for front-end work. For websites and stores, I use <b>WordPress</b>, <b>Webflow</b>, <b>Framer</b> and <b>Shopify</b>.</p>
+      <article class="card doc" id="document-control">
+        <div class="card-top"><h3>Document Control</h3><p>Clear ownership from review to release.</p></div>
+        <div class="media tint"><img src="assets/images/document_control.png" width="2180" height="1600" loading="lazy" alt="Document Control review screen: a procedure at the quality manager review step, with buttons to assign a reviewer, request a revision or approve"></div>
+        <div class="card-foot">
+          <div><span class="caps">Quality</span><p>Review, approve and release a controlled document.</p></div>
+          <div class="ctas">
+            <a class="btn try" href="projects/document-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the demo: Document Control">Try the demo <i aria-hidden="true">→</i></a>
+            <a class="btn quiet go" href="projects/document-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View case study: Document Control">View case study <i aria-hidden="true">↗</i></a>
           </div>
+        </div>
+      </article>
+
+      <article class="card focus">
+        <div class="card-top"><h3>Focus</h3><p>A community app for goal-driven groups.</p></div>
+        <div class="media tint"><img src="projects/focus/case-study/images/hero-phone.webp" loading="lazy" alt="Focus app opening on a phone, with its blue logo and a loading bar"></div>
+        <div class="card-foot">
+          <div><span class="caps">Community app</span></div>
+          <div class="ctas">
+            <a class="btn quiet go" href="projects/focus/case-study/index.html" target="_blank" rel="noopener" aria-label="View case study: Focus">View case study <i aria-hidden="true">↗</i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card temp">
+        <div class="card-top"><h3>Temporary groups</h3><p>Group chats that close themselves.</p></div>
+        <div class="media tint"><img src="projects/whatsapp/case-study/images/cover-hand.webp" loading="lazy" alt="Phone showing a New group screen with a Group type dialog: permanent, or temporary for 24 hours, 7 days or 90 days"></div>
+        <div class="card-foot">
+          <div><span class="caps">Concept</span></div>
+          <div class="ctas">
+            <a class="btn quiet go" href="projects/whatsapp/case-study/index.html" target="_blank" rel="noopener" aria-label="View case study: Temporary groups">View case study <i aria-hidden="true">↗</i></a>
+          </div>
+        </div>
+        <p class="note">Unofficial concept, not affiliated with WhatsApp.</p>
+      </article>
+
+      <article class="card eventzy">
+        <div class="card-top"><h3>Eventzy</h3><p>Event booking built around the moment, not the ticket.</p></div>
+        <div class="media"><img class="cover" src="assets/images/bukup_app_casestudy.png" width="1320" height="900" loading="lazy" alt="Eventzy event booking site on a desktop monitor, headline Book moments not just tickets"></div>
+        <div class="card-foot">
+          <div><span class="caps">Entertainment</span><p>Find an event, choose tickets and check out.</p></div>
+          <div class="ctas">
+            <a class="btn try" href="projects/eventzy/demo/index.html" target="_blank" rel="noopener" aria-label="Try the demo: Eventzy">Try the demo <i aria-hidden="true">→</i></a>
+            <a class="btn quiet go" href="projects/eventzy/case-study/index.html" target="_blank" rel="noopener" aria-label="View case study: Eventzy">View case study <i aria-hidden="true">↗</i></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Aimo has no case study yet. When it does, add a "View case study" button to card-foot like the others. -->
+      <article class="card aimo">
+        <div class="card-top"><h3>Aimo</h3><p>A voice-first learning companion for children.</p></div>
+        <div class="media"><img class="cover" src="assets/images/aimo_casestudy.png" width="952" height="720" loading="lazy" alt="Aimo learning app on a tablet: an animated boy asks children to find his elephant friend among four animal cards"></div>
+        <div class="card-foot"><span class="caps">Edtech</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="block" aria-labelledby="about-title">
+    <canvas class="ticks" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="head"><h2 id="about-title">About</h2><p class="caps">Design and code,<br>in one pair of hands</p></div>
+      <div class="about">
+        <figure><img src="assets/images/portrait.webp" width="900" height="1195" loading="lazy" alt="Nithin Mohan in sunglasses and a sage sweater, one hand at the collar, looking to the side, in front of a painted mural of a pink and orange fish on a blue wall"></figure>
+        <div class="about-text">
+          <p class="statement">I take a product from first user flow to working interface, so the idea that's tested is the one that ships. I've worked across healthcare, entertainment, fintech, edtech and technology.</p>
+          <p>I'm proficient in <b>Figma</b> and <b>Claude</b> for design and AI, and in <b>React</b>, <b>Vue.js</b>, <b>JavaScript</b>, <b>HTML</b> and <b>CSS</b> for front-end work. For websites and stores, I use <b>WordPress</b>, <b>Webflow</b>, <b>Framer</b> and <b>Shopify</b>.</p>
         </div>
       </div>
 
       <!-- Links to the article in writing/ai-in-my-design-process -->
-      <div class="process">
+      <div class="process" id="process">
         <div class="process-head">
-          <h3>How AI changed the way I design</h3>
           <div>
-            <p>I use AI to accelerate repetitive, execution-heavy tasks. I remain responsible for the decisions behind the design.</p>
-            <a class="btn primary dc-more" href="writing/ai-in-my-design-process/index.html" target="_blank" rel="noopener">Read about my process <span aria-hidden="true">→</span></a>
+            <p class="caps">How my process has evolved</p>
+            <h3>How AI changed the way I design</h3>
+          </div>
+          <div>
+            <p class="statement">I use AI to accelerate repetitive, execution-heavy tasks. I remain responsible for the decisions behind the design.</p>
+            <a class="btn" href="writing/ai-in-my-design-process/index.html" target="_blank" rel="noopener">Read about my process <i aria-hidden="true">→</i></a>
           </div>
         </div>
         <ol class="cycle"><li>Prompt</li><li>Generate</li><li>Evaluate</li><li>Refine</li><li>Validate</li></ol>
@@ -151,23 +159,17 @@
     </div>
   </section>
 
-  <section id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 id="contact-title">Have a product in mind? Let's build the experience.</h2>
-      <div class="cta">
-        <!-- TODO: replace these with your real email and profile links -->
-        <a class="btn primary" href="#contact">Email me</a>
-        <a class="btn ghost" href="#contact">LinkedIn</a>
-        <a class="btn ghost" href="#contact">Dribbble</a>
-      </div>
-    </div>
+  <section id="contact" class="wrap" aria-labelledby="contact-title">
+    <h2 id="contact-title">Have a product in mind? Let's build the experience.</h2>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr">2027</span> Nithin Mohan</span>
-    <span>Designed and built by hand</span>
+<footer class="wrap">
+  <div class="links">
+    <!-- TODO: replace these three with your real profile links and email address -->
+    <ul><li><a href="#contact">LinkedIn</a></li><li><a href="#contact">Dribbble</a></li></ul>
+    <p>© <span id="yr">2027</span>, designed and built by hand</p>
+    <a href="#contact">Email me</a>
   </div>
 </footer>
 
