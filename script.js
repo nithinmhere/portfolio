@@ -65,7 +65,8 @@ addEventListener("DOMContentLoaded", () => {
       </div>
     </article>`).join("");
 
-  document.getElementById("yr").textContent = new Date().getFullYear();
+  /* Copyright year: 2027, then it keeps up by itself */
+  document.getElementById("yr").textContent = Math.max(2027, new Date().getFullYear());
 });
 
 /* Smooth scrolling for the mouse wheel and the in-page links (Lenis, MIT, in assets/vendor/lenis).
