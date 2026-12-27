@@ -39,7 +39,9 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offse
 
 /* ---------- Frosted top bar ---------- */
 /* Frosted glass: translucent white, a strong blur and boosted saturation so colour behind it glows through */
-nav{position:sticky;top:0;z-index:20;background:linear-gradient(#ffffffa6,#ffffff73);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid #0000000f}
+nav{position:sticky;top:0;z-index:20;background:linear-gradient(#ffffffa6,#ffffff73);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid #0000000f;transition:border-color .2s}
+/* No line under the bar at the top of the page; it fades in on scroll (script.js sets .at-top on <html>) */
+.at-top nav{border-bottom-color:transparent}
 /* Browsers without backdrop blur get a near-solid bar so the links stay readable */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav{background:#fffffff2}}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}

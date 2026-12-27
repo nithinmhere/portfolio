@@ -13,6 +13,13 @@
   setTimeout(go, 1500);
 }
 
+/* Top bar: its bottom line only shows once the page is scrolled (.at-top in style.css) */
+{
+  const update = () => document.documentElement.classList.toggle("at-top", scrollY <= 8);
+  update();
+  addEventListener("scroll", update, { passive: true });
+}
+
 addEventListener("DOMContentLoaded", () => {
   /* More selected work. Add href to a project once it has a case study to open. */
   const projects = [
