@@ -133,10 +133,12 @@ addEventListener("DOMContentLoaded", () => {
 });
 
 addEventListener("DOMContentLoaded", () => {
-  /* More selected work. Add href to a project once it has a case study to open. */
+  /* More selected work, most important first. "size" sets how much room a project gets (lead, large or medium;
+     see "More work" in style.css). Add href to a project once it has a case study to open. */
   const projects = [
     {
       name: "Eventzy",
+      size: "lead",
       href: "projects/eventzy/case-study/index.html",
       img: "assets/images/bukup_app_casestudy.png",
       alt: "Eventzy event booking site on a desktop monitor, headline Book moments not just tickets",
@@ -145,6 +147,7 @@ addEventListener("DOMContentLoaded", () => {
     },
     {
       name: "Focus",
+      size: "large",
       href: "projects/focus/case-study/index.html",
       img: "assets/images/focus_app_casestudy.png",
       alt: "Focus app on a phone, showing the New Community screen with members being added",
@@ -152,14 +155,8 @@ addEventListener("DOMContentLoaded", () => {
       desc: "A community app for goal-driven groups, from weight-loss challenges to study circles, with AI chats alongside."
     },
     {
-      name: "Aimo",
-      img: "assets/images/aimo_casestudy.png",
-      alt: "Aimo learning app on a tablet: an animated boy asks children to find his elephant friend among four animal cards",
-      tags: ["Edtech", "Tablet", "AI"],
-      desc: "A voice-first learning companion for children. A friendly animated guide asks questions, and kids answer by speaking or tapping."
-    },
-    {
       name: "Temporary groups",
+      size: "medium",
       href: "projects/whatsapp/case-study/index.html",
       img: "assets/images/whatsapp_casestudy.png",
       alt: "Phone showing a New group screen with a Group type dialog: permanent, or temporary for 24 hours, 7 days or 90 days",
@@ -172,7 +169,7 @@ addEventListener("DOMContentLoaded", () => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   document.getElementById("projects").innerHTML = projects.map(p => `
-    <article class="card">
+    <article class="card ${esc(p.size)}">
       <a href="${esc(p.href || "#work")}"${p.href ? ` target="_blank" rel="noopener"` : ""} aria-label="${esc(p.name)}${p.href ? " case study" : ""}">
         <div class="shot"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">${p.href ? `<span class="open-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5.5 14.5l9-9M7 5.5h7.5V13"/></svg></span>` : ""}</div>
       </a>

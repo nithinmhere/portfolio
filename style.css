@@ -308,7 +308,11 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin-bottom:24px}
 .section-head h2{font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.02em}
 .section-head p{margin:0;color:var(--soft);max-width:40ch;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,40px) clamp(16px,2vw,28px)}
+/* Three sizes stepping down in order of importance: lead, large, medium (set per project in script.js) */
+.cascade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(48px,6vw,88px) clamp(16px,2vw,28px);align-items:start}
+.lead{grid-column:1/-1}
+.large{grid-column:1/span 7}
+.medium{grid-column:9/span 4;margin-top:clamp(90px,15vw,216px)}
 .shot{position:relative;overflow:hidden;border-radius:22px;background:var(--chip);aspect-ratio:4/3;display:block}
 /* Hairline drawn over the image, so shots with a white background keep a visible edge */
 .shot::after{content:"";position:absolute;inset:0;border:1px solid #0000001a;border-radius:inherit;pointer-events:none}
@@ -317,7 +321,7 @@ article a{text-decoration:none;display:block;border-radius:22px}
 article a:hover .shot img{transform:scale(1.03)}
 .card .tags li:not(:first-child){background:var(--chip)}
 .card .meta{padding:16px 4px 0}
-.card h3{font:600 clamp(21px,1.8vw,24px)/1.15 var(--body);letter-spacing:-.015em;margin-bottom:4px}
+.card h3{font:400 clamp(30px,3vw,40px)/1.02 var(--serif);letter-spacing:-.02em;margin-bottom:4px}
 .desc{margin:8px 0 0;color:var(--soft);font-size:16px;max-width:60ch}
 .card .note{text-align:left;margin-top:8px}
 /* Open button: round icon in the image's top right corner, orange while the card is hovered */
@@ -327,6 +331,17 @@ article a:hover .shot img{transform:scale(1.03)}
 /* Stretch the link over the whole card (only cards with a case study), so the text is clickable too */
 .card{position:relative}
 .card a:has(.open-ico)::after{content:"";position:absolute;inset:0;border-radius:22px}
+/* Lead: tags and name on the left under the picture, description on the right */
+.lead .shot{aspect-ratio:16/10}
+.lead .meta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr;align-items:start;column-gap:clamp(16px,2vw,28px);padding-top:20px}
+.lead .tags,.lead h3{grid-column:1/span 6}
+.lead h3{margin:0;font-size:clamp(52px,7vw,96px);line-height:.95}
+.lead .desc{grid-area:1/7/span 2/-1;margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--ink)}
+.large .shot{aspect-ratio:10/11}
+.large .shot img{object-position:46% 50%}
+.large h3{font-size:clamp(40px,4.8vw,64px)}
+.medium .shot{aspect-ratio:3/4}
+.medium .shot img{object-position:42% 50%}
 
 /* ---------- About ---------- */
 /* One section: a small portrait with the introduction, then how the work gets done */
@@ -387,7 +402,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 }
 @media (max-width:600px){
   h1{font-size:clamp(31px,8.6vw,50px)}
-  .grid,.about-me,.process-head{grid-template-columns:minmax(0,1fr)}
+  .about-me,.process-head{grid-template-columns:minmax(0,1fr)}
+  /* The same order of sizes, in one column */
+  .large{grid-column:1/-1}
+  .medium{grid-column:4/-1;margin-top:0}
+  .lead .meta{display:block;padding-top:16px}
+  .lead .desc{margin-top:8px}
+  .open-ico{top:12px;right:12px;width:40px;height:40px}
   .about-photo{width:132px}
   .mess{height:240px}
   .doc{width:46%}
