@@ -134,12 +134,13 @@ addEventListener("DOMContentLoaded", () => {
 
 addEventListener("DOMContentLoaded", () => {
   /* More selected work, most important first. "size" sets how much room a project gets (lead, large or medium;
-     see "More work" in style.css). Add href to a project once it has a case study to open. */
+     see "More work" in style.css). Add href to a project once it has a case study to open, and demo once it has a working demo. */
   const projects = [
     {
       name: "Eventzy",
       size: "lead",
       href: "projects/eventzy/case-study/index.html",
+      demo: "projects/eventzy/demo/index.html",
       img: "assets/images/bukup_app_casestudy.png",
       alt: "Eventzy event booking site on a desktop monitor, headline Book moments not just tickets",
       tags: ["Entertainment", "Web"],
@@ -176,8 +177,11 @@ addEventListener("DOMContentLoaded", () => {
       <div class="meta">
         <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
         <h3>${esc(p.name)}</h3>
-        <p class="desc">${esc(p.desc)}</p>
-        ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+        <div class="blurb">
+          <p class="desc">${esc(p.desc)}</p>
+          ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+          ${p.demo ? `<a class="btn demo" href="${esc(p.demo)}" target="_blank" rel="noopener" aria-label="Try the working demo of ${esc(p.name)}"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.500v11l10-5.500z"/></svg>Try the working demo</a>` : ""}
+        </div>
       </div>
     </article>`).join("");
 
