@@ -77,12 +77,6 @@
           <p>I'm Nithin Mohan, a product designer and front-end developer. I craft seamless digital experiences across entertainment, fintech, edtech, healthcare and more: user-centric work that looks great and drives real business impact.</p>
           <div class="hero-links">
           <a class="discover" href="#design-control">Discover <span aria-hidden="true">↓</span></a>
-          <!-- Placeholder links, same as the Contact section: swap in the real email and profile URLs -->
-          <ul class="social" aria-label="Contact and profiles">
-            <li><a href="#contact" aria-label="Email"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3.2 5.6 10 10.8l6.8-5.2"/></svg></a></li>
-            <li><a href="#contact" aria-label="LinkedIn"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3.2"/><path d="M6.6 8.8v5M6.6 6.2v.1M9.8 13.8v-5M9.8 11.2c0-1.5 1-2.5 2.3-2.5s2.1 1 2.1 2.5v2.6"/></svg></a></li>
-            <li><a href="#contact" aria-label="Dribbble"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M3.4 7.4c3.6 1 8.3.5 11.7-2.4M2.6 11c4-1.9 9-1.6 13.1 1.5M7.1 3.1c2.9 3.2 4.9 8 5.5 13.8"/></svg></a></li>
-          </ul>
           </div>
         </div>
       </div>
@@ -94,41 +88,51 @@
 <main>
   <section id="design-control" class="spot" aria-labelledby="dc-title">
     <div class="wrap">
-      <div class="spot-head">
-        <p class="kicker">Major project</p>
-        <h2 id="dc-title">Design Control</h2>
-        <p class="spot-sub">From fragmented processes to a connected workflow</p>
-        <ul class="tags"><li>Healthcare</li><li>Web app</li><li>UI/UX</li></ul>
+      <!-- The story in one picture: loose files around the title, each with a thread running down into the app -->
+      <div class="spot-top">
+        <div class="spot-head">
+          <p class="kicker">Major project</p>
+          <h2 id="dc-title">Design Control</h2>
+          <p class="spot-sub">From fragmented processes to a connected workflow</p>
+          <ul class="tags"><li>Healthcare</li><li>Web app</li><li>UI/UX</li></ul>
+        </div>
+        <div class="mess" role="img" aria-label="Loose documents, a spreadsheet, an email, a folder, a note and a test report, each connected by a thread to the Design Control app below">
+          <!-- Drawn in percentages of the box: wide screens use the first set, narrow ones the second -->
+          <svg class="threads wide" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M9 26C9 70 40 58 40 100"/><path d="M19 55C19 84 44 70 44 100"/><path d="M7 84C12 98 36 84 36 100"/><path d="M91 24C91 70 60 58 60 100"/><path d="M80 56C80 84 56 70 56 100"/><path d="M93 84C88 98 64 84 64 100"/></svg>
+          <svg class="threads slim" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M16 40C16 80 42 66 42 100"/><path d="M39 62C39 84 47 78 47 100"/><path d="M63 40C63 80 53 70 53 100"/><path d="M86 60C86 86 58 74 58 100"/></svg>
+          <div class="scrap doc"><b>Design plan v7 FINAL.docx</b><i></i><i></i><i></i></div>
+          <div class="scrap mail"><small>Re: Re: Re:</small><b>Who signs this off?</b></div>
+          <div class="scrap folder"><b>Outputs (old)</b></div>
+          <div class="scrap sheet"><b>Requirements.xlsx</b><span></span></div>
+          <div class="scrap memo">Is this the latest version?</div>
+          <div class="scrap test"><b>Test run 3</b><span><s>Fail</s> Pass</span></div>
+        </div>
       </div>
 
       <!-- Reusable walkthrough component: see design-control-demo/README.md -->
       <iframe class="dc-embed" scrolling="no" src="design-control-demo/index.html" title="Design Control walkthrough: an animated tour of the app, step by step"></iframe>
 
-      <ul class="figs">
-        <li><b>7</b><span>design-control phases</span></li>
-        <li><b>13</b><span>connected modules</span></li>
-        <li><b>1</b><span>audit trail for every change</span></li>
-      </ul>
-
-      <ul class="cx">
-        <li>
-          <div class="cx-q"><h3><span class="cx-n">01</span>Fragmented workflows</h3>
-          <p>Design activities lacked a structured process.</p>
-          </div>
-          <p class="cx-how">Organised the lifecycle into seven clear phases.</p>
-        </li>
-        <li>
-          <div class="cx-q"><h3><span class="cx-n">02</span>Unclear responsibilities</h3>
-          <p>Roles, ownership and approval responsibilities needed clarity.</p>
-          </div>
-          <p class="cx-how">Introduced role-based access and defined responsibilities.</p>
-        </li>
-        <li>
-          <div class="cx-q"><h3><span class="cx-n">03</span>Gaps in traceability and approvals</h3>
-          <p>Requirements and reviews needed better tracking and control.</p>
-          </div>
-        </li>
-      </ul>
+      <div class="answers">
+        <!-- Seven phases. script.js swaps the sentence and link when a phase is picked; the first one is written out here -->
+        <h3>Seven clear phases</h3>
+        <ol class="rail" style="--at:0">
+          <li><button type="button" aria-pressed="true"><i></i>Planning</button></li>
+          <li><button type="button" aria-pressed="false"><i></i>Inputs</button></li>
+          <li><button type="button" aria-pressed="false"><i></i>Outputs</button></li>
+          <li><button type="button" aria-pressed="false"><i></i>Verification</button></li>
+          <li><button type="button" aria-pressed="false"><i></i>Validation</button></li>
+          <li><button type="button" aria-pressed="false"><i></i>Transfer</button></li>
+          <li><button type="button" aria-pressed="false"><i></i>Post-market</button></li>
+        </ol>
+        <div class="phase" aria-live="polite">
+          <p class="phase-what">Scope, team, milestones and approvers are set before any design work begins.</p>
+          <a href="projects/design-control/case-study/gates/design-planning.html" target="_blank" rel="noopener"><span class="phase-link">See Planning</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="also">
+          <div><h3>Clear ownership</h3><p>Role-based access and named approvers for every phase.</p></div>
+          <div><h3>Full traceability</h3><p>Every record links to the next, with one audit trail for every change.</p></div>
+        </div>
+      </div>
       <div class="cta"><a class="btn primary dc-more" href="projects/design-control/case-study/index.html" target="_blank" rel="noopener">View Design Control case study <span aria-hidden="true">→</span></a></div>
     </div>
   </section>

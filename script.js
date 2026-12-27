@@ -188,6 +188,40 @@ addEventListener("DOMContentLoaded", () => {
   document.getElementById("yr").textContent = Math.max(2027, new Date().getFullYear());
 });
 
+/* Design Control: pick a phase to read about it. Wording follows projects/design-control/case-study/assets/js/data.js */
+addEventListener("DOMContentLoaded", () => {
+  const phases = [
+    /* [name, page in case-study/gates, what happens] */
+    ["Planning", "design-planning", "Scope, team, milestones and approvers are set before any design work begins."],
+    ["Inputs", "design-input", "Requirements become testable records, each with acceptance criteria."],
+    ["Outputs", "design-output", "Inputs turn into measurable specifications, drawings, builds and labels."],
+    ["Verification", "design-verification", "Tests prove that outputs meet inputs, and every run is kept, including the failed ones."],
+    ["Validation", "design-validation", "The finished device is checked against user needs and its intended use."],
+    ["Transfer", "design-transfer", "The approved design is confirmed ready for manufacturing, then handed over."],
+    ["Post-market", "post-market-surveillance", "The device is monitored after launch, and real-world findings feed back into design."]
+  ];
+  const rail = document.querySelector(".rail"), panel = document.querySelector(".phase");
+  const buttons = [...rail.querySelectorAll("button")];
+  const put = (name, text) => { panel.querySelector(name).textContent = text; };
+  buttons.forEach((button, at) => button.addEventListener("click", () => {
+    const [name, page, what] = phases[at];
+    rail.style.setProperty("--at", at);
+    buttons.forEach((b, i) => {
+      b.setAttribute("aria-pressed", i === at);
+      b.classList.toggle("past", i < at);
+    });
+    put(".phase-what", what);
+    put(".phase-link", "See " + name);
+    panel.querySelector("a").href = "projects/design-control/case-study/gates/" + page + ".html";
+    panel.classList.remove("swap");
+    void panel.offsetWidth;   /* restarts the entrance */
+    panel.classList.add("swap");
+  }));
+
+  const mess = document.querySelector(".mess");
+  new IntersectionObserver(([e]) => mess.classList.toggle("live", e.isIntersecting)).observe(mess);
+});
+
 /* Smooth scrolling for the mouse wheel and the in-page links (Lenis, MIT, in assets/vendor/lenis).
    Touch scrolling stays native, and Lenis steps aside when the visitor prefers reduced motion. */
 addEventListener("DOMContentLoaded", () => {
