@@ -35,28 +35,57 @@
   <div class="hero-copy">
     <div class="hero-top">
       <h1 aria-label="AI-powered. Human-judged."><span class="w"><span style="--i:0">AI-powered.</span></span><br><span class="w"><span style="--i:1">Human-judged.</span></span></h1>
-      <!-- The headline as a picture: a row of drafts beside "AI-powered.", the kept one beside "Human-judged." Visitors can pick another. -->
-      <fieldset class="drafts">
-        <legend>Five layout drafts, one kept. Choose another to swap it.</legend>
-        <label style="--i:0"><input type="radio" name="draft" autocomplete="off" aria-label="Centred layout"><span class="card"><svg viewBox="0 0 96 76" aria-hidden="true"><circle class="a" cx="48" cy="21" r="9"/><rect class="b" x="24" y="37" width="48" height="4" rx="1.5"/><rect class="b" x="32" y="45" width="32" height="4" rx="1.5"/><rect class="c" x="37" y="56" width="22" height="8" rx="4"/></svg><svg class="ring" viewBox="0 0 120 100" aria-hidden="true"><path pathLength="1" d="M78 5C52 1 24 3 11 14 1 24 2 62 7 78c6 15 32 18 56 18 26 0 45-3 50-18 5-17 5-46-2-58C104 7 74 5 46 10"/></svg></span></label>
-        <label style="--i:1"><input type="radio" name="draft" autocomplete="off" aria-label="Split layout"><span class="card"><svg viewBox="0 0 96 76" aria-hidden="true"><rect class="b" x="10" y="22" width="28" height="4" rx="1.5"/><rect class="b" x="10" y="30" width="20" height="4" rx="1.5"/><rect class="c" x="10" y="43" width="18" height="8" rx="4"/><rect class="a" x="48" y="10" width="38" height="56" rx="4"/></svg><svg class="ring" viewBox="0 0 120 100" aria-hidden="true"><path pathLength="1" d="M78 5C52 1 24 3 11 14 1 24 2 62 7 78c6 15 32 18 56 18 26 0 45-3 50-18 5-17 5-46-2-58C104 7 74 5 46 10"/></svg></span></label>
-        <label style="--i:2"><input type="radio" name="draft" autocomplete="off" aria-label="Image-first layout"><span class="card"><svg viewBox="0 0 96 76" aria-hidden="true"><rect class="a" x="10" y="10" width="76" height="34" rx="4"/><rect class="b" x="10" y="51" width="40" height="4" rx="1.5"/><rect class="b" x="10" y="59" width="28" height="4" rx="1.5"/><rect class="c" x="68" y="53" width="18" height="8" rx="4"/></svg><svg class="ring" viewBox="0 0 120 100" aria-hidden="true"><path pathLength="1" d="M78 5C52 1 24 3 11 14 1 24 2 62 7 78c6 15 32 18 56 18 26 0 45-3 50-18 5-17 5-46-2-58C104 7 74 5 46 10"/></svg></span></label>
-        <label style="--i:3"><input type="radio" name="draft" autocomplete="off" aria-label="This page's layout" checked><span class="card"><svg viewBox="0 0 96 76" aria-hidden="true"><rect class="b" x="10" y="12" width="30" height="6" rx="1.5"/><rect class="b" x="10" y="23" width="36" height="6" rx="1.5"/><rect class="a" x="54" y="12" width="6" height="6" rx="1.5"/><rect class="a" x="63" y="12" width="6" height="6" rx="1.5"/><rect class="a" x="72" y="12" width="6" height="6" rx="1.5"/><rect class="a" x="81" y="12" width="6" height="6" rx="1.5"/><rect class="c" x="72" y="23" width="6" height="6" rx="1.5"/><rect class="a" x="10" y="48" width="14" height="14" rx="4"/><rect class="b" x="29" y="50" width="32" height="3" rx="1.5"/><rect class="b" x="29" y="57" width="24" height="3" rx="1.5"/></svg><svg class="ring" viewBox="0 0 120 100" aria-hidden="true"><path pathLength="1" d="M78 5C52 1 24 3 11 14 1 24 2 62 7 78c6 15 32 18 56 18 26 0 45-3 50-18 5-17 5-46-2-58C104 7 74 5 46 10"/></svg></span></label>
-        <label style="--i:4"><input type="radio" name="draft" autocomplete="off" aria-label="Gallery layout"><span class="card"><svg viewBox="0 0 96 76" aria-hidden="true"><rect class="b" x="10" y="11" width="26" height="4" rx="1.5"/><rect class="c" x="70" y="9" width="16" height="8" rx="4"/><rect class="a" x="10" y="24" width="22" height="18" rx="3"/><rect class="a" x="37" y="24" width="22" height="18" rx="3"/><rect class="a" x="64" y="24" width="22" height="18" rx="3"/><rect class="a" x="10" y="48" width="22" height="18" rx="3"/><rect class="a" x="37" y="48" width="22" height="18" rx="3"/><rect class="a" x="64" y="48" width="22" height="18" rx="3"/></svg><svg class="ring" viewBox="0 0 120 100" aria-hidden="true"><path pathLength="1" d="M78 5C52 1 24 3 11 14 1 24 2 62 7 78c6 15 32 18 56 18 26 0 45-3 50-18 5-17 5-46-2-58C104 7 74 5 46 10"/></svg></span></label>
-      </fieldset>
-    </div>
-    <div class="hero-foot">
-      <span class="hero-photo"><img src="assets/images/Thoughtful%20Pose%20Before%20a%20Colorful%20Mural.png" alt="Portrait of Nithin Mohan" fetchpriority="high"></span>
-      <div class="intro">
-        <p>I'm Nithin Mohan, a product designer and front-end developer. I craft seamless digital experiences across entertainment, fintech, edtech, healthcare and more: user-centric work that looks great and drives real business impact.</p>
-        <a class="discover" href="#design-control">Discover <span aria-hidden="true">↓</span></a>
+      <!-- An app screen being made: AI drafts it, the orange cursor corrects it twice, then it's finished.
+           The markup is the finished screen (shown as is without script or with reduced motion); script.js plays the steps s1 to s8. -->
+      <div class="hero-screen me s1 s2 s3 s4 s5 s6 s7">
+        <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="stage" role="img" aria-label="An app being designed: AI drafts a crowded wireframe, Nithin clears the extra cards and enlarges the round picture, and the finished screen appears.">
+          <div class="glow"></div>
+          <div class="el orb" style="--i:0">
+            <i></i><svg class="cross" viewBox="0 0 10 10"><path d="M0 0 10 10M10 0 0 10"/></svg>
+            <span class="lens"><svg class="view" viewBox="0 0 84 76" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="hs-sky" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#e4dcf7"/><stop offset=".5" stop-color="#ffe0e2"/><stop offset="1" stop-color="#ffdcc2"/></linearGradient>
+                <radialGradient id="hs-sun"><stop stop-color="#fff8ea"/><stop offset=".22" stop-color="#ffe3bf"/><stop offset="1" stop-color="#ffd2ac" stop-opacity="0"/></radialGradient>
+                <linearGradient id="hs-far" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9b9c6"/><stop offset="1" stop-color="#f8d3cd" stop-opacity=".2"/></linearGradient>
+                <linearGradient id="hs-mid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3a893"/><stop offset="1" stop-color="#fbd2bd" stop-opacity=".5"/></linearGradient>
+                <linearGradient id="hs-near" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#e58f7f"/><stop offset="1" stop-color="#f6b99e"/></linearGradient>
+                <radialGradient id="hs-mist"><stop stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              </defs>
+              <path fill="url(#hs-sky)" d="M0 0h84v76H0z"/><circle cx="55" cy="26" r="27" fill="url(#hs-sun)"/><circle cx="55" cy="26" r="6.5" fill="#fffaf1"/>
+              <path fill="url(#hs-far)" d="M0 33c10-5 19-3 27 2 9 5 17 1 27-1 11-2 20 2 30 5v37H0z"/><ellipse cx="50" cy="48" rx="42" ry="8" fill="url(#hs-mist)" opacity=".8"/>
+              <path fill="url(#hs-mid)" d="M0 44c12-4 21 0 29 7 7 6 14 9 25 10 12 1 20 1 30 5v10H0z"/><ellipse cx="22" cy="62" rx="38" ry="7" fill="url(#hs-mist)" opacity=".65"/>
+              <path fill="url(#hs-near)" d="M0 60c13-3 24 0 33 6 6 4 13 7 22 10H0z"/><path fill="none" stroke="#fff" stroke-opacity=".85" stroke-width=".7" stroke-linecap="round" stroke-dasharray="1.4 2.2" d="M22 74c3-5 10-5 11-9s-8-5-6-10"/>
+            </svg></span>
+            <span class="frame"></span>
+          </div>
+          <div class="el title" style="--i:1"><i></i><i></i><b>Slow down.<span>A quiet moment before bed.</span></b></div>
+          <div class="el tiles" style="--i:2"><i></i><i></i><i></i><i></i></div>
+          <div class="el begin" style="--i:3"><i></i><b>Begin</b></div>
+          <svg class="mark" viewBox="0 0 56 78"><linearGradient id="hs-ink" gradientUnits="userSpaceOnUse" x1="0" y1="21" x2="54" y2="57"><stop stop-color="#ff9d8a"/><stop offset="1" stop-color="#ff7a45"/></linearGradient><path pathLength="1" d="M39 21.4C29 18.6 10 20 4.8 28 1 35 1.8 50 8 55.4c8 5 32 5.4 40 .6 7-5 7.2-22 2.8-29C46 20.6 30 19.4 15 23"/></svg>
+          <div class="motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <svg class="cursor" viewBox="0 0 20 20"><path d="M1 1l5.6 16 2.9-6.6L16 7.4z"/></svg>
+        </div>
+        <div class="say">
+          <p aria-hidden="true"><b>Nithin</b><span class="busy"><i></i><i></i><i></i></span><svg class="tick" viewBox="0 0 20 16"><path pathLength="1" d="M2 9c2 1 3.5 2.8 4.6 5C9 8.5 12.5 4.5 18 1.5"/></svg><span class="line"><span>That’s the one.</span> <span>Ship it.</span></span></p>
+          <button type="button" aria-label="Pause animation" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 5v10M13 5v10"/><path class="play" d="M7 4.500v11l8.500-5.500z"/></svg></button>
+        </div>
       </div>
-      <!-- Placeholder links, same as the Contact section: swap in the real email and profile URLs -->
-      <ul class="social" aria-label="Contact and profiles">
-        <li><a href="#contact" aria-label="Email"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3.2 5.6 10 10.8l6.8-5.2"/></svg></a></li>
-        <li><a href="#contact" aria-label="LinkedIn"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3.2"/><path d="M6.6 8.8v5M6.6 6.2v.1M9.8 13.8v-5M9.8 11.2c0-1.5 1-2.5 2.3-2.5s2.1 1 2.1 2.5v2.6"/></svg></a></li>
-        <li><a href="#contact" aria-label="Dribbble"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M3.4 7.4c3.6 1 8.3.5 11.7-2.4M2.6 11c4-1.9 9-1.6 13.1 1.5M7.1 3.1c2.9 3.2 4.9 8 5.5 13.8"/></svg></a></li>
-      </ul>
+      <div class="hero-foot">
+        <span class="hero-photo"><img src="assets/images/Thoughtful%20Pose%20Before%20a%20Colorful%20Mural.png" alt="Portrait of Nithin Mohan" fetchpriority="high"></span>
+        <div class="intro">
+          <p>I'm Nithin Mohan, a product designer and front-end developer. I craft seamless digital experiences across entertainment, fintech, edtech, healthcare and more: user-centric work that looks great and drives real business impact.</p>
+          <div class="hero-links">
+          <a class="discover" href="#design-control">Discover <span aria-hidden="true">↓</span></a>
+          <!-- Placeholder links, same as the Contact section: swap in the real email and profile URLs -->
+          <ul class="social" aria-label="Contact and profiles">
+            <li><a href="#contact" aria-label="Email"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3.2 5.6 10 10.8l6.8-5.2"/></svg></a></li>
+            <li><a href="#contact" aria-label="LinkedIn"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3.2"/><path d="M6.6 8.8v5M6.6 6.2v.1M9.8 13.8v-5M9.8 11.2c0-1.5 1-2.5 2.3-2.5s2.1 1 2.1 2.5v2.6"/></svg></a></li>
+            <li><a href="#contact" aria-label="Dribbble"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M3.4 7.4c3.6 1 8.3.5 11.7-2.4M2.6 11c4-1.9 9-1.6 13.1 1.5M7.1 3.1c2.9 3.2 4.9 8 5.5 13.8"/></svg></a></li>
+          </ul>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
   <div class="fade" aria-hidden="true"></div>
