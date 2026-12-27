@@ -20,6 +20,12 @@
   addEventListener("scroll", update, { passive: true });
 }
 
+/* Hero drafts: the first choice ends the intro animation, so the cards can move freely (.picked in style.css) */
+addEventListener("DOMContentLoaded", () => {
+  const drafts = document.querySelector(".drafts");
+  drafts.addEventListener("change", () => drafts.classList.add("picked"));
+});
+
 addEventListener("DOMContentLoaded", () => {
   /* More selected work. Add href to a project once it has a case study to open. */
   const projects = [
