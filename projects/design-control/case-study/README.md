@@ -38,9 +38,12 @@ The numbered callouts are placed over each image in `index.html` as percentages;
 
 The "All projects" screen is still an HTML/CSS recreation. Save `projects-overview.png` into `assets/screens/` to replace it.
 
-Each gate page shows labelled placeholders. Save a screenshot into `assets/screens/`
-with the file name shown on the placeholder (for example `inputs-register.png`) and it
-replaces the placeholder automatically. Recommended size: 1600 × 1000 px.
+All 27 gate screens are drawn in HTML/CSS in `assets/js/screens.js` (styles: "Gate screens" in `styles.css`),
+so they stay sharp at any size. Edit their text there; each entry is keyed by its file name without the extension.
+A new screen with no entry there shows a labelled placeholder.
+
+To use a real screenshot instead, save it into `assets/screens/` with the file name in the table below
+(for example `inputs-register.png`) and it replaces the drawn screen automatically. Recommended size: 1600 × 1000 px.
 
 | Gate | Files |
 |---|---|

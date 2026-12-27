@@ -98,6 +98,7 @@
       const n = SECTIONS.findIndex((s) => s[0] === id);
       return `<div class="sec-head"><span class="sn">${pad(n + 1)}</span><span class="st">${SECTIONS[n][1]}</span></div>`;
     };
+    const drawn = window.CASE_SCREENS || {}; // screens drawn in HTML (screens.js); the rest show a placeholder
     const refChips = (refs) => `<span class="refs">${refs.map((r) => `<span class="ref">${esc(r)}</span>`).join("")}</span>`;
 
     document.title = `${g.title} · Design Control case study`;
@@ -201,7 +202,7 @@
               ${g.screens.map((s, i) => `
                 <div class="screen reveal">
                   <figure class="shot" data-src="${ROOT}assets/screens/${esc(s.file)}" data-alt="${esc(s.title)}">
-                    <div class="ph"><span class="ph-ico">▣</span><b>${esc(s.title)}</b><code>assets/screens/${esc(s.file)}</code><small>Recommended 1600 × 1000 px</small></div>
+                    ${drawn[s.file.replace(/\.\w+$/, "")] || `<div class="ph"><span class="ph-ico">▣</span><b>${esc(s.title)}</b><code>assets/screens/${esc(s.file)}</code><small>Recommended 1600 × 1000 px</small></div>`}
                   </figure>
                   <div class="screen-copy">
                     <span class="sk">Screen ${pad(i + 1)}</span>
@@ -261,13 +262,13 @@
     img.src = fig.dataset.src;
   });
 
-  /* ---------- Fit HTML/CSS screen mockups (designed at 1080px) to their frame ---------- */
+  /* ---------- Fit HTML/CSS screen mockups (designed at 1080px, or data-w) to their frame ---------- */
   const fits = [...document.querySelectorAll(".mock-fit")];
   if (fits.length) {
     const fitMocks = () => fits.forEach((f) => {
       const ui = f.querySelector(".ui");
       if (!ui) return;
-      const fitScale = f.clientWidth / 1080;
+      const fitScale = f.clientWidth / (Number(f.dataset.w) || 1080);
       /* On phones, keep text legible and let the screen scroll sideways */
       const keepLegible = f.clientWidth < 600;
       ui.style.zoom = String(Math.min(keepLegible ? Math.max(fitScale, 0.6) : fitScale, 1.25));

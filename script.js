@@ -180,7 +180,7 @@ addEventListener("DOMContentLoaded", () => {
         <div class="blurb">
           <p class="desc">${esc(p.desc)}</p>
           ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
-          ${p.demo ? `<a class="btn demo" href="${esc(p.demo)}" target="_blank" rel="noopener" aria-label="Try the working demo of ${esc(p.name)}"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.500v11l10-5.500z"/></svg>Try the working demo</a>` : ""}
+          ${p.demo ? `<div class="cta">${p.href ? `<a class="btn primary dc-more" href="${esc(p.href)}" target="_blank" rel="noopener" aria-label="View ${esc(p.name)} case study">View case study <span aria-hidden="true">→</span></a>` : ""}<a class="btn demo" href="${esc(p.demo)}" target="_blank" rel="noopener" aria-label="Try the working demo of ${esc(p.name)}"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.500v11l10-5.500z"/></svg>Try the working demo</a></div>` : ""}
         </div>
       </div>
     </article>`).join("");

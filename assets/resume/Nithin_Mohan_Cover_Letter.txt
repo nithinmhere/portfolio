@@ -1,0 +1,18 @@
+Dear Hiring Manager,
+
+I'm a product designer and front-end developer with 3 years of experience designing and building digital products from concept to production.
+
+I designed and developed a complete Design Control module for a medical eQMS, taking it from initial research and user flows to a production-ready product. I also worked on a Document Control module, simplifying complex document workflows and improving process visibility and user responsibilities. Alongside the design work, I contributed to frontend development using React across the eQMS platform.
+
+I also contributed to the design and React development of an event management platform, working from initial research and planning to a functional product featuring event creation, ticket booking, and sales dashboards.
+
+I integrate AI tools like Claude into my workflow to improve research, design exploration, prototyping, and development while maintaining a strong focus on user needs and product quality.
+
+You can explore my work and interactive demos here:
+
+https://nithinmhere.github.io/portfolio/
+
+I would appreciate the opportunity to discuss how my experience could contribute to your team.
+
+Sincerely,
+Nithin Mohan

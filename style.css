@@ -265,15 +265,15 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .answers>h3{font-size:clamp(36px,4vw,56px);letter-spacing:-.02em}
 .answers p{margin:0;text-wrap:balance}
 /* The line fills up to the picked phase: --at is its index, set by script.js */
-.rail{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:clamp(28px,3vw,40px) 0 0;padding:0;list-style:none}
+.rail{--on:#ff5f1f;position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:clamp(28px,3vw,40px) 0 0;padding:0;list-style:none}
 .rail::before,.rail::after{content:"";position:absolute;left:calc(100%/14);top:21px;height:2px;width:calc(100%*6/7);background:#efcdb8}
-.rail::after{background:var(--accent);transform:scaleX(calc(var(--at)/6));transform-origin:0 50%;transition:transform .6s var(--ease)}
+.rail::after{background:var(--on);transform:scaleX(calc(var(--at)/6));transform-origin:0 50%;transition:transform .6s var(--ease)}
 .rail button{position:relative;z-index:1;display:grid;justify-items:center;gap:4px;width:100%;padding:0 0 8px;border:0;background:none;color:var(--soft);font:500 15px/1.3 var(--body);cursor:pointer}
 .rail button:hover,.rail [aria-pressed=true]{color:var(--ink)}
 .rail i{display:grid;place-items:center;width:44px;height:44px}
 .rail i::before{content:"";box-sizing:border-box;width:14px;height:14px;border-radius:50%;border:2px solid #dba486;background:var(--peach-soft);transition:transform .4s var(--ease),background .3s,border-color .3s}
-.rail button:hover i::before{border-color:var(--accent)}
-.rail :is(.past,[aria-pressed=true]) i::before{border-color:var(--accent);background:var(--accent)}
+.rail button:hover i::before{border-color:var(--on)}
+.rail :is(.past,[aria-pressed=true]) i::before{border-color:var(--on);background:var(--on)}
 .rail [aria-pressed=true] i::before{transform:scale(1.5)}
 .rail button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
 .phase{margin-top:clamp(20px,2.4vw,32px)}
@@ -327,7 +327,8 @@ article a:hover .shot img{transform:scale(1.03)}
 .card h3{font:400 clamp(30px,3vw,40px)/1.02 var(--serif);letter-spacing:-.02em;margin-bottom:4px}
 .desc{margin:8px 0 0;color:var(--soft);font-size:16px;max-width:60ch}
 .card .note{text-align:left;margin-top:8px}
-.card .demo{position:relative;z-index:1;margin-top:18px}   /* above the link that covers the card */
+.card .cta{justify-content:flex-start;gap:10px;margin-top:18px}
+.card .cta .btn{position:relative;z-index:1}   /* above the link that covers the card */
 /* Open button: round icon in the image's top right corner, orange while the card is hovered */
 .open-ico{position:absolute;z-index:1;top:16px;right:16px;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 0 0 1px #0000000f,0 4px 14px #0000001f}
 .open-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
