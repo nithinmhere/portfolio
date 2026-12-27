@@ -1,5 +1,5 @@
-/* Homepage styles, also loaded by the Design Control case study (projects/design-control/case-study), so changes here reach it too.
-   The other case studies and the article use style.css or their own styles. */
+/* Styles for the Design Control case study (projects/design-control/case-study), paired with home.js. They come from the Version 2 homepage.
+   The homepage uses style.css and script.js; the other case studies and the article use style.css or their own styles. */
 
 /* ---------- Tokens ---------- */
 :root{

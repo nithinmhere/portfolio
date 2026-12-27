@@ -16,9 +16,9 @@ assets/screens/             Your UI screenshots go here
 
 ## Look and feel
 
-The pages load the portfolio home page's own `home.css` and `script.js` (three folders up), so the typeface, colours,
-navigation, full-width titles, tick rows, buttons and orange backdrops are the home page's. Change them there and both
-pages follow. `styles.css` only holds what the home page doesn't have. This also means the folder can't be moved or
+The pages load the shared `home.css` and `home.js` (three folders up), so the typeface, colours,
+navigation, full-width titles, tick rows, buttons and orange backdrops come from there. `styles.css` only holds what
+those two don't have. This also means the folder can't be moved or
 published on its own: it needs the portfolio around it.
 
 The backdrops behind the screens are mixes of the home page's Design Control orange: `peach`, `coral`, `ember` and `dusk`
