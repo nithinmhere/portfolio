@@ -107,7 +107,7 @@ addEventListener("DOMContentLoaded", () => {
   const answer = text => { prompt.classList.remove("busy"); reply.textContent = text; };
 
   /* ---- The photo being generated: a drop of liquid colour blooms, unfurls to the picture's shape, then melts away
-     from the ball outwards while the picture under it comes into focus. The colours are the ones in the silk.
+     from the lower right outwards while the picture under it comes into focus. The colours are the ones in the silk.
      The shader only paints the colour, on a see-through canvas over the real photo. It never reads the photo's pixels, so it
      also works on a page opened from disk. Without WebGL the photo just comes into focus. ---- */
   const AROUND = 72;   /* room for the glow outside the photo */
@@ -137,7 +137,7 @@ addEventListener("DOMContentLoaded", () => {
 
       vec3 around = c;
 
-      /* Melting: from the ball outwards, along the same waves, with light on the edge of what is left */
+      /* Melting: from the lower right outwards, along the same waves, with light on the edge of what is left */
       float far = length((p - box * vec2(.144, .22)) / box.y) + .07 * sin(q.x * 1.8) + .06 * sin(q.y * 2.3);
       float front = melt * 1.35 - .2;
       float left = smoothstep(front - .16, front + .2, far);
