@@ -1,11 +1,11 @@
 /* "How AI changed the way I design".
    The look comes from the home page: its stylesheet (../../style.css) is loaded first, and <body class="front"> turns on its
-   sections (.duo, .title, .side, .strip, .sub, .facts, .links, the top bar). This file only adds what the article needs on top. */
+   sections (.duo, .title, .side, .sub, .facts, .links, the top bar). This file only adds what the article needs on top. */
 .article{--violet:#b9b0fb;--peach:#ffc7a6;--grey:#dfe0e2;--step:clamp(40px,5vw,96px)}
 .article :is(figure,dl,dd,ol,ul){margin:0;padding:0}
 .article main :is(ol,ul){list-style:none}
 .article main{padding-top:0}
-.article .intro{padding-top:10px}
+.article .intro{padding-top:clamp(32px,5.6vw,108px)}
 
 /* ---------- Top bar ---------- */
 /* Its links stay visible: they are this page's contents */
@@ -37,6 +37,8 @@
 .trio :nth-child(3)>.tile{aspect-ratio:1/.92}
 .trio svg{width:59%}
 .trio :nth-child(3) svg{width:49%}
+/* The first caption can take two lines here; every caption gets the room, so the tiles still end on one line */
+@media (max-width:1100px){.article .trio figcaption{min-height:54px;text-wrap:balance}}
 
 /* Before AI: the canvas stays beside the list while the stages go by */
 .article .by-hand{margin-top:var(--step)}
