@@ -31,7 +31,6 @@ addEventListener("DOMContentLoaded", () => {
       demo: "projects/eventzy/demo/index.html",
       img: "assets/images/bukup_app_casestudy.png",
       alt: "Eventzy event booking site on a desktop monitor, headline Book moments not just tickets",
-      tags: ["Entertainment", "Web"],
       desc: "An event-booking experience built around the moment, not the ticket. Browse concerts, theatre, gaming, food events and meetups by category, and book in a few taps."
     },
     {
@@ -40,7 +39,6 @@ addEventListener("DOMContentLoaded", () => {
       href: "projects/focus/case-study/index.html",
       img: "assets/images/focus_app_casestudy.png",
       alt: "Focus app on a phone, showing the New Community screen with members being added",
-      tags: ["Technology", "Mobile"],
       desc: "A community app for goal-driven groups, from weight-loss challenges to study circles, with AI chats alongside."
     },
     {
@@ -49,9 +47,7 @@ addEventListener("DOMContentLoaded", () => {
       href: "projects/whatsapp/case-study/index.html",
       img: "assets/images/whatsapp_casestudy.png",
       alt: "Phone showing a New group screen with a Group type dialog: permanent, or temporary for 24 hours, 7 days or 90 days",
-      tags: ["Concept", "Mobile"],
-      desc: "A feature concept for a messaging app: group chats that close themselves after 24 hours, 7 days or 90 days.",
-      note: "Unofficial concept, not affiliated with WhatsApp."
+      desc: "A feature concept for a messaging app: group chats that close themselves after 24 hours, 7 days or 90 days."
     }
   ];
 
@@ -62,12 +58,10 @@ addEventListener("DOMContentLoaded", () => {
     <article class="piece ${esc(p.size)}">
       <a href="${esc(p.href || "#work")}"${p.href ? ` target="_blank" rel="noopener"` : ""} aria-label="${esc(p.name)}${p.href ? " case study" : ""}">
         <span class="shot"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy"></span>
-        <span class="cap">${esc(p.tags.join(", "))}${p.href ? arrow : ""}</span>
         <h3>${esc(p.name)}</h3>
       </a>
       <p class="desc">${esc(p.desc)}</p>
-      ${p.note ? `<p class="fine">${esc(p.note)}</p>` : ""}
-      ${p.demo ? `<p class="links">${p.href ? `<a href="${esc(p.href)}" target="_blank" rel="noopener" aria-label="View ${esc(p.name)} case study">Case study${arrow}</a>` : ""}<a href="${esc(p.demo)}" target="_blank" rel="noopener" aria-label="Try the interactive demo of ${esc(p.name)}">Interactive demo${arrow}</a></p>` : ""}
+      ${p.href || p.demo ? `<p class="links">${p.href ? `<a href="${esc(p.href)}" target="_blank" rel="noopener" aria-label="View ${esc(p.name)} case study">Case study${arrow}</a>` : ""}${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener" aria-label="Try the interactive demo of ${esc(p.name)}">Interactive demo${arrow}</a>` : ""}</p>` : ""}
     </article>`).join("");
 
   /* Tiles open the first time they come into view (.seen in style.css) */

@@ -1,4 +1,4 @@
-/* Document Control case study: interactive demo, top bar and scroll effects */
+/* Document Control case study: interactive demo, top bar and tiles */
 {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -31,33 +31,25 @@
   poster.querySelector("a").addEventListener("click", openDemo);
   frame.addEventListener("load", () => setLoading(false));
 
-  /* ---------- Top bar: background, reading progress and current section ---------- */
-  const topbar = document.getElementById("topbar");
-  const progress = document.getElementById("progress");
-  const links = [...topbar.querySelectorAll(".topnav a")];
+  /* ---------- Underline the current section in the top bar ---------- */
+  const links = [...document.querySelectorAll("#topbar nav a")];
   const onScroll = () => {
-    const page = document.documentElement;
-    const max = page.scrollHeight - page.clientHeight;
-    progress.style.width = `${max > 0 ? (page.scrollTop / max) * 100 : 0}%`;
-    topbar.classList.toggle("scrolled", page.scrollTop > 8);
     const current = links.findLast(link => document.querySelector(link.hash).getBoundingClientRect().top < innerHeight * .35);
     links.forEach(link => link.classList.toggle("on", link === current));
   };
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Reveal on scroll ---------- */
-  const reveals = document.querySelectorAll(".reveal");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    reveals.forEach(el => el.classList.add("in"));
+  /* ---------- Tiles open the first time they come into view, as on the home page ---------- */
+  const tiles = document.querySelectorAll(".tile");
+  if ("IntersectionObserver" in window) {
+    const watch = new IntersectionObserver(seen => seen.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.querySelector(".tile").classList.add("seen");
+      watch.unobserve(entry.target);
+    }), { threshold: .1 });
+    tiles.forEach(tile => watch.observe(tile.parentElement)); // the tile itself is clipped to nothing until it opens
   } else {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("in");
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: .1, rootMargin: "0px 0px -40px 0px" });
-    reveals.forEach(el => observer.observe(el));
+    tiles.forEach(tile => tile.classList.add("seen"));
   }
 }

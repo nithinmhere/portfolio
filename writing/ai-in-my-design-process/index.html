@@ -8,117 +8,108 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- Portfolio styles first (tokens, top bar, buttons, footer, the cycle), then this page's own -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<!-- The home page's stylesheet gives this page its look; article.css adds what only the article has -->
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="article.css">
 <script src="article.js" defer></script>
 </head>
-<body>
+<body class="front article">
 
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="logo" href="../../index.html" aria-label="Nithin Mohan, portfolio home">Nithin</a>
-    <ul>
-      <li><a href="../../index.html#work">All work</a></li>
-    </ul>
-  </div>
-</nav>
-
-<!-- Paint shared by the drawings below. Colours mean the same thing all the way down: lavender is AI, orange is Nithin -->
-<svg class="d-defs" width="0" height="0" aria-hidden="true">
+<!-- Shared by the drawings below. One app screen in four states: sketched by hand, drafted by AI, refined, finished.
+     Colours mean the same thing all the way down: grey is work by hand, violet is AI, peach and orange are Nithin -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ne" viewBox="0 0 10 10"><path d="M.5 9.500l9-9M1.500.5h8v8"/></symbol>
   <defs>
-    <linearGradient id="a-sky" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#e4dcf7"/><stop offset=".5" stop-color="#ffe0e2"/><stop offset="1" stop-color="#ffdcc2"/></linearGradient>
-    <linearGradient id="a-hill" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#f3a893"/><stop offset="1" stop-color="#fbd2bd"/></linearGradient>
-    <linearGradient id="a-near" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#e58f7f"/><stop offset="1" stop-color="#f6b99e"/></linearGradient>
-    <linearGradient id="a-warm" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#ffd3c4"/><stop offset="1" stop-color="#ffc09a"/></linearGradient>
-    <linearGradient id="a-hot" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#e9380e"/><stop offset="1" stop-color="#ff8a3a"/></linearGradient>
-    <linearGradient id="a-mist" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#d3cbf5"/><stop offset="1" stop-color="#eed9ea"/></linearGradient>
-    <pattern id="a-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#b4b4bb" stroke-width="1.6"/></pattern>
-    <filter id="a-pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <pattern id="a-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#d5d5db"/></pattern>
-    <radialGradient id="a-fade"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <mask id="a-soft"><path fill="url(#a-fade)" d="M-20-20h480v420H-20z"/></mask>
-    <clipPath id="a-orb"><circle cx="75" cy="78" r="42"/></clipPath>
-    <!-- The finished picture, 84 across, used wherever the screen is done -->
-    <g id="a-view"><path fill="url(#a-sky)" d="M33 36h84v84H33z"/><circle cx="90" cy="64" r="9" fill="#fffaf1"/><path fill="url(#a-hill)" d="M33 84c14-5 24 0 34 6s28 4 50 8v22H33z"/><path fill="url(#a-near)" d="M33 101c15-4 28 0 38 6 8 5 18 7 46 9v4H33z"/></g>
-    <path id="a-cursor" d="M1 1l5.6 16 2.9-6.600L16 7.400z"/>
+    <path id="a-cursor" d="M1 1l5.600 16 2.900-6.600L16 7.400z"/>
+    <clipPath id="a-pic"><path d="M11 11h128v118H11z"/></clipPath>
+    <clipPath id="a-mini"><path d="M8 8h28v34H8z"/></clipPath>
+    <g id="a-photo" clip-path="url(#a-pic)"><image href="../../assets/images/hero-entertainment.jpg" x="10" y="4" width="130" height="150.7"/></g>
   </defs>
+  <symbol id="a-sketch" viewBox="0 0 150 236"><g class="d-pencil">
+    <path fill="#fff" d="M14 3C52 1 101 4 137 2c8 0 11 4 11 11 1 70-2 140 0 209 0 8-4 12-11 12C98 235 51 232 13 234c-8 0-11-4-11-11C1 152 4 84 2 13 2 6 6 3 14 3z"/>
+    <path d="M10 12c42 2 86-2 130 0-2 39 1 78-1 118-43-2-85 2-128 0 2-40-2-79-1-118zM11 13c41 37 86 79 127 116M139 12C96 50 54 92 12 129"/>
+    <path d="M12 149c6-8 9 5 15-1s8 5 15-1 9 5 15-1 9 5 15-1 8 3 14 0M12 165c26-2 50 1 78-1M12 175c18-1 34 1 52 0"/>
+    <path d="M12 197c42-2 84 1 127-1 1 9-1 18 0 28-43 2-85-1-127 1 1-9-1-18 0-28zM50 211c17-2 34 2 50-1"/></g></symbol>
+  <symbol id="a-draft" viewBox="0 0 150 236"><rect width="150" height="236" rx="10" fill="#fff"/><path fill="#d9d4fd" d="M11 11h128v118H11z"/><path stroke="#fff" stroke-width="1.500" d="M11 11l128 118M139 11L11 129"/>
+    <path fill="#b9b0fb" d="M11 139h84v12H11zM11 196h128v28H11z"/><path fill="#d9d4fd" d="M11 160h102v5H11zM11 171h64v5H11z"/></symbol>
+  <symbol id="a-better" viewBox="0 0 150 236"><rect width="150" height="236" rx="10" fill="#fff"/><use href="#a-photo"/>
+    <path fill="#8b80d6" d="M11 139h84v12H11zM11 196h128v28H11z"/><path fill="#d9d4fd" d="M11 160h102v5H11zM11 171h64v5H11z"/></symbol>
+  <symbol id="a-done" viewBox="0 0 150 236"><rect width="150" height="236" rx="10" fill="#fff"/><use href="#a-photo"/>
+    <text class="d-serif" x="10" y="153">Folds of light</text><text class="d-small" x="11" y="169">Exhibition, until 30 June</text><path fill="#1d1d1f" d="M11 196h128v28H11z"/><text class="d-btn" x="75" y="213">Book a visit</text></symbol>
 </svg>
 
-<main>
-  <header class="open">
-    <div class="wrap">
-      <div class="d-open-top">
-        <h1>How AI changed the way I design</h1>
-        <!-- One screen, three times: pencil sketch, AI's wireframe, finished design -->
-        <div class="d-trio" role="img" aria-label="The same app screen three times: a pencil sketch, a soft wireframe made with AI, and the finished design with a cursor on it.">
-          <div class="d-aura" aria-hidden="true"><i></i><i></i></div>
-          <svg viewBox="0 0 150 236"><rect class="d-sheet" x="1" y="1" width="148" height="234" rx="20"/>
-            <g class="d-pencil"><rect x="11" y="11" width="128" height="214" rx="13"/><circle cx="75" cy="78" r="42"/><path d="M46 48l59 60M105 49l-60 58M36 143c20-3 50 2 78-1M50 158c16-2 32 1 50-1M37 184h76v24H37zM60 197c10-3 20 2 30-1"/></g></svg>
-          <svg viewBox="0 0 150 236"><rect class="d-sheet" x="1" y="1" width="148" height="234" rx="20"/>
-            <g fill="url(#a-mist)"><circle cx="75" cy="78" r="42"/><rect x="36" y="137" width="78" height="10" rx="5"/><rect x="50" y="154" width="50" height="6" rx="3"/><rect x="37" y="184" width="76" height="24" rx="12"/></g>
-            <path class="d-cross" d="M45.3 48.300l59.4 59.400M104.7 48.300l-59.4 59.4"/>
-            <g class="d-motes"><circle cx="26" cy="29" r="4"/><circle cx="36" cy="19" r="2.2"/><circle cx="20" cy="17" r="1.6"/></g></svg>
-          <svg viewBox="0 0 150 236"><rect class="d-sheet" x="1" y="1" width="148" height="234" rx="20"/>
-            <g clip-path="url(#a-orb)"><use href="#a-view"/></g>
-            <rect x="36" y="137" width="78" height="10" rx="5" fill="#5d4a4c"/><rect x="50" y="154" width="50" height="6" rx="3" fill="#cdbfc0"/><rect x="37" y="184" width="76" height="24" rx="12" fill="url(#a-hot)"/>
-            <rect class="d-frame" x="30" y="33" width="90" height="90"/><circle class="d-knob" cx="30" cy="33" r="3"/><circle class="d-knob" cx="120" cy="33" r="3"/><circle class="d-knob" cx="30" cy="123" r="3"/><circle class="d-knob" cx="120" cy="123" r="3"/>
-            <use class="d-cursor" href="#a-cursor" x="122" y="125"/></svg>
-        </div>
-      </div>
-      <div class="split">
-        <p class="open-sub">From manual execution to AI-driven product design</p>
-        <div class="prose">
-          <p>AI has fundamentally changed how I approach product design. Earlier, I handled almost every stage manually, from research and information architecture to wireframing, UI design, prototyping, and documentation.</p>
-          <p>Today, I've restructured my workflow around a combination of human judgment and AI capabilities. I use AI to accelerate repetitive, execution-heavy tasks while retaining control over research decisions, product thinking, experience design, and design validation.</p>
-          <p>The result is a more efficient workflow where I spend less time producing everything from scratch and more time making informed design decisions.</p>
-        </div>
-      </div>
-    </div>
-  </header>
+<header class="topbar">
+  <a class="name" href="../../index.html#process">Back to portfolio</a>
+  <div class="slot">
+    <nav aria-label="On this page">
+      <ul>
+        <li><a href="#before">Before AI</a></li>
+        <li><a href="#after">After AI</a></li>
+        <li><a href="#role">My role</a></li>
+        <li><a href="#outcome">Outcome</a></li>
+        <li><a href="#perspective">Perspective</a></li>
+      </ul>
+    </nav>
+  </div>
+  <a class="cv" href="../../index.html#work">All work<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+</header>
 
-  <section class="band" aria-labelledby="before-t">
-    <div class="wrap split">
-      <div class="d-side">
-        <div class="d-stick">
-          <h2 id="before-t">Before AI: a predominantly manual workflow</h2>
-          <!-- A designer's canvas. Each group is one stage of the list; article.js adds them as the list scrolls by.
-               Without script, or with reduced motion, the finished canvas is shown -->
-          <svg class="d-canvas" viewBox="0 0 440 380" role="img" aria-label="A design canvas filling up by hand: research notes, a user flow, a wireframe, the coloured screen, a link to a second screen, a review mark, and measurements for handoff.">
-            <path fill="url(#a-dots)" mask="url(#a-soft)" d="M-20-20h480v420H-20z"/>
-            <g class="d-layer d-pencil">
-              <path class="d-paper" d="M16 26l48-5 5 47-48 5zM80 14l47 4-4 47-47-4zM34 84l47 3-3 46-47-3z"/>
-              <path d="M26 38l28-3M27 48l22-2M90 30l26 2M89 40l18 2M43 99l28 2M42 109l20 1M42 119l24 1"/><circle cx="112" cy="102" r="12"/><path d="M121 111l12 13"/>
-            </g>
-            <g class="d-layer d-pencil">
-              <path d="M52 168h40v22H52zM72 191v19M72 210l19 17-19 17-19-17zM53 227H30v35M91 227h23v35M12 263h37v22H12zM96 263h37v22H96zM26 257l4 5 4-5M110 257l4 5 4-5"/>
-            </g>
-            <g class="d-layer d-pencil d-draft" transform="translate(160 40)">
-              <rect class="d-paper" x="1" y="1" width="148" height="234" rx="20"/><circle cx="75" cy="78" r="42"/><path d="M46 48l59 60M105 49l-60 58M36 142h78M50 157h50M37 184h76v24H37z"/>
-            </g>
-            <g class="d-layer" transform="translate(160 40)">
-              <rect class="d-sheet" x="1" y="1" width="148" height="234" rx="20"/><g clip-path="url(#a-orb)"><use href="#a-view"/></g>
-              <rect x="36" y="137" width="78" height="10" rx="5" fill="#5d4a4c"/><rect x="50" y="154" width="50" height="6" rx="3" fill="#cdbfc0"/><rect x="37" y="184" width="76" height="24" rx="12" fill="url(#a-warm)"/>
-            </g>
-            <g class="d-layer">
-              <rect class="d-sheet" x="344" y="60" width="86" height="142" rx="13"/><path fill="url(#a-sky)" d="M354 70h66v52h-66z"/><path fill="#cdbfc0" d="M354 132h50v6h-50zM354 145h34v5h-34z"/>
-              <path class="d-wire" d="M273 236c50 0 22-105 70-105"/><circle class="d-knob" cx="273" cy="236" r="4"/><path class="d-wire" d="M336 126l7 5-7 5"/>
-            </g>
-            <g class="d-layer d-hand"><path d="M262 62C226 48 176 66 176 116c0 46 38 62 72 56 36-6 54-34 46-68-6-28-30-46-62-44"/><path d="M314 38c4 2 7 6 9 11 5-12 13-21 24-27"/></g>
-            <g class="d-layer d-spec">
-              <path d="M161 300h148M161 294v12M309 294v12M146 41v234M140 41h12M140 275h12"/>
-              <circle cx="354" cy="236" r="9" fill="#5d4a4c"/><circle cx="378" cy="236" r="9" fill="url(#a-hot)"/><circle cx="402" cy="236" r="9" fill="#ffd3c4"/>
-              <path class="d-rows" d="M346 262h76M346 275h58M346 288h68"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-      <div class="prose">
-        <p>I was responsible for executing almost every stage of the design process myself.</p>
-        <dl class="stages">
+<main>
+  <!-- Laid out like the home page: a line down the middle, headlines that end on it, text that starts one step down on its other side -->
+
+  <section class="intro" aria-labelledby="intro-t">
+    <div class="duo">
+      <div class="strip"><p>Article</p><p>Product design<br>AI workflow</p></div>
+      <h1 class="title" id="intro-t"><span class="w"><span>How AI changed</span></span><br><span class="w"><span>the way I design</span></span></h1>
+      <div class="side"><p class="sub">From manual execution to AI-driven product design</p></div>
+    </div>
+    <!-- One screen, three times, growing towards the finished design. The last tile starts on the middle line -->
+    <div class="trio">
+      <figure><div class="tile grey"><svg viewBox="0 0 150 236" role="img" aria-label="An app screen as a rough pencil sketch"><use href="#a-sketch"/></svg></div><figcaption>Sketched by hand</figcaption></figure>
+      <figure><div class="tile violet"><svg viewBox="0 0 150 236" role="img" aria-label="The same screen as a plain wireframe"><use href="#a-draft"/></svg></div><figcaption>Drafted with AI</figcaption></figure>
+      <figure><div class="tile peach"><svg viewBox="0 0 150 236" role="img" aria-label="The same screen finished, with a picture, a headline and a button. A pointer labelled Nithin has its headline selected"><use href="#a-done"/>
+        <path class="d-frame" d="M5 135h103v40H5z"/><path class="d-knob" d="M3 133h4v4H3zM106 133h4v4h-4zM3 173h4v4H3zM106 173h4v4h-4z"/>
+        <use class="d-cursor" href="#a-cursor" x="110" y="177"/><path fill="#c8350c" d="M122 194h34v14h-34z"/><text class="d-tag" x="139" y="203.700">Nithin</text></svg></div><figcaption>Finished by me</figcaption></figure>
+    </div>
+    <div class="duo"><div class="side">
+      <p class="sub">AI has fundamentally changed how I approach product design. Earlier, I handled almost every stage manually, from research and information architecture to wireframing, UI design, prototyping, and documentation.</p>
+      <p class="text">Today, I've restructured my workflow around a combination of human judgment and AI capabilities. I use AI to accelerate repetitive, execution-heavy tasks while retaining control over research decisions, product thinking, experience design, and design validation.</p>
+      <p class="text">The result is a more efficient workflow where I spend less time producing everything from scratch and more time making informed design decisions.</p>
+    </div></div>
+  </section>
+
+  <section id="before" aria-labelledby="before-t">
+    <div class="duo">
+      <h2 class="title" id="before-t">Before AI: a predominantly manual workflow</h2>
+      <div class="side"><p class="sub">I was responsible for executing almost every stage of the design process myself.</p></div>
+    </div>
+    <div class="duo by-hand">
+      <!-- A designer's canvas. Each group is one stage of the list; article.js adds them as the list scrolls by.
+           Without script, or with reduced motion, the finished canvas is shown -->
+      <div class="plate"><div class="tile grey">
+        <svg class="d-canvas" viewBox="0 0 440 330" role="img" aria-label="A design canvas filling up by hand: research notes, a user flow, a wireframe, the finished screen, a link to a second screen, a review mark, and measurements for handoff.">
+          <g class="d-layer d-pencil">
+            <path fill="#fff" d="M16 26l48-5 5 47-48 5zM80 14l47 4-4 47-47-4zM34 84l47 3-3 46-47-3z"/>
+            <path d="M26 38l28-3M27 48l22-2M90 30l26 2M89 40l18 2M43 99l28 2M42 109l20 1M42 119l24 1"/><circle cx="112" cy="102" r="12"/><path d="M121 111l12 13"/>
+          </g>
+          <g class="d-layer d-pencil"><path d="M52 168h40v22H52zM72 191v19M72 210l19 17-19 17-19-17zM53 227H30v35M91 227h23v35M12 263h37v22H12zM96 263h37v22H96zM26 257l4 5 4-5M110 257l4 5 4-5"/></g>
+          <g class="d-layer d-sketch"><use href="#a-sketch" x="160" y="40" width="150" height="236"/></g>
+          <g class="d-layer"><use href="#a-done" x="160" y="40" width="150" height="236"/></g>
+          <g class="d-layer">
+            <rect x="344" y="60" width="86" height="142" rx="7" fill="#fff"/><path fill="#ffc7a6" d="M352 68h70v54h-70z"/><path fill="#1d1d1f" d="M352 132h50v6h-50z"/><path fill="#c9c9cf" d="M352 145h62v4h-62zM352 154h44v4h-44z"/>
+            <path class="d-hand" d="M299 250c40 0 5-119 42-119M335 126l7 5-7 5"/><circle class="d-stop" cx="299" cy="250" r="4"/>
+          </g>
+          <g class="d-layer d-hand"><path d="M262 66C226 50 180 66 180 112c0 42 36 56 68 51 34-6 52-32 44-62-6-26-30-42-60-40"/><path d="M314 34c4 2 7 6 9 11 5-12 13-21 24-27"/></g>
+          <g class="d-layer d-spec"><path d="M160 300h150M160 294v12M310 294v12M146 40v236M140 40h12M140 276h12"/>
+            <path fill="#1d1d1f" d="M346 232h18v18h-18z"/><path fill="#ff4c1f" d="M370 232h18v18h-18z"/><path fill="#ffc7a6" d="M394 232h18v18h-18z"/><path stroke="#a9aab0" stroke-width="4" d="M346 264h76M346 276h58M346 288h68"/></g>
+        </svg>
+      </div></div>
+      <div>
+        <dl class="steps">
           <div><dt>Research &amp; discovery</dt><dd>Manually conducting research, analysing competitors, and understanding requirements.</dd></div>
           <div><dt>Product planning</dt><dd>Defining user flows, information architecture, and product structure.</dd></div>
           <div><dt>Wireframing</dt><dd>Creating layouts and exploring different design directions manually.</dd></div>
@@ -127,113 +118,102 @@
           <div><dt>Validation</dt><dd>Reviewing designs, identifying usability issues, and iterating on solutions.</dd></div>
           <div><dt>Documentation</dt><dd>Preparing design specifications and developer handoff materials.</dd></div>
         </dl>
-        <p><strong>The challenge:</strong> A significant amount of time went into execution, leaving less room for deeper product thinking and design exploration.</p>
+        <h3 class="label">The challenge</h3>
+        <p class="say">A significant amount of time went into execution, leaving less room for deeper product thinking and design exploration.</p>
       </div>
     </div>
   </section>
 
-  <section class="band peach" aria-labelledby="after-t">
-    <div class="wrap">
-      <div class="split">
-        <h2 id="after-t">After AI: a human-led, AI-assisted workflow</h2>
-        <div class="prose">
-          <p>I've integrated AI into the stages where it can meaningfully accelerate the design process.</p>
-          <p>Rather than manually producing every design artefact, I now use AI to generate initial outputs, explore alternatives, and accelerate repetitive tasks.</p>
-        </div>
-      </div>
-      <!-- Three rounds, from structure to layout to look: AI fans out options (lavender), one is picked (orange) -->
-      <div class="d-rounds" role="img" aria-label="Three rounds of design. In each one AI fans out several options, and one is picked to carry into the next: first a structure, then a layout, then the final look.">
-          <svg viewBox="0 0 400 220">
-            <g class="d-fan"><path d="M0 110C80 110 70 35 150 35H250C330 35 320 110 400 110"/><path d="M0 110C80 110 70 72 150 72H250C330 72 320 110 400 110"/><path d="M0 110C80 110 70 110 150 110H250C330 110 320 110 400 110"/><path d="M0 110C80 110 70 148 150 148H250C330 148 320 110 400 110"/><path d="M0 110C80 110 70 185 150 185H250C330 185 320 110 400 110"/></g><path class="d-pick" pathLength="1" d="M236 35H250C330 35 320 110 400 110"/>
-            <g class="d-idea d-chosen" transform="translate(164 10)"><rect class="d-card" width="72" height="50" rx="8"/><path class="d-ln" d="M36 13v8M18 30v-9h36v9"/><rect x="28" y="6" width="16" height="9" rx="2"/><rect x="10" y="30" width="16" height="9" rx="2"/><rect x="46" y="30" width="16" height="9" rx="2"/><use class="d-cursor" href="#a-cursor" x="64" y="40"/></g>
-            <g class="d-idea" transform="translate(164 85)"><rect class="d-card" width="72" height="50" rx="8"/><path class="d-ln" d="M22 25h28"/><rect x="8" y="20" width="14" height="10" rx="2"/><rect x="29" y="20" width="14" height="10" rx="2"/><rect x="50" y="20" width="14" height="10" rx="2"/></g>
-            <g class="d-idea" transform="translate(164 160)"><rect class="d-card" width="72" height="50" rx="8"/><path class="d-ln" d="M24 25h10M34 11v28M34 11h10M34 25h10M34 39h10"/><rect x="8" y="20" width="16" height="10" rx="2"/><rect x="44" y="7" width="18" height="8" rx="2"/><rect x="44" y="21" width="18" height="8" rx="2"/><rect x="44" y="35" width="18" height="8" rx="2"/></g>
-            <circle class="d-stop" cx="0" cy="110" r="6"/><circle class="d-stop" cx="400" cy="110" r="6"/>
-          </svg>
-          <svg viewBox="0 0 400 220">
-            <g class="d-fan"><path d="M0 110C80 110 70 35 150 35H250C330 35 320 110 400 110"/><path d="M0 110C80 110 70 72 150 72H250C330 72 320 110 400 110"/><path d="M0 110C80 110 70 110 150 110H250C330 110 320 110 400 110"/><path d="M0 110C80 110 70 148 150 148H250C330 148 320 110 400 110"/><path d="M0 110C80 110 70 185 150 185H250C330 185 320 110 400 110"/></g><path class="d-pick" pathLength="1" d="M236 185H250C330 185 320 110 400 110"/>
-            <g class="d-idea" transform="translate(164 10)"><rect class="d-card" width="72" height="50" rx="8"/><rect x="8" y="8" width="56" height="14" rx="2"/><rect x="8" y="26" width="16" height="16" rx="2"/><rect x="28" y="26" width="16" height="16" rx="2"/><rect x="48" y="26" width="16" height="16" rx="2"/></g>
-            <g class="d-idea" transform="translate(164 85)"><rect class="d-card" width="72" height="50" rx="8"/><rect x="8" y="8" width="14" height="34" rx="2"/><rect x="26" y="8" width="38" height="15" rx="2"/><rect x="26" y="27" width="38" height="15" rx="2"/></g>
-            <g class="d-idea d-chosen" transform="translate(164 160)"><rect class="d-card" width="72" height="50" rx="8"/><circle cx="22" cy="25" r="13"/><rect x="42" y="13" width="22" height="5" rx="2.5"/><rect x="42" y="22" width="16" height="4" rx="2"/><rect x="42" y="31" width="18" height="8" rx="4"/><use class="d-cursor" href="#a-cursor" x="64" y="40"/></g>
-            <circle class="d-stop" cx="0" cy="110" r="6"/><circle class="d-stop" cx="400" cy="110" r="6"/>
-          </svg>
-          <svg viewBox="0 0 400 220">
-            <g class="d-fan"><path d="M0 110C80 110 70 35 150 35H250C330 35 320 110 400 110"/><path d="M0 110C80 110 70 72 150 72H250C330 72 320 110 400 110"/><path d="M0 110C80 110 70 110 150 110H250C330 110 320 110 400 110"/><path d="M0 110C80 110 70 148 150 148H250C330 148 320 110 400 110"/><path d="M0 110C80 110 70 185 150 185H250C330 185 320 110 400 110"/></g><path class="d-pick" pathLength="1" d="M236 110H250C330 110 320 110 400 110"/>
-            <g class="d-idea" transform="translate(164 10)"><rect class="d-card" width="72" height="50" rx="8"/><circle cx="22" cy="25" r="13"/><rect x="42" y="13" width="22" height="5" rx="2.5" fill="#8b80d6"/><rect x="42" y="22" width="16" height="4" rx="2"/><rect x="42" y="31" width="18" height="8" rx="4" fill="#8b80d6"/></g>
-            <g class="d-idea d-chosen" transform="translate(164 85)"><rect class="d-card" width="72" height="50" rx="8"/><circle cx="22" cy="25" r="13" fill="url(#a-sky)"/><path fill="url(#a-hill)" d="M9.5 28c8-3 15 1 25 1a13 13 0 0 1-25-1z"/><rect x="42" y="13" width="22" height="5" rx="2.5" fill="#5d4a4c"/><rect x="42" y="22" width="16" height="4" rx="2" fill="#cdbfc0"/><rect x="42" y="31" width="18" height="8" rx="4" fill="url(#a-hot)"/><use class="d-cursor" href="#a-cursor" x="64" y="40"/></g>
-            <g class="d-idea" transform="translate(164 160)"><rect class="d-card" width="72" height="50" rx="8"/><rect x="1" y="1" width="70" height="48" rx="7" fill="#e3def8"/><circle cx="22" cy="25" r="13" fill="#fff"/><rect x="42" y="13" width="22" height="5" rx="2.5" fill="#fff"/><rect x="42" y="22" width="16" height="4" rx="2" fill="#fff"/><rect x="42" y="31" width="18" height="8" rx="4" fill="#fff"/></g>
-            <circle class="d-stop" cx="0" cy="110" r="6"/><circle class="d-stop" cx="400" cy="110" r="11"/><path class="d-ok" d="M395.5 110.500l3 3.5 6-7"/>
-          </svg>
-      </div>
-      <!-- The two halves are set differently on purpose: AI's tasks as a compact list, the designer's as statements -->
-      <div class="halves">
-        <div>
-          <h3><svg class="d-who" viewBox="0 0 20 20" aria-hidden="true"><g fill="#a196f2"><circle cx="8" cy="12" r="5"/><circle cx="15.5" cy="6" r="2.6"/><circle cx="17" cy="14" r="1.5"/></g></svg>What AI handles</h3>
-          <dl class="stages d-pictured">
-            <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="9" width="6" height="14" rx="1.5"/><rect x="14" y="14" width="6" height="9" rx="1.5"/><circle class="d-o" cx="21" cy="12" r="5"/><path class="d-o" d="M24.6 15.600L28 19"/></svg>Discovery &amp; research</dt><dd>Competitor research, market analysis, and research synthesis.</dd></div>
-            <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="11" r="4"/><path d="M4 23c0-8 12-8 12 0z"/><path class="d-o" d="M19 21c2-8 4 2 9-10"/></svg>Product planning</dt><dd>Initial user personas, journey maps, and requirement documentation.</dd></div>
-            <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="6" width="8" height="6" rx="1.5"/><rect x="4" y="20" width="8" height="6" rx="1.5"/><rect x="20" y="20" width="8" height="6" rx="1.5"/><path class="d-o" d="M16 12v4M8 20v-4h16v4"/></svg>UX design</dt><dd>Sitemap, user flows, task flows, and initial information architecture.</dd></div>
-            <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="d-o" x="5" y="6" width="22" height="20" rx="3"/><rect x="8.5" y="9.5" width="15" height="5" rx="1"/><rect x="8.5" y="17.5" width="6.5" height="5" rx="1"/><rect x="17" y="17.5" width="6.5" height="5" rx="1"/></svg>Wireframing</dt><dd>Generating initial layouts and exploring multiple structural directions.</dd></div>
-            <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="14" height="17" rx="3"/><rect class="d-o" x="13" y="5" width="14" height="17" rx="3"/><circle cx="20" cy="11.5" r="3"/><path class="d-o" d="M17 18h6"/></svg>UI design</dt><dd>Producing first-level UI concepts, component variations, and responsive layouts.</dd></div>
-            <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="9" height="14" rx="2"/><rect x="19" y="11" width="9" height="14" rx="2"/><path class="d-o" d="M9 14c7 0 3 5 10 5"/></svg>Prototyping</dt><dd>Accelerating interactive prototypes and design iterations.</dd></div>
-            <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h10l6 6v16H8z"/><path class="d-o" d="M12 15h8M12 19h8M12 23h5"/></svg>Documentation</dt><dd>Generating design specifications and handoff documentation.</dd></div>
-          </dl>
-        </div>
-        <div>
-          <h3><svg class="d-who" viewBox="0 0 20 20" aria-hidden="true"><use class="d-cursor" href="#a-cursor" x="1" y="1"/></svg>What I continue to handle</h3>
-          <ul class="mine">
-            <li>Understanding the actual problem and business context.</li>
-            <li>Making product and experience decisions.</li>
-            <li>Evaluating whether AI-generated designs suit the product and its users.</li>
-            <li>Refining information architecture and interaction patterns.</li>
-            <li>Reviewing visual consistency, usability, and accessibility.</li>
-            <li>Validating design decisions and approving the final experience.</li>
-          </ul>
-        </div>
+  <section id="after" aria-labelledby="after-t">
+    <div class="duo">
+      <h2 class="title" id="after-t">After AI: a human-led, AI-assisted workflow</h2>
+      <div class="side">
+        <p class="sub">I've integrated AI into the stages where it can meaningfully accelerate the design process.</p>
+        <p class="text">Rather than manually producing every design artefact, I now use AI to generate initial outputs, explore alternatives, and accelerate repetitive tasks.</p>
       </div>
     </div>
-  </section>
-
-  <section class="band" aria-labelledby="role-t">
-    <div class="wrap">
-      <div class="split">
-        <h2 id="role-t">My role has evolved</h2>
-        <div class="prose">
-          <p>Previously, I spent much of my time creating designs manually. Now, I spend more time directing the design process.</p>
-          <p>My workflow has shifted towards a continuous cycle:</p>
-        </div>
+    <!-- Three rounds: AI fans out options (white lines), one is picked (orange) and carried into the next -->
+    <figure class="plate wide">
+      <div class="tile violet rounds">
+        <div><svg viewBox="0 0 400 220" aria-hidden="true"><g class="d-fan"><path d="M0 110C80 110 70 35 150 35H250C330 35 320 110 400 110"/><path d="M0 110C80 110 70 72 150 72H250C330 72 320 110 400 110"/><path d="M0 110C80 110 70 110 150 110H250C330 110 320 110 400 110"/><path d="M0 110C80 110 70 148 150 148H250C330 148 320 110 400 110"/><path d="M0 110C80 110 70 185 150 185H250C330 185 320 110 400 110"/></g><path class="d-pick" pathLength="1" d="M236 35H250C330 35 320 110 400 110"/>
+          <g class="d-idea d-chosen" transform="translate(164 10)"><rect class="d-card" width="72" height="50"/><path class="d-ln" d="M36 15v6M18 30v-9h36v9"/><rect x="28" y="6" width="16" height="9"/><rect x="10" y="30" width="16" height="9"/><rect x="46" y="30" width="16" height="9"/><use class="d-cursor" href="#a-cursor" x="64" y="40"/></g>
+          <g class="d-idea" transform="translate(164 85)"><rect class="d-card" width="72" height="50"/><path class="d-ln" d="M22 25h28"/><rect x="8" y="20" width="14" height="10"/><rect x="29" y="20" width="14" height="10"/><rect x="50" y="20" width="14" height="10"/></g>
+          <g class="d-idea" transform="translate(164 160)"><rect class="d-card" width="72" height="50"/><path class="d-ln" d="M24 25h10M34 11v28M34 11h10M34 25h10M34 39h10"/><rect x="8" y="20" width="16" height="10"/><rect x="44" y="7" width="18" height="8"/><rect x="44" y="21" width="18" height="8"/><rect x="44" y="35" width="18" height="8"/></g>
+          <circle class="d-stop" cx="0" cy="110" r="6"/><circle class="d-stop" cx="400" cy="110" r="6"/></svg><p>Structure</p></div>
+        <div><svg viewBox="0 0 400 220" aria-hidden="true"><g class="d-fan"><path d="M0 110C80 110 70 35 150 35H250C330 35 320 110 400 110"/><path d="M0 110C80 110 70 72 150 72H250C330 72 320 110 400 110"/><path d="M0 110C80 110 70 110 150 110H250C330 110 320 110 400 110"/><path d="M0 110C80 110 70 148 150 148H250C330 148 320 110 400 110"/><path d="M0 110C80 110 70 185 150 185H250C330 185 320 110 400 110"/></g><path class="d-pick" pathLength="1" d="M236 185H250C330 185 320 110 400 110"/>
+          <g class="d-idea" transform="translate(164 10)"><rect class="d-card" width="72" height="50"/><rect x="8" y="8" width="56" height="14"/><rect x="8" y="26" width="16" height="16"/><rect x="28" y="26" width="16" height="16"/><rect x="48" y="26" width="16" height="16"/></g>
+          <g class="d-idea" transform="translate(164 85)"><rect class="d-card" width="72" height="50"/><rect x="8" y="8" width="14" height="34"/><rect x="26" y="8" width="38" height="15"/><rect x="26" y="27" width="38" height="15"/></g>
+          <g class="d-idea d-chosen" transform="translate(164 160)"><rect class="d-card" width="72" height="50"/><rect x="8" y="8" width="28" height="34"/><rect x="42" y="10" width="22" height="5"/><rect x="42" y="20" width="16" height="4"/><rect x="42" y="33" width="22" height="9"/><use class="d-cursor" href="#a-cursor" x="64" y="40"/></g>
+          <circle class="d-stop" cx="0" cy="110" r="6"/><circle class="d-stop" cx="400" cy="110" r="6"/></svg><p>Layout</p></div>
+        <div><svg viewBox="0 0 400 220" aria-hidden="true"><g class="d-fan"><path d="M0 110C80 110 70 35 150 35H250C330 35 320 110 400 110"/><path d="M0 110C80 110 70 72 150 72H250C330 72 320 110 400 110"/><path d="M0 110C80 110 70 110 150 110H250C330 110 320 110 400 110"/><path d="M0 110C80 110 70 148 150 148H250C330 148 320 110 400 110"/><path d="M0 110C80 110 70 185 150 185H250C330 185 320 110 400 110"/></g><path class="d-pick" pathLength="1" d="M236 110H250C330 110 320 110 400 110"/>
+          <g class="d-idea" transform="translate(164 10)"><rect class="d-card" width="72" height="50"/><rect x="8" y="8" width="28" height="34"/><rect x="42" y="10" width="22" height="5" fill="#8b80d6"/><rect x="42" y="20" width="16" height="4"/><rect x="42" y="33" width="22" height="9" fill="#8b80d6"/></g>
+          <g class="d-idea d-chosen" transform="translate(164 85)"><rect class="d-card" width="72" height="50"/><g clip-path="url(#a-mini)"><image href="../../assets/images/hero-entertainment.jpg" x="3" y="4" width="40" height="46.4"/></g><rect x="42" y="10" width="22" height="5" fill="#1d1d1f"/><rect x="42" y="20" width="16" height="4" fill="#c9c9cf"/><rect x="42" y="33" width="22" height="9" fill="#1d1d1f"/><use class="d-cursor" href="#a-cursor" x="64" y="40"/></g>
+          <g class="d-idea" transform="translate(164 160)"><rect class="d-card" width="72" height="50"/><rect x="1" y="1" width="70" height="48" fill="#d9d4fd"/><rect x="8" y="8" width="28" height="34" fill="#fff"/><rect x="42" y="10" width="22" height="5" fill="#fff"/><rect x="42" y="20" width="16" height="4" fill="#fff"/><rect x="42" y="33" width="22" height="9" fill="#fff"/></g>
+          <circle class="d-stop" cx="0" cy="110" r="6"/><circle class="d-stop" cx="400" cy="110" r="11"/><path class="d-ok" d="M395.500 110.500l3 3.500 6-7"/></svg><p>Look</p></div>
       </div>
-      <ol class="cycle">
-        <li><span class="d-step"><svg viewBox="0 0 96 72" aria-hidden="true"><rect class="d-card" x="2" y="20" width="92" height="32" rx="16"/><path class="d-words" d="M17 36h16M39 36h22"/><path class="d-caret" d="M69 28v16"/></svg>Prompt</span></li>
-        <li><span class="d-step"><svg viewBox="0 0 96 72" aria-hidden="true"><g class="d-ai"><rect class="d-card" x="4" y="18" width="36" height="44" rx="6" transform="rotate(-9 22 40)"/><rect class="d-card" x="56" y="18" width="36" height="44" rx="6" transform="rotate(9 74 40)"/><rect class="d-card" x="28" y="8" width="40" height="52" rx="7"/><circle cx="48" cy="25" r="9"/><rect x="36" y="40" width="24" height="4" rx="2"/><rect x="40" y="48" width="16" height="6" rx="3"/></g></svg>Generate</span></li>
-        <li><span class="d-step"><svg viewBox="0 0 96 72" aria-hidden="true"><g class="d-ai"><rect class="d-card" x="3" y="18" width="24" height="36" rx="5"/><rect class="d-card" x="36" y="18" width="24" height="36" rx="5"/><rect class="d-card" x="69" y="18" width="24" height="36" rx="5"/><rect x="8" y="24" width="14" height="10" rx="2"/><circle cx="48" cy="30" r="6"/><rect x="74" y="24" width="14" height="24" rx="2"/><rect x="8" y="39" width="14" height="4" rx="2"/><rect x="42" y="42" width="12" height="4" rx="2"/></g><path class="d-loop" d="M58 10C40 4 29 18 29 37s10 30 22 28 17-16 15-33C64 18 55 9 43 12"/></svg>Evaluate</span></li>
-        <li><span class="d-step"><svg viewBox="21 0 96 72"" aria-hidden="true"><g class="d-ai"><rect class="d-card" x="22" y="8" width="52" height="56" rx="8"/><circle cx="48" cy="28" r="12"/><rect x="34" y="47" width="28" height="4" rx="2"/></g><rect class="d-frame" x="33" y="13" width="30" height="30"/><circle class="d-knob" cx="33" cy="13" r="2.5"/><circle class="d-knob" cx="63" cy="43" r="2.5"/><use class="d-cursor" href="#a-cursor" x="65" y="45"/></svg>Refine</span></li>
-        <li><span class="d-step"><svg viewBox="21 0 96 72"" aria-hidden="true"><rect class="d-card" x="22" y="8" width="52" height="56" rx="8"/><circle cx="48" cy="28" r="12" fill="url(#a-sky)"/><path fill="url(#a-hill)" d="M36.3 30.500c8-3 14 2 23.5 0a12 12 0 0 1-23.5 0z"/><rect x="34" y="45" width="28" height="4" rx="2" fill="#5d4a4c"/><rect x="38" y="53" width="20" height="6" rx="3" fill="url(#a-hot)"/><circle class="d-stop" cx="74" cy="12" r="9"/><path class="d-ok" d="M70 12.500l3 3 5-6"/></svg>Validate</span></li>
-      </ol>
-      <div class="split">
-        <div class="prose after-cycle">
-          <p>I use AI to generate initial wireframes and UI concepts, evaluate their suitability for the product, identify gaps, and use AI again to refine the output.</p>
-          <p>AI accelerates the execution, but I remain responsible for the decisions behind the design.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band grey" aria-labelledby="outcome-t">
-    <div class="wrap split">
+      <figcaption>In each round AI offers options, and I pick the one to carry forward.</figcaption>
+    </figure>
+    <!-- The two halves are set differently on purpose: AI's tasks as small facts, the designer's as statements -->
+    <div class="duo halves">
       <div>
-        <h2 id="outcome-t">The outcome</h2>
-        <!-- An idea of the shift, not a measurement: execution is hatched, thinking is orange -->
-        <svg class="d-shift" viewBox="0 0 420 236" role="img" aria-label="Before AI, execution is a large circle and thinking a small one. After AI, thinking is the large circle and execution the small one. An illustration, not measured data.">
-          <g class="d-big"><circle class="d-exec" cx="92" cy="92" r="82"/><rect x="44" y="77" width="96" height="30" rx="15" fill="#f5f5f7"/><text x="92" y="99">Execution</text></g>
-          <circle class="d-small d-think" cx="160" cy="156" r="25"/>
-          <path class="d-wire" d="M204 92h22M219 85l7 7-7 7"/>
-          <g class="d-big"><circle class="d-think" cx="328" cy="92" r="82"/><text class="d-on" x="328" y="99">Thinking</text></g>
-          <circle class="d-small d-exec" cx="260" cy="156" r="25"/>
-          <text class="d-cap" x="92" y="226">Before AI</text><text class="d-cap" x="328" y="226">After AI</text>
-        </svg>
+        <h3>What AI handles</h3>
+        <dl class="facts">
+          <div><dt>Discovery &amp; research</dt><dd>Competitor research, market analysis, and research synthesis.</dd></div>
+          <div><dt>Product planning</dt><dd>Initial user personas, journey maps, and requirement documentation.</dd></div>
+          <div><dt>UX design</dt><dd>Sitemap, user flows, task flows, and initial information architecture.</dd></div>
+          <div><dt>Wireframing</dt><dd>Generating initial layouts and exploring multiple structural directions.</dd></div>
+          <div><dt>UI design</dt><dd>Producing first-level UI concepts, component variations, and responsive layouts.</dd></div>
+          <div><dt>Prototyping</dt><dd>Accelerating interactive prototypes and design iterations.</dd></div>
+          <div><dt>Documentation</dt><dd>Generating design specifications and handoff documentation.</dd></div>
+        </dl>
       </div>
-      <ul class="gains">
+      <div>
+        <h3>What I continue to handle</h3>
+        <ul class="mine">
+          <li>Understanding the actual problem and business context.</li>
+          <li>Making product and experience decisions.</li>
+          <li>Evaluating whether AI-generated designs suit the product and its users.</li>
+          <li>Refining information architecture and interaction patterns.</li>
+          <li>Reviewing visual consistency, usability, and accessibility.</li>
+          <li>Validating design decisions and approving the final experience.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="role" aria-labelledby="role-t">
+    <div class="duo">
+      <h2 class="title" id="role-t">My role has evolved</h2>
+      <div class="side">
+        <p class="sub">Previously, I spent much of my time creating designs manually. Now, I spend more time directing the design process.</p>
+        <p class="text">My workflow has shifted towards a continuous cycle:</p>
+      </div>
+    </div>
+    <ol class="loop">
+      <li><span class="tile peach"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="42" width="104" height="36" rx="13" fill="#fff"/><text class="d-say" x="17" y="62.500">Try three layouts</text><path class="d-caret" d="M73.500 55v10"/><circle cx="99" cy="65" r="7.500" fill="#1d1d1f"/><path class="d-ok d-thin" d="M99 68.500v-7M96 64.300l3-3 3 3"/></svg></span><span class="name">Prompt</span> <small>Me</small></li>
+      <li><span class="tile violet"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#a-draft" x="15" y="34" width="40" height="62.9" transform="rotate(-9 35 65)"/><use href="#a-draft" x="65" y="34" width="40" height="62.9" transform="rotate(9 85 65)"/><use href="#a-draft" x="36" y="22" width="48" height="75.5"/></svg></span><span class="name">Generate</span> <small>AI</small></li>
+      <li><span class="tile peach"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#a-draft" x="7" y="39" width="28" height="44.1"/><use href="#a-draft" x="46" y="39" width="28" height="44.1"/><use href="#a-draft" x="85" y="39" width="28" height="44.1"/><path class="d-hand" d="M68 29C50 24 39 38 40 62s9 33 21 32 20-15 19-36C79 37 70 27 55 31"/></svg></span><span class="name">Evaluate</span> <small>Me</small></li>
+      <li><span class="tile violet"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#a-draft" x="24" y="16" width="48" height="75.5"/><use href="#a-better" x="46" y="28" width="48" height="75.5"/></svg></span><span class="name">Refine</span> <small>AI</small></li>
+      <li><span class="tile peach"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#a-done" x="33" y="17" width="54" height="85"/><circle class="d-stop" cx="87" cy="18" r="9"/><path class="d-ok" d="M83 18.500l3 3 5-6"/></svg></span><span class="name">Validate</span> <small>Me</small></li>
+    </ol>
+    <div class="duo"><div class="side">
+      <p class="text">I use AI to generate initial wireframes and UI concepts, evaluate their suitability for the product, identify gaps, and use AI again to refine the output.</p>
+      <p class="text">AI accelerates the execution, but I remain responsible for the decisions behind the design.</p>
+    </div></div>
+  </section>
+
+  <section id="outcome" aria-labelledby="outcome-t">
+    <div class="duo">
+      <h2 class="title" id="outcome-t">The outcome</h2>
+      <!-- An idea of the shift, not a measurement -->
+      <figure class="shift">
+        <p>Before AI</p>
+        <div><span class="grey big">Execution</span><span class="peach">Thinking</span></div>
+        <p>After AI</p>
+        <div><span class="violet">Execution</span><span class="peach big">Thinking</span></div>
+        <figcaption>An illustration, not measured data.</figcaption>
+      </figure>
+      <ul class="side gains">
         <li>Faster wireframing and initial UI exploration.</li>
         <li>More design alternatives in less time.</li>
         <li>Reduced time spent on repetitive execution.</li>
@@ -244,25 +224,26 @@
     </div>
   </section>
 
-  <section class="band d-last" aria-labelledby="view-t">
-    <div class="wrap">
-      <div class="split">
-        <h2 id="view-t">My perspective</h2>
-        <div class="prose">
-          <p>I don't see AI as a replacement for product designers. I see it as an extension of the design process.</p>
-          <p>The value of a designer is not just in how quickly they can produce screens, but in understanding what should be designed, why it should be designed that way, and whether the final experience actually works.</p>
-        </div>
+  <section id="perspective" aria-labelledby="view-t">
+    <div class="duo">
+      <h2 class="title" id="view-t">My perspective</h2>
+      <div class="side">
+        <p class="sub">I don't see AI as a replacement for product designers. I see it as an extension of the design process.</p>
+        <p class="text">The value of a designer is not just in how quickly they can produce screens, but in understanding what should be designed, why it should be designed that way, and whether the final experience actually works.</p>
       </div>
-      <p class="closing">AI helps me create faster. <span>Design judgment helps me create <em>better.<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 10C50 4 120 3 197 7 150 7 96 9 60 14"/></svg></em></span></p>
-      <a class="btn primary dc-more" href="../../index.html#work">See my work <span aria-hidden="true">→</span></a>
+    </div>
+    <!-- One sentence on each side of the middle line -->
+    <div class="duo closing">
+      <p>AI helps me create faster.</p>
+      <p>Design judgment helps me create better.</p>
+      <p class="links"><a href="../../index.html#work">See my work<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2027 Nithin Mohan</span>
-  </div>
+<footer class="duo">
+  <span>© 2027 Nithin Mohan</span>
+  <span>Human-led design. AI-assisted execution.</span>
 </footer>
 
 </body>

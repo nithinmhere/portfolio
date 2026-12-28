@@ -446,7 +446,7 @@
       [id("UN-001"), "Deliver the prescribed therapy accurately", id("VAL-001"), st("ok", "Validated")],
       [id("UN-002"), "Read pump state at the bedside", id("VAL-002"), st("ok", "Validated")],
       ["open", [id("UN-003"), "Survive routine hospital cleaning", id("VAL-003"), st("ok", "Validated")]],
-      `<tr class="sub"><td colspan="4">${chain("UN-003 REQ-005 OUT-002 VER-003 VAL-003")}</td></tr>`,
+      `<tr class="gs-sub"><td colspan="4">${chain("UN-003 REQ-005 OUT-002 VER-003 VAL-003")}</td></tr>`,
       [id("UN-004"), "Notice a delivery interruption quickly", id("VAL-002"), st("ok", "Validated")]
     ])}`
   );

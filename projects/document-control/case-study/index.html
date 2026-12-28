@@ -5,101 +5,111 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Document Control case study · Nithin Mohan</title>
 <meta name="description" content="Document Control case study: a multi-level approval workflow for an electronic quality management system, connecting authors, quality managers and document controllers. With an interactive demo you can use on the page.">
-<link rel="icon" href="../demo/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<!-- The home page's stylesheet gives this page its look, the Design Control case study's adds the parts both case studies use,
+     and case-study.css has what only this page needs -->
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../design-control/case-study/assets/css/styles.css">
 <link rel="stylesheet" href="case-study.css">
-<!-- Content only waits to fade in when this script can run -->
+<!-- Tiles only wait to open when this script can run -->
 <script>document.documentElement.classList.add("js")</script>
 <script src="case-study.js" defer></script>
 </head>
-<body>
+<body class="front case doc">
+
+<!-- The arrow used on every link, as on the home page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ne" viewBox="0 0 10 10"><path d="M.5 9.500l9-9M1.500.5h8v8"/></symbol></svg>
 
 <header class="topbar" id="topbar">
-  <div class="chips"><a href="../../../index.html#document-control"><span aria-hidden="true">←</span> Back to portfolio</a><span class="chip-label">Case study</span></div>
-  <nav class="topnav" aria-label="Case study">
-    <a href="#problem">Problem</a>
-    <a href="#workflow">Workflow</a>
-    <a href="#demo" class="keep">Demo</a>
-    <a href="#decisions">Decisions</a>
-    <a href="#outcome">Outcome</a>
-  </nav>
-  <div class="progress" id="progress"></div>
+  <a class="name" href="../../../index.html#document-control">Back to portfolio</a>
+  <div class="slot">
+    <nav aria-label="On this page">
+      <ul>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#decisions">Decisions</a></li>
+        <li><a href="#outcome">Outcome</a></li>
+      </ul>
+    </nav>
+  </div>
+  <a class="cv" href="../demo/index.html" target="_blank" rel="noopener">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
 </header>
 
 <main>
+  <!-- Laid out like the home page: a line down the middle, headlines that end on it, text that starts one step down on its other side -->
 
-  <!-- ============ Hero: oversized title behind a monitor ============ -->
-  <section class="hero" aria-label="Introduction">
-    <h1 class="hero-word">Document Control</h1>
-    <div class="monitor">
-      <a class="monitor-screen" href="#demo" aria-label="Go to the interactive demo">
-        <img src="images/worklist.webp" width="2880" height="1720" fetchpriority="high" alt="Drafts and Redline page for a quality manager: a banner says two documents need them, and those two are marked Action required at the top of the list">
-      </a>
-      <div class="monitor-stand" aria-hidden="true"></div>
+  <!-- ============ Hero ============ -->
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="duo">
+      <div class="strip"><p>Case study</p><p>Quality<br>Web app<br>UI/UX</p></div>
+      <h1 class="title" id="intro-title"><span class="w"><span>Document Control</span></span></h1>
+      <div class="side">
+        <p class="sub">A multi-level approval workflow that takes a controlled document from preparation to final release, and makes it clear at every step who acts next.</p>
+        <p class="links"><a href="#demo">Try the interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+      </div>
     </div>
-  </section>
-
-  <div class="canvas">
-    <dl class="meta">
+    <figure class="plate wide open violet"><div class="tile">
+      <img src="images/worklist.webp" width="2880" height="1720" fetchpriority="high" alt="Drafts and Redline page for a quality manager: a banner says two documents need them, and those two are marked Action required at the top of the list">
+    </div></figure>
+    <dl class="facts quad">
       <div><dt>Domain</dt><dd>Quality / eQMS</dd></div>
       <div><dt>Platform</dt><dd>Web application</dd></div>
       <div><dt>Discipline</dt><dd>UI/UX design</dd></div>
       <div><dt>Focus</dt><dd>Workflow design</dd></div>
     </dl>
+  </section>
 
-    <section class="band intro" aria-label="Summary">
-      <p class="reveal">A multi-level approval workflow that takes a controlled document from preparation to final release, <b>and makes it clear at every step who acts next.</b></p>
-      <a class="btn reveal" href="#demo">Try the interactive demo <span aria-hidden="true">↓</span></a>
-    </section>
-
-    <!-- ============ 01 · Problem ============ -->
-    <section class="band" id="problem" aria-labelledby="problem-t">
-      <span class="pill"><i class="cn">01</i>The problem</span>
-      <div class="sec-split">
-        <h2 class="h2 reveal" id="problem-t">Three people have to agree <b>before anything is released.</b></h2>
-        <div class="sec-desc reveal">
-          <p>Document Control is part of an electronic quality management system (eQMS), where procedures and policies can't be used until they have been checked and formally released. One person writes the document, another reviews it, and a third makes the final call.</p>
-          <p>Collecting approvals was the easy part. The harder part was a process that three people with different responsibilities could all follow. Without a clear one, each of them is left with a question.</p>
-        </div>
+  <!-- ============ Problem ============ -->
+  <section id="problem" aria-labelledby="problem-title">
+    <div class="duo">
+      <div class="strip"><p>The problem</p></div>
+      <h2 class="title" id="problem-title">Three people have to agree before anything is released.</h2>
+      <div class="side">
+        <p class="sub">Document Control is part of an electronic quality management system (eQMS), where procedures and policies can't be used until they have been checked and formally released. One person writes the document, another reviews it, and a third makes the final call.</p>
+        <p class="text">Collecting approvals was the easy part. The harder part was a process that three people with different responsibilities could all follow. Without a clear one, each of them is left with a question.</p>
+        <ul class="facts rows">
+          <li><h3>Document Author</h3><p>Is my document still waiting for review, has it come back to me, or has it moved on?</p></li>
+          <li><h3>Quality Manager</h3><p>Is this ready to go forward, or does the author need to change something first?</p></li>
+          <li><h3>Document Controller</h3><p>Can I release this, or should the Quality Manager take another look?</p></li>
+        </ul>
       </div>
-      <ol class="sec-rows reveal">
-        <li><div class="sr-t"><span class="sr-n">01</span><h3>Document Author</h3></div><p>Is my document still waiting for review, has it come back to me, or has it moved on?</p></li>
-        <li><div class="sr-t"><span class="sr-n">02</span><h3>Quality Manager</h3></div><p>Is this ready to go forward, or does the author need to change something first?</p></li>
-        <li><div class="sr-t"><span class="sr-n">03</span><h3>Document Controller</h3></div><p>Can I release this, or should the Quality Manager take another look?</p></li>
-      </ol>
-    </section>
-  </div>
-
-  <!-- ============ 02 · Workflow ============ -->
-  <section class="band dark full" id="workflow" aria-labelledby="path-t">
-    <span class="pill"><i class="cn">02</i>The workflow</span>
-    <h2 class="h2 reveal" id="path-t">One path forward, <b>two ways back.</b></h2>
-    <p class="sec-intro reveal">Every document has one owner at a time. Each decision hands it to the next person, and the two return paths belong to the same workflow, so a correction doesn't turn into a side conversation.</p>
-    <div class="life reveal">
-      <ol class="life-track">
-        <li><span class="n">01 · Prepare</span><div><h3>Document Author</h3><p>Writes the document, uploads the file and submits it for quality review.</p></div></li>
-        <li><span class="n">02 · Review</span><div><h3>Quality Manager</h3><p>Approves it, or returns it to the author with what needs to change. Can ask an external reviewer first.</p></div></li>
-        <li><span class="n">03 · Final decision</span><div><h3>Document Controller</h3><p>Releases it now, schedules it for a date, or asks for another review.</p></div></li>
-        <li><span class="n">04 · Released</span><div><h3>Controlled document</h3><p>Locked, in force, and on record with its full history.</p></div></li>
-      </ol>
-      <ul class="returns" aria-label="Return paths">
-        <li><b>Returned for rework</b>Quality Manager to author</li>
-        <li><b>Returned for re-review</b>Controller to Quality Manager</li>
-      </ul>
-      <p class="legend">In the app, the Document Author's role is labelled Document Champion.</p>
     </div>
   </section>
 
-  <!-- ============ 03 · Interactive demo: the app (../demo) runs inside a tablet drawn in CSS ============ -->
-  <section class="band full try" id="demo" aria-labelledby="demo-t">
-    <span class="pill"><i class="cn">03</i>Interactive demo</span>
-    <div class="sec-split">
-      <h2 class="h2 reveal" id="demo-t">Try the workflow <b>for yourself.</b></h2>
-      <div class="sec-desc reveal">
-        <p>This is the working module, not a recording. Explore it in any role. When you hand a document on, the banner lets you switch to whoever acts next.</p>
-        <a class="btn try-full" href="../demo/index.html" target="_blank" rel="noopener">Open in a full window <span aria-hidden="true">↗</span></a>
+  <!-- ============ Workflow: four steps forward, two return paths under them ============ -->
+  <section id="workflow" aria-labelledby="workflow-title">
+    <div class="duo">
+      <div class="strip"><p>The workflow</p></div>
+      <h2 class="title" id="workflow-title">One path forward,<br>two ways back.</h2>
+      <div class="side"><p class="sub">Every document has one owner at a time. Each decision hands it to the next person, and the two return paths belong to the same workflow, so a correction doesn't turn into a side conversation.</p></div>
+    </div>
+    <ol class="life">
+      <li><span class="life-step">Prepare</span><h3>Document Author</h3><p>Writes the document, uploads the file and submits it for quality review.</p></li>
+      <li><span class="life-step">Review</span><h3>Quality Manager</h3><p>Approves it, or returns it to the author with what needs to change. Can ask an external reviewer first.</p></li>
+      <li><span class="life-step">Final decision</span><h3>Document Controller</h3><p>Releases it now, schedules it for a date, or asks for another review.</p></li>
+      <li><span class="life-step">Released</span><h3>Controlled document</h3><p>Locked, in force, and on record with its full history.</p></li>
+    </ol>
+    <ul class="returns" aria-label="Return paths">
+      <li><b>Returned for rework</b>Quality Manager to author</li>
+      <li><b>Returned for re-review</b>Controller to Quality Manager</li>
+    </ul>
+    <div class="duo"><p class="side fine">In the app, the Document Author's role is labelled Document Champion.</p></div>
+  </section>
+
+  <!-- ============ Interactive demo: the app (../demo) runs inside a tablet drawn in CSS ============ -->
+  <section id="demo" aria-labelledby="demo-title">
+    <div class="duo">
+      <div class="strip"><p>Interactive demo</p></div>
+      <h2 class="title" id="demo-title">Try the workflow for yourself.</h2>
+      <div class="side">
+        <p class="sub">This is the working module, not a recording. Explore it in any role. When you hand a document on, the banner lets you switch to whoever acts next.</p>
+        <p class="links"><a href="../demo/index.html" target="_blank" rel="noopener">Open in a full window<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
       </div>
     </div>
 
@@ -111,140 +121,140 @@
           <iframe id="try-frame" title="Document Control interactive demo" hidden></iframe>
           <div class="try-poster" id="try-poster">
             <img src="images/worklist.webp" width="2880" height="1720" loading="lazy" alt="">
-            <a class="btn" href="../demo/index.html" target="_blank" rel="noopener"><span>Explore the full module <small>In any role</small></span><span aria-hidden="true">→</span></a>
+            <a class="try-start" href="../demo/index.html" target="_blank" rel="noopener"><span>Explore the full module <small>In any role</small></span><svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
           </div>
         </div>
         <div class="try-load" id="try-load" role="status"><span></span></div>
       </div>
     </div>
 
-    <p class="try-foot">Sample data only. Your changes stay in this browser, and any password works when you sign.</p>
+    <div class="duo"><p class="side fine">Sample data only. Your changes stay in this browser, and any password works when you sign.</p></div>
   </section>
 
-  <!-- ============ 04 · Key design decisions ============ -->
-  <section class="band dark full" id="decisions" aria-labelledby="decisions-t">
-    <span class="pill"><i class="cn">04</i>Key design decisions</span>
-    <h2 class="h2 reveal" id="decisions-t"><b>Five decisions that keep the process clear.</b></h2>
+  <!-- ============ Key design decisions ============ -->
+  <section id="decisions" aria-labelledby="decisions-title">
+    <div class="duo">
+      <div class="strip"><p>Key design decisions</p></div>
+      <h2 class="title" id="decisions-title">Five decisions that keep the process clear.</h2>
+    </div>
 
-    <article class="decision-block">
-      <div class="db-head">
-        <div><span class="dn">01</span><h3 class="reveal">You always know whose turn it is</h3></div>
-        <div class="reveal">
-          <p>The top of every document answers three questions: where it is, who acts next, and what they can do. The wording and buttons change with the person looking. A Quality Manager sees "Review required" and an Approve button. The author of the same document sees that it's locked while it's being reviewed.</p>
-          <p>The document list works the same way. Anything waiting on you moves to the top.</p>
+    <article class="decision">
+      <div class="duo">
+        <h3 class="title small">You always know whose turn it is</h3>
+        <div class="side">
+          <p class="text">The top of every document answers three questions: where it is, who acts next, and what they can do. The wording and buttons change with the person looking. A Quality Manager sees "Review required" and an Approve button. The author of the same document sees that it's locked while it's being reviewed.</p>
+          <p class="text">The document list works the same way. Anything waiting on you moves to the top.</p>
         </div>
       </div>
-      <div class="screen-fig reveal">
-        <figure class="shot shot-scroll" tabindex="0" aria-label="Review screen">
-          <div class="shot-pins">
-            <img src="images/review.webp" width="2312" height="1600" loading="lazy" alt="A procedure in review: a six-step progress bar, a Review required banner with Assign reviewer, Request revision and Approve buttons, and the document's details beside it">
-            <span class="pin" style="left:3.5%;top:23.2%" aria-hidden="true">1</span>
-            <span class="pin" style="left:3.5%;top:34%" aria-hidden="true">2</span>
-            <span class="pin" style="left:95.2%;top:31.6%" aria-hidden="true">3</span>
-          </div>
-        </figure>
-        <ol class="notes">
-          <li><span class="pdot">1</span><b>Where it is</b></li>
-          <li><span class="pdot">2</span><b>Who acts next</b></li>
-          <li><span class="pdot">3</span><b>What they can do</b></li>
-        </ol>
+      <figure class="plate wide peach"><div class="tile"><div class="swipe" tabindex="0" role="group" aria-label="Review screen">
+        <div class="shot-pins">
+          <img src="images/review.webp" width="2312" height="1600" loading="lazy" alt="A procedure in review: a six-step progress bar, a Review required banner with Assign reviewer, Request revision and Approve buttons, and the document's details beside it">
+          <span class="pin" style="left:3.5%;top:23.2%" aria-hidden="true">1</span>
+          <span class="pin" style="left:3.5%;top:34%" aria-hidden="true">2</span>
+          <span class="pin" style="left:95.2%;top:31.6%" aria-hidden="true">3</span>
+        </div>
+      </div></div></figure>
+      <ol class="facts quad three">
+        <li><h4><span class="pdot">1</span>Where it is</h4></li>
+        <li><h4><span class="pdot">2</span>Who acts next</h4></li>
+        <li><h4><span class="pdot">3</span>What they can do</h4></li>
+      </ol>
+    </article>
+
+    <article class="decision">
+      <div class="duo">
+        <h3 class="title small">Going back is part of the process</h3>
+        <p class="side text">A returned document keeps its number, its history and its place in the workflow. Whoever sends it back has to say why, and that comment is the first thing the next person reads.</p>
+      </div>
+      <div class="pair">
+        <figure class="plate grey"><div class="tile"><img src="images/rework.webp" width="1520" height="854" loading="lazy" alt="Author's view of a returned work instruction: a Change requested banner quotes the Quality Manager's comment, with Save draft and Request approval buttons"></div><figcaption>The author sees what to change and can resubmit</figcaption></figure>
+        <figure class="plate grey"><div class="tile"><img src="images/re-review.webp" width="1520" height="738" loading="lazy" alt="Quality Manager's view of a form returned for re-review: the banner quotes the Document Controller's comment, with Assign reviewer, Request revision and Approve buttons"></div><figcaption>The Quality Manager sees why the controller returned it</figcaption></figure>
       </div>
     </article>
 
-    <article class="decision-block">
-      <div class="db-head">
-        <div><span class="dn">02</span><h3 class="reveal">Going back is part of the process</h3></div>
-        <div class="reveal"><p>A returned document keeps its number, its history and its place in the workflow. Whoever sends it back has to say why, and that comment is the first thing the next person reads.</p></div>
-      </div>
-      <div class="pair reveal">
-        <figure><div class="shot"><img src="images/rework.webp" width="1520" height="854" loading="lazy" alt="Author's view of a returned work instruction: a Change requested banner quotes the Quality Manager's comment, with Save draft and Request approval buttons"></div><figcaption>The author sees what to change and can resubmit</figcaption></figure>
-        <figure><div class="shot"><img src="images/re-review.webp" width="1520" height="738" loading="lazy" alt="Quality Manager's view of a form returned for re-review: the banner quotes the Document Controller's comment, with Assign reviewer, Request revision and Approve buttons"></div><figcaption>The Quality Manager sees why the controller returned it</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="decision-block">
-      <div class="db-head">
-        <div><span class="dn">03</span><h3 class="reveal">Each decision says what happens next</h3></div>
-        <div class="reveal">
-          <p>Buttons name the outcome: Request revision, Return for re-review, Approve. Before anyone confirms, the dialog explains where the document will go.</p>
-          <p>An approval carries weight, so it takes more than one click. The person chooses what their signature means and enters their password. Both approval steps use the same signature panel, so it only has to be learned once.</p>
+    <article class="decision">
+      <div class="duo">
+        <h3 class="title small">Each decision says what happens next</h3>
+        <div class="side">
+          <p class="text">Buttons name the outcome: Request revision, Return for re-review, Approve. Before anyone confirms, the dialog explains where the document will go.</p>
+          <p class="text">An approval carries weight, so it takes more than one click. The person chooses what their signature means and enters their password. Both approval steps use the same signature panel, so it only has to be learned once.</p>
         </div>
       </div>
-      <div class="pair reveal">
-        <figure><div class="shot"><img src="images/sign.webp" width="1120" height="1252" loading="lazy" alt="Approve document dialog with an optional comment, a signature meaning and a password field"></div><figcaption>The Quality Manager approves the content</figcaption></figure>
-        <figure><div class="shot"><img src="images/release.webp" width="1400" height="1564" loading="lazy" alt="Document Controller approval dialog, with release scheduled for a chosen date above the same signature panel"></div><figcaption>The controller chooses when it takes effect</figcaption></figure>
+      <div class="pair dialogs">
+        <figure class="plate violet"><div class="tile"><img src="images/sign.webp" width="1120" height="1252" loading="lazy" alt="Approve document dialog with an optional comment, a signature meaning and a password field"></div><figcaption>The Quality Manager approves the content</figcaption></figure>
+        <figure class="plate violet"><div class="tile"><img src="images/release.webp" width="1400" height="1564" loading="lazy" alt="Document Controller approval dialog, with release scheduled for a chosen date above the same signature panel"></div><figcaption>The controller chooses when it takes effect</figcaption></figure>
       </div>
     </article>
 
-    <article class="decision-block">
-      <div class="db-head">
-        <div><span class="dn">04</span><h3 class="reveal">Changing something that's already released</h3></div>
-        <div class="reveal"><p>Released documents can't be edited. A change starts with a request that records what is changing and why, and the app opens a new draft from it. That draft follows the same path as the original, and the current version stays in force until the new one is released.</p></div>
+    <article class="decision">
+      <div class="duo">
+        <h3 class="title small">Changing something that's already released</h3>
+        <p class="side text">Released documents can't be edited. A change starts with a request that records what is changing and why, and the app opens a new draft from it. That draft follows the same path as the original, and the current version stays in force until the new one is released.</p>
       </div>
-      <div class="screen-fig reveal">
-        <figure class="shot shot-scroll" tabindex="0" aria-label="Version history screen">
-          <div class="shot-pins">
-            <img src="images/versions.webp" width="2312" height="1600" loading="lazy" alt="Version history of an equipment cleaning procedure: version 2.0 is released, version 1.0 is superseded, and the change request that led to 2.0 is shown below">
-            <span class="pin" style="left:3.5%;top:36.8%" aria-hidden="true">1</span>
-            <span class="pin" style="left:3.5%;top:71.3%" aria-hidden="true">2</span>
-          </div>
-        </figure>
-        <ol class="notes">
-          <li><span class="pdot">1</span><b>The version in force</b></li>
-          <li><span class="pdot">2</span><b>What changed and why</b></li>
-        </ol>
-      </div>
+      <figure class="plate wide peach"><div class="tile"><div class="swipe" tabindex="0" role="group" aria-label="Version history screen">
+        <div class="shot-pins">
+          <img src="images/versions.webp" width="2312" height="1600" loading="lazy" alt="Version history of an equipment cleaning procedure: version 2.0 is released, version 1.0 is superseded, and the change request that led to 2.0 is shown below">
+          <span class="pin" style="left:3.5%;top:36.8%" aria-hidden="true">1</span>
+          <span class="pin" style="left:3.5%;top:71.3%" aria-hidden="true">2</span>
+        </div>
+      </div></div></figure>
+      <ol class="facts quad last-two">
+        <li><h4><span class="pdot">1</span>The version in force</h4></li>
+        <li><h4><span class="pdot">2</span>What changed and why</h4></li>
+      </ol>
     </article>
 
-    <article class="decision-block">
-      <div class="db-head">
-        <div><span class="dn">05</span><h3 class="reveal">The history writes itself</h3></div>
-        <div class="reveal"><p>Each step is logged as it happens, with the person, their role, the time and any comment. Nobody has to piece a document's journey together from separate conversations.</p></div>
+    <article class="decision">
+      <div class="duo">
+        <h3 class="title small">The history writes itself</h3>
+        <p class="side text">Each step is logged as it happens, with the person, their role, the time and any comment. Nobody has to piece a document's journey together from separate conversations.</p>
       </div>
-      <div class="screen-fig reveal">
-        <figure class="shot shot-scroll" tabindex="0" aria-label="Activity history screen">
-          <div class="shot-pins">
-            <img src="images/history.webp" width="2312" height="1600" loading="lazy" alt="Activity history panel open beside a procedure, listing its release, approval, review, submission and change request with names, roles and times">
-            <span class="pin" style="left:59.2%;top:31.3%" aria-hidden="true">1</span>
-            <span class="pin" style="left:94.6%;top:32%" aria-hidden="true">2</span>
-            <span class="pin" style="left:59.2%;top:53.3%" aria-hidden="true">3</span>
-          </div>
-        </figure>
-        <ol class="notes">
-          <li><span class="pdot">1</span><b>The person and their role</b></li>
-          <li><span class="pdot">2</span><b>The time</b></li>
-          <li><span class="pdot">3</span><b>Any comment</b></li>
-        </ol>
-      </div>
+      <figure class="plate wide violet"><div class="tile"><div class="swipe" tabindex="0" role="group" aria-label="Activity history screen">
+        <div class="shot-pins">
+          <img src="images/history.webp" width="2312" height="1600" loading="lazy" alt="Activity history panel open beside a procedure, listing its release, approval, review, submission and change request with names, roles and times">
+          <span class="pin" style="left:59.2%;top:31.3%" aria-hidden="true">1</span>
+          <span class="pin" style="left:94.6%;top:32%" aria-hidden="true">2</span>
+          <span class="pin" style="left:59.2%;top:53.3%" aria-hidden="true">3</span>
+        </div>
+      </div></div></figure>
+      <ol class="facts quad three">
+        <li><h4><span class="pdot">1</span>The person and their role</h4></li>
+        <li><h4><span class="pdot">2</span>The time</h4></li>
+        <li><h4><span class="pdot">3</span>Any comment</h4></li>
+      </ol>
     </article>
   </section>
 
-  <div class="canvas canvas-end">
-    <!-- ============ 05 · Outcome ============ -->
-    <section class="band" id="outcome" aria-labelledby="outcome-t">
-      <span class="pill"><i class="cn">05</i>The outcome</span>
-      <h2 class="h2 reveal" id="outcome-t">A process <b>people can read.</b></h2>
-      <p class="sec-intro reveal">The approval process is now one document lifecycle that all three roles share.</p>
-      <div class="outcomes">
-        <div class="reveal"><span class="ok-ico" aria-hidden="true">✓</span><h3>Who acts</h3><p>Each role has a defined responsibility.</p></div>
-        <div class="reveal"><span class="ok-ico" aria-hidden="true">✓</span><h3>What they can decide</h3><p>Decisions lead to explicit next steps.</p></div>
-        <div class="reveal"><span class="ok-ico" aria-hidden="true">✓</span><h3>Where it goes next</h3><p>Rework and re-review are steps in the workflow, so nobody has to work around it.</p></div>
-      </div>
-      <p class="caveat reveal">The demo is a prototype with made-up people and documents. File previews, downloads and version comparison are placeholders. A production version would need real accounts and signatures, file storage, and testing with the people who write, review and release documents.</p>
-    </section>
+  <!-- ============ Outcome ============ -->
+  <section id="outcome" aria-labelledby="outcome-title">
+    <div class="duo">
+      <div class="strip"><p>The outcome</p></div>
+      <h2 class="title" id="outcome-title">A process people can read.</h2>
+      <div class="side"><p class="sub">The approval process is now one document lifecycle that all three roles share.</p></div>
+    </div>
+    <ul class="facts quad three">
+      <li><h3>Who acts</h3><p>Each role has a defined responsibility.</p></li>
+      <li><h3>What they can decide</h3><p>Decisions lead to explicit next steps.</p></li>
+      <li><h3>Where it goes next</h3><p>Rework and re-review are steps in the workflow, so nobody has to work around it.</p></li>
+    </ul>
+    <div class="duo"><p class="side fine">The demo is a prototype with made-up people and documents. File previews, downloads and version comparison are placeholders. A production version would need real accounts and signatures, file storage, and testing with the people who write, review and release documents.</p></div>
+  </section>
 
-    <!-- ============ Closing ============ -->
-    <section class="band dark outro" aria-labelledby="end-t">
-      <h2 class="reveal" id="end-t">Take a document through it</h2>
-      <p class="reveal">Start as the author, hand it to the Quality Manager, then release it as the controller.</p>
-      <div class="cta reveal">
-        <a class="btn" href="#demo">Try the interactive demo <span aria-hidden="true">↑</span></a>
-        <a class="btn ghost" href="../../../index.html#work">See more work</a>
-      </div>
-      <footer class="foot-note">© 2027 Nithin Mohan<br>All names and documents shown are sample data</footer>
-    </section>
-  </div>
+  <!-- ============ Closing ============ -->
+  <section class="duo" aria-labelledby="outro-title">
+    <h2 class="title" id="outro-title">Take a document<br>through it.</h2>
+    <div class="side">
+      <p class="sub">Start as the author, hand it to the Quality Manager, then release it as the controller.</p>
+      <p class="links"><a href="#demo">Try the interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+        <a href="../../../index.html#work">See more work<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+    </div>
+  </section>
 </main>
+
+<footer class="duo">
+  <span>© 2027 Nithin Mohan</span>
+  <span>All names and documents shown are sample data.</span>
+</footer>
 
 </body>
 </html>

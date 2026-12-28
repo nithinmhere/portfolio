@@ -9,16 +9,18 @@ No build step. Open `index.html` in a browser.
 index.html                  Overview: problem → solution → design decisions → workflow → demo → timeline → outcome
 gates/<gate>.html           One page per gate (thin shell, rendered from data.js)
 assets/js/data.js           All gate content: edit text here
-assets/js/main.js           Shared top bar, sidebar, gate layout, workflow line, interactive demo
-assets/css/styles.css       All styles
+assets/js/main.js           Shared top bar, gate layout, workflow list, interactive demo
+assets/css/styles.css       The case study's own page styles, on top of the home page's
+assets/css/screens.css      The product screens drawn in HTML
 assets/screens/             Your UI screenshots go here
 ```
 
 ## Look and feel
 
-The pages share one visual language with `../../document-control/case-study`: Geist, a grey page with full-width dark bands,
-an oversized title behind a monitor, and the home page's oranges for accents. The two stylesheets are separate, so repeat a
-change of look in both. The favicon and the links back to the portfolio point three folders up.
+The pages look like the portfolio's home page because they use its stylesheet: every page loads `../../../style.css` first and has
+`<body class="front case">`. `front` turns on the home page's sections (the line down the middle, serif headlines that end on it,
+the facts, links and top bar), and `styles.css` adds what only the case study has. So a change to the `.front` styles in `style.css`
+also changes these pages: check both. The favicon, the stylesheet and the links back to the portfolio point three folders up.
 
 ## Interactive demo
 
@@ -38,7 +40,7 @@ The numbered callouts are placed over each image in `index.html` as percentages;
 
 The "All projects" screen is still an HTML/CSS recreation. Save `projects-overview.png` into `assets/screens/` to replace it.
 
-All 27 gate screens are drawn in HTML/CSS in `assets/js/screens.js` (styles: "Gate screens" in `styles.css`),
+All 27 gate screens are drawn in HTML/CSS in `assets/js/screens.js` (styles: "Gate screens" in `screens.css`),
 so they stay sharp at any size. Edit their text there; each entry is keyed by its file name without the extension.
 A new screen with no entry there shows a labelled placeholder.
 

@@ -112,7 +112,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .links{display:flex;flex-wrap:wrap;gap:0 28px;padding-top:10px}
 .front .links a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:500;font-size:16px;text-decoration:none}
 .front .ne{flex:none;width:10px;height:10px;overflow:visible;fill:none;stroke:var(--orange);stroke-width:1.2;transition:transform .3s var(--ease)}
-.front a:hover>.ne,.front .piece>a:hover .ne{transform:translate(2px,-2px)}
+.front a:hover>.ne{transform:translate(2px,-2px)}
 .front .shot{display:block;overflow:hidden}
 .front .shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .front a:hover>.shot img{transform:scale(1.03)}
@@ -229,15 +229,17 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .large .shot img{object-position:46% 50%}
 .front .medium .shot{aspect-ratio:1}
 .front .medium .shot img{width:132%;max-width:none;height:132%;margin:-6% 0 0 -16%;object-position:42% 50%;mix-blend-mode:multiply}   /* this picture is on white, which would vanish into the page */
-.front .piece .cap{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:16px 5px 0 0;color:#3a3a3c;font:400 14px/20px var(--body)}
-.front .piece h3{margin-top:14px;font:400 clamp(28px,2.2vw,48px)/1.05 var(--serif);letter-spacing:-.018em}
+.front .piece h3{margin-top:22px;font:400 clamp(28px,2.2vw,48px)/1.05 var(--serif);letter-spacing:-.018em}
 .front .piece.lead h3{font-size:clamp(36px,3.5vw,76px)}
 .front .piece .desc{max-width:32em;margin-top:8px;color:var(--soft);font-size:16px;line-height:1.5}
-.front .piece .fine{margin-top:8px;color:var(--soft);font-size:13px;line-height:1.45}
 
 /* How the work gets done */
-.front .cycle{--accent:var(--orange);grid-column:1/-1;margin-top:clamp(56px,6.5vw,128px);font-size:clamp(30px,4.17vw,92px)}
-.front .cycle::before{border-width:1px;border-top:0;border-radius:0}
+/* The cycle, small, under the link. It stays a row on phones too, so this undoes the stacked version under "Responsive". */
+.front .cycle{--accent:var(--orange);flex-direction:row;width:auto;max-width:21em;gap:0;margin-top:clamp(20px,2vw,40px);padding:0 0 24px;font-size:clamp(18px,1.67vw,36px)}
+.front .cycle li:not(:last-child){flex-direction:row}
+.front .cycle li:not(:last-child)::after{content:"→" / "";flex:1;text-align:center;font-size:.6em;line-height:1.95}
+.front .cycle::before{inset:auto 1.4em 0 1.1em;width:auto;height:16px;border:1px solid var(--accent);border-top:0;border-radius:0}
+.front .cycle::after{inset:auto auto 10px calc(1.1em - 3px);width:7px;height:7px;border-width:1px 0 0 1px;transform:rotate(45deg)}
 
 /* Contact and footer */
 .front .reach a{display:flex;align-items:center;gap:.4em;width:fit-content;max-width:100%;padding-block:.1em;font:400 clamp(28px,3vw,66px)/1.2 var(--serif);letter-spacing:-.018em;text-decoration:none}
@@ -319,6 +321,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
   .front footer.duo{grid-template-columns:repeat(2,auto);column-gap:20px;justify-content:space-between}
 }
 @media (max-width:600px){
+  .front footer.duo{grid-template-columns:auto;row-gap:12px;justify-content:start}
   .front .title,.front .flip .title{font-size:11.3vw}
   .front .piece.large,.front .piece.medium{width:100%}
   .front .large .shot{width:78%;margin-left:22%}
@@ -326,7 +329,6 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
   .front .piece h3{font-size:32px}
   .front .facts{grid-template-columns:minmax(0,1fr);gap:20px}
   .front #contact .title{font-size:10.2vw}
-  .front .cycle{font-size:40px}
   .front .prompt{grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;padding:10px 10px 6px 18px;border-radius:26px}
   .front .prompt .say{font-size:16px}
   .front .reach a{font-size:min(8.2vw,40px)}
@@ -337,6 +339,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 }
 @media (max-width:360px){
   .front .prompt .say{padding-right:40px;font-size:14px}
+  .front .cycle{font-size:15px}
 }
 @media (max-width:420px){
   .front nav ul li:nth-child(2){display:block}
@@ -344,18 +347,13 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 }
 
 /* ---------- Used by the other pages, not by the homepage ---------- */
-/* Article: the arrow in its closing button */
-.dc-more{gap:8px;border:0;cursor:pointer}
-.dc-more span{transition:transform .3s var(--ease)}
-.dc-more:hover span{transform:translateX(3px)}
 /* Eventzy and WhatsApp case studies build on these */
 .process{margin-top:clamp(44px,5vw,72px);padding-top:clamp(40px,4.5vw,64px);border-top:1px solid #dcdce1}
 .process h3{letter-spacing:-.02em;max-width:13ch}
 .card{position:relative}
 
 /* ---------- The cycle ---------- */
-/* Five steps in a row. The line underneath runs from the last step back to the first, because it's a loop.
-   Shared with the article page. */
+/* Five steps in a row. The line underneath runs from the last step back to the first, because it's a loop. */
 .cycle{position:relative;display:flex;justify-content:space-between;margin:0;padding:0 0 46px;list-style:none;font:400 clamp(28px,4.2vw,58px)/1.1 var(--serif);letter-spacing:-.02em}
 .cycle li{display:flex;flex:none}
 .cycle li:not(:last-child){flex:1 0 auto}
@@ -436,5 +434,5 @@ h1 .w>span{display:inline-block;padding-bottom:.2em;transform-origin:0 100%}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .btn,.home-nav,.front .topbar nav li,.front .mail,.tile-img img,.tile-name svg,.shot img,.ne,.rail button{transition:none}
-  .tiles a:hover :is(img,svg),.front a:hover>.shot img,.front a:hover>.ne,.front .piece>a:hover .ne{transform:none}
+  .tiles a:hover :is(img,svg),.front a:hover>.shot img,.front a:hover>.ne{transform:none}
 }
