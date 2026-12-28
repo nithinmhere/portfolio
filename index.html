@@ -133,21 +133,50 @@
     </div>
   </section>
 
-  <!-- Second featured project: the hero's layout mirrored, tile on the left and headline on the right -->
-  <section id="document-control" class="duo flip" aria-labelledby="doc-title">
-    <div class="strip"><p>Featured project</p><p>Quality<br>Web app<br>UI/UX</p></div>
-    <h2 class="title" id="doc-title">Document Control</h2>
-    <a class="doc-tile" href="projects/document-control/case-study/index.html" target="_blank" rel="noopener" aria-label="Document Control case study"><span class="shot"><img src="assets/images/document_control.png" width="2180" height="1600" alt="Document Control review screen: a procedure at the quality manager review step, with buttons to assign a reviewer, request a revision or approve" loading="lazy"></span></a>
-    <div class="side">
-      <p class="sub">A role-based workflow for reviewing, approving, and releasing controlled documents with clear ownership at every stage.</p>
-      <p class="links"><a href="projects/document-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View Document Control case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
-        <a href="projects/document-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Document Control">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
-      <ul class="facts rows">
-        <li><h3>Role-based approvals</h3><p>Authors, Quality Managers, and Document Controllers work through one structured workflow.</p></li>
-        <li><h3>Clear workflow progression</h3><p>Documents move through review, rework, approval, and release.</p></li>
-        <li><h3>Controlled revisions</h3><p>Feedback and revision cycles maintain accountability throughout the document lifecycle.</p></li>
-      </ul>
+  <!-- Second featured project. One document passes through three people: picking a person changes the app on the tablet
+       and the signatures on the paper copy. script.js sets data-at (0, 1 or 2) -->
+  <section id="document-control" aria-labelledby="doc-title">
+    <div class="duo">
+      <div class="strip"><p>Featured project</p><p>Quality<br>Web app<br>UI/UX</p></div>
+      <h2 class="title" id="doc-title">Document Control</h2>
+      <div class="side">
+        <p class="sub">Document Control is a module within an eQMS platform that helps medical device organizations manage controlled documents in compliance with regulatory requirements and quality standards such as ISO 13485 and FDA 21 CFR Part 820, through structured review, approval, and release workflows with clearly defined responsibilities.</p>
+        <p class="links"><a href="projects/document-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View Document Control case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+          <a href="projects/document-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Document Control">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+      </div>
     </div>
+
+    <div class="relay" data-at="0">
+      <ol class="relay-who">
+        <li><button type="button" aria-pressed="true"><span class="relay-name">Author</span><span class="relay-does">Writes it and requests approval.</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="relay-name">Quality Manager</span><span class="relay-does">Reviews it and signs to approve.</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="relay-name">Document Controller</span><span class="relay-does">Signs to release it.</span></button></li>
+      </ol>
+      <div class="relay-scene">
+        <div class="relay-tablet">
+          <img src="assets/images/document-control/screen-author.webp" width="1984" height="1280" alt="Document Control app: the author’s draft, ready to request approval" loading="lazy">
+          <img src="assets/images/document-control/screen-manager.webp" width="1984" height="1280" alt="Document Control app: the same document in review by the quality manager" loading="lazy">
+          <img src="assets/images/document-control/screen-controller.webp" width="1984" height="1280" alt="Document Control app: the same document approved and waiting for the document controller" loading="lazy">
+        </div>
+        <div class="relay-paper" aria-hidden="true">
+          <p class="relay-no">SOP-QA-2026-002<span>v1.0</span></p>
+          <p class="relay-doc">Sterilization Validation Protocol</p>
+          <i></i><i></i><i></i>
+          <dl>
+            <div><dt>Prepared by</dt><dd>Alex Morgan</dd></div>
+            <div><dt>Approved by</dt><dd>Priya Nair</dd></div>
+            <div><dt>Released by</dt><dd>Jordan Blake</dd></div>
+          </dl>
+          <b>Released</b>
+        </div>
+      </div>
+    </div>
+
+    <ul class="facts three">
+      <li><h3>Role-based approvals</h3><p>Authors, Quality Managers, and Document Controllers work through one structured workflow.</p></li>
+      <li><h3>Clear workflow progression</h3><p>Documents move through review, rework, approval, and release.</p></li>
+      <li><h3>Controlled revisions</h3><p>Feedback and revision cycles maintain accountability throughout the document lifecycle.</p></li>
+    </ul>
   </section>
 
   <section id="work" aria-labelledby="work-title">

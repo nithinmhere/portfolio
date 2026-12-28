@@ -626,10 +626,12 @@
   const NAVROUTE = { dashboard: 'dashboard', planning: 'plan', inputs: 'inputs', outputs: 'outputs', verification: 'vv/ver', validation: 'vv/val', transfer: 'transfer', pms: 'pms', trace: 'trace', dhf: 'dhf', changes: 'changes', risk: 'risk', audit: 'audit' };
   const BADGES = {};
   const badge = (navKey, fn) => { BADGES[navKey] = fn; };
+  /* Medtech mark: an M drawn as a pulse trace. Same artwork as assets/img/medtech-mark.svg (the tab icon) */
+  const LOGO = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M4 22h4.5L12 9.5l4 10 4-10L23.5 22H28"/></svg>';
   const side = navId => {
     const mine = tasksFor(V.me).length;
     return `<aside class="side">
-    <a class="brand" href="#dashboard"><span class="mark">DC</span>${esc(UI.title)}</a>
+    <a class="brand" href="#dashboard">${LOGO}<span class="brand-t"><b>${esc(UI.org)}</b><small>${esc(UI.title)}</small></span></a>
     <div class="proj"><span class="thumb"></span><div><b>${esc(PROJECT.short)}</b><small>${PROJECT.code}</small></div>${ic('updown')}</div>
     <nav class="nav">${UI.nav.map(n => {
       if (typeof n === 'string') return `<div class="lbl">${esc(n)}</div>`;
@@ -644,12 +646,25 @@
     </button>
   </aside>`;
   };
-  const roleMenu = () => `<div class="menu role-menu" data-menu>
+  /* Top bar: where you are, what is waiting on you, and the signed-in person (follows the role switch) */
+  const topbar = navId => {
+    const mine = tasksFor(V.me).length;
+    const here = UI.nav.find(n => n[0] === navId);
+    const wait = mine ? `${mine} waiting on you` : 'Nothing is waiting on you';
+    return `<header class="topbar">
+    <div class="tb-path"><span>${esc(PROJECT.code)}</span>${here ? `<i>/</i><b>${esc(here[1])}</b>` : ''}</div>
+    <a class="tb-bell" href="#dashboard" title="${wait}" aria-label="${wait}">${ic('bell')}${mine ? `<span class="badge">${mine}</span>` : ''}</a>
+    <button type="button" class="tb-user" data-act="menu" data-v="user" data-menu title="Switch role" aria-haspopup="true" aria-expanded="${V.menu === 'user'}">
+      <span class="tb-who"><b>${esc(pname(V.me))}</b><small>${esc(prole(V.me))}</small></span>${av(V.me)}
+    </button>
+  </header>`;
+  };
+  const roleMenu = (cls = '') => `<div class="menu role-menu ${cls}" data-menu>
     <div class="mh">Switch role · this tab only</div>
     ${Object.keys(P).map(k => { const n = tasksFor(k).length; return `<button type="button" class="mi ${k === V.me ? 'on' : ''}" data-act="me.set" data-k="${k}">${av(k, 26)}<div><b>${esc(pname(k))}</b><small>${esc(prole(k))}${isDO(k) ? ' · Design Owner' : ''}</small></div>${n ? `<span class="badge">${n}</span>` : ''}</button>`; }).join('')}
     <div class="mnote">Tip: open a second tab to work as two people at once. Changes sync between tabs.</div>
   </div>`;
-  const MENUS = { role: roleMenu };
+  const MENUS = { role: () => roleMenu(), user: () => roleMenu('from-top') };
   const menuView = (name, fn) => { MENUS[name] = fn; };
   /* A floating panel over every page: the demo data panel (?demo) */
   let panel = () => '';
@@ -703,7 +718,8 @@
       if (V.drawer && DRAWERS[V.drawer.kind]) over += DRAWERS[V.drawer.kind](V.drawer);
       if (V.modal && MODALS[V.modal.kind]) over += MODALS[V.modal.kind](V.modal);
     } catch (err) { console.error(err); over = ''; V.modal = null; }
-    app.innerHTML = `<div class="app">${side(typeof v.nav === 'function' ? v.nav(V.params) : v.nav)}<main class="main">${out.main || ''}</main>${over}${V.menu && MENUS[V.menu] ? MENUS[V.menu]() : ''}</div>${panel()}`;
+    const navId = typeof v.nav === 'function' ? v.nav(V.params) : v.nav;
+    app.innerHTML = `<div class="app">${side(navId)}${topbar(navId)}<main class="main">${out.main || ''}</main>${over}${V.menu && MENUS[V.menu] ? MENUS[V.menu]() : ''}</div>${panel()}`;
     document.body.classList.toggle('overlay', !!(V.modal || V.drawer));
     restore(snap);
     reflectAll();

@@ -33,10 +33,8 @@ function renderSidebar() {
     </button>`).join("");
 }
 
-function renderActingAs() {
-  const role = ROLES[state.role];
-  const count = actionCount();
-  const open = ui.popover === "roles";
+// Role switcher menu, shared by the sidebar and the top bar.
+function rolePopover(cls = "") {
   const options = Object.entries(ROLES).map(([key, option]) => {
     const waiting = actionCount(key);
     const active = key === state.role;
@@ -48,14 +46,35 @@ function renderActingAs() {
         ${active ? icon("check", "sm check") : ""}
       </button>`;
   }).join("");
+  return `<div class="popover role-pop ${cls}" role="menu" aria-label="Act as"><p class="eyebrow popover-title">Act as</p>${options}</div>`;
+}
 
+function renderActingAs() {
+  const role = ROLES[state.role];
+  const count = actionCount();
+  const open = ui.popover === "roles";
   document.getElementById("acting-root").innerHTML = `
-    ${open ? `<div class="popover role-pop" role="menu" aria-label="Act as"><p class="eyebrow popover-title">Act as</p>${options}</div>` : ""}
+    ${open ? rolePopover() : ""}
     <button type="button" class="acting" data-act="toggle-popover" data-popover="roles" aria-haspopup="menu" aria-expanded="${open}">
-      <span class="avatar-wrap">${avatar(role.person)}${count ? `<span class="notif-dot" title="${count} need${count === 1 ? "s" : ""} you">${count}</span>` : ""}</span>
+      <span class="avatar-wrap">${avatar(role.person, "sm")}${count ? `<span class="notif-dot" title="${count} need${count === 1 ? "s" : ""} you">${count}</span>` : ""}</span>
       <span class="acting-text"><span class="eyebrow">Acting as</span><b>${esc(role.person)}</b><span class="role">${esc(role.label)}</span></span>
       ${icon("swap")}
     </button>`;
+}
+
+// Top bar: current section, what is waiting on you, and the signed-in person (follows the role switch).
+function renderTopbar() {
+  const role = ROLES[state.role];
+  const count = actionCount();
+  const open = ui.popover === "user";
+  const waiting = count ? `${count} waiting on you` : "Nothing is waiting on you";
+  document.getElementById("topbar-root").innerHTML = `
+    <div class="tb-path"><span class="mono">Demo workspace</span><i>/</i><b>${state.tab === "drafts" ? "Drafts &amp; Redline" : "Controlled Docs"}</b></div>
+    <button type="button" class="tb-bell" data-act="go-mine" title="${waiting}" aria-label="${waiting}">${icon("bell")}${count ? `<span class="notif-dot">${count}</span>` : ""}</button>
+    <button type="button" class="tb-user" data-act="toggle-popover" data-popover="user" title="Switch role" aria-haspopup="menu" aria-expanded="${open}">
+      <span class="tb-who"><b>${esc(role.person)}</b><small>${esc(role.label)}</small></span>${avatar(role.person, "sm")}
+    </button>
+    ${open ? rolePopover("from-top") : ""}`;
 }
 
 function renderDemoDock() {
@@ -66,7 +85,7 @@ function renderDemoDock() {
         <h3>${icon("database")}Demo data</h3>
         <p>Everything you do here is saved in this browser only. Nothing is sent to a server.</p>
         <ol>
-          <li>Pick a role under <b>Acting as</b>, bottom left. Each role acts as the person assigned to it on every document.</li>
+          <li>Pick a role under <b>Acting as</b>, bottom left, or your name, top right. Each role acts as the person assigned to it on every document.</li>
           <li>Open a document in <b>Drafts &amp; Redline</b>. The banner on the page tells you who acts next.</li>
           <li>Released documents appear under <b>Controlled Docs</b>. A Document Controller can raise a change request there.</li>
         </ol>

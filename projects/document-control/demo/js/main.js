@@ -68,6 +68,7 @@ function renderMain() {
 function renderChrome() {
   renderSidebar();
   renderActingAs();
+  renderTopbar();
   renderDemoDock();
 }
 
@@ -96,6 +97,7 @@ function readValue(el) {
 const ACTIONS = {
   "go-home": () => { state.tab = "controlled"; ui.typeForm = null; go({ name: "home" }); },
   "go-drafts": () => { state.tab = "drafts"; go({ name: "home" }); },
+  "go-mine": () => { ui.filters.draftScope = actionCount() ? "mine" : "all"; ACTIONS["go-drafts"](); },
   "go-back": () => go({ name: "home" }),
   "set-role": el => setRole(el.dataset.role),
   "set-scope": el => { ui.filters.draftScope = el.dataset.value; renderMain(); },

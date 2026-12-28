@@ -14,6 +14,7 @@
   const VERSION = 16;
 
   window.UI = {
+    org: 'Medtech',
     title: 'Design Control',
 
     /* People: key → [name, organizational chart position, avatar colour].

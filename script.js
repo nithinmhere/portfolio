@@ -166,6 +166,30 @@ addEventListener("DOMContentLoaded", () => {
   }
 });
 
+/* Document Control: pick a person to see their step. The first time the scene comes into view the document makes the trip
+   by itself, once, in under five seconds; picking someone stops that, and with reduced motion it never starts. */
+addEventListener("DOMContentLoaded", () => {
+  const relay = document.querySelector(".relay");
+  if (!relay) return;
+  const buttons = [...relay.querySelectorAll(".relay-who button")];
+  let trip;
+  const show = at => {
+    relay.dataset.at = at;
+    buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === at));
+  };
+  const watch = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    watch.disconnect();
+    trip = setTimeout(() => { show(1); trip = setTimeout(() => show(2), 1900); }, 1600);
+  }, { threshold: 0.6 });
+  buttons.forEach((b, i) => b.addEventListener("click", () => {
+    watch.disconnect();
+    clearTimeout(trip);
+    show(i);
+  }));
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) watch.observe(relay.querySelector(".relay-scene"));
+});
+
 /* Size the embedded Design Control walkthrough to its content */
 addEventListener("message", e => {
   const frame = document.querySelector(".dc-embed");

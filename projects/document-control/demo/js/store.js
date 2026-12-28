@@ -10,7 +10,7 @@ let state = loadState();
 const ui = {
   modal: null,
   drawer: null,
-  popover: null,          // "roles" | "demo" | null
+  popover: null,          // "roles" | "user" | "demo" | null
   activityQuery: "",
   comment: "",
   compare: false,
