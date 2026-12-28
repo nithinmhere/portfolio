@@ -30,7 +30,7 @@
 .case .text b { font-weight: 500; }
 .case .sub + .text { margin-top: 1em; }
 .case .fine { max-width: 40em; color: var(--soft); font-size: 14px; line-height: 1.5; }
-.case .intro { padding-top: 10px; }
+.case .intro { padding-top: clamp(32px, 5.6vw, 108px); }
 /* Section labels sit closer to their headline than the project labels do */
 .case section:not(.intro) > .duo > .strip { margin-bottom: clamp(24px, 2.8vw, 56px); }
 
