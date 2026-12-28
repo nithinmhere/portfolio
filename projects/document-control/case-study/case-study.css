@@ -132,7 +132,7 @@ img { display: block; max-width: 100%; height: auto; }
 .returns b { display: block; font-size: 15px; font-weight: 600; color: #fff; }
 .legend { margin-top: 40px; font-size: 14px; color: var(--dark-text); }
 
-/* ---------- Working demo: the live app in a tablet ---------- */
+/* ---------- Interactive demo: the live app in a tablet ---------- */
 /* Tablet around the live app, as wide as the layout (.canvas, 1240px). Every part is sized from --tw, the tablet's width. */
 .tablet {
   --tw: min(1240px, 100vw - 48px);

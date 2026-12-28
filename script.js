@@ -22,7 +22,7 @@
 
 addEventListener("DOMContentLoaded", () => {
   /* More selected work, most important first. "size" sets how much room a project gets (lead, large or medium;
-     see "More work" in style.css). Add href to a project once it has a case study to open, and demo once it has a working demo. */
+     see "More work" in style.css). Add href to a project once it has a case study to open, and demo once it has an interactive demo. */
   const projects = [
     {
       name: "Eventzy",
@@ -67,7 +67,7 @@ addEventListener("DOMContentLoaded", () => {
       </a>
       <p class="desc">${esc(p.desc)}</p>
       ${p.note ? `<p class="fine">${esc(p.note)}</p>` : ""}
-      ${p.demo ? `<p class="links">${p.href ? `<a href="${esc(p.href)}" target="_blank" rel="noopener" aria-label="View ${esc(p.name)} case study">Case study${arrow}</a>` : ""}<a href="${esc(p.demo)}" target="_blank" rel="noopener" aria-label="Try the working demo of ${esc(p.name)}">Working demo${arrow}</a></p>` : ""}
+      ${p.demo ? `<p class="links">${p.href ? `<a href="${esc(p.href)}" target="_blank" rel="noopener" aria-label="View ${esc(p.name)} case study">Case study${arrow}</a>` : ""}<a href="${esc(p.demo)}" target="_blank" rel="noopener" aria-label="Try the interactive demo of ${esc(p.name)}">Interactive demo${arrow}</a></p>` : ""}
     </article>`).join("");
 
   /* Tiles open the first time they come into view (.seen in style.css) */

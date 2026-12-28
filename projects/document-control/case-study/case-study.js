@@ -1,8 +1,8 @@
-/* Document Control case study: working demo, top bar and scroll effects */
+/* Document Control case study: interactive demo, top bar and scroll effects */
 {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Working demo ----------
+  /* ---------- Interactive demo ----------
      The button on the tablet points at the demo itself, so without this script
      (or with ctrl/cmd-click) it opens in a new tab instead. */
   const app = document.getElementById("try-app");
