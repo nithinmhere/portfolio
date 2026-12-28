@@ -207,8 +207,20 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .rail button{display:block;width:100%;padding:0;border:0;background:none;color:#8a8a8f;font:400 clamp(36px,3.5vw,76px)/1.16 var(--serif);letter-spacing:-.018em;text-align:left;cursor:pointer;transition:color .3s}
 .front .rail button:hover,.front .rail [aria-pressed=true]{color:var(--ink)}
 .front .phases .facts{grid-area:3/2;margin-top:clamp(40px,4.4vw,84px)}
+/* On the homepage the headline is a small label on the left edge, like the ones that open each project, and the text stands
+   at the top right, beside the list, in line with the second fact below. The case study's gate pages keep the layout above. */
+#design-control .phases{align-items:baseline}
+#design-control .phases .title{grid-area:1/1;justify-self:start;max-width:22em;margin:0;font:500 14px/20px var(--body);letter-spacing:0;text-align:left;text-wrap:pretty}
+#design-control .phase{grid-area:1/2;width:calc(50% - clamp(10px,1.2vw,24px));margin:0;text-align:left}
+#design-control .phase-what{min-height:4.3em}
+#design-control .phase .links{justify-content:flex-start}
+#design-control .rail{grid-area:1/2;justify-self:start}   /* only as wide as the names, so the way from a name to the text is clear */
+#design-control .rail button{width:fit-content;font-size:clamp(28px,2.4vw,52px);line-height:1.25}
+#design-control .phases .facts{grid-area:2/2}
 
 /* Document Control: the hero mirrored. The tile's top right corner meets the headline's first letter. */
+/* A very light grey band, edge to edge, sets it apart from the white sections around it */
+#document-control{margin-bottom:var(--room);padding-block:clamp(56px,6vw,120px);background:#f7f7f8}
 .front .flip .title{grid-column:2;justify-self:start;margin:0;text-align:left}
 .front .doc-tile{grid-area:3/1;margin-right:var(--mid)}
 .front .doc-tile .shot{aspect-ratio:1/1.04;padding:11% 11% 0;background:#b9b0fb}   /* the app's own violet, lighter */
@@ -284,6 +296,9 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 }
 @media (max-width:600px){
   .front .topbar nav li:nth-child(2){display:none}
+  /* The homepage's menu is short: it's the long first link that has no room */
+  #top .topbar nav li:nth-child(1){display:none}
+  #top .topbar nav li:nth-child(2){display:block}
 }
 @media (max-width:359px){
   .front .topbar .name{display:none}
@@ -301,6 +316,11 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
   .front .phase{justify-self:start;margin:0 0 20px;text-align:left}
   .front .phase .links{justify-content:flex-start}
   .front .rail button{font-size:min(10vw,56px)}
+  #design-control .phases .title{margin-bottom:20px}
+  #design-control .phase{width:auto;margin-bottom:20px}
+  #design-control .phase-what{min-height:2.9em}
+  #design-control .rail{justify-self:stretch}
+  #design-control .rail button{width:100%;min-height:44px;font-size:min(7.6vw,42px)}
   .front .doc-tile{margin:0}
   /* About: headline, photo, text. The photo starts on the left and gets sent to the right. */
   .front #about{padding-top:20px}

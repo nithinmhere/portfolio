@@ -31,7 +31,7 @@ addEventListener("DOMContentLoaded", () => {
       demo: "projects/eventzy/demo/index.html",
       img: "assets/images/bukup_app_casestudy.png",
       alt: "Eventzy event booking site on a desktop monitor, headline Book moments not just tickets",
-      desc: "An event-booking experience built around the moment, not the ticket. Browse concerts, theatre, gaming, food events and meetups by category, and book in a few taps."
+      desc: "An event hosting and management platform for both sides of the ticket. Organizers create events and track sales, and attendees find concerts, theatre, food events and meetups to book."
     },
     {
       name: "Focus",
@@ -39,7 +39,7 @@ addEventListener("DOMContentLoaded", () => {
       href: "projects/focus/case-study/index.html",
       img: "assets/images/focus_app_casestudy.png",
       alt: "Focus app on a phone, showing the New Community screen with members being added",
-      desc: "A community app for goal-driven groups, from weight-loss challenges to study circles, with AI chats alongside."
+      desc: "A productivity app that helps people stay accountable to their goals through community-driven groups, with AI-powered support."
     },
     {
       name: "Temporary groups",
@@ -76,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".yr").forEach(el => { el.textContent = Math.max(2027, new Date().getFullYear()); });
 });
 
-/* Design Control: pick a phase to read about it. Wording follows projects/design-control/case-study/assets/js/data.js */
+/* Design Control: point at a phase to read about it. Wording follows projects/design-control/case-study/assets/js/data.js */
 addEventListener("DOMContentLoaded", () => {
   const phases = [
     /* [name, page in case-study/gates, what happens] */
@@ -91,7 +91,8 @@ addEventListener("DOMContentLoaded", () => {
   const rail = document.querySelector(".rail"), panel = document.querySelector(".phase");
   const buttons = [...rail.querySelectorAll("button")];
   const put = (name, text) => { panel.querySelector(name).textContent = text; };
-  buttons.forEach((button, at) => button.addEventListener("click", () => {
+  const show = at => {
+    if (buttons[at].getAttribute("aria-pressed") === "true") return;
     const [name, page, what] = phases[at];
     buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === at));
     put(".phase-what", what);
@@ -100,7 +101,28 @@ addEventListener("DOMContentLoaded", () => {
     panel.classList.remove("swap");
     void panel.offsetWidth;   /* restarts the entrance */
     panel.classList.add("swap");
-  }));
+  };
+  /* The mouse only has to rest on a phase. A pointer heading right is on its way to the link, so the phases it
+     crosses don't take over. On narrow screens the link is above the list and every way there crosses it, so
+     there, and with touch and keyboard, a phase is picked with a click, a tap or Enter. */
+  const beside = matchMedia("(min-width:901px)");
+  let wait, x = 0, y = 0;
+  buttons.forEach((button, at) => {
+    const rest = () => { clearTimeout(wait); wait = setTimeout(show, 90, at); };
+    button.addEventListener("pointerenter", e => {
+      if (e.pointerType !== "mouse" || !beside.matches) return;
+      x = e.clientX; y = e.clientY;
+      rest();
+    });
+    button.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse" || !beside.matches) return;
+      const right = e.clientX - x, down = Math.abs(e.clientY - y);
+      x = e.clientX; y = e.clientY;
+      if (right > down / 2) rest();   /* starts the wait again */
+    });
+    button.addEventListener("pointerleave", () => clearTimeout(wait));
+    button.addEventListener("click", () => show(at));
+  });
 });
 
 /* Smooth scrolling for the mouse wheel and the in-page links (Lenis, MIT, in assets/vendor/lenis).
