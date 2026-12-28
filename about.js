@@ -1,8 +1,8 @@
-/* The About section making itself. An AI drafts it, Nithin directs it ("too much", "over there", "some motion"),
-   and what is left standing is the real section from index.html: the headline, photo and text are the same
-   elements all the way through, only their layout changes (data-look, see "About" in style.css).
-   Plays once, when the section comes into view. The prompt it is directed from is part of the section: it stays in its
-   place under the photo and text, where Skip ends the showing at any point and a click plays it again. */
+/* The About section making itself. An AI drafts it in the site's own style, Nithin directs it (the headline, a missing
+   paragraph, the layout, some motion), and what is left standing is the real section from index.html: the headline, picture
+   and text are the same elements all the way through, only their layout changes (data-look, see "About" in style.css).
+   Plays once, when the section comes into view. The prompt is only there while it plays. Skip ends it at any point,
+   and "Play again" starts it over. */
 addEventListener("DOMContentLoaded", () => {
   const about = document.getElementById("about");
   if (!about || !about.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -10,42 +10,36 @@ addEventListener("DOMContentLoaded", () => {
   /* What Nithin types and what the AI answers: [prompt, while working, when done] */
   const script = {
     draft: ["Design my about section.", "Generating a first draft", "Here's a first draft."],
-    plain: ["Too much. Make it minimal.", "Clearing out the extras", "Down to the essentials."],
-    place: ["Put this over there.", "Moving the photo", "Moved."],
+    words: ["Too generic. Say how I work.", "Rewriting the headline", "How about this?"],
+    tools: ["Add my tools here.", "Filling in the details", "Added."],
+    place: ["Put this over there.", "Moving the picture", "Moved."],
     motion: ["Now add some motion.", "Adding motion", "How's that?"],
-    done: "That's the one.",
-    rest: "Ready when you are."
+    done: "That's the one."
   };
+  const firstTitle = ["Product designer", "and developer."];   /* the AI's own headline, before it is told how Nithin works */
 
   const make = html => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
   const me = about.querySelector(".me"), photo = me.querySelector(".photo"), frame = photo.querySelector(".frame"), img = frame.querySelector("img");
   const title = me.querySelector(".title"), lines = [...me.querySelectorAll(".ln")], bio = me.querySelector(".bio");
 
   /* Props. All decoration, so hidden from screen readers, which get the finished section from the start. */
-  const wash = make(`<div class="wash" aria-hidden="true"></div>`);
-  const copy = make(`<div class="d-copy" aria-hidden="true">
-    <span class="d-badge">✨ Welcome to my world</span>
-    <span class="d-head">Passionate designer crafting digital magic</span>
-    <span>I turn bold ideas into seamless, pixel-perfect experiences that delight users.</span>
-    <span class="d-cards"><span><i>🎨</i><b>Design</b><small>Beautiful by default</small></span><span><i>💻</i><b>Code</b><small>Clean and scalable</small></span><span><i>🚀</i><b>Launch</b><small>Ready for liftoff</small></span></span>
-    <span class="d-btns"><span>Let's connect</span><span>Learn more</span></span>
-  </div>`);
+  title.append(...firstTitle.map(text => make(`<span class="ln was" aria-hidden="true"><span>${text}</span></span>`)));
+  const words = lines.map(l => l.firstElementChild), oldWords = [...title.querySelectorAll(".was > span")];
   const pick = make(`<span class="pick" aria-hidden="true"></span>`);
-  const desk = make(`<div class="desk" aria-hidden="true">
-    <span class="mark"></span>
-    <span class="hand"><svg viewBox="0 0 20 22"><path d="M2 2l15 7.500-6.500 2L7.500 18z"/></svg><span>Nithin</span></span>
+  const again = make(`<button class="again" type="button">Play again<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10.800 6a4.800 4.800 0 1 1-1.500-3.500M9.600 0v2.800H6.800"/></svg></button>`);
+  const desk = make(`<div class="desk">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="hand" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M2 2l15 7.500-6.500 2L7.500 18z"/></svg><span>Nithin</span></span>
+    <div class="prompt">
+      <span class="halo" aria-hidden="true"></span>
+      <b aria-hidden="true">Nithin</b><span class="say" aria-hidden="true"></span><span class="send" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 13V1.500M2 6.500l5-5 5 5"/></svg></span>
+      <b aria-hidden="true">AI</b><span class="reply" aria-hidden="true"></span><button type="button" aria-label="Skip the animation">Skip</button>
+    </div>
   </div>`);
-  const prompt = make(`<div class="prompt">
-    <span class="halo" aria-hidden="true"><i></i></span>
-    <b aria-hidden="true">Nithin</b><span class="say" aria-hidden="true"></span><span class="send" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 13V1.500M2 6.500l5-5 5 5"/></svg></span>
-    <b aria-hidden="true">AI</b><span class="reply" aria-hidden="true"></span><button type="button"><span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10.800 6a4.800 4.800 0 1 1-1.500-3.500M9.600 0v2.800H6.800"/></svg></button>
-  </div>`);
-  me.prepend(wash);
-  me.append(copy);
-  me.after(prompt);
+  me.append(again);
   photo.append(pick);
-  const mark = desk.querySelector(".mark"), hand = desk.querySelector(".hand");
-  const say = prompt.querySelector(".say"), send = prompt.querySelector(".send"), reply = prompt.querySelector(".reply"), button = prompt.querySelector("button");
+  const mark = desk.querySelector(".mark"), hand = desk.querySelector(".hand"), prompt = desk.querySelector(".prompt");
+  const say = prompt.querySelector(".say"), send = prompt.querySelector(".send"), reply = prompt.querySelector(".reply"), skip = prompt.querySelector("button");
 
   /* ---- Timing. Every wait belongs to one showing; skipping starts a new number, and the old one stops at its next wait ---- */
   let showing = 0;
@@ -56,13 +50,11 @@ addEventListener("DOMContentLoaded", () => {
   const enter = (els, step = 80, duration = 700) => [...els].forEach((el, i) =>
     play(el, [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], duration, { delay: i * step, fill: "backwards" }));
 
-  /* The draft's own entrance: out of a blur, and text also from left to right, as if it were being thought up */
-  const dream = (els, step) => [...els].forEach((el, i) => {
-    const more = { delay: i * step, fill: "backwards" };
-    play(el, [{ opacity: 0, filter: "blur(18px)", transform: "translateY(12px) scale(.98)" }, { opacity: 1, filter: "blur(0)", transform: "none" }], 1300, more);
-    if (el.children.length) return;
-    const mask = "linear-gradient(100deg, #000 40%, #0000 60%) 0 0 / 260% 100%";
-    play(el, [{ mask, maskPosition: "100% 0" }, { mask, maskPosition: "0 0" }], 1500, { ...more, easing: "ease-out" });
+  /* The AI writing: a band of colour runs through the words and leaves them behind in ink (.writing in style.css) */
+  const write = (els, { delay = 0, step = 160, ms = 1500 } = {}) => els.forEach((el, i) => {
+    el.classList.add("writing");
+    play(el, { backgroundPosition: ["100% 100%", "0 0"] }, ms, { delay: delay + i * step, easing: "cubic-bezier(.4,0,.3,1)" })
+      .onfinish = e => { el.classList.remove("writing"); e.target.cancel(); };
   });
 
   /* Where something is, measured from the section's corner */
@@ -115,8 +107,8 @@ addEventListener("DOMContentLoaded", () => {
   const work = text => { prompt.classList.add("busy"); reply.textContent = text; };
   const answer = text => { prompt.classList.remove("busy"); reply.textContent = text; };
 
-  /* ---- The photo being generated: a drop of liquid colour blooms, unfurls to the photo's shape, then melts away from the
-     face outwards while the picture under it comes into focus. The colours are the ones in the mural.
+  /* ---- The photo being generated: a drop of liquid colour blooms, unfurls to the picture's shape, then melts away
+     from the ball outwards while the picture under it comes into focus. The colours are the ones in the silk.
      The shader only paints the colour, on a see-through canvas over the real photo. It never reads the photo's pixels, so it
      also works on a page opened from disk. Without WebGL the photo just comes into focus. ---- */
   const AROUND = 72;   /* room for the glow outside the photo */
@@ -126,10 +118,10 @@ addEventListener("DOMContentLoaded", () => {
       vec2 p = gl_FragCoord.xy / dpr - size * .5;
       p.y = -p.y;
 
-      /* The shape: a drop that becomes the photo's rounded rectangle. d is the distance to its edge, negative inside */
+      /* The shape: a drop that becomes the picture's rectangle. d is the distance to its edge, negative inside */
       float drop = 46. * born;
       vec2 half_ = mix(vec2(drop), box * .5, grow);
-      float round_ = mix(drop, 28., grow);
+      float round_ = mix(drop, 0., smoothstep(.5, 1., grow));
       vec2 e = abs(p) - half_ + round_;
       float d = length(max(e, 0.)) + min(max(e.x, e.y), 0.) - round_;
       float a = atan(p.y, p.x);
@@ -146,13 +138,13 @@ addEventListener("DOMContentLoaded", () => {
 
       vec3 around = c;
 
-      /* Melting: from the face outwards, along the same waves, with light on the edge of what is left */
-      float far = length((p - box * vec2(.03, -.19)) / box.y) + .07 * sin(q.x * 1.8) + .06 * sin(q.y * 2.3);
+      /* Melting: from the ball outwards, along the same waves, with light on the edge of what is left */
+      float far = length((p - box * vec2(.144, .22)) / box.y) + .07 * sin(q.x * 1.8) + .06 * sin(q.y * 2.3);
       float front = melt * 1.35 - .2;
       float left = smoothstep(front - .16, front + .2, far);
       float inside = smoothstep(.7, -.7, d);
       c = mix(c, vec3(1.), left * (1. - left) * 1.5);
-      c = mix(c, vec3(1.), smoothstep(-26., 0., d) * .38);
+      c = mix(c, vec3(1.), smoothstep(-26., 0., d) * .38 * (1. - .85 * grow));
 
       /* One pass of light over the finished picture */
       float band = (p.x + p.y * .45) / box.x - mix(-1.3, 1.3, sheen);
@@ -230,7 +222,6 @@ addEventListener("DOMContentLoaded", () => {
 
     if (paint) play(frame, { opacity: [0, 0] }, FULL, { fill: "none" });   /* nothing to see until it is covered */
     else play(frame, { opacity: [0, 1] }, 900);
-    play(frame, { boxShadow: ["0 24px 60px -16px #5b3fd600", "0 24px 60px -16px #5b3fd66b"] }, 1400, { delay: FULL, fill: "backwards" });
     play(haze, { "--clear": ["-45%", "125%"] }, 2200, { delay: FULL + 450, easing: "cubic-bezier(.45,0,.3,1)" });
     play(img, { transform: ["scale(1.1)", "none"] }, 2600, { delay: FULL, fill: "backwards" });
 
@@ -266,103 +257,102 @@ addEventListener("DOMContentLoaded", () => {
   };
 
   /* ---- The showing ---- */
-  const calm = () => about.getAnimations({ subtree: true }).forEach(a => a.animationName || a.cancel());   /* all but the ones in style.css */
-  const label = (text, name) => {
-    button.firstElementChild.textContent = text;
-    name ? button.setAttribute("aria-label", name) : button.removeAttribute("aria-label");
+  const calm = () => {
+    about.getAnimations({ subtree: true }).forEach(a => a.animationName || a.cancel());   /* all but the ones in style.css */
+    about.querySelectorAll(".writing").forEach(el => el.classList.remove("writing"));
   };
-  const setUp = () => {
-    about.style.minHeight = about.offsetHeight + "px";   /* the page below must not move while layouts change, */
-    me.style.minHeight = me.offsetHeight + "px";         /* and neither must the prompt */
+  const blank = () => {
     calm();
     about.dataset.look = "blank";
+    title.classList.add("old");
+    bio.classList.add("short");
+  };
+  const setUp = () => {
+    about.style.minHeight = about.offsetHeight + "px";   /* the page below must not move while layouts change */
     about.classList.add("live");
     say.textContent = reply.textContent = "";
     prompt.classList.remove("busy");
     send.classList.remove("on");
-    label("Skip", "Skip the animation");
-    about.append(desk);
   };
   const finish = () => {
     showing++;
-    const before = spot(prompt).y;
+    const focused = desk.contains(document.activeElement);
     clear();
     desk.remove();
     calm();
     delete about.dataset.look;
+    title.classList.remove("old");
+    bio.classList.remove("short");
     about.classList.remove("live");
-    about.style.minHeight = me.style.minHeight = "";
-    /* The prompt is ready to go again, back in its place if it was riding along the bottom of the window */
-    prompt.classList.remove("busy");
-    say.textContent = script.draft[0];
-    reply.textContent = script.rest;
-    send.classList.add("on");
-    label("Watch it again");
-    const moved = before - spot(prompt).y;
-    if (Math.abs(moved) > 1) play(prompt, { transform: [`translateY(${moved}px)`, "none"] }, 600, { easing: both, fill: "none" });
-    [say, reply].forEach(el => play(el, { opacity: [0, 1] }, 500, { fill: "none" }));
+    about.style.minHeight = "";
+    play(again, { opacity: [0, 1] }, 600, { fill: "none" });
+    if (focused) again.focus({ preventScroll: true });
   };
 
-  const show = async again => {
+  const show = async replay => {
     const mine = ++showing;
     hold = ms => new Promise((ok, no) => setTimeout(() => mine === showing ? ok() : no(STOP), ms));
     try {
-      /* 1. The first draft */
-      if (again) {
-        /* The words are still in the prompt, so only send them. What is there drifts off (no blur here: it stalls the page). */
-        about.classList.add("live");
-        label("Skip", "Skip the animation");
-        press();
-        prepare();
-        work(script.draft[1]);
+      about.append(desk);
+      play(prompt, [{ opacity: 0, transform: "translateY(36px) scale(.94)" }, { opacity: 1, transform: "none" }], 800);
+      prepare();
+      if (replay) {
+        /* What is there drifts off (no blur here: it stalls the page) */
+        skip.focus({ preventScroll: true });
         if (about.getBoundingClientRect().top < 0) about.scrollIntoView({ behavior: "smooth" });
         [title, photo, bio].forEach((el, i) => play(el, { opacity: 0, transform: "translateY(-14px) scale(.985)" }, 560, { delay: i * 70, easing: "ease-in-out" }));
-        await hold(760);
-        setUp();
-        say.textContent = script.draft[0];
-      } else {
-        await hold(200);
-        await type(script.draft[0]);
-      }
+        await hold(720);
+        blank();
+      } else await hold(450);
+
+      /* 1. The first draft */
+      await type(script.draft[0]);
       work(script.draft[1]);
       await Promise.race([img.decode().catch(() => {}), hold(3000)]);
       await hold(0);
       about.dataset.look = "draft";
-      play(wash, { opacity: [0, 1], "--clear": ["-45%", "125%"] }, 3200, { delay: 500, easing: "cubic-bezier(.4,0,.2,1)", fill: "backwards" });
-      [...copy.children].forEach(el => play(el, { opacity: [0, 0] }, 1));
-      const photoDone = img.naturalWidth ? generate(mine) : hold(0);
-      await hold(img.naturalWidth ? 3000 : 0);   /* the words start while the photo is still coming into focus */
-      [...copy.children].forEach(el => el.getAnimations().forEach(a => a.cancel()));
-      dream(copy.children, 170);
-      await Promise.all([photoDone, hold(1900)]);
+      write([...oldWords, bio.firstElementChild], { delay: img.naturalWidth ? 2500 : 0 });   /* starts while the picture is still coming into focus */
+      await Promise.all([img.naturalWidth && generate(mine), hold(img.naturalWidth ? 4400 : 1900)]);
       await hold(0);
       answer(script.draft[2]);
-      await hold(700);
+      await hold(600);
 
-      /* 2. Too much */
-      const c = spot(copy), room = about.clientWidth;
-      c.w = Math.max(...[...copy.children].map(el => spot(el).w));
-      arrive({ x: room * .5, y: c.y + c.h + 60 });
-      const left = Math.max(6, c.x - 14);
-      await drag({ x: left, y: c.y - 12, w: Math.min(c.w + 28, room - left - 12), h: c.h + 24 });
-      await type(script.plain[0]);
-      work(script.plain[1]);
+      /* 2. The headline. The box goes around both lines of the AI's own one. */
+      const room = about.clientWidth, around = (els, by) => {
+        const all = els.map(spot), x = Math.max(6, Math.min(...all.map(s => s.x)) - by), y = Math.min(...all.map(s => s.y)) - by;
+        return { x, y, w: Math.min(Math.max(...all.map(s => s.x + s.w)) + by, room - 12) - x, h: Math.max(...all.map(s => s.y + s.h)) + by - y };
+      };
+      const text = spot(bio);
+      arrive({ x: room * .6, y: text.y + text.h });
+      oldWords.forEach(w => { w.style.width = "fit-content"; });
+      await drag(around(oldWords, 8));
+      await type(script.words[0]);
+      work(script.words[1]);
       letGo(mark);
-      [...copy.children].reverse().forEach((el, i) => play(el, { opacity: 0, transform: "translateY(10px) scale(.97)" }, 320, { delay: i * 65, easing: both }));
-      play(wash, { opacity: 0 }, 650, { delay: 150 });
-      play(frame, { borderRadius: "0px", boxShadow: "0 24px 60px -16px #5b3fd600" }, 650, { delay: 150, easing: both });
-      await hold(850);
-      about.dataset.look = "plain";
-      frame.getAnimations().forEach(a => a.cancel());
-      enter([title, ...bio.children], 110);
-      await hold(650);
-      answer(script.plain[2]);
+      oldWords.forEach((w, i) => play(w, { opacity: 0, transform: "translateY(-40%)" }, 380, { delay: i * 60, easing: both }));
+      await hold(460);
+      title.classList.remove("old");
+      write(words);
+      await hold(1500);
+      answer(script.words[2]);
+      await hold(450);
+
+      /* 3. A paragraph the AI left out. Its place is already there, only empty. */
+      const tools = bio.lastElementChild;
+      await drag(around([tools], 8));
+      await type(script.tools[0]);
+      work(script.tools[1]);
+      letGo(mark);
+      bio.classList.remove("short");
+      write([tools]);
+      await hold(1450);
+      answer(script.tools[2]);
       await hold(350);
 
-      /* 3. This, over there. The target is the photo's own place in the finished layout. */
+      /* 4. This, over there. The target is the picture's own place in the finished layout. */
       delete about.dataset.look;
       const target = spot(photo);
-      about.dataset.look = "plain";
+      about.dataset.look = "draft";
       const p = spot(photo);
       await go(p.x + p.w * .6, p.y + p.h * .55, 480);
       play(pick, { opacity: [0, 1] }, 150);
@@ -383,10 +373,9 @@ addEventListener("DOMContentLoaded", () => {
       answer(script.place[2]);
       await hold(250);
 
-      /* 4. Motion: the same entrance the hero makes */
+      /* 5. Motion: the same entrance the hero makes */
       await type(script.motion[0]);
       work(script.motion[1]);
-      const words = lines.map(l => l.firstElementChild);
       play(frame, { clipPath: ["inset(0)", "inset(0 0 100%)"] }, 450, { easing: both });
       words.forEach((w, i) => play(w, { transform: ["none", "translateY(-120%)"] }, 400, { delay: i * 60, easing: both }));
       [...bio.children].forEach(b => play(b, { opacity: 0 }, 300));
@@ -398,7 +387,10 @@ addEventListener("DOMContentLoaded", () => {
       answer(script.motion[2]);
       await hold(150);
       await type(script.done);
-      await hold(1100);
+      await hold(700);
+      play(prompt, { opacity: 0, transform: "translateY(24px) scale(.96)" }, 420, { easing: both });
+      about.classList.remove("live");
+      await hold(420);
       finish();
     } catch (e) {
       if (e === STOP) return;
@@ -408,6 +400,7 @@ addEventListener("DOMContentLoaded", () => {
   };
 
   setUp();
+  blank();
   if (window.requestIdleCallback) requestIdleCallback(prepare); else setTimeout(prepare, 1000);
   const watch = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
@@ -416,15 +409,8 @@ addEventListener("DOMContentLoaded", () => {
   }, { rootMargin: "0px 0px -40%" });
   watch.observe(about);
 
-  /* While it plays only the button does something (Skip). At rest the whole prompt starts it again.
-     A click that lands just after the one turned into the other was meant for what was there before. */
-  let turned = 0;
-  prompt.addEventListener("click", e => {
-    const live = about.classList.contains("live");
-    if (live && !button.contains(e.target) || performance.now() - turned < 400) return;
-    turned = performance.now();
-    live ? finish() : show(true);
-  });
+  skip.addEventListener("click", finish);
+  again.addEventListener("click", () => { setUp(); show(true); });
 
   /* The pointer and its boxes are measured for one width. If that changes halfway, go straight to the result.
      (Height alone changes all the time on phones, as the address bar comes and goes.) */
@@ -434,6 +420,6 @@ addEventListener("DOMContentLoaded", () => {
     width = innerWidth;
     if (!about.classList.contains("live")) return;
     if (showing) finish();
-    else { finish(); showing = 0; setUp(); }   /* not started yet: just measure again */
+    else { finish(); showing = 0; setUp(); blank(); }   /* not started yet: just measure again */
   });
 });
