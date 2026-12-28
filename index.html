@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nithin Mohan portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean editorial style. A white opening screen sets a serif headline against three stepped image tiles for healthcare, entertainment and productivity work, and the rest of the page keeps that layout: headlines ending on a centre line, square flat tiles and small captions with orange arrows. An about section follows, which an AI appears to draft while the designer directs it into its final layout. The page then embeds an animated, video-like walkthrough of a medical device design-controls app, followed by its seven phases, a document-control project, more projects, and contact. Also known as a designer portfolio, personal site or case study page.">
+<meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean editorial style. The white opening screen introduces the designer with a serif headline, an abstract silk image and a short text, which an AI appears to draft while the designer directs it into its final layout. The rest of the page keeps that layout: headlines ending on a centre line, square flat tiles and small captions with orange arrows. The page then embeds an animated, video-like walkthrough of a medical device design-controls app, followed by its seven phases, a document-control project, more projects, and contact. Also known as a designer portfolio, personal site or case study page.">
 <meta name="description" content="Nithin Mohan — UI/UX designer and front-end developer creating experiences with code and creativity.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -18,11 +18,30 @@
 <script src="script.js"></script>
 <script src="about.js" defer></script>
 </head>
-<body class="front">
+<body class="front" id="top">
 
 <!-- The arrow used on every link below the hero -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ne" viewBox="0 0 10 10"><path d="M.5 9.500l9-9M1.500.5h8v8"/></symbol></svg>
 
+<!-- Top bar. It stays at the top of the window; the links in the middle appear once the page is scrolled (.at-top, see script.js and "Top bar" in style.css) -->
+<header class="topbar">
+  <a class="name" href="#top" aria-label="Portfolio, back to top">Portfolio</a>
+  <div class="slot">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#design-control">Major project</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="mail" href="mailto:nithinmhere@gmail.com">nithinmhere@gmail.com</a>
+  </div>
+  <a class="cv" href="assets/resume/Nithin_Mohan_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)">Resume<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+</header>
+
+<!-- Previous menu and hero, switched off for now. To bring them back: uncomment this, remove the .topbar above and body's id="top",
+     and in the current hero below remove the "opening" class and turn its h1 back into an h2.
 <nav class="home-nav" aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Nithin Mohan, back to top">Nithin</a>
@@ -59,19 +78,19 @@
     </ul>
   </div>
 </header>
+-->
 
 <main>
   <!-- Every section is drawn like the hero: a line down the middle of the page, a headline that ends on it, and flat tiles hung from it -->
 
-  <!-- About. This is the finished section. about.js plays how it was made the first time it comes into view: an AI drafts it,
+  <!-- Hero, which is also the about section. This is the finished version. about.js plays how it was made when the page opens: an AI drafts it,
        Nithin directs it, and these same elements end up where they are here. Without the script, or with reduced motion, it just shows. -->
-  <section id="about" aria-labelledby="about-title">
+  <section id="about" class="opening" aria-labelledby="about-title">
     <div class="duo me">
-      <h2 class="title" id="about-title"><span class="ln"><span>AI-powered,</span></span> <span class="ln"><span>human-judged designer.</span></span></h2>
-      <div class="photo"><span class="frame"><img src="assets/images/about-silk.webp" width="1200" height="1600" alt="Abstract render of a glossy black ball resting in folds of orange, pink and violet silk" decoding="async"></span></div>
+      <h1 class="title" id="about-title"><span class="ln"><span>AI-powered,</span></span> <span class="ln"><span>human-judged designer.</span></span></h1>
+      <div class="photo"><span class="frame"><img src="assets/images/about-silk.webp" width="1200" height="1600" alt="Abstract render of a glossy black ball resting in folds of orange, pink and violet silk" fetchpriority="high" decoding="async"></span></div>
       <div class="bio">
-        <p>I'm a UX designer, product designer and front-end developer. I take a product from first user flow to working interface, so the idea that's tested is the one that ships. I've worked across healthcare, entertainment, fintech, edtech and technology.</p>
-        <p>I'm proficient in <b>Figma</b> and <b>Claude</b> for design and AI, and in <b>React</b>, <b>Vue.js</b>, <b>JavaScript</b>, <b>HTML</b> and <b>CSS</b> for front-end work. For websites and stores, I use <b>WordPress</b>, <b>Webflow</b>, <b>Framer</b> and <b>Shopify</b>.</p>
+        <p>I'm Nithin Mohan, a product designer and front-end developer. I bring a blend of product design and front-end development expertise. I take products from the first user flow to a working interface, ensuring the ideas we test are the ones that ship. My experience spans healthcare, entertainment, fintech, edtech, and technology.</p>
       </div>
     </div>
   </section>
@@ -87,7 +106,7 @@
       </div>
     </div>
 
-    <!-- Reusable walkthrough component: see design-control-demo/README.md. The laptop stands on the bottom edge of the blue tile -->
+    <!-- Reusable walkthrough component: see design-control-demo/README.md. -->
     <div class="stage"><div class="stage-in">
       <iframe class="dc-embed" scrolling="no" src="design-control-demo/index.html" title="Design Control walkthrough: an animated tour of the app, step by step"></iframe>
     </div></div>

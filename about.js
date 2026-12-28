@@ -1,7 +1,7 @@
-/* The About section making itself. An AI drafts it in the site's own style, Nithin directs it (the headline, a missing
-   paragraph, the layout, some motion), and what is left standing is the real section from index.html: the headline, picture
+/* The hero (which is also the about section, #about) making itself. An AI drafts it in the site's own style, Nithin directs it (the headline,
+   the layout, some motion), and what is left standing is the real section from index.html: the headline, picture
    and text are the same elements all the way through, only their layout changes (data-look, see "About" in style.css).
-   Plays once, when the section comes into view. The prompt is only there while it plays. Skip ends it at any point,
+   Plays once, when the page opens (or when the section first comes into view). The prompt is only there while it plays. Skip ends it at any point,
    and "Play again" starts it over. */
 addEventListener("DOMContentLoaded", () => {
   const about = document.getElementById("about");
@@ -9,9 +9,8 @@ addEventListener("DOMContentLoaded", () => {
 
   /* What Nithin types and what the AI answers: [prompt, while working, when done] */
   const script = {
-    draft: ["Design my about section.", "Generating a first draft", "Here's a first draft."],
+    draft: ["Design my hero section.", "Generating a first draft", "Here's a first draft."],
     words: ["Too generic. Say how I work.", "Rewriting the headline", "How about this?"],
-    tools: ["Add my tools here.", "Filling in the details", "Added."],
     place: ["Put this over there.", "Moving the picture", "Moved."],
     motion: ["Now add some motion.", "Adding motion", "How's that?"],
     done: "That's the one."
@@ -265,7 +264,6 @@ addEventListener("DOMContentLoaded", () => {
     calm();
     about.dataset.look = "blank";
     title.classList.add("old");
-    bio.classList.add("short");
   };
   const setUp = () => {
     about.style.minHeight = about.offsetHeight + "px";   /* the page below must not move while layouts change */
@@ -282,7 +280,6 @@ addEventListener("DOMContentLoaded", () => {
     calm();
     delete about.dataset.look;
     title.classList.remove("old");
-    bio.classList.remove("short");
     about.classList.remove("live");
     about.style.minHeight = "";
     play(again, { opacity: [0, 1] }, 600, { fill: "none" });
@@ -337,19 +334,7 @@ addEventListener("DOMContentLoaded", () => {
       answer(script.words[2]);
       await hold(450);
 
-      /* 3. A paragraph the AI left out. Its place is already there, only empty. */
-      const tools = bio.lastElementChild;
-      await drag(around([tools], 8));
-      await type(script.tools[0]);
-      work(script.tools[1]);
-      letGo(mark);
-      bio.classList.remove("short");
-      write([tools]);
-      await hold(1450);
-      answer(script.tools[2]);
-      await hold(350);
-
-      /* 4. This, over there. The target is the picture's own place in the finished layout. */
+      /* 3. This, over there. The target is the picture's own place in the finished layout. */
       delete about.dataset.look;
       const target = spot(photo);
       about.dataset.look = "draft";
@@ -373,7 +358,7 @@ addEventListener("DOMContentLoaded", () => {
       answer(script.place[2]);
       await hold(250);
 
-      /* 5. Motion: the same entrance the hero makes */
+      /* 4. Motion: lines rise, the picture opens upwards */
       await type(script.motion[0]);
       work(script.motion[1]);
       play(frame, { clipPath: ["inset(0)", "inset(0 0 100%)"] }, 450, { easing: both });

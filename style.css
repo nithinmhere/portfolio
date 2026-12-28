@@ -130,21 +130,25 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .photo{position:relative;z-index:1;grid-area:2/2;align-self:start;width:var(--pw)}
 .front .frame{display:block;position:relative;overflow:hidden;aspect-ratio:3/4}
 .front .frame :is(img,canvas){display:block;width:100%;height:100%;object-fit:cover}
-.front .bio{grid-area:2/2;margin-left:calc(var(--pw) + var(--gap));max-width:34em}
+.front .bio{grid-area:2/2;margin-left:calc(var(--pw) + var(--gap));max-width:34em;padding-bottom:44px}   /* room for Play again under a long text */
 .front .bio p{font-size:clamp(16px,1.1vw,20px);line-height:1.5}
 .front .bio p+p{margin-top:1em}
 .front .bio b{font-weight:500}
 
+/* About as the hero: it fills the first screen together with the top bar */
+.front main:has(>.opening){padding-top:0}
+.front #about.opening{min-height:calc(100svh - var(--above) - 40px);padding-top:0;scroll-margin-top:200px}
+.front .opening .me{padding-top:calc(10px + clamp(20px,2.4vw,48px))}
+
 /* About, while it is being made (about.js). data-look on the section says how far along it is:
    blank, then draft (the AI's layout), then nothing, which is the layout above. The draft also has the AI's own
-   headline (.old on the title shows the .was lines) and no second paragraph yet (.short on the text). */
+   headline (.old on the title shows the .was lines). */
 .front #about::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#d4d4d9 1px,transparent 1.5px) 50% 0/24px 24px;-webkit-mask:linear-gradient(transparent,#000 12%,#000 80%,transparent);mask:linear-gradient(transparent,#000 12%,#000 80%,transparent);opacity:0;transition:opacity .8s;pointer-events:none}
 .front #about.live::before{opacity:1}
 .front #about[data-look=blank] :is(.me .title,.photo,.bio){opacity:0;pointer-events:none}
 .front .me .was{display:none}
 .front .me .old .was{display:block}
 .front .me .old .ln:not(.was){position:absolute;opacity:0}
-.front .me .short p+p{opacity:0}
 /* Words the AI is writing. The gradient is three times as long as the text, and about.js slides it: first nothing, then the colours, then ink */
 .front .writing{color:transparent;background:linear-gradient(100deg,var(--ink) 36%,#ff7a3d 43%,#ff8fc0 49%,#9568f5 55%,#4ab4f7 60%,transparent 66%) 100% 100%/300% 100%;-webkit-background-clip:text;background-clip:text}
 .front .bio .writing{background-image:linear-gradient(176deg,var(--ink) 39%,#ff7a3d 44%,#ff8fc0 49%,#9568f5 53%,#4ab4f7 57%,transparent 61%);background-size:100% 300%}
@@ -185,16 +189,15 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .prompt button,.front .again{min-height:32px;padding:0 6px;border:0;background:none;color:var(--ink);font:500 14px/20px var(--body);white-space:nowrap;cursor:pointer}
 .front .prompt button{border-radius:8px}
 .front .prompt button:hover,.front .again:hover{text-decoration:underline;text-underline-offset:3px}
-.front .again{grid-area:2/1;place-self:end;display:flex;align-items:center;gap:9px;min-height:44px;margin:0 calc(var(--mid) - 6px) -12px 0}
+.front .again{grid-area:2/2;place-self:end start;display:flex;align-items:center;gap:9px;min-height:44px;margin:0 0 -12px calc(var(--pw) + var(--gap) - 6px)}   /* beside the photo, level with its bottom edge */
 .front .again svg{width:12px;height:12px;overflow:visible;fill:none;stroke:var(--orange);stroke-width:1.1}
 .front #about:is(.live,[data-look]) .again{visibility:hidden}
 
-/* Design Control. The walkthrough lives in design-control-demo/ and is embedded here. --f is the frame's width.
-   Inside it the laptop starts 16px down, leaves 24px each side, and is .582 as tall as it is wide,
-   which gives the height of the blue tile it stands on (the blue is the hero's healthcare tile). */
+/* Design Control. The walkthrough lives in design-control-demo/ and is embedded here. --f is the frame's width. */
 .front .stage{container-type:inline-size;margin:clamp(36px,4.6vw,88px) var(--edge) 0}
-.front .stage-in{--f:min(76cqw,1248px);--top:clamp(20px,5cqw,88px);position:relative;padding-top:var(--top)}
-.front .stage-in::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--top) + 16px + (var(--f) - 48px)*.582);background:linear-gradient(#73adfd,#9ac3fb)}
+/* On short windows the frame gives way, so the laptop and its controls fit on one screen under the top bar. The 266px are the bar (60),
+   the laptop's drop (16), the controls and caption (166) and a little air (24); --air is some more, on larger windows. It stops at 720px, where the app is still readable. */
+.front .stage-in{--air:clamp(20px,min(5cqw,5svh),88px);--f:min(76cqw,1248px,max(720px,(100svh - 266px - var(--air))/.582 + 48px))}
 .front .dc-embed{display:block;position:relative;width:var(--f);margin-inline:auto;border:0;aspect-ratio:1200/860;background:transparent}
 .front .phases{margin-top:clamp(80px,9vw,176px)}
 .front .phase{grid-area:2/1;justify-self:end;margin:clamp(14px,1.4vw,28px) var(--mid) 0 0;text-align:right}
@@ -249,6 +252,41 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front nav ul a{padding-inline:0;color:var(--ink);font-weight:500}
 .front nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
 
+/* ---------- Top bar ---------- */
+/* One line that stays: name, email and resume. --above is the space over it at the top of the page; it sticks once that has
+   scrolled down to 20px. The menu links start on the middle line and appear when script.js takes .at-top off <html>. */
+.front{--above:clamp(20px,4.4svh,40px)}
+.front .topbar{position:sticky;top:calc(20px - var(--above));z-index:20;display:flex;align-items:center;gap:clamp(16px,2.2vw,40px);padding:var(--above) var(--edge) 20px;background:#fff;font:500 14px/20px var(--body)}
+.front .topbar a{text-decoration:none;white-space:nowrap}
+.front .topbar>a,.front .mail{margin-block:-12px;padding-block:12px}
+.front .topbar a:hover{text-decoration:underline;text-underline-offset:4px}
+.front .slot{flex:1;display:grid;align-items:center;justify-items:end}
+.front .slot>*{grid-area:1/1}
+.front .mail{color:var(--orange);transition:opacity .3s,visibility .3s}
+.front .topbar .cv{display:flex;align-items:center;gap:9px}
+.front .topbar nav{position:absolute;top:var(--above);left:50%;z-index:auto;margin-block:-14px;background:none}
+.front .topbar nav li{transition:opacity .4s,transform .6s var(--ease)}
+.front .topbar nav li:nth-child(n){display:block}
+.front .topbar nav li:nth-child(2){transition-delay:.05s}
+.front .topbar nav li:nth-child(3){transition-delay:.1s}
+.front .topbar nav li:nth-child(4){transition-delay:.15s}
+/* Hidden at the top of the page, but tabbing into the links still shows them */
+.at-top .topbar nav:not(:focus-within){pointer-events:none}
+.at-top .topbar nav:not(:focus-within) li{opacity:0;transform:translateY(-10px);transition-delay:0s}
+/* No room for the links and the email side by side: the links take the email's place */
+@media (max-width:1240px){
+  :is(html:not(.at-top) .topbar,.topbar:has(nav:focus-within)) .mail{opacity:0;visibility:hidden}
+}
+@media (max-width:900px){
+  .front .topbar nav{position:static}
+}
+@media (max-width:600px){
+  .front .topbar nav li:nth-child(2){display:none}
+}
+@media (max-width:359px){
+  .front .topbar .name{display:none}
+}
+
 /* Narrow screens do what the hero does: headlines move to the left edge, tiles go under them */
 @media (max-width:900px){
   .front main{padding-top:clamp(64px,12vw,110px)}
@@ -257,19 +295,20 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
   .front .duo>*{grid-area:auto!important}
   .front .title,.front .flip .title{justify-self:start;margin:0 0 clamp(16px,3vw,26px);font-size:min(11.3vw,72px);text-align:left}
   .front .strip{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(32px,7vw,56px)}
-  .front .stage-in{--f:min(100cqw,1248px);--top:12px}
+  .front .stage-in{--f:min(100cqw,1248px)}
   .front .phase{justify-self:start;margin:0 0 20px;text-align:left}
   .front .phase .links{justify-content:flex-start}
   .front .rail button{font-size:min(10vw,56px)}
   .front .doc-tile{margin:0}
   /* About: headline, photo, text. The photo starts on the left and gets sent to the right. */
   .front #about{padding-top:20px}
+  .front .opening .me{padding-top:calc(10px + clamp(32px,8vw,64px))}
   .front .me{--pw:min(56%,340px);--gap:20px;grid-template-rows:none}
   .front .me>*{order:1}
   .front .me .title{align-items:flex-start;font-size:min(10.6vw,72px)}   /* the second line is a long one */
   .front .photo{justify-self:end}
   .front #about[data-look] .photo{order:0;justify-self:start;margin:0 0 18px}
-  .front .bio,.front #about[data-look] .bio{width:auto;margin:22px 0 0}
+  .front .bio,.front #about[data-look] .bio{width:auto;margin:22px 0 0;padding:0}
   .front #about[data-look] .title{margin:0}
   .front .again{justify-self:start;margin:10px 0 0;padding:0}
   .front .flip .side{padding-top:22px}
@@ -292,7 +331,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
   .front .prompt .say{font-size:16px}
   .front .reach a{font-size:min(8.2vw,40px)}
   .front nav .wrap{display:flex}
-  /* About is the next thing on the page, so its link is the first to go */
+  /* About is the top of the page, where the logo goes too, so its link is the first to go */
   .front nav ul li:nth-child(1){display:none}
   .front nav ul li:nth-child(3){display:block}
 }
@@ -377,16 +416,18 @@ h1 .w>span{display:inline-block;padding-bottom:.2em;transform-origin:0 100%}
 @keyframes quarter{to{transform:rotate(1turn)}}
 @keyframes turn{to{--turn:360deg}}
 @media (prefers-reduced-motion:no-preference){
-  .anim :is(h1 .w>span,.home-bar,.tile-img,.tile-name){
+  .anim :is(h1 .w>span,.home-bar,.topbar,.tile-img,.tile-name){
     animation:var(--k) var(--d,1s) var(--ease) var(--t,0s) both paused}
-  .go :is(h1 .w>span,.home-bar,.tile-img,.tile-name){animation-play-state:running}
+  .go :is(h1 .w>span,.home-bar,.topbar,.tile-img,.tile-name){animation-play-state:running}
   h1 .w>span{--k:rise;--d:1.3s;--t:calc(.1s + var(--i)*.14s)}
-  .home-bar{--k:show;--t:.1s}
+  .home-bar,.topbar{--k:show;--t:.1s}
   .tile-img{--k:unveil;--d:1.3s;--t:calc(.45s + var(--i)*.13s)}
   .tile-name{--k:show;--t:1.2s}
   /* Tiles below the hero open the same way, once each, when script.js sees them (.seen) */
   .anim .front .shot{clip-path:inset(100% 0 0)}
   .anim .front .shot.seen{clip-path:none;animation:unveil 1.3s var(--ease) both}
+  /* The hero is on screen from the start, so keep it out of sight until about.js has cleared it for the first draft */
+  .anim:not(.go) .opening .me{visibility:hidden}
   .phase.swap>*{animation:up .5s var(--ease)}
   .busy .halo::before,.busy .halo::after{animation:turn 3.2s linear infinite}
   .prompt:not(.busy) .say:empty::after{animation:blink 1.1s steps(1) infinite}
@@ -394,6 +435,6 @@ h1 .w>span{display:inline-block;padding-bottom:.2em;transform-origin:0 100%}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.home-nav,.tile-img img,.tile-name svg,.shot img,.ne,.rail button{transition:none}
+  .btn,.home-nav,.front .topbar nav li,.front .mail,.tile-img img,.tile-name svg,.shot img,.ne,.rail button{transition:none}
   .tiles a:hover :is(img,svg),.front a:hover>.shot img,.front a:hover>.ne,.front .piece>a:hover .ne{transform:none}
 }

@@ -13,7 +13,7 @@
   setTimeout(go, 1500);
 }
 
-/* Navigation: hidden over the hero's own top line, slides in once that has scrolled away (.at-top in style.css) */
+/* Top bar: its menu links stay hidden at the top of the page and appear once it is scrolled (.at-top in style.css) */
 {
   const update = () => document.documentElement.classList.toggle("at-top", scrollY <= 100);
   update();
