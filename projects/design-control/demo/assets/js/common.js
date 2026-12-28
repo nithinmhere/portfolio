@@ -626,8 +626,8 @@
   const NAVROUTE = { dashboard: 'dashboard', planning: 'plan', inputs: 'inputs', outputs: 'outputs', verification: 'vv/ver', validation: 'vv/val', transfer: 'transfer', pms: 'pms', trace: 'trace', dhf: 'dhf', changes: 'changes', risk: 'risk', audit: 'audit' };
   const BADGES = {};
   const badge = (navKey, fn) => { BADGES[navKey] = fn; };
-  /* Medtech mark: an M drawn as a pulse trace. Same artwork as assets/img/medtech-mark.svg (the tab icon) */
-  const LOGO = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M4 22h4.5L12 9.5l4 10 4-10L23.5 22H28"/></svg>';
+  /* Medtech mark: a medical plus made of two folded ribbons. The tab icon, assets/img/medtech-mark.svg, is the same artwork on a white tile so it shows on dark tabs */
+  const LOGO = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="medtech-ribbon"><stop stop-color="#35b8e6"/><stop offset="1" stop-color="#4a7cf5"/></linearGradient></defs><path fill="#1c2756" d="M12 3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2C19.7 8.2 16.5 10.5 12 11.5z"/><path fill="url(#medtech-ribbon)" d="M3 12C12.5 12 19.6 9 20 3C20 13 13.5 20 3 20a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/><g transform="rotate(180 16 16)"><path fill="#1c2756" d="M12 3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2C19.7 8.2 16.5 10.5 12 11.5z"/><path fill="url(#medtech-ribbon)" d="M3 12C12.5 12 19.6 9 20 3C20 13 13.5 20 3 20a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/></g></svg>';
   const side = navId => {
     const mine = tasksFor(V.me).length;
     return `<aside class="side">
