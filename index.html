@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nithin Mohan portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean Apple-like style. A centered serif headline rises in word by word with a small pill-shaped portrait inside it, then a warm peach spotlight section embeds an animated, video-like walkthrough of a medical device design-controls app with steps, arrows and captions, followed by key figures, notes on complexity, more projects, an about section with a portrait, and contact. Also known as a designer portfolio, personal site or case study page.">
+<meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean editorial style. A white opening screen sets a serif headline against three stepped image tiles for healthcare, entertainment and productivity work, and the rest of the page keeps that layout: headlines ending on a centre line, square flat tiles and small captions with orange arrows. An about section follows, which an AI appears to draft while the designer directs it into its final layout. The page then embeds an animated, video-like walkthrough of a medical device design-controls app, followed by its seven phases, a document-control project, more projects, and contact. Also known as a designer portfolio, personal site or case study page.">
 <meta name="description" content="Nithin Mohan — UI/UX designer and front-end developer creating experiences with code and creativity.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -16,147 +16,115 @@
 <link rel="stylesheet" href="style.css">
 <script src="assets/vendor/lenis/lenis.min.js" defer></script>
 <script src="script.js"></script>
+<script src="about.js" defer></script>
 </head>
-<body> 
+<body class="front">
 
-<nav aria-label="Main">
+<!-- The arrow used on every link below the hero -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ne" viewBox="0 0 10 10"><path d="M.5 9.500l9-9M1.500.5h8v8"/></symbol></svg>
+
+<nav class="home-nav" aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Nithin Mohan, back to top">Nithin</a>
     <ul>
+      <li><a href="#about">About</a></li>
       <li><a href="#design-control">Major project</a></li>
       <li><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="hero-copy">
-    <div class="hero-top">
-      <h1 aria-label="AI-powered. Human-judged."><span class="w"><span style="--i:0">AI-powered.</span></span><br><span class="w"><span style="--i:1">Human-judged.</span></span></h1>
-      <!-- An app screen being made: AI drafts it, the orange cursor corrects it twice, then it's finished.
-           The markup is the finished screen (shown as is without script or with reduced motion); script.js plays the steps s1 to s8. -->
-      <div class="hero-screen me s1 s2 s3 s4 s5 s6 s7">
-        <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="stage" role="img" aria-label="An app being designed: AI drafts a crowded wireframe, Nithin clears the extra cards and enlarges the round picture, and the finished screen appears.">
-          <div class="glow"></div>
-          <div class="el orb" style="--i:0">
-            <i></i><svg class="cross" viewBox="0 0 10 10"><path d="M0 0 10 10M10 0 0 10"/></svg>
-            <span class="lens"><svg class="view" viewBox="0 0 84 76" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="hs-sky" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#e4dcf7"/><stop offset=".5" stop-color="#ffe0e2"/><stop offset="1" stop-color="#ffdcc2"/></linearGradient>
-                <radialGradient id="hs-sun"><stop stop-color="#fff8ea"/><stop offset=".22" stop-color="#ffe3bf"/><stop offset="1" stop-color="#ffd2ac" stop-opacity="0"/></radialGradient>
-                <linearGradient id="hs-far" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9b9c6"/><stop offset="1" stop-color="#f8d3cd" stop-opacity=".2"/></linearGradient>
-                <linearGradient id="hs-mid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3a893"/><stop offset="1" stop-color="#fbd2bd" stop-opacity=".5"/></linearGradient>
-                <linearGradient id="hs-near" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#e58f7f"/><stop offset="1" stop-color="#f6b99e"/></linearGradient>
-                <radialGradient id="hs-mist"><stop stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-              </defs>
-              <path fill="url(#hs-sky)" d="M0 0h84v76H0z"/><circle cx="55" cy="26" r="27" fill="url(#hs-sun)"/><circle cx="55" cy="26" r="6.5" fill="#fffaf1"/>
-              <path fill="url(#hs-far)" d="M0 33c10-5 19-3 27 2 9 5 17 1 27-1 11-2 20 2 30 5v37H0z"/><ellipse cx="50" cy="48" rx="42" ry="8" fill="url(#hs-mist)" opacity=".8"/>
-              <path fill="url(#hs-mid)" d="M0 44c12-4 21 0 29 7 7 6 14 9 25 10 12 1 20 1 30 5v10H0z"/><ellipse cx="22" cy="62" rx="38" ry="7" fill="url(#hs-mist)" opacity=".65"/>
-              <path fill="url(#hs-near)" d="M0 60c13-3 24 0 33 6 6 4 13 7 22 10H0z"/><path fill="none" stroke="#fff" stroke-opacity=".85" stroke-width=".7" stroke-linecap="round" stroke-dasharray="1.4 2.2" d="M22 74c3-5 10-5 11-9s-8-5-6-10"/>
-            </svg></span>
-            <span class="frame"></span>
-          </div>
-          <div class="el title" style="--i:1"><i></i><i></i><b>Slow down.<span>A quiet moment before bed.</span></b></div>
-          <div class="el tiles" style="--i:2"><i></i><i></i><i></i><i></i></div>
-          <div class="el begin" style="--i:3"><i></i><b>Begin</b></div>
-          <svg class="mark" viewBox="0 0 56 78"><linearGradient id="hs-ink" gradientUnits="userSpaceOnUse" x1="0" y1="21" x2="54" y2="57"><stop stop-color="#ff9d8a"/><stop offset="1" stop-color="#ff7a45"/></linearGradient><path pathLength="1" d="M39 21.4C29 18.6 10 20 4.8 28 1 35 1.8 50 8 55.4c8 5 32 5.4 40 .6 7-5 7.2-22 2.8-29C46 20.6 30 19.4 15 23"/></svg>
-          <div class="motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <svg class="cursor" viewBox="0 0 20 20"><path d="M1 1l5.6 16 2.9-6.6L16 7.4z"/></svg>
-        </div>
-        <div class="say">
-          <p aria-hidden="true"><b>Nithin</b><span class="busy"><i></i><i></i><i></i></span><svg class="tick" viewBox="0 0 20 16"><path pathLength="1" d="M2 9c2 1 3.5 2.8 4.6 5C9 8.5 12.5 4.5 18 1.5"/></svg><span class="line"><span>That’s the one.</span> <span>Ship it.</span></span></p>
-          <button type="button" aria-label="Pause animation" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 5v10M13 5v10"/><path class="play" d="M7 4.500v11l8.500-5.500z"/></svg></button>
-        </div>
-      </div>
-      <div class="hero-foot">
-        <span class="hero-photo"><img src="assets/images/Thoughtful%20Pose%20Before%20a%20Colorful%20Mural.png" alt="Portrait of Nithin Mohan" fetchpriority="high"></span>
-        <div class="intro">
-          <p>I'm Nithin Mohan, a product designer and front-end developer. I craft seamless digital experiences across entertainment, fintech, edtech, healthcare and more: user-centric work that looks great and drives real business impact.</p>
-          <div class="hero-links">
-          <a class="discover" href="#design-control">Discover <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-      </div>
+<header class="home" id="top">
+  <div class="home-grid">
+    <div class="home-bar">
+      <p>Portfolio</p>
+      <p>Product Designer<br>Front-end Developer<br><a href="mailto:nithinmhere@gmail.com">nithinmhere@gmail.com</a></p>
+      <p class="cv"><a href="assets/resume/Nithin_Mohan_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)">Resume<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
     </div>
+    <h1 aria-label="Creating experiences with code and creativity"><span class="w"><span style="--i:0">Creating experiences</span></span><br><span class="w"><span style="--i:1">with code and creativity</span></span></h1>
+    <ul class="tiles">
+      <li class="tile-l"><a href="projects/design-control/case-study/index.html" target="_blank" rel="noopener" aria-label="Healthcare: Design Control case study">
+        <span class="tile-img" style="--i:0"><img src="assets/images/hero-healthcare.jpg" width="716" height="800" alt="" fetchpriority="high"></span>
+        <span class="tile-name">Healthcare<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M.5 9.500l9-9M1.500.5h8v8"/></svg></span>
+      </a></li>
+      <li class="tile-m"><a href="projects/eventzy/case-study/index.html" target="_blank" rel="noopener" aria-label="Entertainment: Eventzy case study">
+        <span class="tile-img" style="--i:1"><img src="assets/images/hero-entertainment.jpg" width="527" height="611" alt="" fetchpriority="high"></span>
+        <span class="tile-name">Entertainment<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M.5 9.500l9-9M1.500.5h8v8"/></svg></span>
+      </a></li>
+      <li class="tile-s"><a href="projects/focus/case-study/index.html" target="_blank" rel="noopener" aria-label="Productivity: Focus case study">
+        <span class="tile-img" style="--i:2"><img src="assets/images/hero-productivity.jpg" width="463" height="463" alt="" fetchpriority="high"></span>
+        <span class="tile-name">Productivity<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M.5 9.500l9-9M1.500.5h8v8"/></svg></span>
+      </a></li>
+    </ul>
   </div>
-  <div class="fade" aria-hidden="true"></div>
 </header>
 
 <main>
-  <section id="design-control" class="spot" aria-labelledby="dc-title">
-    <div class="wrap">
-      <!-- The story in one picture: loose files around the title, each with a thread running down into the app -->
-      <div class="spot-top">
-        <div class="spot-head">
-          <p class="kicker">Major project</p>
-          <h2 id="dc-title">Design Control</h2>
-          <p class="spot-sub">From fragmented processes to a connected workflow</p>
-          <ul class="tags"><li>Healthcare</li><li>Web app</li><li>UI/UX</li></ul>
-        </div>
-        <div class="mess" role="img" aria-label="Loose documents, a spreadsheet, an email, a folder, a note and a test report, each connected by a thread to the Design Control app below">
-          <!-- Drawn in percentages of the box: wide screens use the first set, narrow ones the second -->
-          <svg class="threads wide" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M9 26C9 70 40 58 40 100"/><path d="M19 55C19 84 44 70 44 100"/><path d="M7 84C12 98 36 84 36 100"/><path d="M91 24C91 70 60 58 60 100"/><path d="M80 56C80 84 56 70 56 100"/><path d="M93 84C88 98 64 84 64 100"/></svg>
-          <svg class="threads slim" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M16 40C16 80 42 66 42 100"/><path d="M39 62C39 84 47 78 47 100"/><path d="M63 40C63 80 53 70 53 100"/><path d="M86 60C86 86 58 74 58 100"/></svg>
-          <div class="scrap doc"><b>Design plan v7 FINAL.docx</b><i></i><i></i><i></i></div>
-          <div class="scrap mail"><small>Re: Re: Re:</small><b>Who signs this off?</b></div>
-          <div class="scrap folder"><b>Outputs (old)</b></div>
-          <div class="scrap sheet"><b>Requirements.xlsx</b><span></span></div>
-          <div class="scrap memo">Is this the latest version?</div>
-          <div class="scrap test"><b>Test run 3</b><span><s>Fail</s> Pass</span></div>
-        </div>
-      </div>
+  <!-- Every section is drawn like the hero: a line down the middle of the page, a headline that ends on it, and flat tiles hung from it -->
 
-      <!-- Reusable walkthrough component: see design-control-demo/README.md -->
-      <iframe class="dc-embed" scrolling="no" src="design-control-demo/index.html" title="Design Control walkthrough: an animated tour of the app, step by step"></iframe>
-
-      <div class="answers">
-        <!-- Seven phases. script.js swaps the sentence and link when a phase is picked; the first one is written out here -->
-        <h3>Seven clear phases</h3>
-        <ol class="rail" style="--at:0">
-          <li><button type="button" aria-pressed="true"><i></i>Planning</button></li>
-          <li><button type="button" aria-pressed="false"><i></i>Inputs</button></li>
-          <li><button type="button" aria-pressed="false"><i></i>Outputs</button></li>
-          <li><button type="button" aria-pressed="false"><i></i>Verification</button></li>
-          <li><button type="button" aria-pressed="false"><i></i>Validation</button></li>
-          <li><button type="button" aria-pressed="false"><i></i>Transfer</button></li>
-          <li><button type="button" aria-pressed="false"><i></i>Post-market</button></li>
-        </ol>
-        <div class="phase" aria-live="polite">
-          <p class="phase-what">Scope, team, milestones and approvers are set before any design work begins.</p>
-          <a href="projects/design-control/case-study/gates/design-planning.html" target="_blank" rel="noopener"><span class="phase-link">See Planning</span> <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="also">
-          <div><h3>Clear ownership</h3><p>Role-based access and named approvers for every phase.</p></div>
-          <div><h3>Full traceability</h3><p>Every record links to the next, with one audit trail for every change.</p></div>
-        </div>
+  <!-- About. This is the finished section. about.js plays how it was made the first time it comes into view: an AI drafts it,
+       Nithin directs it, and these same elements end up where they are here. Without the script, or with reduced motion, it just shows. -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="duo me">
+      <h2 class="title" id="about-title"><span class="ln"><span>Design and code,</span></span> <span class="ln"><span>in one pair of hands.</span></span></h2>
+      <div class="photo"><span class="frame"><img src="assets/images/portrait.webp" width="900" height="1195" alt="Nithin Mohan in sunglasses and a sage sweater, one hand at the collar, looking to the side, in front of a painted mural of a pink and orange fish on a blue wall" decoding="async"></span></div>
+      <div class="bio">
+        <p>I'm a UX designer, product designer and front-end developer. I take a product from first user flow to working interface, so the idea that's tested is the one that ships. I've worked across healthcare, entertainment, fintech, edtech and technology.</p>
+        <p>I'm proficient in <b>Figma</b> and <b>Claude</b> for design and AI, and in <b>React</b>, <b>Vue.js</b>, <b>JavaScript</b>, <b>HTML</b> and <b>CSS</b> for front-end work. For websites and stores, I use <b>WordPress</b>, <b>Webflow</b>, <b>Framer</b> and <b>Shopify</b>.</p>
       </div>
-      <div class="cta"><a class="btn primary dc-more" href="projects/design-control/case-study/index.html" target="_blank" rel="noopener">View Design Control case study <span aria-hidden="true">→</span></a>
-        <a class="btn demo" href="projects/design-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the working demo of Design Control"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.500v11l10-5.500z"/></svg>Try the working demo</a></div>
     </div>
   </section>
 
-  <!-- Second featured project: title and buttons, the screen on a warm panel, then three points -->
-  <section id="document-control" aria-labelledby="doc-title">
-    <div class="wrap feat">
-      <div class="feat-head">
-        <div>
-          <p class="kicker">Featured project</p>
-          <h2 id="doc-title">Document Control</h2>
-          <ul class="tags"><li>Quality</li><li>Web App</li><li>UI/UX</li></ul>
-        </div>
-        <div>
-          <p class="feat-sub">A role-based workflow for reviewing, approving, and releasing controlled documents with clear ownership at every stage.</p>
-          <div class="cta">
-            <a class="btn primary dc-more" href="projects/document-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View Document Control case study">View case study <span aria-hidden="true">→</span></a>
-            <a class="btn demo" href="projects/document-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the working demo of Document Control"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.500v11l10-5.500z"/></svg>Try the working demo</a>
-          </div>
-        </div>
+  <section id="design-control" aria-labelledby="dc-title">
+    <div class="duo">
+      <div class="strip"><p>Major project</p><p>Healthcare<br>Web app<br>UI/UX</p></div>
+      <h2 class="title" id="dc-title">Design Control</h2>
+      <div class="side">
+        <p class="sub">From fragmented processes to a connected workflow</p>
+        <p class="links"><a href="projects/design-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View Design Control case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+          <a href="projects/design-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the working demo of Design Control">Working demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
       </div>
-      <a class="feat-shot" href="projects/document-control/case-study/index.html" target="_blank" rel="noopener" aria-label="Document Control case study"><img src="assets/images/document_control.png" width="2180" height="1600" alt="Document Control review screen: a procedure at the quality manager review step, with buttons to assign a reviewer, request a revision or approve" loading="lazy"></a>
-      <ul class="feat-list">
+    </div>
+
+    <!-- Reusable walkthrough component: see design-control-demo/README.md. The laptop stands on the bottom edge of the blue tile -->
+    <div class="stage"><div class="stage-in">
+      <iframe class="dc-embed" scrolling="no" src="design-control-demo/index.html" title="Design Control walkthrough: an animated tour of the app, step by step"></iframe>
+    </div></div>
+
+    <!-- Seven phases. script.js swaps the sentence and link when a phase is picked; the first one is written out here -->
+    <div class="duo phases">
+      <h3 class="title">Seven clear phases</h3>
+      <div class="phase" aria-live="polite">
+        <p class="phase-what">Scope, team, milestones and approvers are set before any design work begins.</p>
+        <p class="links"><a href="projects/design-control/case-study/gates/design-planning.html" target="_blank" rel="noopener"><span class="phase-link">See Planning</span><svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+      </div>
+      <ol class="rail">
+        <li><button type="button" aria-pressed="true">Planning</button></li>
+        <li><button type="button" aria-pressed="false">Inputs</button></li>
+        <li><button type="button" aria-pressed="false">Outputs</button></li>
+        <li><button type="button" aria-pressed="false">Verification</button></li>
+        <li><button type="button" aria-pressed="false">Validation</button></li>
+        <li><button type="button" aria-pressed="false">Transfer</button></li>
+        <li><button type="button" aria-pressed="false">Post-market</button></li>
+      </ol>
+      <ul class="facts">
+        <li><h3>Clear ownership</h3><p>Role-based access and named approvers for every phase.</p></li>
+        <li><h3>Full traceability</h3><p>Every record links to the next, with one audit trail for every change.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Second featured project: the hero's layout mirrored, tile on the left and headline on the right -->
+  <section id="document-control" class="duo flip" aria-labelledby="doc-title">
+    <div class="strip"><p>Featured project</p><p>Quality<br>Web app<br>UI/UX</p></div>
+    <h2 class="title" id="doc-title">Document Control</h2>
+    <a class="doc-tile" href="projects/document-control/case-study/index.html" target="_blank" rel="noopener" aria-label="Document Control case study"><span class="shot"><img src="assets/images/document_control.png" width="2180" height="1600" alt="Document Control review screen: a procedure at the quality manager review step, with buttons to assign a reviewer, request a revision or approve" loading="lazy"></span></a>
+    <div class="side">
+      <p class="sub">A role-based workflow for reviewing, approving, and releasing controlled documents with clear ownership at every stage.</p>
+      <p class="links"><a href="projects/document-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View Document Control case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+        <a href="projects/document-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the working demo of Document Control">Working demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+      <ul class="facts rows">
         <li><h3>Role-based approvals</h3><p>Authors, Quality Managers, and Document Controllers work through one structured workflow.</p></li>
         <li><h3>Clear workflow progression</h3><p>Documents move through review, rework, approval, and release.</p></li>
         <li><h3>Controlled revisions</h3><p>Feedback and revision cycles maintain accountability throughout the document lifecycle.</p></li>
@@ -165,60 +133,33 @@
   </section>
 
   <section id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="work-title">More selected work</h2>
-      </div>
-      <div class="cascade" id="projects"></div>
-    </div>
+    <div class="duo"><h2 class="title" id="work-title">More selected work</h2></div>
+    <!-- Filled in by script.js -->
+    <div class="pieces" id="projects"></div>
   </section>
 
-  <section id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="about-me">
-        <figure class="about-photo">
-          <img src="assets/images/Thoughtful%20Pose%20Before%20a%20Colorful%20Mural.png" alt="Nithin Mohan in sunglasses and a sage sweater, one hand at the collar, looking to the side, in front of a painted mural of a pink and orange fish on a blue wall" loading="lazy">
-        </figure>
-        <div>
-          <h2 id="about-title">Design and code,<br>in one pair of hands.</h2>
-          <div class="about-text">
-            <p>I'm a UX designer, product designer and front-end developer. I take a product from first user flow to working interface, so the idea that's tested is the one that ships. I've worked across healthcare, entertainment, fintech, edtech and technology.</p>
-            <p>I'm proficient in <b>Figma</b> and <b>Claude</b> for design and AI, and in <b>React</b>, <b>Vue.js</b>, <b>JavaScript</b>, <b>HTML</b> and <b>CSS</b> for front-end work. For websites and stores, I use <b>WordPress</b>, <b>Webflow</b>, <b>Framer</b> and <b>Shopify</b>.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Links to the article in writing/ai-in-my-design-process -->
-      <div class="process">
-        <div class="process-head">
-          <h3>How AI changed the way I design</h3>
-          <div>
-            <p>I use AI to accelerate repetitive, execution-heavy tasks. I remain responsible for the decisions behind the design.</p>
-            <a class="btn primary dc-more" href="writing/ai-in-my-design-process/index.html" target="_blank" rel="noopener">Read about my process <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <ol class="cycle"><li>Prompt</li><li>Generate</li><li>Evaluate</li><li>Refine</li><li>Validate</li></ol>
-      </div>
+  <!-- Links to the article in writing/ai-in-my-design-process -->
+  <section id="process" class="duo" aria-labelledby="process-title">
+    <h2 class="title" id="process-title">How AI changed<br>the way I design</h2>
+    <div class="side">
+      <p class="sub">I use AI to accelerate repetitive, execution-heavy tasks. I remain responsible for the decisions behind the design.</p>
+      <p class="links"><a href="writing/ai-in-my-design-process/index.html" target="_blank" rel="noopener">Read about my process<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
     </div>
+    <ol class="cycle"><li>Prompt</li><li>Generate</li><li>Evaluate</li><li>Refine</li><li>Validate</li></ol>
   </section>
 
-  <section id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 id="contact-title">Have a product in mind? Let's build the experience.</h2>
-      <div class="cta">
-        <!-- TODO: replace the email placeholder -->
-        <a class="btn primary" href="#contact">Email me</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/nithinmhere/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
+  <section id="contact" class="duo" aria-labelledby="contact-title">
+    <h2 class="title" id="contact-title">Have a product in mind?<br>Let's build the experience.</h2>
+    <p class="side reach">
+      <a href="mailto:nithinmhere@gmail.com">nithinmhere@gmail.com<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+      <a href="https://www.linkedin.com/in/nithinmhere/" target="_blank" rel="noopener">LinkedIn<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+    </p>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr">2027</span> Nithin Mohan</span>
-    <span>Designed and built by hand</span>
-  </div>
+<footer class="duo">
+  <span>© <span class="yr">2027</span> Nithin Mohan</span>
+  <span>Designed and built by hand</span>
 </footer>
 
 </body>

@@ -2,6 +2,10 @@
 /* Signature font for the header logo. Humble Signation © Halymunt Studio: check the licence covers web use. */
 @font-face{font-family:"Humble Signation";src:url("assets/fonts/humble-signation.regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 
+/* ---------- Animated values (About) ---------- */
+@property --clear{syntax:"<percentage>";inherits:false;initial-value:125%}   /* how far a soft-edged circle has opened */
+@property --turn{syntax:"<angle>";inherits:false;initial-value:0deg}
+
 /* ---------- Tokens ---------- */
 :root{
   color-scheme:light;
@@ -11,9 +15,7 @@
   --line:#e5e5ea;
   /* Warm orange theme */
   --peach-soft:#fff4ec;
-  --chip:#f8eee7;
   --accent:#c2410c;          /* deep orange for small text: readable on white and peach */
-  --accent-hi:#ff7a2e;       /* bright orange for the headline sheen */
   --grad:linear-gradient(115deg,#e9380e 0%,#ff5f1f 55%,#ff8a3a 100%);   /* buttons and pills */
   --grad-text:linear-gradient(120deg,#d42f0c 0%,#ea580c 100%);         /* large numbers */
   --head:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -40,8 +42,10 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offse
 /* ---------- Frosted top bar ---------- */
 /* Frosted glass: translucent white, a strong blur and boosted saturation so colour behind it glows through */
 nav{position:sticky;top:0;z-index:20;background:linear-gradient(#ffffffa6,#ffffff73);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid #0000000f;transition:border-color .2s}
-/* No line under the bar at the top of the page; it fades in on scroll (script.js sets .at-top on <html>) */
-.at-top nav{border-bottom-color:transparent}
+/* Homepage: the hero has its own top line, so the bar waits above the screen until that has scrolled away
+   (script.js sets .at-top on <html>). Tabbing into it brings it down. */
+.anim .home-nav{position:fixed;inset:0 0 auto;transition:transform .5s var(--ease)}
+.anim.at-top .home-nav:not(:focus-within){transform:translateY(-101%)}
 /* Browsers without backdrop blur get a near-solid bar so the links stay readable */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav{background:#fffffff2}}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
@@ -53,317 +57,285 @@ nav ul{display:flex;gap:clamp(8px,2.4vw,28px);list-style:none;margin:0;padding:0
 nav ul a{text-decoration:none;color:var(--soft);font-size:14px;padding:14px 4px;display:inline-block;white-space:nowrap}
 nav ul a:hover{color:var(--ink)}
 
-/* ---------- Hero ---------- */
-/* Vertical sizes take the smaller of a width-based and a height-based value, so on short laptop
-   screens (wide but only ~700px of page visible) the whole hero, down to "Discover", fits above the fold */
-.hero{padding-top:clamp(36px,min(9vw,11vh),128px);overflow-x:clip}   /* the coloured air around the screen may reach past a phone's edge */
-/* Same width and side padding as the header's .wrap, so the hero lines up with the logo and the links */
-.hero-copy{max-width:1200px;margin-inline:auto;padding-inline:max(4vw,16px);container-type:inline-size}
-/* Headline and intro left, the animated screen right */
-.hero-top{--fs:clamp(52px,min(8.7cqi,13vh),96px);display:grid;grid-template:"title screen" auto "foot screen" 1fr/47cqi 47cqi;justify-content:space-between}
-.hero-top h1{grid-area:title;font-size:var(--fs);line-height:1.1;white-space:nowrap}
-
-/* ---------- Hero screen ---------- */
-/* An app taking shape in soft coloured air, with no frame around it. The air is cool while AI works and warms up when Nithin steps in (.me).
-   Sized in cqi (1% of the whole block's width): the drawing is 56 wide and 78 tall, the margin notes fill the rest.
-   Each .el holds misty wireframe shapes (i) and the finished piece (b or .view). Steps, added one by one by script.js:
-   s1 wireframe appears, s2 cards circled, s3 cards gone, s4 circle grabbed, s5 circle enlarged and the rest centred,
-   s6 wireframe becomes the real screen, s7 approved, s8 fade out before the next round */
-.hero-screen{--slow:cubic-bezier(.45,.05,.2,1);grid-area:screen;align-self:start;position:relative;margin-top:calc(var(--fs)*.16);container-type:inline-size}
-.hero-top>:is(h1,.hero-foot){position:relative;z-index:1}   /* text stays above the coloured air */
-.hero-screen .aura{position:absolute;inset:-14cqi -12cqi -12cqi -18cqi;pointer-events:none}
-.hero-screen .aura i{position:absolute;border-radius:50%;transition:opacity 2.4s ease}
-.hero-screen .aura i:nth-child(1){left:0;top:0;width:68%;height:70%;background:radial-gradient(closest-side,#d3d2fbb3,#dcdcfd59 50%,#e6e6ff00)}
-.hero-screen .aura i:nth-child(2){right:0;top:4%;width:70%;height:72%;background:radial-gradient(closest-side,#ffd3dd85,#ffdfe64d 50%,#ffe9ee00)}
-.hero-screen .aura i:nth-child(3){left:4%;bottom:0;width:78%;height:70%;opacity:.55;background:radial-gradient(closest-side,#ffc9a3cc,#ffd9bf66 50%,#ffe6d600)}
-.hero-screen.me .aura i:nth-child(1){opacity:.5}
-.hero-screen.me .aura i:nth-child(3){opacity:1}
-.hero-screen .stage{position:relative;width:56cqi;height:78cqi}
-/* The warm light around a decision: it trails after the cursor */
-.hero-screen .glow{position:absolute;left:-28cqi;top:-28cqi;width:56cqi;height:56cqi;border-radius:50%;background:radial-gradient(closest-side,#ffb595b3,#ffcab559 50%,#ffdccf00);
-  opacity:0;transform:translate(56cqi,53cqi);transition:transform 1.8s var(--slow),opacity 1.4s ease}
-.hero-screen.s2 .glow{opacity:1;transform:translate(28cqi,39cqi)}
-.hero-screen.s4 .glow{transform:translate(13cqi,13cqi)}
-.hero-screen.s5 .glow{transform:translate(28cqi,28cqi) scale(1.2)}
-.hero-screen.s6 .glow{opacity:0}
-.hero-screen.s7 .glow{opacity:.6;transform:translate(28cqi,46cqi) scale(1.3)}
-/* AI's light: a soft halo and a trail of motes. script.js flies it past each piece as the piece appears */
-.hero-screen .motes i{position:absolute;left:0;top:0;opacity:0;border-radius:50%}
-.hero-screen .motes i:nth-child(1){width:22cqi;height:22cqi;margin:-11cqi;background:radial-gradient(closest-side,#b9b0ff8c,#cfc8ff40 45%,#ddd8ff00)}
-.hero-screen .motes i:nth-child(2){width:1.7cqi;height:1.7cqi;margin:-.85cqi;background:#a196f2;box-shadow:0 0 2cqi .4cqi #b9b0ffb3}
-.hero-screen .motes i:nth-child(3){width:1.3cqi;height:1.3cqi;margin:-1.5cqi 0 0 -.2cqi;background:#b1a7f5}
-.hero-screen .motes i:nth-child(4){width:1cqi;height:1cqi;margin:.3cqi 0 0 -1.1cqi;background:#c4b4f3}
-.hero-screen .motes i:nth-child(5){width:.9cqi;height:.9cqi;margin:-1.2cqi 0 0 -1.4cqi;background:#d6b6ea}
-.hero-screen .motes i:nth-child(6){width:.7cqi;height:.7cqi;margin:.9cqi 0 0 .5cqi;background:#e6bbdf}
-.hero-screen .motes i:nth-child(7){width:.6cqi;height:.6cqi;margin:-.3cqi 0 0 -.3cqi;background:#f3c3d3}
-.hero-screen .el{position:absolute;opacity:0;filter:blur(1.6cqi);transform:translateY(1.6cqi) scale(.97)}
-.hero-screen.s1 .el{opacity:1;filter:blur(0);transform:none;transition:opacity .9s ease .35s,filter 1.1s ease .35s,transform 1.3s var(--ease) .35s}
-.hero-screen .el i{position:absolute;border-radius:1.4cqi;background:linear-gradient(110deg,#dcd6f3d9,#f5dbe4b3);box-shadow:inset 0 0 0 1px #ffffff80,0 .5cqi 2cqi #b58a9c1f;transition:opacity .9s ease calc(var(--i)*.12s),width .9s var(--slow),transform .7s ease}
-.hero-screen .el b{position:absolute;top:0;left:0;font-weight:500;white-space:nowrap;color:#5d4a4c}
-/* The finished design washes in from the left behind a soft edge */
-.hero-screen .el b,.hero-screen .view{-webkit-mask:linear-gradient(100deg,#000 42%,#0000 60%) 100% 0/300% 100% no-repeat;mask:linear-gradient(100deg,#000 42%,#0000 60%) 100% 0/300% 100% no-repeat}
-.hero-screen.s6 :is(.el b,.view){-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position 1.7s var(--slow) calc(var(--i)*.13s),mask-position 1.7s var(--slow) calc(var(--i)*.13s)}
-.hero-screen.s6 :is(.el i,.cross){opacity:0}
-.hero-screen .title{left:22cqi;top:7.8cqi;width:28cqi}
-.hero-screen .title i{left:0;width:100%;height:4.2cqi;border-radius:2cqi}
-.hero-screen .title i:nth-child(2){top:6.8cqi;width:68%;height:2cqi}
-.hero-screen .title b{top:-1.4cqi;left:50%;transform:translateX(-50%);padding:0 1cqi .6cqi;text-align:center;font:italic 400 7.8cqi/1 var(--serif);letter-spacing:-.01em}
-.hero-screen .title span{display:block;margin-top:1.4cqi;font:400 2.35cqi/1.4 var(--body);letter-spacing:0;color:#8d7a7c}
-.hero-screen .tiles{left:6cqi;top:25cqi}
-.hero-screen .tiles i{width:21cqi;height:13cqi;border-radius:2.6cqi}
-.hero-screen .tiles i:nth-child(even){left:23cqi}
-.hero-screen .tiles i:nth-child(n+3){top:15cqi}
-.hero-screen .begin{left:6cqi;top:63cqi;width:44cqi;height:7cqi}
-.hero-screen .begin i{inset:0;border-radius:4cqi}
-.hero-screen .begin b{display:grid;place-items:center;width:100%;height:100%;border-radius:4cqi;background:linear-gradient(110deg,#ffd3c4,#ffc09a);color:#8a3b1f;font-size:2.6cqi}
-.hero-screen .orb{left:6cqi;top:6cqi;width:13cqi;height:13cqi}
-.hero-screen .orb i{inset:0;border-radius:50%}
-.hero-screen .orb :is(svg,.lens){position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
-.hero-screen .view{visibility:hidden}   /* no need to draw it before it shows */
-.hero-screen.s6 .view{visibility:visible}
-.hero-screen .lens{-webkit-mask:radial-gradient(closest-side,#000 74%,#0000 99%);mask:radial-gradient(closest-side,#000 74%,#0000 99%)}   /* the picture melts into the page */
-/* s1: each piece appears as the light reaches it; lines are drawn from the left (delays match "sketch" in script.js) */
-.hero-screen :is(.title,.begin) i{transform:scaleX(0);transform-origin:0 50%}
-.hero-screen .tiles i{opacity:0;filter:blur(1.2cqi);transform:scale(.92)}
-.hero-screen.s1 :is(.title,.begin) i{transform:none;transition:transform .6s var(--slow) 1s,opacity .9s ease .3s}
-.hero-screen.s1 .title i:nth-child(2){transition-delay:1.65s,.3s}
-.hero-screen.s1 .begin i{transition-delay:3.35s,.3s}
-.hero-screen.s1 .tiles i{opacity:1;filter:blur(0);transform:none;transition:opacity .8s ease 2.15s,filter .9s ease 2.15s,transform 1s var(--ease) 2.15s}
-.hero-screen.s1 .tiles i:nth-child(2){transition-delay:2.42s}
-.hero-screen.s1 .tiles i:nth-child(3){transition-delay:2.69s}
-.hero-screen.s1 .tiles i:nth-child(4){transition-delay:2.96s}
-/* s3: the extra cards lift off into the air */
-.hero-screen.s3 .tiles i{opacity:0;filter:blur(1cqi);transform:translateY(-5cqi) scale(.88);transition:opacity 1s ease,filter 1s ease,transform 1.3s ease}
-.hero-screen.s3 .tiles i:nth-child(2){transition-delay:.12s}
-.hero-screen.s3 .tiles i:nth-child(3){transition-delay:.2s}
-.hero-screen.s3 .tiles i:nth-child(4){transition-delay:.3s}
-/* s5: the circle opens up and everything else finds its place around it */
-.hero-screen.s5 :is(.orb,.title,.begin){transition:left 1.5s var(--slow),top 1.5s var(--slow),width 1.5s var(--slow),height 1.5s var(--slow)}
-.hero-screen.s5 .orb{left:6cqi;top:4cqi;width:44cqi;height:44cqi}
-.hero-screen.s5 .title{left:13cqi;top:54.5cqi;width:30cqi}
-.hero-screen.s5 .title i:nth-child(2){left:16%;transition:left 1.5s var(--slow),opacity .9s ease .3s}
-.hero-screen.s5 .begin{left:17cqi;top:69.5cqi;width:22cqi}
-/* s6: colour follows the light: round the circle first, then the words, then the button (see "colour" in script.js) */
-.hero-screen.s6 .view{transition-duration:2.1s;transition-delay:.3s}
-.hero-screen.s6 .title b{transition-duration:1.3s;transition-delay:2s}
-.hero-screen.s6 .begin b{transition-duration:1.1s;transition-delay:2.7s}
-.hero-screen.s6 .orb :is(i,.cross){transition:opacity 1.6s ease .8s}
-.hero-screen.s6 .title i:nth-child(n){transition:opacity .8s ease 2.1s}
-.hero-screen.s6 .begin i{transition:opacity .8s ease 2.9s}
-/* The finished circle breathes: two faint rings around it */
-.hero-screen .orb::before,.hero-screen .orb::after{content:"";position:absolute;inset:-2.6cqi;border:1px solid #ffb59c80;border-radius:50%;opacity:0;transition:opacity 1.6s ease}
-.hero-screen .orb::after{inset:-5.4cqi;border-color:#ffc9b859}
-.hero-screen.s6 .orb::before,.hero-screen.s6 .orb::after{opacity:1;transition-delay:2.4s}
-.hero-screen .cross path{fill:none;stroke:#ffffffd9;stroke-width:1;vector-effect:non-scaling-stroke}
-.hero-screen .cross{transition:opacity .9s}
-/* Nithin's hand: selection frame, drawn circle, cursor, tick */
-.hero-screen .frame{position:absolute;inset:0;border:1px solid #ff9a7acc;opacity:0;transition:opacity .6s}
-.hero-screen .frame::after{content:"";position:absolute;right:-.9cqi;bottom:-.9cqi;width:1.7cqi;height:1.7cqi;border:1px solid #ff8a62;border-radius:50%;background:#fff}
-.hero-screen.s4 .frame{opacity:1;transition-delay:.8s}
-.hero-screen.s6 .frame{opacity:0;transition-delay:0s}
-.hero-screen .mark{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 1.2cqi #ff9a7a80);transition:opacity .9s}
-.hero-screen .mark path{fill:none;stroke:url(#hs-ink);stroke-width:.36;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1.02}
-.hero-screen.s2 .mark path{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s linear .9s}
-.hero-screen.s3 .mark{opacity:0}
-.hero-screen .cursor{position:absolute;left:0;top:0;width:4cqi;height:4cqi;overflow:visible;opacity:0;transform:translate(57cqi,49cqi);transition:transform 1.1s var(--slow),opacity .6s}
-.hero-screen .cursor path{fill:#ff8a62;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
-.hero-screen.s2 .cursor{opacity:1;transform:translate(15cqi,23cqi)}       /* where the drawn circle ends */
-.hero-screen.s4 .cursor{transform:translate(19cqi,19cqi)}                 /* the picture's corner, small then large */
-.hero-screen.s5 .cursor{transform:translate(50cqi,48cqi);transition-duration:1.5s,.6s}
-.hero-screen.s6 .cursor{opacity:0}
-.hero-screen.s8 .el{opacity:0;filter:blur(1.6cqi);transition:opacity .9s ease,filter .9s ease}
-.hero-screen.s8 .glow{opacity:0}
-.hero-screen.cut,.hero-screen.cut *,.hero-screen.cut ::before{transition:none!important}
-/* Margin notes, level with the part they're about. AI speaks in plain sans, Nithin in serif italic */
-.hero-screen .say{position:absolute;inset:0 0 0 61cqi}
-.hero-screen .say p{position:absolute;left:0;right:0;top:7cqi;margin:0;font-size:13px;line-height:1.4;color:var(--soft)}
-.hero-screen .say p::before{content:"";position:absolute;right:calc(100% + 1cqi);top:.65em;width:4cqi;height:1px;background:linear-gradient(90deg,#b9b2e600,#b9b2e6)}
-.hero-screen .say b{font-weight:500}
-.hero-screen .line{display:block;margin-top:4px}
-.hero-screen.s2 .say p{top:34cqi}
-.hero-screen.s4 .say p{top:9cqi}
-.hero-screen.s6 .say p{top:42cqi}
-.hero-screen.s7 .say p{top:22cqi}
-.hero-screen.me .say b{color:var(--accent)}
-.hero-screen.me .say p::before{background:linear-gradient(90deg,#ff8a6200,#ff8a62)}
-.hero-screen.me .line{font:italic 400 clamp(17px,4.4cqi,23px)/1.14 var(--serif);color:var(--ink)}
-.hero-screen .line span{display:inline-block}   /* sentences and words: lines break between sentences first */
-/* Three dots ripple beside "AI" while it works */
-.hero-screen .busy{display:inline-flex;gap:3px;margin-left:7px;vertical-align:middle}
-.hero-screen .busy i{width:3.5px;height:3.5px;border-radius:50%;background:#a196f2}
-.hero-screen.me .busy,.hero-screen:not(.me) .tick{display:none}
-.hero-screen .tick{width:15px;height:12px;margin-left:7px;overflow:visible}
-.hero-screen .tick path{fill:none;stroke:#ff8a62;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1.02}
-.hero-screen.s7 .tick path{stroke-dashoffset:0;transition:stroke-dashoffset .6s ease-out 1.3s}
-.hero-screen .say button{position:absolute;left:-9px;bottom:0;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:none;color:#8a7a7c;cursor:pointer;transition:background .2s,color .2s}
-.hero-screen .say button[hidden]{display:none}
-.hero-screen .say button:hover{background:#ffffffb3;color:var(--ink)}
-.hero-screen .say button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.hero-screen .say button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.hero-screen .say button:not(.paused) .play,.hero-screen .say .paused .pause{display:none}
-
-/* Portrait: rounded square, zoomed in on the face (the source photo is a tall half-length shot) */
-.hero-photo{display:block;position:relative;overflow:hidden;width:clamp(72px,min(8vw,13vh),104px);aspect-ratio:1;border-radius:22px;border:3px solid #fff;background:#f0b8c0;
-  box-shadow:0 10px 28px #1d1d1f2e,0 2px 6px #1d1d1f1a}
-.hero-photo img{position:absolute;max-width:none;width:230%;left:-65%;top:-45%}
+/* ---------- Homepage hero ---------- */
+/* Drawn on a 1728 x 875 screen. --u is one pixel of that drawing, scaled to fit the window's width and height,
+   so the headline's last letter always meets the corner of the first tile at the middle of the page. */
+.home{--u:max(.57px,min(100vw/1728,100svh/875));--edge:max(20px,3.47vw);--orange:#ff4c1f}
+.home-grid{--fold:clamp(var(--u)*780,100svh,62vw);display:grid;grid-template:calc(var(--fold)*.4617) auto/repeat(2,minmax(0,1fr));align-content:start;min-height:var(--fold);padding-inline:var(--edge)}
+.home-bar{grid-area:1/1/2/-1;align-self:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:clamp(20px,4.4svh,40px);font:500 14px/20px var(--body)}
+.home-bar p{grid-area:1/1;margin:0}
+.home-bar p+p{grid-column:2}
+.home-bar .cv{justify-self:end}
+.home-bar .cv a{display:inline-flex;align-items:center;gap:9px;margin:-12px 0;padding:12px 0;color:var(--ink)}
+.home-bar a{color:var(--orange);text-decoration:none}
+.home-bar a:hover{text-decoration:underline;text-underline-offset:3px}
+.home h1{grid-area:1/1;place-self:end;margin-right:calc(var(--u)*18);font-size:calc(var(--u)*72);line-height:1.014;letter-spacing:-.018em;text-align:right;white-space:nowrap}
+.tiles{grid-area:2/2;display:flex;align-items:flex-start;margin:0;padding:0;list-style:none}
+.tiles li{flex:none}
+.tile-l{width:calc(var(--u)*292)}
+.tile-m{width:calc(var(--u)*215);margin-left:calc(var(--u)*24)}
+.tile-s{width:calc(var(--u)*189);margin-left:calc(var(--u)*15)}
+.tiles a{display:block;color:#3a3a3c;text-decoration:none}
+.tile-img{display:block;overflow:hidden}
+.tile-img img{width:100%;height:auto;transition:transform .8s var(--ease)}
+.tile-name{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:16px 5px 8px 0;font:400 14px/20px var(--body);white-space:nowrap}
+.tile-name svg{flex:none;width:10px;height:10px;overflow:visible;fill:none;stroke:var(--orange);stroke-width:1.1;transition:transform .3s var(--ease)}
+.tiles a:hover{color:var(--ink)}
+.tiles a:hover img{transform:scale(1.04)}
+.tiles a:hover svg{transform:translate(2px,-2px)}
 h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.025em}
-/* Under the headline: portrait, then the short intro with the Discover link */
-.hero-foot{grid-area:foot;display:grid;grid-template-columns:auto minmax(0,34em);gap:22px clamp(18px,2.2vw,28px);align-items:start;margin-top:clamp(28px,6vh,60px)}
-.hero-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:16px}
-.intro p{margin:0;color:var(--soft);font-size:clamp(16px,1.25vw,18px);line-height:1.55;max-width:34em}
-.discover{display:inline-flex;align-items:center;gap:8px;padding:8px 0;font:500 16px/1 var(--body);color:var(--ink);text-decoration:none}
-.discover span{transition:transform .3s var(--ease)}
-.discover:hover span{transform:translateY(3px)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 24px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font:500 16px/1 var(--body);text-decoration:none;transition:background .2s ease}
 .btn.primary{background:var(--grad);color:#fff;transition:filter .2s ease,box-shadow .3s ease}
 .btn.primary:hover{filter:saturate(1.1) brightness(.95);box-shadow:0 8px 22px #ff5f1f40}
 .btn.ghost{border:1px solid var(--line);color:var(--ink)}
-/* "Try the working demo": the quieter partner of the orange case study button */
-.btn.demo{gap:10px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #e3cdbf;transition:background .2s ease,box-shadow .2s ease}
-.btn.demo:hover{background:var(--peach-soft);box-shadow:inset 0 0 0 1px var(--accent)}
-.btn.demo svg{width:11px;height:13px;fill:var(--accent);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
-.fade{height:clamp(90px,10vw,150px);margin-top:clamp(56px,7vw,96px);background:linear-gradient(180deg,var(--bg) 0%,var(--peach-soft) 100%)}
 
-/* ---------- Design Control spotlight ---------- */
-.spot{background:radial-gradient(60% 620px at 50% 560px,#ffc9a0 0,#ffdcc2 45%,#ffdcc200 100%) var(--peach-soft);padding-bottom:clamp(64px,8vw,110px);overflow-x:clip}   /* the walkthrough's side bleed is wider than a phone's margin */
-.spot-top{position:relative;padding:clamp(20px,3vw,44px) 0 clamp(72px,7vw,104px)}
-.spot-head{position:relative;z-index:1;text-align:center;max-width:760px;margin:0 auto}
-.kicker{color:var(--accent);font-weight:600;font-size:17px;margin:0 0 6px}
-.spot h2{font-size:clamp(56px,7.4vw,108px);line-height:.96;letter-spacing:-.03em}
-.spot-sub{font-size:clamp(18px,1.6vw,22px);line-height:1.45;margin:18px auto 0;max-width:22em;text-wrap:balance}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
-.spot-head .tags{justify-content:center;margin:20px 0 0}
-.tags li{font-size:13px;font-weight:500;padding:4px 11px;border-radius:999px;background:#fff;color:var(--soft)}
-.tags li:first-child{background:var(--grad);color:#fff}
-/* Loose files around the title. The box reaches 40px under the walkthrough, so the threads end behind the laptop's lid */
-.mess{position:absolute;inset:0 0 -40px;pointer-events:none}
-.threads{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.threads path{fill:none;stroke:#ef5a1c;stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:2 7}
-.threads.slim{display:none}
-.scrap{position:absolute;rotate:var(--r);background:#fff;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.3;color:var(--soft);box-shadow:0 1px 2px #7a2e0a1f,0 14px 30px -8px #7a2e0a40}
-.scrap b{display:block;font-weight:500;color:var(--ink)}
-.scrap small{font-size:13px}
-.doc{left:0;top:0;width:172px;--r:-5deg;padding-bottom:18px}
-.doc i{display:block;height:5px;margin-top:9px;border-radius:3px;background:#eee4dd}
-.doc i:last-child{width:60%}
-.mail{left:9%;top:43%;width:158px;--r:4deg}
-.folder{left:0;top:73%;width:140px;--r:-3deg;border-radius:4px 10px 10px;background:#ffb27d}
-.folder::before{content:"";position:absolute;left:0;bottom:calc(100% - 1px);width:54px;height:9px;border-radius:6px 8px 0 0;background:#ff9f60}
-.sheet{right:0;top:2%;width:168px;--r:5deg}
-.sheet span{display:block;height:46px;margin-top:9px;border:1px solid #e6dcd5;border-width:1px 0 0 1px;background:linear-gradient(90deg,#0000 calc(100% - 1px),#e6dcd5 0) 0 0/25% 100%,linear-gradient(#0000 calc(100% - 1px),#e6dcd5 0) 0 0/100% 33.33%}
-.memo{right:10%;top:44%;width:128px;--r:-6deg;border-radius:2px;padding:14px;background:#ffe28a;color:#4a3608;font:italic 400 20px/1.05 var(--serif)}
-.test{right:0;top:75%;width:142px;--r:3deg}
-.test s{color:#b42318}
-.test span{color:#18733f}
-/* The walkthrough lives in design-control-demo/ and is embedded here.
-   The frame bleeds 24px each side so the demo's inner padding lines up with the page grid. */
-.dc-embed{display:block;position:relative;width:calc(100% + 48px);margin-inline:-24px;border:0;aspect-ratio:1200/860;background:transparent}
-/* What the design solved: a line of phases to pick from, then two short statements */
-.answers{max-width:1000px;margin:clamp(40px,5vw,72px) auto 0;text-align:center}
-.answers h3{font:400 clamp(26px,2.4vw,34px)/1.1 var(--serif);letter-spacing:-.015em}
-.answers>h3{font-size:clamp(36px,4vw,56px);letter-spacing:-.02em}
-.answers p{margin:0;text-wrap:balance}
-/* The line fills up to the picked phase: --at is its index, set by script.js */
-.rail{--on:#ff5f1f;position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:clamp(28px,3vw,40px) 0 0;padding:0;list-style:none}
-.rail::before,.rail::after{content:"";position:absolute;left:calc(100%/14);top:21px;height:2px;width:calc(100%*6/7);background:#efcdb8}
-.rail::after{background:var(--on);transform:scaleX(calc(var(--at)/6));transform-origin:0 50%;transition:transform .6s var(--ease)}
-.rail button{position:relative;z-index:1;display:grid;justify-items:center;gap:4px;width:100%;padding:0 0 8px;border:0;background:none;color:var(--soft);font:500 15px/1.3 var(--body);cursor:pointer}
-.rail button:hover,.rail [aria-pressed=true]{color:var(--ink)}
-.rail i{display:grid;place-items:center;width:44px;height:44px}
-.rail i::before{content:"";box-sizing:border-box;width:14px;height:14px;border-radius:50%;border:2px solid #dba486;background:var(--peach-soft);transition:transform .4s var(--ease),background .3s,border-color .3s}
-.rail button:hover i::before{border-color:var(--on)}
-.rail :is(.past,[aria-pressed=true]) i::before{border-color:var(--on);background:var(--on)}
-.rail [aria-pressed=true] i::before{transform:scale(1.5)}
-.rail button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
-.phase{margin-top:clamp(20px,2.4vw,32px)}
-.phase .phase-what{max-width:32em;margin-inline:auto;font-size:clamp(18px,1.5vw,20px);line-height:1.45;min-height:2.9em}
-.phase a{display:inline-block;margin-top:4px;padding:10px 0;color:var(--accent);font-weight:500;text-decoration:none}
-.phase a:hover{text-decoration:underline;text-underline-offset:4px}
-.also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,72px);margin-top:clamp(28px,3.4vw,48px);padding-top:clamp(28px,3.4vw,48px);border-top:1px solid #f0d8c8}
-.also p{max-width:24em;margin:8px auto 0;color:var(--soft)}
-.note{font-size:13px;color:var(--soft);margin:18px 0 0;text-align:center}
-/* "View details" (placeholder until the case study is linked) */
+/* ---------- Homepage sections ---------- */
+/* They follow the hero: white page, a line down the middle (the start of the second column), headlines that end on
+   that line, square flat tiles, small Geist labels, and orange kept for the arrows.
+   Everything is scoped to .front (the homepage's <body>), because the case studies and the article load this file too. */
+.front{--edge:max(20px,3.47vw);--orange:#ff4c1f;--mid:clamp(10px,1.04vw,24px);--room:clamp(96px,12.5vw,240px)}
+.front a:focus-visible,.front button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.front main{padding-top:clamp(24px,4vw,80px)}
+.front main>section{padding-bottom:var(--room)}
+.front .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:var(--edge)}
+.front .title{grid-column:1;justify-self:end;margin-right:var(--mid);font:400 clamp(40px,4.17vw,92px)/1.014 var(--serif);letter-spacing:-.018em;text-align:right}
+/* What belongs to a headline starts one step down, on the other side of the line */
+.front .side{grid-column:2;padding-top:clamp(10px,1vw,20px)}
+.front .duo>.title+.side{grid-row:2}
+.front .duo>.strip~.side{grid-row:3}
+.front .duo>.strip+.title{grid-row:2}
+.front main p{margin:0;text-wrap:pretty}
+.front .strip{grid-column:1/-1;display:grid;grid-template-columns:subgrid;margin-bottom:clamp(40px,5.6vw,108px);font:500 14px/20px var(--body)}
+.front .sub{max-width:25em;font-size:clamp(18px,1.4vw,26px);line-height:1.42}
+/* Text links look like the captions under the hero tiles */
+.front .links{display:flex;flex-wrap:wrap;gap:0 28px;padding-top:10px}
+.front .links a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:500;font-size:16px;text-decoration:none}
+.front .ne{flex:none;width:10px;height:10px;overflow:visible;fill:none;stroke:var(--orange);stroke-width:1.2;transition:transform .3s var(--ease)}
+.front a:hover>.ne,.front .piece>a:hover .ne{transform:translate(2px,-2px)}
+.front .shot{display:block;overflow:hidden}
+.front .shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.front a:hover>.shot img{transform:scale(1.03)}
+.front .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(20px,2.4vw,48px);margin:0;padding:0;list-style:none}
+.front .facts h3{font:500 16px/1.4 var(--body)}
+.front .facts p{max-width:26em;margin-top:4px;color:var(--soft);font-size:16px;line-height:1.5}
+
+/* About: the headline ends on the middle line, the photo hangs from it, the text stands beside the photo.
+   --pw is the photo's width; it also gives way on short windows, so the whole section and the prompt fit on one screen. */
+.front #about{position:relative;min-height:calc(100svh - 92px);padding-top:clamp(28px,2.8vw,56px)}
+.front .me{--pw:clamp(220px,min(22vw,75svh - 19vw),480px);--gap:clamp(18px,1.7vw,36px);position:relative;grid-template-rows:auto 1fr}
+.front .me .title{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-end}
+.front .me .ln{overflow:hidden;padding:.1em .04em .2em;margin:-.1em -.04em -.2em;white-space:nowrap}
+.front .me .ln>span{display:block;transform-origin:0 100%}
+.front .photo{position:relative;z-index:1;grid-area:2/2;align-self:start;width:var(--pw)}
+.front .frame{display:block;position:relative;overflow:hidden;aspect-ratio:3/4}
+.front .frame :is(img,canvas){display:block;width:100%;height:100%;object-fit:cover}
+.front .bio{grid-area:2/2;margin-left:calc(var(--pw) + var(--gap));max-width:34em}
+.front .bio p{font-size:clamp(16px,1.1vw,20px);line-height:1.5}
+.front .bio p+p{margin-top:1em}
+.front .bio b{font-weight:500}
+
+/* About, while it is being made (about.js). data-look on the section says how far along it is:
+   blank, then draft (the AI's first try), then plain (stripped back), then nothing, which is the layout above. */
+.front #about::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#d4d4d9 1px,transparent 1.5px) 50% 0/24px 24px;-webkit-mask:linear-gradient(transparent,#000 12%,#000 80%,transparent);mask:linear-gradient(transparent,#000 12%,#000 80%,transparent);opacity:0;transition:opacity .8s;pointer-events:none}
+.front #about.live::before{opacity:1}
+.front #about:is([data-look=blank],[data-look=draft]) :is(.me .title,.bio){position:absolute;opacity:0;pointer-events:none}
+.front #about[data-look=blank] .photo{opacity:0}
+.front #about[data-look] .photo{grid-area:1/1/3/2;justify-self:end;margin-right:calc(var(--gap)*1.5)}
+.front #about[data-look=plain] .title{grid-area:1/2;justify-self:start;align-items:flex-start;margin:0 0 clamp(16px,1.6vw,32px);text-align:left}
+.front #about[data-look=plain] .bio{margin-left:0;width:calc(100% - var(--pw) - var(--gap))}
+/* The first try, with everything a first try comes with */
+.front .wash{position:absolute;inset:calc(var(--gap)*-1.5) var(--edge) auto;height:calc(var(--pw)/.75 + var(--gap)*3);overflow:hidden;border-radius:32px;background:linear-gradient(120deg,#e9e3ff,#dcebff 45%,#ffe3f3);
+  --open:radial-gradient(circle at 36% 50%,#000 var(--clear),transparent calc(var(--clear) + 45%));-webkit-mask:var(--open);mask:var(--open)}
+.front .wash::before{content:"";position:absolute;inset:-35%;background:radial-gradient(closest-side,#ffc9e4,transparent) 85% 20%/55% 75%,radial-gradient(closest-side,#b9ddff,transparent) 45% 90%/60% 80%,radial-gradient(closest-side,#cdbcff,transparent) 15% 30%/55% 80%,radial-gradient(closest-side,#ffd9c2,transparent) 70% 75%/45% 60%;background-repeat:no-repeat}
+/* The photo being generated: liquid colour over it (a canvas, see about.js), and a blurred copy that clears from the face outwards */
+.front .liquid{position:absolute;top:-72px;left:-72px;width:calc(100% + 144px);height:calc(100% + 144px);pointer-events:none}
+.front .frame .haze{position:absolute;inset:0;filter:blur(20px) saturate(1.35);transform:scale(1.12);
+  --open:radial-gradient(circle at 53% 31%,transparent var(--clear),#000 calc(var(--clear) + 45%));-webkit-mask:var(--open);mask:var(--open)}
+.front .wash,.front .d-copy{display:none}
+.front #about[data-look=draft] .wash{display:block}
+.front #about[data-look=draft] .d-copy{display:flex;grid-area:1/2/3/3;align-self:center;flex-direction:column;align-items:flex-start;gap:clamp(12px,1.25vw,22px);position:relative;padding-right:calc(var(--gap)*1.5);font:400 clamp(14px,1.1vw,19px)/1.5 var(--body);color:#4b4869}
+.front #about[data-look=draft] .frame{border-radius:28px;box-shadow:0 24px 60px -16px #5b3fd66b}
+.front .d-badge{padding:6px 14px;border:1px solid #c9bcff;border-radius:99px;background:#ffffffb3;color:#6040d8;font-size:14px;font-weight:500}
+.front .d-head{max-width:13em;background:linear-gradient(90deg,#5b3fe0,#c13fd0);-webkit-background-clip:text;background-clip:text;color:transparent;font:700 clamp(25px,2.7vw,52px)/1.12 var(--head);letter-spacing:-.025em}
+.front .d-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:36em}
+.front .d-cards>span{padding:clamp(10px,1vw,18px);border-radius:18px;background:#ffffffd9;box-shadow:0 10px 24px -12px #5b3fd659;color:#6b6885;font-size:13px;line-height:1.4}
+.front .d-cards i{display:block;font:22px/1.3 var(--body)}
+.front .d-cards b{display:block;color:#2b2744;font-weight:600;font-size:15px}
+.front .d-btns{display:flex;gap:10px}
+.front .d-btns span{padding:9px 20px;border-radius:99px;background:linear-gradient(90deg,#6a4bf0,#c13fd0);color:#fff;font-size:14px;font-weight:500}
+.front .d-btns span+span{background:#fff;color:#6040d8}
+/* Nithin's hand: a pointer, the box it draws, and the outline on whatever it picked */
+.front .desk{position:absolute;inset:0;z-index:5;overflow:clip;pointer-events:none}
+.front .hand{position:absolute;top:0;left:0;z-index:1;opacity:0;color:var(--orange)}
+.front .hand svg{display:block;width:20px;height:22px;fill:currentColor;stroke:#fff;stroke-width:1.5}
+.front .hand span{display:block;margin:-2px 0 0 14px;padding:3px 8px;background:#c8350c;color:#fff;font:500 13px/18px var(--body)}
+.front .hand.flip span{position:absolute;right:100%;margin:-2px -4px 0 0}
+.front .mark{position:absolute;border:1.5px dashed var(--orange);background:#ff4c1f1f;opacity:0}
+.front .pick{position:absolute;inset:0;outline:2px solid var(--orange);opacity:0;pointer-events:none;
+  --h:linear-gradient(var(--orange) 0 0);background:var(--h) 0 0,var(--h) 100% 0,var(--h) 0 100%,var(--h) 100% 100%;background-size:10px 10px;background-repeat:no-repeat}
+/* The prompt. Part of the section: under the photo and text, from the middle line to the edge of the page. Only while the
+   section is being made, and only on windows too short to show all of it, it rides along the bottom of the window. */
+.front .prompt{position:relative;z-index:4;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 16px;align-items:center;margin:clamp(18px,1.7vw,36px) var(--edge) 0 50%;padding:14px 14px 10px 20px;border:1px solid #c9c9cf;background:#fff;font:400 14px/20px var(--body);transition:border-color .2s}
+.front #about.live>.prompt{position:sticky;bottom:clamp(16px,3svh,28px)}
+.front #about:not(.live)>.prompt{cursor:pointer}
+.front #about:not(.live)>.prompt:hover{border-color:var(--ink)}
+.front #about:not(.live) .say{color:var(--soft)}
+.front #about:not(.live) .say::after{display:none}
+/* Light running around the prompt while the AI works: a sharp line, and the same line blurred */
+.front .halo,.front .halo i,.front .halo::after{position:absolute;inset:-1px;pointer-events:none}
+.front .halo{opacity:0;transition:opacity .6s}
+.front .busy .halo{opacity:1}
+.front .halo i{inset:-3px;filter:blur(9px)}
+.front .halo i::after,.front .halo::after{content:"";position:absolute;inset:0;padding:2px;background:conic-gradient(from var(--turn),#40b8f5,#9e73f7,#ff9ecc,#ff8045,#ff9ecc,#9e73f7,#40b8f5);
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.front .halo i::after{padding:7px}
+.front .prompt b{font-weight:500}
+.front .prompt .say,.front .prompt .send{grid-area:1/2/2/4}   /* the line runs on under the button's column, up to the arrow */
+.front .prompt .say{min-height:26px;padding-right:48px;font-size:18px;line-height:26px}
+.front .prompt .say::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-.18em;background:var(--orange)}
+.front .prompt.busy .say::after{visibility:hidden}
+.front .send{display:grid;justify-self:end;place-items:center;width:36px;height:36px;background:#d2d2d7;transition:background .2s}
+.front .send.on{background:var(--ink)}
+.front .send svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:1.6}
+.front .reply{white-space:nowrap;display:flex;align-items:center;gap:10px;color:var(--soft)}
+.front .busy .reply::before{content:"";flex:none;width:10px;height:10px;background:conic-gradient(var(--ink) 25%,#d2d2d7 0)}
+.front .prompt button{display:flex;align-items:center;gap:9px;min-height:32px;padding:0 4px;border:0;background:none;color:var(--ink);font:500 14px/20px var(--body);white-space:nowrap;cursor:pointer}
+.front .prompt button:hover,.front #about:not(.live)>.prompt:hover button{text-decoration:underline;text-underline-offset:3px}
+.front .prompt button svg{width:12px;height:12px;overflow:visible;fill:none;stroke:var(--orange);stroke-width:1.1}
+.front .live .prompt button svg{display:none}
+
+/* Design Control. The walkthrough lives in design-control-demo/ and is embedded here. --f is the frame's width.
+   Inside it the laptop starts 16px down, leaves 24px each side, and is .582 as tall as it is wide,
+   which gives the height of the blue tile it stands on (the blue is the hero's healthcare tile). */
+.front .stage{container-type:inline-size;margin:clamp(36px,4.6vw,88px) var(--edge) 0}
+.front .stage-in{--f:min(76cqw,1248px);--top:clamp(20px,5cqw,88px);position:relative;padding-top:var(--top)}
+.front .stage-in::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--top) + 16px + (var(--f) - 48px)*.582);background:linear-gradient(#73adfd,#9ac3fb)}
+.front .dc-embed{display:block;position:relative;width:var(--f);margin-inline:auto;border:0;aspect-ratio:1200/860;background:transparent}
+.front .phases{margin-top:clamp(80px,9vw,176px)}
+.front .phase{grid-area:2/1;justify-self:end;margin:clamp(14px,1.4vw,28px) var(--mid) 0 0;text-align:right}
+.front .phase-what{max-width:25em;min-height:2.9em;font-size:clamp(17px,1.25vw,24px);line-height:1.42}
+.front .phase .links{justify-content:flex-end;padding-top:0}
+.front .rail{grid-area:2/2;margin:0;padding:0;list-style:none}
+.front .rail button{display:block;width:100%;padding:0;border:0;background:none;color:#8a8a8f;font:400 clamp(36px,3.5vw,76px)/1.16 var(--serif);letter-spacing:-.018em;text-align:left;cursor:pointer;transition:color .3s}
+.front .rail button:hover,.front .rail [aria-pressed=true]{color:var(--ink)}
+.front .phases .facts{grid-area:3/2;margin-top:clamp(40px,4.4vw,84px)}
+
+/* Document Control: the hero mirrored. The tile's top right corner meets the headline's first letter. */
+.front .flip .title{grid-column:2;justify-self:start;margin:0;text-align:left}
+.front .doc-tile{grid-area:3/1;margin-right:var(--mid)}
+.front .doc-tile .shot{aspect-ratio:1/1.04;padding:11% 11% 0;background:#b9b0fb}   /* the app's own violet, lighter */
+.front .doc-tile img{object-position:0 0;transform-origin:50% 100%}
+.front .flip .side{grid-area:3/2;padding-top:clamp(18px,1.7vw,32px)}
+.front .facts.rows{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:clamp(32px,4vw,76px)}
+
+/* More work: three tiles stepping down, the second one hanging from the end of the headline.
+   "size" in script.js picks the step. */
+.front .pieces{display:flex;align-items:flex-start;gap:var(--mid);padding-inline:var(--edge)}
+.front .piece.lead{width:calc(50% - var(--mid))}
+.front .piece.large{width:29%}
+.front .piece.medium{flex:1}
+.front .piece>a{display:block;text-decoration:none}
+.front .piece .shot{background:#dfe0e2}
+.front .lead .shot{aspect-ratio:5/4}
+.front .large .shot{aspect-ratio:7/8}
+.front .large .shot img{object-position:46% 50%}
+.front .medium .shot{aspect-ratio:1}
+.front .medium .shot img{width:132%;max-width:none;height:132%;margin:-6% 0 0 -16%;object-position:42% 50%;mix-blend-mode:multiply}   /* this picture is on white, which would vanish into the page */
+.front .piece .cap{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:16px 5px 0 0;color:#3a3a3c;font:400 14px/20px var(--body)}
+.front .piece h3{margin-top:14px;font:400 clamp(28px,2.2vw,48px)/1.05 var(--serif);letter-spacing:-.018em}
+.front .piece.lead h3{font-size:clamp(36px,3.5vw,76px)}
+.front .piece .desc{max-width:32em;margin-top:8px;color:var(--soft);font-size:16px;line-height:1.5}
+.front .piece .fine{margin-top:8px;color:var(--soft);font-size:13px;line-height:1.45}
+
+/* How the work gets done */
+.front .cycle{--accent:var(--orange);grid-column:1/-1;margin-top:clamp(56px,6.5vw,128px);font-size:clamp(30px,4.17vw,92px)}
+.front .cycle::before{border-width:1px;border-top:0;border-radius:0}
+
+/* Contact and footer */
+.front .reach a{display:flex;align-items:center;gap:.4em;width:fit-content;max-width:100%;padding-block:.1em;font:400 clamp(28px,3vw,66px)/1.2 var(--serif);letter-spacing:-.018em;text-decoration:none}
+.front .reach .ne{width:.36em;height:.36em;stroke-width:.8}
+.front footer{padding-block:0 clamp(24px,3vw,40px);font:500 14px/20px var(--body)}
+
+/* Top bar on the homepage: plain white, with the links starting on the middle line */
+.front nav{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+.front nav .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;max-width:none;padding:6px var(--edge)}
+.front .logo{justify-self:start}
+.front nav ul{gap:clamp(16px,2.2vw,40px)}
+.front nav ul a{padding-inline:0;color:var(--ink);font-weight:500}
+.front nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Narrow screens do what the hero does: headlines move to the left edge, tiles go under them */
+@media (max-width:900px){
+  .front main{padding-top:clamp(64px,12vw,110px)}
+  .front .side{padding-top:0}
+  .front .duo{grid-template-columns:minmax(0,1fr)}
+  .front .duo>*{grid-area:auto!important}
+  .front .title,.front .flip .title{justify-self:start;margin:0 0 clamp(16px,3vw,26px);font-size:min(11.3vw,72px);text-align:left}
+  .front .strip{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(32px,7vw,56px)}
+  .front .stage-in{--f:min(100cqw,1248px);--top:12px}
+  .front .phase{justify-self:start;margin:0 0 20px;text-align:left}
+  .front .phase .links{justify-content:flex-start}
+  .front .rail button{font-size:min(10vw,56px)}
+  .front .doc-tile{margin:0}
+  /* About: headline, photo, text. The photo starts on the left and gets sent to the right. */
+  .front #about{padding-top:20px}
+  .front .me{--pw:min(56%,340px);--gap:20px;grid-template-rows:none}
+  .front .me>*{order:1}
+  .front .me .title{align-items:flex-start}
+  .front .photo{justify-self:end}
+  .front #about[data-look] .photo{order:0;justify-self:start;margin:0 0 18px}
+  .front .bio,.front #about[data-look=plain] .bio{width:auto;margin:22px 0 0}
+  .front #about[data-look=plain] .title{margin:0}
+  .front #about[data-look] .me{align-content:start}
+  .front .wash{inset:-14px 8px;height:auto;border-radius:24px}
+  .front #about[data-look=draft] .d-copy{padding:0}
+  .front .prompt{margin:28px var(--edge) 0}
+  .front .flip .side{padding-top:22px}
+  .front .pieces{flex-wrap:wrap;gap:56px 4%}
+  .front .piece.lead{width:100%}
+  .front .piece.large{width:56%}
+  .front .piece.medium{flex:none;width:40%}
+  .front footer.duo{grid-template-columns:repeat(2,auto);column-gap:20px;justify-content:space-between}
+}
+@media (max-width:600px){
+  .front .title,.front .flip .title{font-size:11.3vw}
+  .front .piece.large,.front .piece.medium{width:100%}
+  .front .large .shot{width:78%;margin-left:22%}
+  .front .medium .shot{width:58%;margin-left:42%}
+  .front .piece h3{font-size:32px}
+  .front .facts{grid-template-columns:minmax(0,1fr);gap:20px}
+  .front #contact .title{font-size:10.2vw}
+  .front .cycle{font-size:40px}
+  .front .d-cards small{display:none}
+  .front .prompt{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;padding:10px 10px 6px 14px}
+  .front .prompt .say{font-size:16px}
+  .front .reach a{font-size:min(8.2vw,40px)}
+  .front nav .wrap{display:flex}
+  /* About is the next thing on the page, so its link is the first to go */
+  .front nav ul li:nth-child(1){display:none}
+  .front nav ul li:nth-child(3){display:block}
+}
+@media (max-width:360px){
+  .front .prompt .say{padding-right:40px;font-size:14px}
+  .front #about:not(.live) .reply{visibility:hidden}   /* no room beside "Watch it again" */
+}
+@media (max-width:420px){
+  .front nav ul li:nth-child(2){display:block}
+  .front nav ul li:nth-child(3){display:none}
+}
+
+/* ---------- Used by the other pages, not by the homepage ---------- */
+/* Article: the arrow in its closing button */
 .dc-more{gap:8px;border:0;cursor:pointer}
 .dc-more span{transition:transform .3s var(--ease)}
 .dc-more:hover span{transform:translateX(3px)}
-.spot .cta{margin-top:clamp(28px,3vw,40px)}
-
-/* ---------- Document Control: featured project ---------- */
-/* Second in the order: smaller title than the spotlight above, with the same warm backdrop kept to one panel */
-#document-control{padding-top:clamp(64px,8vw,110px)}
-.feat-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(16px,2vw,28px);align-items:end}
-.feat h2{font-size:clamp(46px,6vw,84px);line-height:.96;letter-spacing:-.025em}
-.feat .tags{margin:18px 0 0}
-.feat .tags li:not(:first-child){background:var(--chip)}
-.feat-sub{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.45}
-.feat .cta{justify-content:flex-start;gap:10px;margin-top:20px}
-/* The screen stands on the panel and runs off its bottom edge */
-.feat-shot{display:block;margin-top:clamp(28px,3vw,40px);padding:clamp(28px,5vw,64px) 8% 0;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:radial-gradient(75% 95% at 50% 100%,#ffb485 0,#ffd3b3 50%,#ffe9da 100%)}
-.feat-shot img{width:100%;height:auto;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px #7a2e0a14,0 24px 60px -12px #7a2e0a4d;transition:transform .6s var(--ease)}
-.feat-shot:hover img{transform:translateY(-10px)}
-.feat-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,3vw,44px);margin:clamp(24px,2.6vw,36px) 0 0;padding:0 4px;list-style:none}
-.feat-list h3{font:400 clamp(24px,2.1vw,30px)/1.1 var(--serif);letter-spacing:-.015em}
-.feat-list p{margin:8px 0 0;color:var(--soft);font-size:16px;text-wrap:pretty}
-
-/* ---------- More work ---------- */
-#work{padding-block:clamp(64px,8vw,110px)}
-.section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin-bottom:24px}
-.section-head h2{font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.02em}
-.section-head p{margin:0;color:var(--soft);max-width:40ch;font-size:16px}
-/* Three sizes stepping down in order of importance: lead, large, medium (set per project in script.js) */
-.cascade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(48px,6vw,88px) clamp(16px,2vw,28px);align-items:start}
-.lead{grid-column:1/-1}
-.large{grid-column:1/span 7}
-.medium{grid-column:9/span 4;margin-top:clamp(90px,15vw,216px)}
-.shot{position:relative;overflow:hidden;border-radius:22px;background:var(--chip);aspect-ratio:4/3;display:block}
-/* Hairline drawn over the image, so shots with a white background keep a visible edge */
-.shot::after{content:"";position:absolute;inset:0;border:1px solid #0000001a;border-radius:inherit;pointer-events:none}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-article a{text-decoration:none;display:block;border-radius:22px}
-article a:hover .shot img{transform:scale(1.03)}
-.card .tags li:not(:first-child){background:var(--chip)}
-.card .meta{padding:16px 4px 0}
-.card h3{font:400 clamp(30px,3vw,40px)/1.02 var(--serif);letter-spacing:-.02em;margin-bottom:4px}
-.desc{margin:8px 0 0;color:var(--soft);font-size:16px;max-width:60ch}
-.card .note{text-align:left;margin-top:8px}
-.card .cta{justify-content:flex-start;gap:10px;margin-top:18px}
-.card .cta .btn{position:relative;z-index:1}   /* above the link that covers the card */
-/* Open button: round icon in the image's top right corner, orange while the card is hovered */
-.open-ico{position:absolute;z-index:1;top:16px;right:16px;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 0 0 1px #0000000f,0 4px 14px #0000001f}
-.open-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.card:hover .open-ico,.card a:focus-visible .open-ico{background:var(--grad);color:#fff}
-/* Stretch the link over the whole card (only cards with a case study), so the text is clickable too */
-.card{position:relative}
-.card a:has(.open-ico)::after{content:"";position:absolute;inset:0;border-radius:22px}
-/* Lead: tags and name on the left under the picture, description on the right */
-.lead .shot{aspect-ratio:16/10}
-.lead .meta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr;align-items:start;column-gap:clamp(16px,2vw,28px);padding-top:20px}
-.lead .tags,.lead h3{grid-column:1/span 6}
-.lead h3{margin:0;font-size:clamp(52px,7vw,96px);line-height:.95}
-.lead .blurb{grid-area:1/7/span 2/-1}
-.lead .desc{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--ink)}
-.large .shot{aspect-ratio:10/11}
-.large .shot img{object-position:46% 50%}
-.large h3{font-size:clamp(40px,4.8vw,64px)}
-.medium .shot{aspect-ratio:3/4}
-.medium .shot img{object-position:42% 50%}
-
-/* ---------- About ---------- */
-/* One section: a small portrait with the introduction, then how the work gets done */
-#about{background:#f5f5f7;padding-block:clamp(64px,8vw,110px)}
-.about-me{display:grid;grid-template-columns:clamp(150px,19vw,232px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.about-photo{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#a9cfd6}
-.about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-#about h2{font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.02em}
-#about p{margin:0;color:var(--soft);text-wrap:pretty}
-.about-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(24px,3vw,44px);margin-top:24px}
-.about-text b{font-weight:500;color:var(--ink)}
+/* Eventzy and WhatsApp case studies build on these */
 .process{margin-top:clamp(44px,5vw,72px);padding-top:clamp(40px,4.5vw,64px);border-top:1px solid #dcdce1}
-.process-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(28px,5vw,80px);align-items:start}
-.process h3{font:400 clamp(30px,3vw,42px)/1.04 var(--serif);letter-spacing:-.02em;max-width:13ch}
-.process .btn{margin-top:22px}
-.process .cycle{margin-top:clamp(36px,4vw,56px)}
+.process h3{letter-spacing:-.02em;max-width:13ch}
+.card{position:relative}
+
+/* ---------- The cycle ---------- */
 /* Five steps in a row. The line underneath runs from the last step back to the first, because it's a loop.
    Shared with the article page. */
 .cycle{position:relative;display:flex;justify-content:space-between;margin:0;padding:0 0 46px;list-style:none;font:400 clamp(28px,4.2vw,58px)/1.1 var(--serif);letter-spacing:-.02em}
@@ -373,119 +345,78 @@ article a:hover .shot img{transform:scale(1.03)}
 .cycle::before{content:"";position:absolute;left:1.1em;right:1.4em;bottom:0;height:32px;border:1.5px solid var(--accent);border-top:0;border-radius:0 0 18px 18px}
 .cycle::after{content:"";position:absolute;left:calc(1.1em - 4px);bottom:24px;width:9px;height:9px;border:solid var(--accent);border-width:1.5px 0 0 1.5px;transform:rotate(45deg)}
 
-/* ---------- Contact + footer ---------- */
-#contact{background:var(--peach-soft);padding-block:clamp(64px,8vw,110px);text-align:center}
-#contact h2{font-size:clamp(36px,4.4vw,64px);line-height:1.02;letter-spacing:-.02em;max-width:16ch;margin:0 auto}
+/* ---------- Footer ---------- */
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px;font-size:13px;color:var(--soft)}
 
 /* ---------- Responsive ---------- */
-@media (max-width:880px){
-  .feat-head{grid-template-columns:minmax(0,1fr)}
-  .about-text{grid-template-columns:minmax(0,1fr)}
-}
-/* No room beside the title: four of the files move under it */
-@media (max-width:1080px){
-  .spot-top{padding-bottom:0}
-  .mess{position:relative;inset:auto;height:210px;margin:28px auto -40px;max-width:720px}
-  .threads.wide,.folder,.test{display:none}
-  .threads.slim{display:block}
-  .doc{top:6px;width:min(27%,172px)}
-  .mail{left:27%;top:62px;width:min(25%,158px)}
-  .sheet{right:auto;left:51%;top:4px;width:min(25%,168px)}
-  .memo{right:0;top:60px;width:min(22%,128px)}
-}
-/* One column: headline, screen, intro */
-@media (max-width:880px){
-  .hero-top{--fs:min(17cqi,96px);grid-template:"title" auto "screen" auto "foot" auto/minmax(0,1fr)}
-  .hero-screen{width:100%;max-width:460px;margin-top:32px}
-  .hero-foot{margin-top:36px}
-}
-@media (max-width:700px){
-  .hero-foot{grid-template-columns:minmax(0,1fr)}
+/* Hero: the headline moves to the left edge and the three tiles take the full width under it */
+@media (max-width:900px){
+  .home-grid{display:block;min-height:0}
+  .home h1{margin:clamp(56px,11vw,96px) 0 clamp(24px,4vw,36px);font-size:min(11.6vw,84px);text-align:left;justify-self:start}
+  .tiles{gap:2.2%}
+  .tiles li{margin:0}
+  .tile-l{width:40.1%}
+  .tile-m{width:29.5%}
+  .tile-s{width:26%}
 }
 @media (max-width:600px){
+  .home-bar{grid-template-columns:repeat(3,auto);justify-content:space-between}
+  .home-bar .cv{grid-column:3}
+  .home h1{font-size:11.3vw}
+  /* Largest tile on the right, the other two under it */
+  .tiles{flex-wrap:wrap;gap:14px 4%}
+  .tiles .tile-l{width:64%;margin-left:36%}
+  .tile-m{width:51%}
+  .tile-s{width:45%}
   h1{font-size:clamp(31px,8.6vw,50px)}
-  .about-me,.process-head{grid-template-columns:minmax(0,1fr)}
-  /* The same order of sizes, in one column */
-  .large{grid-column:1/-1}
-  .medium{grid-column:4/-1;margin-top:0}
-  .lead .meta{display:block;padding-top:16px}
-  .lead .desc{margin-top:8px}
-  .open-ico{top:12px;right:12px;width:40px;height:40px}
-  .about-photo{width:132px}
-  .mess{height:240px}
-  .doc{width:46%}
-  .mail{left:3%;top:104px;width:44%}
-  .sheet{left:auto;right:0;width:44%}
-  .memo{right:8%;top:112px;width:122px}
-  /* Phases and records stand on end */
-  .rail{grid-template-columns:minmax(0,1fr)}
-  .rail::before,.rail::after{left:21px;top:22px;width:2px;height:calc(100% - 44px)}
-  .rail::after{transform:scaleY(calc(var(--at)/6));transform-origin:50% 0}
-  .rail button{grid-template-columns:44px minmax(0,1fr);align-items:center;justify-items:start;padding:0;text-align:left;font-size:16px}
-  .answers{text-align:left}
-  .answers p{margin-inline:0;text-wrap:pretty}
-  .phase .phase-what{min-height:2.9em}
-  .also{grid-template-columns:minmax(0,1fr)}
   /* The cycle stands on end: steps stacked, the return line up the right side */
   .cycle{flex-direction:column;width:fit-content;gap:2px;padding:0 64px 0 0;font-size:36px}
   .cycle li:not(:last-child){flex-direction:column}
   .cycle li:not(:last-child)::after{content:"↓" / "";flex:none;text-align:left;font-size:18px;line-height:1.5}
   .cycle::before{left:auto;right:0;top:20px;bottom:18px;width:34px;height:auto;border:1.5px solid var(--accent);border-left:0;border-radius:0 18px 18px 0}
   .cycle::after{left:auto;right:28px;top:16px;bottom:auto;transform:rotate(-45deg)}
-  .dc-embed{aspect-ratio:1200/1100}
-  /* Zoomed in on the screen's top left, so its text stays readable */
-  .feat-shot{aspect-ratio:1/1;padding:28px 0 0 24px}
-  .feat-shot img{width:190%;max-width:none;border-radius:14px 0 0}
-  .feat-list{grid-template-columns:minmax(0,1fr)}
   nav ul li:nth-child(3){display:none}
 }
 @media (max-width:420px){
   nav ul li:nth-child(2){display:none}
 }
 
+/* The smallest phones have no room for all three parts of the hero's top line */
+@media (max-width:359px){
+  .home-bar p:first-child{display:none}
+  .home-bar p:nth-child(2){grid-column:1/3}
+}
+
 /* ---------- Hero loading animation ---------- */
-/* The text colour is a clipped background, so the span needs bottom padding or it cuts off the tails of p, j and g */
 h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .04em 0;margin:-.1em -.04em -.2em}
-h1 .w>span{display:inline-block;padding-bottom:.2em;transform-origin:0 100%;
-  background:linear-gradient(100deg,var(--ink) 42%,var(--accent-hi) 50%,var(--ink) 58%) 0 0/300% 100% no-repeat;
-  -webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .w>span{display:inline-block;padding-bottom:.2em;transform-origin:0 100%}
 @keyframes rise{from{transform:translateY(110%) rotate(4deg);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
-@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.86)}to{opacity:1;transform:none}}
+@keyframes unveil{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
 @keyframes show{from{opacity:0}to{opacity:1}}
-@keyframes ripple{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
-@keyframes breathe{from{transform:scale(.97)}to{transform:scale(1.04)}}
-@keyframes flow{to{stroke-dashoffset:-18}}
-@keyframes drift{from{transform:translate(-4%,-3%) scale(.96)}to{transform:translate(5%,4%) scale(1.08)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes quarter{to{transform:rotate(1turn)}}
+@keyframes turn{to{--turn:360deg}}
+@keyframes drift{from{transform:translate(-6%,-5%) rotate(-5deg)}to{transform:translate(7%,6%) rotate(7deg)}}
 @media (prefers-reduced-motion:no-preference){
-  .anim h1 .w>span,.anim .hero-screen,.anim .hero-foot>*,.anim .fade{
-    animation-name:var(--k);animation-duration:var(--d,1s);animation-delay:var(--t,0s);
-    animation-timing-function:var(--ease);animation-fill-mode:both;animation-play-state:paused}
-  .go h1 .w>span,.go .hero-screen,.go .hero-foot>*,.go .fade{animation-play-state:running}
-  .hero-screen{--k:up;--d:1.6s;--t:.4s}
-  /* Design Control: the threads run towards the app, only while they're on screen (.live, script.js) */
-  .mess.live .threads path{animation:flow 1.4s linear infinite}
+  .anim :is(h1 .w>span,.home-bar,.tile-img,.tile-name){
+    animation:var(--k) var(--d,1s) var(--ease) var(--t,0s) both paused}
+  .go :is(h1 .w>span,.home-bar,.tile-img,.tile-name){animation-play-state:running}
+  h1 .w>span{--k:rise;--d:1.3s;--t:calc(.1s + var(--i)*.14s)}
+  .home-bar{--k:show;--t:.1s}
+  .tile-img{--k:unveil;--d:1.3s;--t:calc(.45s + var(--i)*.13s)}
+  .tile-name{--k:show;--t:1.2s}
+  /* Tiles below the hero open the same way, once each, when script.js sees them (.seen) */
+  .anim .front .shot{clip-path:inset(100% 0 0)}
+  .anim .front .shot.seen{clip-path:none;animation:unveil 1.3s var(--ease) both}
   .phase.swap>*{animation:up .5s var(--ease)}
-  /* The coloured air drifts slowly (script.js stops it with the rest when paused or off screen) */
-  .hero-screen .aura i{animation:drift 13s ease-in-out infinite alternate}
-  .hero-screen .aura i:nth-child(2){animation-duration:17s;animation-direction:alternate-reverse}
-  .hero-screen .aura i:nth-child(3){animation-duration:21s}
-  .hero-screen .busy i{animation:ripple 1.5s ease-in-out infinite}
-  .hero-screen .busy i:nth-child(2){animation-delay:.18s}
-  .hero-screen .busy i:nth-child(3){animation-delay:.36s}
-  .hero-screen .orb::before,.hero-screen .orb::after{animation:breathe 5s ease-in-out infinite alternate}
-  .hero-screen .orb::after{animation-delay:-1.2s}
-  .anim h1 .w>span{animation-name:rise,sheen;animation-duration:1.3s,2.2s;
-    animation-delay:calc(.1s + var(--i) * .16s),calc(2.3s + var(--i) * .2s);
-    animation-timing-function:var(--ease),cubic-bezier(.45,0,.25,1)}
-  .hero-foot>*{--k:up;--t:.75s}
-  .hero-foot>:last-child{--t:.85s}
-  .fade{--k:show;--d:1.4s;--t:1.1s}
+  .busy .halo i::after,.busy .halo::after{animation:turn 3.2s linear infinite}
+  .wash::before{animation:drift 7s ease-in-out infinite alternate}
+  .prompt:not(.busy) .say:empty::after{animation:blink 1.1s steps(1) infinite}
+  .busy .reply::before{animation:quarter .8s steps(4) infinite}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.shot img,.feat-shot img,.rail::after,.rail i::before{transition:none}
-  article a:hover .shot img,.feat-shot:hover img{transform:none}
+  .btn,.home-nav,.tile-img img,.tile-name svg,.shot img,.ne,.rail button{transition:none}
+  .tiles a:hover :is(img,svg),.front a:hover>.shot img,.front a:hover>.ne,.front .piece>a:hover .ne{transform:none}
 }
