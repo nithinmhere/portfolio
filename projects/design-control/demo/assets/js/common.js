@@ -45,7 +45,6 @@
     chev: '<path d="m9 6 6 6-6 6"/>',
     chevl: '<path d="m15 6-6 6 6 6"/>',
     chevd: '<path d="m6 9 6 6 6-6"/>',
-    updown: '<path d="m7 9 5-5 5 5M7 15l5 5 5-5"/>',
     check: '<path d="m5 12 5 5 9-10"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -638,8 +637,6 @@
   const side = navId => {
     const mine = tasksFor(V.me).length;
     return `<aside class="side">
-    <a class="brand" href="#dashboard">${LOGO}<span class="brand-t"><b>${esc(UI.org)}</b><small>${esc(UI.title)}</small></span></a>
-    <div class="proj"><span class="thumb"></span><div><b>${esc(PROJECT.short)}</b><small>${PROJECT.code}</small></div>${ic('updown')}</div>
     <nav class="nav">${UI.nav.map(n => {
       if (typeof n === 'string') return `<div class="lbl">${esc(n)}</div>`;
       const b = BADGES[n[0]] ? BADGES[n[0]]() : 0;
@@ -653,12 +650,13 @@
     </button>
   </aside>`;
   };
-  /* Top bar: where you are, what is waiting on you, and the signed-in person (follows the role switch) */
+  /* Top bar: the Medtech logo, where you are, what is waiting on you, and the signed-in person (follows the role switch) */
   const topbar = navId => {
     const mine = tasksFor(V.me).length;
     const here = UI.nav.find(n => n[0] === navId);
     const wait = mine ? `${mine} waiting on you` : 'Nothing is waiting on you';
     return `<header class="topbar">
+    <a class="brand" href="#dashboard">${LOGO}<span class="brand-t"><b>${esc(UI.org)}</b><small>${esc(UI.title)}</small></span></a>
     <div class="tb-path"><span>${esc(PROJECT.code)}</span>${here ? `<i>/</i><b>${esc(here[1])}</b>` : ''}</div>
     <a class="tb-bell" href="#dashboard" title="${wait}" aria-label="${wait}">${ic('bell')}${mine ? `<span class="badge">${mine}</span>` : ''}</a>
     <button type="button" class="tb-user" data-act="menu" data-v="user" data-menu title="Switch role" aria-haspopup="true" aria-expanded="${V.menu === 'user'}">
@@ -726,7 +724,7 @@
       if (V.modal && MODALS[V.modal.kind]) over += MODALS[V.modal.kind](V.modal);
     } catch (err) { console.error(err); over = ''; V.modal = null; }
     const navId = typeof v.nav === 'function' ? v.nav(V.params) : v.nav;
-    app.innerHTML = `<div class="app">${RAIL}${side(navId)}${topbar(navId)}<main class="main">${out.main || ''}</main>${over}${V.menu && MENUS[V.menu] ? MENUS[V.menu]() : ''}</div>${panel()}`;
+    app.innerHTML = `<div class="app">${RAIL}${topbar(navId)}${side(navId)}<main class="main">${out.main || ''}</main>${over}${V.menu && MENUS[V.menu] ? MENUS[V.menu]() : ''}</div>${panel()}`;
     document.body.classList.toggle('overlay', !!(V.modal || V.drawer));
     restore(snap);
     reflectAll();

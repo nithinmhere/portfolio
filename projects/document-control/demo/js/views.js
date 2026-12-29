@@ -69,13 +69,17 @@ function renderActingAs() {
     </button>`;
 }
 
-// Top bar: current section, what is waiting on you, and the signed-in person (follows the role switch).
+// Top bar: the Medtech logo, current section, what is waiting on you, and the signed-in person (follows the role switch).
 function renderTopbar() {
   const role = ROLES[state.role];
   const count = actionCount();
   const open = ui.popover === "user";
   const waiting = count ? `${count} waiting on you` : "Nothing is waiting on you";
   document.getElementById("topbar-root").innerHTML = `
+    <div class="brand">
+      <img class="brand-mark" src="assets/medtech-mark.svg" alt="" width="30" height="30">
+      <span class="brand-name"><b>Medtech</b><small>Document Control</small></span>
+    </div>
     <div class="tb-path"><span class="mono">Demo workspace</span><i>/</i><b>${state.tab === "drafts" ? "Drafts &amp; Redline" : "Controlled Docs"}</b></div>
     <button type="button" class="tb-bell" data-act="go-mine" title="${waiting}" aria-label="${waiting}">${icon("bell")}${count ? `<span class="notif-dot">${count}</span>` : ""}</button>
     <button type="button" class="tb-user" data-act="toggle-popover" data-popover="user" title="Switch role" aria-haspopup="menu" aria-expanded="${open}">

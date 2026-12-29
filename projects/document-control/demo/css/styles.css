@@ -182,18 +182,13 @@ code, .mono { font-family: var(--font-mono); font-size: .9em; }
 /* ---------- Sidebar ----------
    Same sizes and spacing as the Design Control demo. Change both together. */
 .sidebar {
-  grid-row: 1 / -1;
-  position: sticky; top: 0; height: var(--vh);
+  grid-row: 2; grid-column: 2;
+  position: sticky; top: var(--top); height: calc(var(--vh) - var(--top));
   display: flex; flex-direction: column;
   padding: 18px 14px;
   background: var(--bg-sidebar);
   border-right: 1px solid var(--border);
 }
-.brand { display: flex; align-items: center; gap: 11px; padding: 2px 6px 16px; }
-.brand-mark { width: 38px; height: 38px; flex: none; }
-.brand-name b { display: block; font-weight: 700; font-size: 19px; line-height: 1.1; letter-spacing: -.03em; }
-.brand-name small { display: block; margin-top: 3px; font-size: 12px; line-height: 1.2; color: var(--text-3); }
-
 .sidebar-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 .sidebar-scroll::-webkit-scrollbar { display: none; }
 .nav { display: flex; flex-direction: column; gap: 2px; }
@@ -240,10 +235,16 @@ code, .mono { font-family: var(--font-mono); font-size: .9em; }
 
 /* ---------- Top bar ---------- */
 .topbar {
+  grid-row: 1; grid-column: 2 / -1;
   position: sticky; top: 0; z-index: 35; height: var(--top); min-width: 0;
-  display: flex; align-items: center; gap: 6px; padding: 0 32px 0 40px;
+  display: flex; align-items: center; gap: 6px; padding: 0 32px 0 0;
   background: var(--bg-sidebar); border-bottom: 1px solid var(--border);
 }
+/* The logo sits over the sidebar, so the path lines up with the page below */
+.brand { display: flex; align-items: center; gap: 10px; flex: 0 0 var(--sidebar-w); margin-right: 34px; padding: 0 20px; }
+.brand-mark { width: 30px; height: 30px; flex: none; }
+.brand-name b { display: block; font-weight: 700; font-size: 16px; line-height: 1.1; letter-spacing: -.03em; }
+.brand-name small { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.2; color: var(--text-3); white-space: nowrap; }
 .tb-path { display: flex; align-items: center; gap: 8px; min-width: 0; margin-right: auto; font-size: 13px; white-space: nowrap; }
 .tb-path .mono { font-size: 12px; color: var(--text-3); }
 .tb-path i { font-style: normal; color: var(--text-4); }
@@ -905,7 +906,8 @@ select.input:disabled { cursor: not-allowed; }
 @media (max-width: 1360px) {
   /* Tighter tables, so every column fits beside the sidebar */
   .main { padding-left: 28px; padding-right: 28px; }
-  .topbar { padding: 0 20px 0 28px; }
+  .topbar { padding-right: 20px; }
+  .brand { margin-right: 22px; }
   .role-pop.from-top { right: 20px; }
   .table th, .table td { padding-left: 9px; padding-right: 9px; }
   .table .col-title { min-width: 190px; }
@@ -925,15 +927,15 @@ select.input:disabled { cursor: not-allowed; }
   .main { padding: 28px 28px 96px; }
 }
 @media (max-width: 955px) {
-  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--top) minmax(0, 1fr); }
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--top) auto minmax(0, 1fr); }
   .sidebar {
-    grid-row: auto; position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center;
+    grid-area: auto; position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center;
     gap: 12px; padding: 12px 16px; border-right: 0; border-bottom: 1px solid var(--border);
   }
-  .brand { padding: 0; }
+  .brand { flex: none; margin-right: 14px; padding: 0; }
   /* The top bar has the role switcher here */
   .prail, .sidebar-foot { display: none; }
-  .topbar { padding: 0 8px 0 16px; }
+  .topbar { grid-area: auto; padding: 0 8px 0 16px; }
   .role-pop.from-top { right: 8px; }
   .sidebar-scroll { flex: 1 1 auto; order: 3; width: 100%; margin: 0; padding: 0; overflow: visible; }
   .sidebar-scroll .nav { flex-direction: row; overflow-x: auto; }
@@ -946,7 +948,8 @@ select.input:disabled { cursor: not-allowed; }
   .props { grid-template-columns: 1fr; }
   .prop { border-left: 0 !important; }
   .prop + .prop { border-top: 1px solid var(--border); }
-  .tb-path .mono, .tb-path i { display: none; }
+  /* No room beside the logo: the page tabs below show where you are */
+  .tb-path { visibility: hidden; width: 0; }
   .search .input { width: 100%; }
   .search { width: 100%; }
   .demo-dock { right: 12px; bottom: 12px; }

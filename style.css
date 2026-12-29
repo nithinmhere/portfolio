@@ -113,6 +113,13 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .links a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:500;font-size:16px;text-decoration:none}
 .front .ne{flex:none;width:10px;height:10px;overflow:visible;fill:none;stroke:var(--orange);stroke-width:1.2;transition:transform .3s var(--ease)}
 .front a:hover>.ne{transform:translate(2px,-2px)}
+/* Project buttons: Case study is solid orange, Interactive demo has an orange border */
+.front .links:has(.btn){gap:10px;padding-top:20px}
+.front .links .btn{position:relative;gap:7px;min-height:34px;padding:0 13px;border:1px solid var(--orange);border-radius:0;font-size:14px;color:var(--orange);transition:background .2s ease,color .2s ease,border-color .2s ease}
+.front .links .btn::after{content:"";position:absolute;inset:-6px -1px}   /* the area you can tap stays 44px tall */
+.front .links .btn .ne{width:9px;height:9px;stroke:currentColor;stroke-width:1.4}
+.front .links .btn.solid,.front .links .btn.outline:hover{background:var(--orange);color:#fff}
+.front .links .btn.solid:hover{background:#e23c10;border-color:#e23c10}
 .front .shot{display:block;overflow:hidden}
 .front .shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .front a:hover>.shot img{transform:scale(1.03)}

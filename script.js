@@ -61,7 +61,7 @@ addEventListener("DOMContentLoaded", () => {
         <h3>${esc(p.name)}</h3>
       </a>
       <p class="desc">${esc(p.desc)}</p>
-      ${p.href || p.demo ? `<p class="links">${p.href ? `<a href="${esc(p.href)}" target="_blank" rel="noopener" aria-label="View ${esc(p.name)} case study">Case study${arrow}</a>` : ""}${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener" aria-label="Try the interactive demo of ${esc(p.name)}">Interactive demo${arrow}</a>` : ""}</p>` : ""}
+      ${p.href || p.demo ? `<p class="links">${p.href ? `<a class="btn solid" href="${esc(p.href)}" target="_blank" rel="noopener" aria-label="View ${esc(p.name)} case study">Case study${arrow}</a>` : ""}${p.demo ? `<a class="btn outline" href="${esc(p.demo)}" target="_blank" rel="noopener" aria-label="Try the interactive demo of ${esc(p.name)}">Interactive demo${arrow}</a>` : ""}</p>` : ""}
     </article>`).join("");
 
   /* Tiles open the first time they come into view (.seen in style.css) */
