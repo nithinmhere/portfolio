@@ -283,6 +283,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 
 /* More work: three tiles stepping down, the second one hanging from the end of the headline.
    "size" in script.js picks the step. */
+#work .title{margin-bottom:clamp(32px,3.5vw,72px)}   /* space between the heading and the projects */
 .front .pieces{display:flex;align-items:flex-start;gap:var(--mid);padding-inline:var(--edge)}
 .front .piece.lead{width:calc(50% - var(--mid))}
 .front .piece.large{width:29%}
