@@ -1,7 +1,7 @@
 /* ==========================================================================
    Qore eQMS · Document Control
    Visual language shared with the Design Control module.
-   Sections: fonts · tokens · display scale · base · layout · sidebar · top bar · page header ·
+   Sections: fonts · tokens · display scale · base · layout · platform rail · sidebar · top bar · page header ·
    buttons · controls · chips · tables · cards · editor · modal · drawer ·
    popovers · toast · responsive
    ========================================================================== */
@@ -79,6 +79,8 @@
   --shadow-lg: 0 28px 64px -18px rgba(17, 17, 20, .32), 0 0 0 1px rgba(17, 17, 20, .05);
   --focus: 0 0 0 4px rgba(106, 90, 249, .16);
 
+  --rail: 60px; /* platform rail width */
+  --brand: #1c2756; /* Medtech navy, from the logo */
   --sidebar-w: 252px;
   --top: 48px; /* top bar height */
 }
@@ -149,7 +151,7 @@ code, .mono { font-family: var(--font-mono); font-size: .9em; }
 /* ---------- Layout ---------- */
 .app {
   display: grid;
-  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-columns: var(--rail) var(--sidebar-w) minmax(0, 1fr);
   grid-template-rows: var(--top) minmax(0, 1fr);
   min-height: var(--vh);
 }
@@ -162,6 +164,20 @@ code, .mono { font-family: var(--font-mono); font-size: .9em; }
 }
 .section-head h2 { display: flex; align-items: baseline; gap: 8px; }
 .section-head h2 .count { font-size: 14px; color: var(--text-4); font-weight: 400; }
+
+/* ---------- Platform rail (display only) ----------
+   Same as the Design Control demo. Change both together. */
+.prail {
+  grid-row: 1 / -1;
+  position: sticky; top: 0; height: var(--vh);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 18px 0; overflow: hidden;
+  background: var(--brand); color: rgba(255, 255, 255, .66);
+  pointer-events: none; user-select: none;
+}
+.prail span { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 10px; }
+.prail span.on { background: rgba(255, 255, 255, .16); color: #fff; }
+.prail .icon { width: 19px; height: 19px; stroke-width: 1.8; }
 
 /* ---------- Sidebar ----------
    Same sizes and spacing as the Design Control demo. Change both together. */
@@ -200,16 +216,6 @@ code, .mono { font-family: var(--font-mono); font-size: .9em; }
 .nav-count { color: var(--text-3); background: var(--bg-muted); }
 .nav-badge { color: var(--orange); background: var(--orange-soft); }
 .nav-item.active .nav-count, .nav-item.active .nav-badge { background: rgba(255, 255, 255, .16); color: #fff; }
-.nav-item .chev { width: 14px; height: 14px; transition: transform .12s ease; }
-.nav-parent[aria-expanded="true"] { color: var(--ink); font-weight: 600; }
-.nav-parent[aria-expanded="true"] .chev { transform: rotate(90deg); }
-.nav-sub {
-  display: flex; flex-direction: column; gap: 2px;
-  margin: 0 0 4px 19px; padding-left: 10px;
-  border-left: 1px solid var(--border);
-}
-.nav-sub.closed { display: none; }
-.nav-sub .nav-item { padding: 8px 10px; font-size: 14px; white-space: nowrap; }
 
 .sidebar-foot { position: relative; }
 .acting {
@@ -458,7 +464,7 @@ select.input:disabled { cursor: not-allowed; }
 .ind-pair { display: inline-flex; gap: 6px; }
 
 /* ---------- Tables ---------- */
-.table-wrap { overflow-x: auto; margin: 0 -12px; padding: 0 12px; }
+.table-wrap { position: relative; /* keeps .sr-only labels inside the scroll area */ overflow-x: auto; margin: 0 -12px; padding: 0 12px; }
 .table { width: 100%; border-collapse: collapse; }
 .table th {
   padding: 16px 14px; border-bottom: 1px solid var(--border);
@@ -896,7 +902,15 @@ select.input:disabled { cursor: not-allowed; }
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1280px) {
+@media (max-width: 1360px) {
+  /* Tighter tables, so every column fits beside the sidebar */
+  .main { padding-left: 28px; padding-right: 28px; }
+  .topbar { padding: 0 20px 0 28px; }
+  .role-pop.from-top { right: 20px; }
+  .table th, .table td { padding-left: 9px; padding-right: 9px; }
+  .table .col-title { min-width: 190px; }
+}
+@media (max-width: 1335px) {
   /* Tighter steps, so all six fit beside the sidebar */
   .stepper { padding: 14px; }
   .step { gap: 7px; font-size: 13.5px; }
@@ -906,11 +920,11 @@ select.input:disabled { cursor: not-allowed; }
   .prop:nth-child(3) { border-left: 0; }
   .prop:nth-child(n + 3) { border-top: 1px solid var(--border); }
 }
-@media (max-width: 1080px) {
+@media (max-width: 1135px) {
   .editor-grid { grid-template-columns: minmax(0, 1fr); }
   .main { padding: 28px 28px 96px; }
 }
-@media (max-width: 900px) {
+@media (max-width: 955px) {
   .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--top) minmax(0, 1fr); }
   .sidebar {
     grid-row: auto; position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center;
@@ -918,12 +932,11 @@ select.input:disabled { cursor: not-allowed; }
   }
   .brand { padding: 0; }
   /* The top bar has the role switcher here */
-  .nav-module, .sidebar-foot { display: none; }
+  .prail, .sidebar-foot { display: none; }
   .topbar { padding: 0 8px 0 16px; }
   .role-pop.from-top { right: 8px; }
   .sidebar-scroll { flex: 1 1 auto; order: 3; width: 100%; margin: 0; padding: 0; overflow: visible; }
   .sidebar-scroll .nav { flex-direction: row; overflow-x: auto; }
-  .nav-sub, .nav-sub.closed { display: flex; flex-direction: row; margin: 0; padding: 0; border: 0; }
   .nav-item { width: auto; white-space: nowrap; }
   .main { padding: 22px 16px 96px; }
   h1 { font-size: 25px; }

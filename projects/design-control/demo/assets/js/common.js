@@ -16,6 +16,11 @@
   /* ---------------- Icons ---------------- */
   const I = {
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    inbox: '<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M6 5h12l3 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/>',
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 8l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 8-8z"/>',
+    design: '<path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/>',
+    cap: '<path d="M12 4 1.5 9.5 12 15l10.5-5.5z"/><path d="M6 12v5c3.5 2.7 8.5 2.7 12 0v-5"/>',
+    org: '<rect x="8.5" y="3" width="7" height="5" rx="1.2"/><rect x="2.5" y="16" width="7" height="5" rx="1.2"/><rect x="14.5" y="16" width="7" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/>',
     cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     inp: '<path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12h11M10 8l4 4-4 4"/>',
     box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
@@ -628,6 +633,8 @@
   const badge = (navKey, fn) => { BADGES[navKey] = fn; };
   /* Medtech mark: a medical plus made of two folded ribbons. The tab icon, assets/img/medtech-mark.svg, is the same artwork on a white tile so it shows on dark tabs */
   const LOGO = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="medtech-ribbon"><stop stop-color="#35b8e6"/><stop offset="1" stop-color="#4a7cf5"/></linearGradient></defs><path fill="#1c2756" d="M12 3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2C19.7 8.2 16.5 10.5 12 11.5z"/><path fill="url(#medtech-ribbon)" d="M3 12C12.5 12 19.6 9 20 3C20 13 13.5 20 3 20a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/><g transform="rotate(180 16 16)"><path fill="#1c2756" d="M12 3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2C19.7 8.2 16.5 10.5 12 11.5z"/><path fill="url(#medtech-ribbon)" d="M3 12C12.5 12 19.6 9 20 3C20 13 13.5 20 3 20a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/></g></svg>';
+  /* Platform rail: the eQMS main sidebar, collapsed. It only shows where this module sits, so it is hidden from screen readers and takes no clicks */
+  const RAIL = `<div class="prail" aria-hidden="true">${UI.platform.items.map(n => n === '|' ? '<i class="sp"></i>' : `<span class="${n[0] === UI.platform.on ? 'on' : ''}">${ic(n[1])}</span>`).join('')}</div>`;
   const side = navId => {
     const mine = tasksFor(V.me).length;
     return `<aside class="side">
@@ -719,7 +726,7 @@
       if (V.modal && MODALS[V.modal.kind]) over += MODALS[V.modal.kind](V.modal);
     } catch (err) { console.error(err); over = ''; V.modal = null; }
     const navId = typeof v.nav === 'function' ? v.nav(V.params) : v.nav;
-    app.innerHTML = `<div class="app">${side(navId)}${topbar(navId)}<main class="main">${out.main || ''}</main>${over}${V.menu && MENUS[V.menu] ? MENUS[V.menu]() : ''}</div>${panel()}`;
+    app.innerHTML = `<div class="app">${RAIL}${side(navId)}${topbar(navId)}<main class="main">${out.main || ''}</main>${over}${V.menu && MENUS[V.menu] ? MENUS[V.menu]() : ''}</div>${panel()}`;
     document.body.classList.toggle('overlay', !!(V.modal || V.drawer));
     restore(snap);
     reflectAll();

@@ -101,12 +101,6 @@ const ACTIONS = {
   "go-back": () => go({ name: "home" }),
   "set-role": el => setRole(el.dataset.role),
   "set-scope": el => { ui.filters.draftScope = el.dataset.value; renderMain(); },
-  "module": el => toast(`${el.dataset.name} isn't part of this demo.`, "info"),
-  "toggle-nav": () => {
-    ui.navOpen = !ui.navOpen;
-    renderSidebar();
-    document.getElementById("nav-parent").focus();
-  },
   "toggle-popover": el => {
     ui.popover = ui.popover === el.dataset.popover ? null : el.dataset.popover;
     renderChrome();
@@ -371,4 +365,5 @@ function startFromLink() {
   return true;
 }
 
+renderRail();
 if (!startFromLink()) render();

@@ -45,6 +45,7 @@ A new gate file registers its views, actions and forms with these. `main.js` loa
 
 ## Using it
 
+- **Platform rail**: the narrow navy strip on the far left stands for the main sidebar of the wider eQMS, collapsed to icons. It is display only and cannot be clicked. Its icons are in `UI.platform` in `assets/js/data.js`.
 - **Switch role**: use the "Acting as" card at the bottom of the sidebar. Everyone on the project is listed with their organizational chart position. Design Owner is not a position: it is a badge the project manager gives per project (Design Planning → Responsibilities), and only badge holders can add and edit design records.
   - Each browser tab can act as a different person.
   - An action your role can't take explains why when you click it, and offers "Act as …" for someone who can.

@@ -1,44 +1,43 @@
 "use strict";
 
-/* ═════════════════════════════ Chrome: sidebar, acting-as, demo dock ═════════════════════════════ */
+/* ═════════════════════════════ Chrome: platform rail, sidebar, acting-as, demo dock ═════════════════════════════ */
 
-// Sidebar order. Only Document Control is part of this demo: it opens to its two pages.
-const MODULES = [
+// Platform rail: the main eQMS sidebar, collapsed to icons. Same items as the Design Control demo: change both together.
+// It only shows where this module sits: labels are not shown and nothing in it can be clicked.
+// "|" pushes the items after it to the bottom.
+const PLATFORM = [
   { name: "Dashboard", icon: "dashboard" },
-  { name: "CAPA", icon: "refresh" },
-  { name: "Document Control", icon: "fileText", current: true },
-  { name: "Design Control", icon: "box" },
-  { name: "Training", icon: "graduation" },
   { name: "Inbox", icon: "inbox" },
-  { name: "Settings", icon: "sliders" },
+  { name: "CAPA", icon: "wrench" },
+  { name: "Document Control", icon: "fileText", current: true },
+  { name: "Design Control", icon: "layers" },
+  { name: "Training", icon: "graduation" },
+  { name: "Org chart", icon: "org" },
+  "|",
+  { name: "Settings", icon: "gear" },
 ];
+
+function renderRail() {
+  document.getElementById("rail-root").innerHTML = PLATFORM.map(item => item === "|"
+    ? '<i class="grow"></i>'
+    : `<span class="${item.current ? "on" : ""}">${icon(item.icon)}</span>`).join("");
+}
 
 function renderSidebar() {
   const m = metrics();
   const mine = actionCount();
   const onDrafts = state.tab === "drafts";
-  const open = ui.navOpen;
-  const page = (act, label, active, trailing) => `
+  const page = (act, iconName, label, active, trailing) => `
     <button type="button" class="nav-item ${active ? "active" : ""}" data-act="${act}" ${active ? 'aria-current="page"' : ""}>
-      <span class="label">${label}</span>${trailing}
+      ${icon(iconName)}<span class="label">${label}</span>${trailing}
     </button>`;
 
-  const pages =
-    page("go-home", "Controlled Docs", !onDrafts, `<span class="nav-count">${m.controlled}</span>`) +
-    page("go-drafts", "Drafts &amp; Redline", onDrafts,
+  document.getElementById("nav-root").innerHTML =
+    page("go-home", "fileCheck", "Controlled Docs", !onDrafts, `<span class="nav-count">${m.controlled}</span>`) +
+    page("go-drafts", "filePen", "Drafts &amp; Redline", onDrafts,
       mine
         ? `<span class="nav-badge" title="${mine} need${mine === 1 ? "s" : ""} you">${mine}</span>`
         : `<span class="nav-count">${m.draft + m.redline}</span>`);
-
-  // While the group is closed, its heading carries the active style so the current module stays visible.
-  document.getElementById("nav-root").innerHTML = MODULES.map(mod => mod.current ? `
-    <button type="button" class="nav-item nav-module nav-parent ${open ? "" : "active"}" id="nav-parent" data-act="toggle-nav" aria-expanded="${open}" aria-controls="nav-pages">
-      ${icon(mod.icon)}<span class="label">${esc(mod.name)}</span>${icon("chevronRight", "chev")}
-    </button>
-    <div class="nav-sub ${open ? "" : "closed"}" id="nav-pages" role="group" aria-label="${esc(mod.name)}">${pages}</div>` : `
-    <button type="button" class="nav-item nav-module" data-act="module" data-name="${esc(mod.name)}">
-      ${icon(mod.icon)}<span class="label">${esc(mod.name)}</span>
-    </button>`).join("");
 }
 
 // Role switcher menu, shared by the sidebar and the top bar.

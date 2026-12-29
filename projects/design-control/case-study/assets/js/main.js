@@ -205,7 +205,7 @@
      or with ctrl/cmd-click, it opens in a new tab instead. */
   const tryApp = document.getElementById("tryApp");
   if (tryApp) {
-    const DESIGN_W = 1280; // narrowest width the app is laid out for
+    const DESIGN_W = 1340; // narrowest width the app is laid out for
     const ZOOM = 0.8; // zoom inside the tablet only; the demo itself is untouched
     const MIN_SCALE = 0.6; // below this its text is unreadable: scroll sideways instead
     const frame = document.getElementById("tryFrame");

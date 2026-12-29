@@ -33,6 +33,23 @@
 
     project: { code: 'DP-2026-0014', name: 'VP-200 Volumetric infusion pump', short: 'VP-200 Infusion pump' },
 
+    /* Platform rail: the main eQMS sidebar, collapsed to icons. Display only, nothing in it can be clicked.
+       [label, icon]; labels are not shown. '|' pushes the items after it to the bottom. */
+    platform: {
+      on: 'Design Control',
+      items: [
+        ['Dashboard', 'grid'],
+        ['Inbox', 'inbox'],
+        ['CAPA', 'wrench'],
+        ['Document Control', 'file'],
+        ['Design Control', 'design'],
+        ['Training', 'cap'],
+        ['Org chart', 'org'],
+        '|',
+        ['Settings', 'gear']
+      ]
+    },
+
     /* Sidebar: [nav key, label, icon] or a group label */
     nav: [
       ['dashboard', 'Dashboard', 'grid'],
