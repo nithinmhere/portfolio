@@ -42,10 +42,6 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offse
 /* ---------- Frosted top bar ---------- */
 /* Frosted glass: translucent white, a strong blur and boosted saturation so colour behind it glows through */
 nav{position:sticky;top:0;z-index:20;background:linear-gradient(#ffffffa6,#ffffff73);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid #0000000f;transition:border-color .2s}
-/* Homepage: the hero has its own top line, so the bar waits above the screen until that has scrolled away
-   (script.js sets .at-top on <html>). Tabbing into it brings it down. */
-.anim .home-nav{position:fixed;inset:0 0 auto;transition:transform .5s var(--ease)}
-.anim.at-top .home-nav:not(:focus-within){transform:translateY(-101%)}
 /* Browsers without backdrop blur get a near-solid bar so the links stay readable */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav{background:#fffffff2}}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
@@ -57,32 +53,6 @@ nav ul{display:flex;gap:clamp(8px,2.4vw,28px);list-style:none;margin:0;padding:0
 nav ul a{text-decoration:none;color:var(--soft);font-size:14px;padding:14px 4px;display:inline-block;white-space:nowrap}
 nav ul a:hover{color:var(--ink)}
 
-/* ---------- Homepage hero ---------- */
-/* Drawn on a 1728 x 875 screen. --u is one pixel of that drawing, scaled to fit the window's width and height,
-   so the headline's last letter always meets the corner of the first tile at the middle of the page. */
-.home{--u:max(.57px,min(100vw/1728,100svh/875));--edge:max(20px,3.47vw);--orange:#ff4c1f}
-.home-grid{--fold:clamp(var(--u)*780,100svh,62vw);display:grid;grid-template:calc(var(--fold)*.4617) auto/repeat(2,minmax(0,1fr));align-content:start;min-height:var(--fold);padding-inline:var(--edge)}
-.home-bar{grid-area:1/1/2/-1;align-self:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:clamp(20px,4.4svh,40px);font:500 14px/20px var(--body)}
-.home-bar p{grid-area:1/1;margin:0}
-.home-bar p+p{grid-column:2}
-.home-bar .cv{justify-self:end}
-.home-bar .cv a{display:inline-flex;align-items:center;gap:9px;margin:-12px 0;padding:12px 0;color:var(--ink)}
-.home-bar a{color:var(--orange);text-decoration:none}
-.home-bar a:hover{text-decoration:underline;text-underline-offset:3px}
-.home h1{grid-area:1/1;place-self:end;margin-right:calc(var(--u)*18);font-size:calc(var(--u)*72);line-height:1.014;letter-spacing:-.018em;text-align:right;white-space:nowrap}
-.tiles{grid-area:2/2;display:flex;align-items:flex-start;margin:0;padding:0;list-style:none}
-.tiles li{flex:none}
-.tile-l{width:calc(var(--u)*292)}
-.tile-m{width:calc(var(--u)*215);margin-left:calc(var(--u)*24)}
-.tile-s{width:calc(var(--u)*189);margin-left:calc(var(--u)*15)}
-.tiles a{display:block;color:#3a3a3c;text-decoration:none}
-.tile-img{display:block;overflow:hidden}
-.tile-img img{width:100%;height:auto;transition:transform .8s var(--ease)}
-.tile-name{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:16px 5px 8px 0;font:400 14px/20px var(--body);white-space:nowrap}
-.tile-name svg{flex:none;width:10px;height:10px;overflow:visible;fill:none;stroke:var(--orange);stroke-width:1.1;transition:transform .3s var(--ease)}
-.tiles a:hover{color:var(--ink)}
-.tiles a:hover img{transform:scale(1.04)}
-.tiles a:hover svg{transform:translate(2px,-2px)}
 h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.025em}
 .cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 24px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font:500 16px/1 var(--body);text-decoration:none;transition:background .2s ease}
@@ -147,7 +117,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front #about.opening{min-height:calc(100svh - var(--above) - 40px);padding-top:0;scroll-margin-top:200px}
 .front .opening .me{padding-top:calc(10px + clamp(20px,2.4vw,48px))}
 
-/* About, while it is being made (about.js). data-look on the section says how far along it is:
+/* Hero, while it is being made (hero.js). data-look on the section says how far along it is:
    blank, then draft (the AI's layout), then nothing, which is the layout above. The draft also has the AI's own
    headline (.old on the title shows the .was lines). */
 .front #about::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#d4d4d9 1px,transparent 1.5px) 50% 0/24px 24px;-webkit-mask:linear-gradient(transparent,#000 12%,#000 80%,transparent);mask:linear-gradient(transparent,#000 12%,#000 80%,transparent);opacity:0;transition:opacity .8s;pointer-events:none}
@@ -156,13 +126,13 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .me .was{display:none}
 .front .me .old .was{display:block}
 .front .me .old .ln:not(.was){position:absolute;opacity:0}
-/* Words the AI is writing. The gradient is three times as long as the text, and about.js slides it: first nothing, then the colours, then ink */
+/* Words the AI is writing. The gradient is three times as long as the text, and hero.js slides it: first nothing, then the colours, then ink */
 .front .writing{color:transparent;background:linear-gradient(100deg,var(--ink) 36%,#ff7a3d 43%,#ff8fc0 49%,#9568f5 55%,#4ab4f7 60%,transparent 66%) 100% 100%/300% 100%;-webkit-background-clip:text;background-clip:text}
 .front .bio .writing{background-image:linear-gradient(176deg,var(--ink) 39%,#ff7a3d 44%,#ff8fc0 49%,#9568f5 53%,#4ab4f7 57%,transparent 61%);background-size:100% 300%}
 .front #about[data-look] .photo{grid-area:1/1/3/2;justify-self:end;margin-right:calc(var(--gap)*1.5)}
 .front #about[data-look] .title{grid-area:1/2;justify-self:start;align-items:flex-start;margin:0 0 clamp(16px,1.6vw,32px);text-align:left}
 .front #about[data-look] .bio{margin-left:0;width:calc(100% - var(--pw) - var(--gap))}
-/* The picture being generated: liquid colour over it (a canvas, see about.js), and a blurred copy that clears from the lower right outwards */
+/* The picture being generated: liquid colour over it (a canvas, see hero.js), and a blurred copy that clears from the lower right outwards */
 .front .liquid{position:absolute;top:-72px;left:-72px;width:calc(100% + 144px);height:calc(100% + 144px);pointer-events:none}
 .front .frame .haze{position:absolute;inset:0;filter:blur(20px) saturate(1.35);transform:scale(1.12);
   --open:radial-gradient(circle at 64% 72%,transparent var(--clear),#000 calc(var(--clear) + 45%));-webkit-mask:var(--open);mask:var(--open)}
@@ -437,25 +407,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px;font-size:13px;color:var(--soft)}
 
 /* ---------- Responsive ---------- */
-/* Hero: the headline moves to the left edge and the three tiles take the full width under it */
-@media (max-width:900px){
-  .home-grid{display:block;min-height:0}
-  .home h1{margin:clamp(56px,11vw,96px) 0 clamp(24px,4vw,36px);font-size:min(11.6vw,84px);text-align:left;justify-self:start}
-  .tiles{gap:2.2%}
-  .tiles li{margin:0}
-  .tile-l{width:40.1%}
-  .tile-m{width:29.5%}
-  .tile-s{width:26%}
-}
 @media (max-width:600px){
-  .home-bar{grid-template-columns:repeat(3,auto);justify-content:space-between}
-  .home-bar .cv{grid-column:3}
-  .home h1{font-size:11.3vw}
-  /* Largest tile on the right, the other two under it */
-  .tiles{flex-wrap:wrap;gap:14px 4%}
-  .tiles .tile-l{width:64%;margin-left:36%}
-  .tile-m{width:51%}
-  .tile-s{width:45%}
   h1{font-size:clamp(31px,8.6vw,50px)}
   /* The cycle stands on end: steps stacked, the return line up the right side */
   .cycle{flex-direction:column;width:fit-content;gap:2px;padding:0 64px 0 0;font-size:36px}
@@ -469,12 +421,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   nav ul li:nth-child(2){display:none}
 }
 
-/* The smallest phones have no room for all three parts of the hero's top line */
-@media (max-width:359px){
-  .home-bar p:first-child{display:none}
-  .home-bar p:nth-child(2){grid-column:1/3}
-}
-
 /* ---------- Hero loading animation ---------- */
 h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .04em 0;margin:-.1em -.04em -.2em}
 h1 .w>span{display:inline-block;padding-bottom:.2em;transform-origin:0 100%}
@@ -486,17 +432,15 @@ h1 .w>span{display:inline-block;padding-bottom:.2em;transform-origin:0 100%}
 @keyframes quarter{to{transform:rotate(1turn)}}
 @keyframes turn{to{--turn:360deg}}
 @media (prefers-reduced-motion:no-preference){
-  .anim :is(h1 .w>span,.home-bar,.topbar,.tile-img,.tile-name){
+  .anim :is(h1 .w>span,.topbar){
     animation:var(--k) var(--d,1s) var(--ease) var(--t,0s) both paused}
-  .go :is(h1 .w>span,.home-bar,.topbar,.tile-img,.tile-name){animation-play-state:running}
+  .go :is(h1 .w>span,.topbar){animation-play-state:running}
   h1 .w>span{--k:rise;--d:1.3s;--t:calc(.1s + var(--i)*.14s)}
-  .home-bar,.topbar{--k:show;--t:.1s}
-  .tile-img{--k:unveil;--d:1.3s;--t:calc(.45s + var(--i)*.13s)}
-  .tile-name{--k:show;--t:1.2s}
+  .topbar{--k:show;--t:.1s}
   /* Tiles below the hero open the same way, once each, when script.js sees them (.seen) */
   .anim .front .shot{clip-path:inset(100% 0 0)}
   .anim .front .shot.seen{clip-path:none;animation:unveil 1.3s var(--ease) both}
-  /* The hero is on screen from the start, so keep it out of sight until about.js has cleared it for the first draft */
+  /* The hero is on screen from the start, so keep it out of sight until hero.js has cleared it for the first draft */
   .anim:not(.go) .opening .me{visibility:hidden}
   .phase.swap>*{animation:up .5s var(--ease)}
   .busy .halo::before,.busy .halo::after{animation:turn 3.2s linear infinite}
@@ -505,6 +449,6 @@ h1 .w>span{display:inline-block;padding-bottom:.2em;transform-origin:0 100%}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.home-nav,.front .topbar nav li,.front .mail,.tile-img img,.tile-name svg,.shot img,.ne,.rail button{transition:none}
-  .tiles a:hover :is(img,svg),.front a:hover>.shot img,.front a:hover>.ne{transform:none}
+  .btn,.front .topbar nav li,.front .mail,.shot img,.ne,.rail button{transition:none}
+  .front a:hover>.shot img,.front a:hover>.ne{transform:none}
 }

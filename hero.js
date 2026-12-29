@@ -1,8 +1,8 @@
 /* The hero (which is also the about section, #about) making itself. An AI drafts it in the site's own style, Nithin directs it (the headline,
    the layout, some motion), and what is left standing is the real section from index.html: the headline, picture
-   and text are the same elements all the way through, only their layout changes (data-look, see "About" in style.css).
-   Plays once per visitor, the first time the page opens (or when the section first comes into view). After that the page opens on the
-   finished section. The prompt is only there while it plays. Skip ends it at any point, and "Play again" starts it over. */
+   and text are the same elements all the way through, only their layout changes (data-look, see "Hero" in style.css).
+   Plays once every time the page is loaded or refreshed, when the section comes into view. Nothing is stored, so a refresh always
+   plays it again. The prompt is only there while it plays. Skip ends it at any point, and "Play again" starts it over. */
 addEventListener("DOMContentLoaded", () => {
   const about = document.getElementById("about");
   if (!about || !about.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -384,24 +384,16 @@ addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  /* Remembers, in this browser, that the visitor has had their showing. Where storage is blocked, it plays on every visit. */
-  const KEY = "hero-seen";
-  const seen = () => { try { return localStorage.getItem(KEY) !== null; } catch { return false; } };
-  const remember = () => { try { localStorage.setItem(KEY, "1"); } catch { /* storage is blocked */ } };
-
-  if (!seen()) {   /* otherwise the finished section just stays, with Play again */
-    setUp();
-    blank();
-    if (window.requestIdleCallback) requestIdleCallback(prepare); else setTimeout(prepare, 1000);
-    const watch = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      watch.disconnect();
-      if (!about.classList.contains("live")) return;
-      remember();
-      show();
-    }, { rootMargin: "0px 0px -40%" });
-    watch.observe(about);
-  }
+  /* Once per page load: the first time the section is in view, and then not again until the page is refreshed */
+  setUp();
+  blank();
+  if (window.requestIdleCallback) requestIdleCallback(prepare); else setTimeout(prepare, 1000);
+  const watch = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    watch.disconnect();
+    if (about.classList.contains("live")) show();
+  }, { rootMargin: "0px 0px -40%" });
+  watch.observe(about);
 
   skip.addEventListener("click", finish);
   again.addEventListener("click", () => { setUp(); show(true); });
