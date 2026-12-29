@@ -2,9 +2,11 @@
 
 /* ═════════════════════════════ Chrome: sidebar, acting-as, demo dock ═════════════════════════════ */
 
-const OTHER_MODULES = [
+// Sidebar order. Only Document Control is part of this demo: it opens to its two pages.
+const MODULES = [
   { name: "Dashboard", icon: "dashboard" },
   { name: "CAPA", icon: "refresh" },
+  { name: "Document Control", icon: "fileText", current: true },
   { name: "Design Control", icon: "box" },
   { name: "Training", icon: "graduation" },
   { name: "Inbox", icon: "inbox" },
@@ -15,20 +17,26 @@ function renderSidebar() {
   const m = metrics();
   const mine = actionCount();
   const onDrafts = state.tab === "drafts";
-  const item = (act, iconName, label, active, trailing) => `
+  const open = ui.navOpen;
+  const page = (act, label, active, trailing) => `
     <button type="button" class="nav-item ${active ? "active" : ""}" data-act="${act}" ${active ? 'aria-current="page"' : ""}>
-      ${icon(iconName)}<span class="label">${label}</span>${trailing}
+      <span class="label">${label}</span>${trailing}
     </button>`;
 
-  document.getElementById("nav-root").innerHTML =
-    item("go-home", "fileCheck", "Controlled Docs", !onDrafts, `<span class="nav-count">${m.controlled}</span>`) +
-    item("go-drafts", "filePen", "Drafts &amp; Redline", onDrafts,
+  const pages =
+    page("go-home", "Controlled Docs", !onDrafts, `<span class="nav-count">${m.controlled}</span>`) +
+    page("go-drafts", "Drafts &amp; Redline", onDrafts,
       mine
         ? `<span class="nav-badge" title="${mine} need${mine === 1 ? "s" : ""} you">${mine}</span>`
         : `<span class="nav-count">${m.draft + m.redline}</span>`);
 
-  document.getElementById("modules-root").innerHTML = OTHER_MODULES.map(mod => `
-    <button type="button" class="nav-item" data-act="module" data-name="${esc(mod.name)}">
+  // While the group is closed, its heading carries the active style so the current module stays visible.
+  document.getElementById("nav-root").innerHTML = MODULES.map(mod => mod.current ? `
+    <button type="button" class="nav-item nav-module nav-parent ${open ? "" : "active"}" id="nav-parent" data-act="toggle-nav" aria-expanded="${open}" aria-controls="nav-pages">
+      ${icon(mod.icon)}<span class="label">${esc(mod.name)}</span>${icon("chevronRight", "chev")}
+    </button>
+    <div class="nav-sub ${open ? "" : "closed"}" id="nav-pages" role="group" aria-label="${esc(mod.name)}">${pages}</div>` : `
+    <button type="button" class="nav-item nav-module" data-act="module" data-name="${esc(mod.name)}">
       ${icon(mod.icon)}<span class="label">${esc(mod.name)}</span>
     </button>`).join("");
 }

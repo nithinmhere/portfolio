@@ -5,12 +5,13 @@
 const STORAGE_KEY = "qore-dc-demo-v2";
 
 // Persisted: role, tab, view and all demo data.
-// Not persisted (ui): modal, drawer, popover, filters, form drafts.
+// Not persisted (ui): modal, drawer, popover, sidebar group, filters, form drafts.
 let state = loadState();
 const ui = {
   modal: null,
   drawer: null,
   popover: null,          // "roles" | "user" | "demo" | null
+  navOpen: true,          // Document Control group in the sidebar
   activityQuery: "",
   comment: "",
   compare: false,
