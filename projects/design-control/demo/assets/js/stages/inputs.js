@@ -1068,7 +1068,7 @@
   });
   act('cat.unna', d => { if (!canEnter()) return; const c = S.categories.find(x => x.name === d.c); c.na = null; log('removed N/A for category', c.name); toast(`${c.name} is applicable again`); });
 
-  /* Used by modules/demo-panel.js (?demo) */
+  /* Used by modules/demo-panel.js */
   (DC.gateKit ||= {}).inputs = { fresh, pmKey, riskMgr, riskRel, reviewersNow, scopeOf, ver };
 
   /* ---------- Tour aliases ---------- */

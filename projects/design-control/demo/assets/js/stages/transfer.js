@@ -1671,7 +1671,7 @@
     if (e.key === 'Enter' && e.target.matches && e.target.matches('.trcard')) { e.preventDefault(); location.hash = `tr/${e.target.dataset.id}`; }
   }, true);
 
-  /* Used by modules/demo-panel.js (?demo) */
+  /* Used by modules/demo-panel.js */
   DC.transferKit = { MRC, reqFor, mkLine, evFrom, pkgName };
 
   /* ---------- Tour aliases (screens/<id>.html) ---------- */

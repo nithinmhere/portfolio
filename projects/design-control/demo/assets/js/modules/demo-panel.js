@@ -1,5 +1,5 @@
 /* ==========================================================
-   Demo data panel (local, or index.html?demo: see main.js)
+   Demo data panel (hidden with index.html?demo=off: see main.js)
    One row per gate with three boxes: Records, In review, Approved.
    Ticking a box fills the steps before it. Unticking goes back one
    step. Boxes are read from the project itself, so work done by

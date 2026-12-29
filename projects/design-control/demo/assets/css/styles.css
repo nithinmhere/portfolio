@@ -553,7 +553,7 @@ a.fig:hover .k { color: var(--ink); text-decoration: underline; text-underline-o
 .chain .i { color: var(--faint); width: 14px; height: 14px; }
 
 /* ---------- Prototype chrome ---------- */
-/* Demo data panel (?demo) */
+/* Demo data panel */
 /* Same gradient and hover as the buttons on the portfolio home page (--grad in style.css) */
 .demo-btn { position: fixed; right: 18px; bottom: 18px; z-index: 100; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 999px; background: linear-gradient(115deg, #e9380e 0%, #ff5f1f 55%, #ff8a3a 100%); color: #fff; font-size: 14px; font-weight: 500; transition: filter .2s ease, box-shadow .3s ease; }
 .demo-btn:hover { filter: saturate(1.1) brightness(.95); box-shadow: 0 8px 22px #ff5f1f40; }

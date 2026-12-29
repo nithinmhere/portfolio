@@ -1121,7 +1121,7 @@
     }
   });
 
-  /* Used by modules/demo-panel.js (?demo) */
+  /* Used by modules/demo-panel.js */
   (DC.gateKit ||= {}).outputs = { fresh, pmKey, riskMgr, riskRel, reviewersNow, scopeOf, ver };
 
   /* ---------- Tour aliases ---------- */

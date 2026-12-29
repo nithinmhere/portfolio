@@ -666,7 +666,7 @@
   </div>`;
   const MENUS = { role: () => roleMenu(), user: () => roleMenu('from-top') };
   const menuView = (name, fn) => { MENUS[name] = fn; };
-  /* A floating panel over every page: the demo data panel (?demo) */
+  /* A floating panel over every page: the demo data panel */
   let panel = () => '';
   const panelView = fn => { panel = fn; };
 

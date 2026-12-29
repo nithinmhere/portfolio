@@ -11,7 +11,7 @@ The app shows at 90% scale (`--zoom` at the top of `styles.css`), except inside 
 index.html                     The app (hash routes, e.g. index.html#inputs, #output/OUT-007)
 screens/<screen>.html          Old per-screen pages: each redirects to index.html#<screen>
 assets/js/data.js              People, project, nav, screen list and the empty seed
-assets/js/demo-data.js         Fictional records for the demo data panel (?demo)
+assets/js/demo-data.js         Fictional records for the demo data panel
 assets/js/main.js              Loader: loads common.js, then each stage and module, then starts
 assets/js/common.js            Reusable functions (see below)
 assets/js/stages/<gate>.js     One file per gate:
@@ -52,7 +52,7 @@ A new gate file registers its views, actions and forms with these. `main.js` loa
 - **Signing**: the e-signature dialog asks for a password. It accepts any text and never stores it. Never type a real password.
 - **Starting state**: an empty project with no records in any gate. Design Planning is the only gate in progress; the others are planned. The project manager fills in the plan (project plan, milestones, responsibilities, risk planning, governing plans) and the stage approvers; every other record is created in the app.
 - **Start links**: `index.html?start=flag|review|sign|explore` resets to the empty project and opens the dashboard as the project manager. The case study's "Interactive demo" section uses them. They replace whatever project data is saved in the browser. They are handled in `assets/js/modules/demo.js`.
-- **Demo data panel**: a "Demo data" button at the bottom right, for presenting. It always shows on your own computer (Live Server or the file itself). On the published site it only shows with `index.html?demo`; the normal link never shows or loads it. It is hidden, not secured. Add `?demo=off` to see what visitors see.
+- **Demo data panel**: a "Demo data" button at the bottom right, for presenting. It shows for every visitor, on your own computer and on the published site. Open `index.html?demo=off` to hide it.
   - Each gate has three boxes: **Records**, **In review** and **Approved**. Ticking one also fills the steps before it and opens that page. Unticking goes back one step.
   - Boxes show the real state of the project, so a gate signed by hand is ticked too.
   - A gate is locked until the one before it is approved. Taking back an approval clears the later gates, after a warning.

@@ -42,11 +42,9 @@
     'modules/dashboard.js',
     'modules/demo.js'
   ];
-  /* Demo data panel: always on your own computer (Live Server or the file itself).
-     On the published site only with index.html?demo. ?demo=off hides it, to see what visitors see. */
+  /* Demo data panel: shows for every visitor. index.html?demo=off hides it. */
   const demo = new URLSearchParams(location.search).get('demo');
-  const local = ['', 'localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-  if (demo !== 'off' && (local || demo !== null)) FILES.push('demo-data.js', 'modules/demo-panel.js');
+  if (demo !== 'off') FILES.push('demo-data.js', 'modules/demo-panel.js');
 
   /* Prototype: load fresh copies so edits show without a hard refresh */
   const bust = `?v=${Date.now()}`;
