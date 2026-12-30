@@ -1,0 +1,429 @@
+GUIDED BUILDER
+Workflow documentation
+Version: designed homepage, black-and-white interactive builder
+Prices checked: 30 December 2026
+
+==============================================================================
+1. WHAT IT IS
+==============================================================================
+
+Guided Builder helps people with no technical background plan a software
+product. It asks everyday questions, recommends suitable technology, explains
+each recommendation and estimates the monthly running cost. The result is a
+technical blueprint the user can review, change and approve.
+
+This version covers planning only. It does not design screens, write code or
+deploy anything.
+
+==============================================================================
+2. THE WORKFLOW AT A GLANCE
+==============================================================================
+
+  HOMEPAGE
+  Type an idea and see a first guess, open an example, continue a saved
+  project, or ask for help. A typed idea is carried into question 1.
+        |
+        v
+  START SCREEN (shown when no idea or example was chosen)
+  Start a new idea, open an example, or continue a saved project
+        |
+        v
+  1. YOUR IDEA   What you want to make, and who it is for
+        |
+        v
+  2. SCOPE       How big the first version should be
+        |
+        v
+  3. FRONTEND    How the screens should be built
+        |
+        v
+  4. BACKEND     What runs behind the scenes
+        |
+        v
+  5. DATABASE    Where information is kept
+        |
+        v
+  6. SIGN-IN     Who can get in, and what they can do
+        |
+        v
+  7. HOSTING     Where it runs, and what that costs
+        |
+        v
+  8. BLUEPRINT   Your finished plan, ready to approve
+        |
+        v
+  APPROVED
+  The prototype ends here. In a full product, screen design would follow.
+
+==============================================================================
+3. WHAT HAPPENS INSIDE EACH STEP
+==============================================================================
+
+  1. The user sees one question at a time, with a short reason for asking it.
+  2. They choose an answer. "Compare these options" shows the benefit,
+     drawback and cost effect of each one. "Choose for me" picks a sensible
+     answer and marks it as chosen for them.
+  3. The answer folds into one line with a Change link, and the next question
+     opens.
+  4. When every question is answered, the step shows its result. In steps 3 to
+     7 this includes a recommendation.
+  5. The user keeps the recommendation or chooses another option.
+  6. Next saves the choice and opens the following step. Previous goes back.
+
+Questions that do not apply are skipped. A simple website, for example, gets
+no backend, database or sign-in questions.
+
+In steps 1 to 7, a panel beside the questions shows the plan so far:
+complexity, monthly cost and decisions. On smaller screens it folds into a bar
+at the top.
+
+==============================================================================
+4. THE STEPS IN DETAIL
+==============================================================================
+
+STEP 1: YOUR IDEA
+----------------------------------------
+Purpose: What you want to make, and who it is for.
+
+Questions
+  1. What do you want to make?
+     Answers: Project name / What problem does it solve, and for whom?
+
+  2. Which of these is closest to it?
+     Options: Website / Online software (SaaS) / Mobile app / Marketplace /
+     Online store / Dashboard or internal tool / Something else
+
+  3. Who will use it most?
+     Options: The general public / Other businesses / My own team / A group or
+     community
+
+  4. What should people be able to do? (choose any)
+     Options: Read information pages / Send a form or request / Browse a list
+     of items / Search and filter / Book a time or place / Message each other
+     / Have a personal profile / Leave ratings or reviews / See charts and
+     reports / Assign and approve work / Manage everything as an admin
+
+  5. Will people need to sign in?
+     Options: Yes, users have accounts / Only my team signs in / No sign-in at
+     all
+
+  6. Does it need any of these extras? (choose any)
+     Options: Take payments / Send emails / Send texts or phone alerts /
+     Upload files / Show maps or locations / Connect to calendars / Use AI /
+     None of these
+
+  7. How will the money move?
+     Asked only if "Take payments" was chosen.
+     Options: One payment at a time / Regular subscription / Split between
+     sellers and me
+
+  8. What will people upload?
+     Asked only if "Upload files" was chosen.
+     Options: Photos and documents / Video or very large files
+
+Ends with
+  A plain-language summary of the product, the features people need and the
+  outside services to connect.
+
+STEP 2: SCOPE
+----------------------------------------
+Purpose: How big the first version should be.
+
+Questions
+  1. What do you need this first version to do?
+     Options: Test an idea / Launch a simple first version (MVP) / Launch a
+     complete product
+
+  2. How many features must be there on day one?
+     Options: 1 to 3 / 4 to 7 / 8 or more
+
+  3. How many people might use it each month in the first year?
+     Options: Fewer than 500 / 500 to 5,000 / 5,000 to 50,000 / More than
+     50,000
+
+  4. Will users interact with each other?
+     Asked only if users have accounts.
+     Options: Yes / No
+
+  5. How quickly must changes appear on screen?
+     Asked only if someone signs in (users or staff).
+     Options: Instantly / Within a minute, or on refresh
+
+  6. Will it hold any private information? (choose any)
+     Options: Personal details / Health information / Financial records /
+     Business-critical information / None of these
+
+  7. Where will most of those people live?
+     Asked only if personal, health or financial information is held.
+     Options: Europe or the UK / United States / India / Several places, or
+     not sure
+
+Ends with
+  A complexity level (simple, moderately complex or highly complex), a rough
+  build time, a monthly cost estimate, what adds to the complexity, and ways
+  to make the project simpler.
+
+STEP 3: FRONTEND
+----------------------------------------
+Purpose: How the screens should be built.
+
+Questions
+  1. Must people download it from an app store?
+     Asked only if the product is a mobile app.
+     Options: Yes, App Store and Google Play / No, a phone-friendly website is
+     fine
+
+  2. What will people mostly do on screen?
+     Options: Mostly read / Browse, search and fill in forms / Work inside it
+
+  3. Should people find it through Google?
+     Options: Yes, that matters / No, people will have a link
+
+  4. Who will look after it once it is live?
+     Options: Me, with little technical help / A freelancer or agency / Our
+     own developers
+
+Recommends
+  - Frontend: HTML, CSS and JavaScript / React with Next.js / Vue with Nuxt /
+    Svelte with SvelteKit / React Native with Expo
+
+Ends with
+  One recommendation with reasons, cost, room to grow and upkeep, plus the
+  other options and why each fits less well.
+
+STEP 4: BACKEND
+----------------------------------------
+Purpose: What runs behind the scenes.
+
+Questions
+  1. How complicated are the rules it must follow?
+     Asked only if the project needs a backend.
+     Options: Simple / A few rules / Many connected rules
+
+  2. Should it do work on its own, with nobody watching?
+     Asked only if the project needs a backend.
+     Options: No / Yes, small regular jobs / Yes, long or heavy jobs
+
+  3. Will other companies' software need to connect to yours?
+     Asked only if the project needs a backend.
+     Options: No, or not yet / Yes
+
+  4. How much control do you need over the server?
+     Asked only if the project needs a backend.
+     Options: Look after it for me / Some control / Complete control
+
+  5. What do your developers already know?
+     Asked only if the project needs a backend and has its own developers.
+     Options: JavaScript or TypeScript / C# and .NET / Python / Not sure
+
+Recommends
+  - Backend: No backend / Supabase / Firebase / Node.js (Express or NestJS) /
+    .NET / Python with Django
+
+Ends with
+  One recommendation with reasons, cost, room to grow and upkeep, plus the
+  other options and why each fits less well.
+
+STEP 5: DATABASE
+----------------------------------------
+Purpose: Where information is kept.
+
+Questions
+  1. What does your information look like?
+     Asked only if a backend was chosen.
+     Options: Records that belong together / Separate items that vary
+
+  2. How much information will you store?
+     Asked only if a backend was chosen.
+     Options: Thousands of records / Hundreds of thousands / Millions or more
+
+  3. Will you ask it questions that combine information?
+     Asked only if a backend was chosen.
+     Options: Yes, regularly / Rarely
+
+Recommends
+  - Database: No database / PostgreSQL / MySQL / MongoDB / Firebase Firestore
+
+Ends with
+  One recommendation with reasons, cost, room to grow and upkeep, plus the
+  other options and why each fits less well.
+
+STEP 6: SIGN-IN
+----------------------------------------
+Purpose: Who can get in, and what they can do.
+
+Questions
+  1. How should people sign in? (choose any)
+     Asked only if someone signs in.
+     Options: Email and password / Google or another account / A code or link
+     by email / Company sign-in (SSO)
+
+  2. Should different people see different things?
+     Asked only if someone signs in.
+     Options: Everyone is equal / Users and admins / Several roles
+
+  3. Who should confirm sign-in with a second step?
+     Asked only if someone signs in.
+     Options: Nobody / Admins only / Everyone
+
+  4. How carefully should stored information be protected?
+     Asked only if someone signs in, or private information is held.
+     Options: Standard protection / Extra protection
+
+Recommends
+  - Sign-in: No sign-in / Sign-in from your backend / A specialist service
+    (Auth0 or Clerk) / Build your own
+
+Ends with
+  The sign-in recommendation, a table of what each choice adds in work and
+  cost, and any privacy or payment rules to check.
+
+STEP 7: HOSTING
+----------------------------------------
+Purpose: Where it runs, and what that costs.
+
+Questions
+  1. How do you expect visitor numbers to change?
+     Options: Stay about the same / Grow gradually / Jump suddenly at times
+
+  2. What happens if it goes offline for an hour?
+     Options: Nobody minds much / It is annoying, but manageable / It is
+     serious
+
+  3. Do you want your own web address?
+     Options: Yes, such as yourname.com / Not yet, a free address is fine
+
+  4. Do you want a private copy for testing changes?
+     Options: Yes, one for testing and one live / No, just the live one
+
+Recommends
+  - Frontend hosting: App Store and Google Play / Netlify / Vercel /
+    DigitalOcean / Azure / AWS
+  - Backend hosting: Nothing to host / Supabase Cloud / Firebase (Google
+    Cloud) / DigitalOcean / Azure / AWS
+
+Ends with
+  Two hosting recommendations and a full monthly cost table: at first, and if
+  the product grows about ten times.
+
+STEP 8: BLUEPRINT
+----------------------------------------
+Purpose: Your finished plan, ready to approve.
+
+Shows
+  - Product description, complexity, build time and monthly cost
+  - A diagram of how the parts fit together
+  - Every technology decision and the main reason for it
+  - Scope and outside services
+  - Full monthly cost table, and what it leaves out
+  - When the product may outgrow these choices
+  - Privacy and payment rules to check, if any apply
+  - Answers the user asked us to choose, if any
+
+The user can
+  - Change technology, scope and service choices from here
+  - Print it or save it as a PDF
+  - Approve it, once every step is complete and no choices clash
+
+==============================================================================
+5. HOW RECOMMENDATIONS ARE MADE
+==============================================================================
+
+  1. Each technology has a list of rules. A rule adds or removes points when
+     an answer matches, and carries a plain-language reason.
+  2. The option with the most points is recommended. The reasons shown to the
+     user are the rules that matched.
+  3. The other options are labelled Good fit, Possible or Poor fit, depending
+     on how far behind they are.
+
+Example: a mostly-reading website gains points for plain HTML and loses points
+for React, because most of what React offers would go unused.
+
+The rules are fixed. No AI or outside service is used.
+
+==============================================================================
+6. WHEN THE USER CHANGES SOMETHING
+==============================================================================
+
+  - An answer changes: a note shows the effect on complexity and cost.
+  - The advice changes: the earlier choice is kept, the step is marked with
+    "!", and the user can switch or keep it.
+  - A choice is no longer possible: it is replaced, and the user is told why.
+  - Two choices clash, such as MongoDB with Supabase: a warning offers
+    one-click fixes. The blueprint cannot be approved until it is resolved.
+  - Anything changes after approval: the blueprint must be approved again.
+
+==============================================================================
+7. SAVING
+==============================================================================
+
+Answers are saved in the browser as the user goes, one project at a time.
+"Save and continue later" returns to the start screen, where the project can
+be resumed. Nothing is sent anywhere. Starting over or opening an example asks
+before replacing a saved project.
+
+==============================================================================
+8. EXAMPLE PROJECTS
+==============================================================================
+
+Results from the three examples on the start screen:
+
+  Tutor marketplace (TutorNest)
+    Complexity:    Moderately complex
+    Frontend:      React with Next.js
+    Backend:       Supabase
+    Database:      PostgreSQL
+    Sign-in:       Sign-in from your backend
+    Hosting:       Vercel and Supabase Cloud
+    Monthly cost:  $56 to $102 (estimate)
+
+  Bakery website (Crumb & Co)
+    Complexity:    Simple
+    Frontend:      HTML, CSS and JavaScript
+    Backend:       No backend
+    Database:      No database
+    Sign-in:       No sign-in
+    Hosting:       Netlify
+    Monthly cost:  $1 to $22 (estimate)
+
+  Company expenses tool (ClaimDesk)
+    Complexity:    Highly complex
+    Frontend:      React with Next.js
+    Backend:       .NET
+    Database:      PostgreSQL
+    Sign-in:       Sign-in from your backend
+    Hosting:       Azure
+    Monthly cost:  $86 to $247 (estimate)
+
+==============================================================================
+9. LIMITS OF THIS VERSION
+==============================================================================
+
+  - Costs are estimates, not quotes. Starting prices for most vendors came
+    from their public pages. Azure, AWS, card fees, Apple's yearly fee and all
+    prices at higher user numbers are approximations.
+  - Build times and recommendation rules need review by an experienced
+    engineer. Build times are rough guides, not commitments.
+  - Privacy and payment notes (GDPR, HIPAA, India's DPDP Act and PCI DSS) are
+    general information. Ask a legal adviser what applies.
+  - Accounts, payments, connections to other services and deployment are
+    described but not built.
+
+==============================================================================
+10. FILES
+==============================================================================
+
+Everything is in projects/guided-builder/demo/
+
+  index.html              Homepage. Open this first
+  builder.html            The eight-step builder
+  js/questions.js         Steps, questions, options and examples
+  js/catalog.js           Technologies, rules, reasons and prices
+  js/logic.js             Recommendations, complexity, costs and clashes
+  js/app.js               Builder screens and interaction
+  js/sketch.js            Makes the homepage's first guess from a typed idea
+  js/home.js              Homepage interaction
+  css/home.css            Homepage styling
+  css/styles.css          Builder styling
+  tests/                  Automated tests (run: node --test)
+  README.md               Short technical notes

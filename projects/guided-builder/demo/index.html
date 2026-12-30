@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Guided Builder: plan your app before AI builds it</title>
+  <meta name="description" content="Ready to build with AI? Answer everyday questions about your idea and get a clear blueprint: what to build it with, what it costs to run, and why.">
+  <meta name="theme-color" content="#1a3cc8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="hero">
+    <header class="nav">
+      <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h20v20H2zM2 8.500h20M9.500 8.500V22"/></svg>Guided Builder</a>
+      <nav aria-label="Main">
+        <a class="wide" href="#try">Try it</a>
+        <a class="wide" href="#steps">How it works</a>
+        <a class="wide" href="#questions">Questions</a>
+        <a href="#help">Get help</a>
+      </nav>
+      <a class="btn white" id="navStart" href="builder.html#new">Start for free</a>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="pitch">
+        <h1>Ready to build with AI? Make sure you build it right.</h1>
+        <p class="lead">Answer everyday questions about your idea. You get a clear blueprint: what to build it with, what it costs to run, and why.</p>
+
+        <form class="ask" id="ask">
+          <label for="idea">What do you want to make?</label>
+          <textarea id="idea" rows="2" maxlength="280" placeholder="An app where parents can find and book local tutors"></textarea>
+          <div class="ask-row">
+            <p id="heard" role="status">A rough idea is enough.</p>
+            <button class="btn blue" type="submit">Get my blueprint<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+          </div>
+        </form>
+        <p class="small" id="resume" hidden></p>
+        <p class="small">Free to use, with no sign-up. <a href="#help">Want a person to help instead?</a></p>
+      </div>
+
+      <!-- The drawing is filled in by home.js from the same rules the builder uses.
+           Solid lines are decided. Dashed lines are a guess, or a part that is not needed. -->
+      <section class="draw" aria-labelledby="drawTitle">
+        <h2 class="sr" id="drawTitle">Example blueprints</h2>
+        <div class="tabs" id="tabs" role="group" aria-label="Choose an example"></div>
+        <div class="sheet" id="sheet">
+          <ol class="plan">
+            <li class="part" data-part="frontend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.500h18v15H3zM3 9h18M6 6.750h.1M8.500 6.750h.1"/></svg><div><span>What people see</span><b></b><small></small></div></li>
+            <li class="part" data-part="backend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6.500H4zM4 13.500h16V20H4zM7.500 7.250h.1M7.500 16.750h.1M11 7.250h5.500M11 16.750h5.500"/></svg><div><span>What runs behind it</span><b></b><small></small></div></li>
+            <li class="part" data-part="auth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3M12 14.500v2"/></svg><div><span>Sign-in</span><b></b></div></li>
+            <li class="part" data-part="database"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 6c0-1.700 3.400-3 7.500-3s7.500 1.300 7.500 3-3.400 3-7.500 3-7.500-1.300-7.500-3zM4.500 6v12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V6M4.500 12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3"/></svg><div><span>Information</span><b></b></div></li>
+            <li class="part" data-part="services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v5M16 3v5M5.500 8h13v3.500a6.500 6.500 0 0 1-13 0zM12 18v3"/></svg><div><span>Extras</span><b></b></div></li>
+          </ol>
+          <dl class="block">
+            <div><dt>Project</dt><dd id="bName"></dd></div>
+            <div><dt>Complexity</dt><dd id="bLevel"></dd></div>
+            <div><dt>Monthly cost, estimated</dt><dd id="bCost"></dd></div>
+          </dl>
+        </div>
+        <p class="under" id="under"></p>
+      </section>
+    </main>
+  </div>
+
+  <section class="gaps" aria-labelledby="gapsTitle">
+    <div class="gaps-head">
+      <h2 id="gapsTitle">What you leave out, AI has to guess</h2>
+      <p>One sentence can get you an app. Getting the right one takes a few more decisions. Here is what a typical prompt leaves open, and how a blueprint settles it.</p>
+      <blockquote><span>A typical prompt</span>Build me an app where parents can find and book local tutors.</blockquote>
+    </div>
+    <table>
+      <thead><tr><th scope="col">What AI needs to know</th><th scope="col">In the prompt</th><th scope="col">In the blueprint</th></tr></thead>
+      <tbody id="gapRows"></tbody>
+    </table>
+  </section>
+
+  <section class="try" id="try" aria-labelledby="tryTitle">
+    <div class="try-head">
+      <h2 id="tryTitle">Change an answer and see the advice change</h2>
+      <p>Every recommendation comes with its reasons and its cost. Try two real questions on TutorNest, our example tutor marketplace.</p>
+    </div>
+    <div class="try-body">
+      <form class="try-ask" id="tryAsk"></form>
+      <div class="try-out" id="tryOut" role="status"></div>
+    </div>
+  </section>
+
+  <section class="steps" id="steps" aria-labelledby="stepsTitle">
+    <h2 id="stepsTitle">Eight short steps, from idea to blueprint</h2>
+    <div class="phases">
+      <div class="phase">
+        <h3>Describe it</h3>
+        <p>Say what you want to make and how big the first version should be.</p>
+        <ol><li>Your idea</li><li>Scope</li></ol>
+      </div>
+      <div class="phase">
+        <h3>Decide how to build it</h3>
+        <p>We suggest one option for each part and explain why. Keep it, or choose another.</p>
+        <ol start="3"><li>Frontend<span>the screens</span></li><li>Backend<span>what runs behind them</span></li><li>Database<span>where information is kept</span></li><li>Sign-in<span>who can get in</span></li><li>Hosting<span>where it runs</span></li></ol>
+      </div>
+      <div class="phase last">
+        <h3>Hand it over</h3>
+        <p>Save the finished plan as a PDF. Give it to your AI tool or your developer as the brief.</p>
+        <ol start="8"><li>Blueprint</li></ol>
+        <a class="btn blue" href="builder.html#new">Start with my idea<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="help" id="help" aria-labelledby="helpTitle">
+    <div>
+      <h2 id="helpTitle">Rather not do it alone?</h2>
+      <p>Send us your idea or your finished blueprint. We can check the plan with you, or help you build it.</p>
+    </div>
+    <!-- Contact address: change it here (link and text). -->
+    <div class="help-act">
+      <a class="btn white large" href="mailto:nithinmhere@gmail.com?subject=Help%20with%20my%20app%20idea">Email us</a>
+      <p>nithinmhere@gmail.com</p>
+    </div>
+  </section>
+
+  <section class="faq" id="questions" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Good to know</h2>
+    <div>
+      <details><summary>Do I need to know anything technical?</summary><p>No. The questions are about your idea and the people who will use it. If you are unsure about one, press “Choose for me” and we pick a sensible answer. You can change it later.</p></details>
+      <details><summary>Does AI make the recommendations?</summary><p>No. They come from fixed rules, so the same answers always give the same advice, and every suggestion shows its reasons. AI comes in afterwards, when you use your blueprint to build.</p></details>
+      <details><summary>How accurate are the costs?</summary><p>They are estimates, not quotes. We used public prices, checked on <span id="checked">the date shown in your blueprint</span>. Confirm them with each provider before you commit.</p></details>
+      <details><summary>Where do my answers go?</summary><p>They stay in this browser, on this device. Nothing is sent to us unless you choose to email it.</p></details>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><b>Guided Builder</b></p>
+    <p>Plan it well, then build it with AI.</p>
+  </footer>
+
+  <noscript><p class="noscript">Guided Builder needs JavaScript. Turn it on to see the examples and make your blueprint.</p></noscript>
+
+  <!-- Classic scripts (not ES modules) so the page also works when opened straight from disk. Order matters. -->
+  <script src="js/questions.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/sketch.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
