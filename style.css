@@ -284,6 +284,9 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .reach a{display:flex;align-items:center;gap:.4em;width:fit-content;max-width:100%;padding-block:.1em;font:400 clamp(28px,3vw,66px)/1.2 var(--serif);letter-spacing:-.018em;text-decoration:none}
 .front .reach .ne{width:.36em;height:.36em;stroke-width:.8}
 .front footer{padding-block:0 clamp(24px,3vw,40px);font:500 14px/20px var(--body)}
+/* The homepage closes on one block of the same light grey as Document Control */
+#contact,#top>footer{background:#f7f7f8}
+#contact{padding-top:clamp(56px,6vw,120px)}
 
 /* Top bar on the homepage: plain white, with the links starting on the middle line */
 .front nav{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
