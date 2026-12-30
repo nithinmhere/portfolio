@@ -8,22 +8,39 @@
 <meta name="theme-color" content="#0c0606">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@500&family=Instrument+Serif&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Portfolio styles first (tokens, top bar, buttons, footer), then this page's own -->
 <link rel="stylesheet" href="../../../style.css">
 <link rel="stylesheet" href="case-study.css">
 </head>
 <body>
 
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="logo" href="../../../index.html" aria-label="Nithin Mohan, portfolio home">Nithin</a>
-    <ul>
-      <li><a href="../../../index.html#work">All work</a></li>
-      <li><a href="../demo/index.html" target="_blank" rel="noopener">Eventzy demo <span aria-hidden="true">↗</span></a></li>
-    </ul>
-  </div>
-</nav>
+<!-- The home page's top bar. "front" turns on its styles in style.css, for the bar only; id="top" gives it the home page's
+     short menu on phones. As there, the links in the middle appear once the page is scrolled (.at-top). -->
+<div class="front bar" id="top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ne" viewBox="0 0 10 10"><path d="M.5 9.500l9-9M1.500.5h8v8"/></symbol></svg>
+  <header class="topbar">
+    <a class="name" href="../../../index.html" aria-label="Portfolio, home page">Portfolio</a>
+    <div class="slot">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../../../index.html#design-control">Major project</a></li>
+          <li><a href="../../../index.html#work">Work</a></li>
+          <li><a href="../../../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="mail" href="mailto:nithinmhere@gmail.com">nithinmhere@gmail.com</a>
+    </div>
+    <a class="cv" href="../../../assets/resume/Nithin_Mohan_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)">Resume<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+  </header>
+</div>
+<script>
+  {
+    const update = () => document.documentElement.classList.toggle("at-top", scrollY <= 100);
+    update();
+    addEventListener("scroll", update, { passive: true });
+  }
+</script>
 
 <main>
   <header class="hero">

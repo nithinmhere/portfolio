@@ -29,12 +29,14 @@ h2{font-size:clamp(42px,5.2vw,75px);line-height:1.08;text-wrap:balance}
 .label{margin:0 0 14px;color:var(--mute);font:600 16px/1.4 var(--body)}
 .num{font-family:var(--display);font-weight:400;color:var(--orange-text)}
 code{font:600 15px/1 var(--body);letter-spacing:.02em}
-main a:focus-visible,nav a:focus-visible,.flow-scroll:focus-visible{outline:3px solid #ff8a63;outline-offset:3px}
+.bar a:focus-visible,main a:focus-visible,.flow-scroll:focus-visible{outline:3px solid #ff8a63;outline-offset:3px}
 
 /* ---------- Top bar, buttons, footer ---------- */
-nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
-.logo,nav ul a:hover{color:#fff}
-nav ul a,footer .wrap{color:var(--mute)}
+/* The bar is laid out by style.css, as on the home page, but in the hero's near-black with white links and this page's orange.
+   The wrapper takes no space, so the bar can stick for the whole page, and it puts back the home page's font. */
+.bar{display:contents;--ink:#fff;--orange:var(--orange-text);--body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.bar .topbar{background:var(--bg)}
+footer .wrap{color:var(--mute)}
 footer{background:var(--bg);border-top:1px solid var(--rule)}
 .btn{gap:8px;font-weight:600}
 .btn.primary{background:var(--orange);color:var(--on-orange)}
@@ -233,8 +235,4 @@ footer{background:var(--bg);border-top:1px solid var(--rule)}
   .phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scroll-padding-inline:max(4vw,16px)}
   .phones li{flex:none;width:230px;scroll-snap-align:start}
   .phones li:nth-child(2){margin-top:0}
-}
-/* The portfolio's style.css hides the 2nd menu link here; this page only has two short ones, so keep it */
-@media (max-width:420px){
-  nav ul li:nth-child(2){display:block}
 }

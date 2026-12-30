@@ -26,13 +26,20 @@ a:focus-visible,.btn:focus-visible{outline-color:var(--blue)}
 .btn.primary{background:var(--blue)}
 .btn.primary:hover{background:#1638b8;filter:none;box-shadow:none}
 
+/* ---------- Top bar ---------- */
+/* Laid out by style.css, as on the home page, but in the cover's blue with everything on it white. The wrapper takes no
+   space, so the bar can stick for the whole page, and it puts back the home page's font, which this page changes. */
+.bar{display:contents;--ink:#fff;--orange:#fff;--body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.bar .topbar{background:var(--blue)}
+.bar a:focus-visible{outline-color:#fff}
+
 /* ---------- Cover ---------- */
 /* Sizes use the smaller of a width and a height value, so the word, the phone and the intro share the first screen */
 .cover{background:var(--blue);color:#fff;overflow:clip;
   background-image:linear-gradient(#0b1f7a80 1px,#0000 1px),linear-gradient(90deg,#0b1f7a80 1px,#0000 1px);
   background-size:20vw 20vw;background-position:0 -1px}
 .cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;
-  height:clamp(560px,calc(100svh - 78px),940px);padding-bottom:clamp(24px,4vh,48px)}
+  height:clamp(560px,calc(100svh - 40px - clamp(20px,4.4svh,40px)),940px);padding-bottom:clamp(24px,4vh,48px)}
 .cover h1{position:absolute;inset:clamp(4px,1vh,16px) 0 auto;text-align:center;color:#fff;font-weight:300;font-size:min(40vw,63svh,500px);line-height:1;letter-spacing:-.045em}
 .cover-phone{position:absolute;left:50%;bottom:clamp(20px,4vh,48px);width:auto;height:min(72%,640px,52vw);max-width:none;transform:translateX(-47%);
   filter:drop-shadow(60px 50px 44px #04156bb3)}
