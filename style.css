@@ -107,10 +107,15 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .photo{position:relative;z-index:1;grid-area:2/2;align-self:start;width:var(--pw)}
 .front .frame{display:block;position:relative;overflow:hidden;aspect-ratio:3/4}
 .front .frame :is(img,canvas){display:block;width:100%;height:100%;object-fit:cover}
-.front .bio{grid-area:2/2;margin-left:calc(var(--pw) + var(--gap));max-width:34em;padding-bottom:44px}   /* room for Play again under a long text */
+.front .bio{grid-area:2/2;margin-left:calc(var(--pw) + var(--gap));max-width:34em}
 .front .bio p{font-size:clamp(16px,1.1vw,20px);line-height:1.5}
 .front .bio p+p{margin-top:1em}
 .front .bio b{font-weight:500}
+/* Beside the photo, the buttons stand level with its bottom edge (or under the text, if that is longer) */
+@media (min-width:901px){
+  .front .bio{display:flex;flex-direction:column}
+  .front .bio .links{margin-top:auto}
+}
 
 /* About as the hero: it fills the first screen together with the top bar */
 .front main:has(>.opening){padding-top:0}
@@ -132,6 +137,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front #about[data-look] .photo{grid-area:1/1/3/2;justify-self:end;margin-right:calc(var(--gap)*1.5)}
 .front #about[data-look] .title{grid-area:1/2;justify-self:start;align-items:flex-start;margin:0 0 clamp(16px,1.6vw,32px);text-align:left}
 .front #about[data-look] .bio{margin-left:0;width:calc(100% - var(--pw) - var(--gap))}
+.front #about[data-look] .bio .links:not(:focus-within){opacity:0;pointer-events:none}   /* the buttons are not in the AI's draft, they come with the final layout */
 /* The picture being generated: liquid colour over it (a canvas, see hero.js), and a blurred copy that clears from the lower right outwards */
 .front .liquid{position:absolute;top:-72px;left:-72px;width:calc(100% + 144px);height:calc(100% + 144px);pointer-events:none}
 .front .frame .haze{position:absolute;inset:0;filter:blur(20px) saturate(1.35);transform:scale(1.12);
@@ -163,12 +169,9 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .send svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:1.6}
 .front .reply{white-space:nowrap;display:flex;align-items:center;gap:10px;color:var(--soft)}
 .front .busy .reply::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:conic-gradient(var(--ink) 25%,#d2d2d7 0)}
-.front .prompt button,.front .again{min-height:32px;padding:0 6px;border:0;background:none;color:var(--ink);font:500 14px/20px var(--body);white-space:nowrap;cursor:pointer}
+.front .prompt button{min-height:32px;padding:0 6px;border:0;background:none;color:var(--ink);font:500 14px/20px var(--body);white-space:nowrap;cursor:pointer}
 .front .prompt button{border-radius:8px}
-.front .prompt button:hover,.front .again:hover{text-decoration:underline;text-underline-offset:3px}
-.front .again{grid-area:2/2;place-self:end start;display:flex;align-items:center;gap:9px;min-height:44px;margin:0 0 -12px calc(var(--pw) + var(--gap) - 6px)}   /* beside the photo, level with its bottom edge */
-.front .again svg{width:12px;height:12px;overflow:visible;fill:none;stroke:var(--orange);stroke-width:1.1}
-.front #about:is(.live,[data-look]) .again{visibility:hidden}
+.front .prompt button:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* Design Control. The walkthrough lives in design-control-demo/ and is embedded here. --f is the frame's width. */
 .front .stage{container-type:inline-size;margin:clamp(36px,4.6vw,88px) var(--edge) 0}
@@ -355,7 +358,6 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
   .front #about[data-look] .photo{order:0;justify-self:start;margin:0 0 18px}
   .front .bio,.front #about[data-look] .bio{width:auto;margin:22px 0 0;padding:0}
   .front #about[data-look] .title{margin:0}
-  .front .again{justify-self:start;margin:10px 0 0;padding:0}
   .front .pieces{flex-wrap:wrap;gap:56px 4%}
   .front .piece.lead{width:100%}
   .front .piece.large{width:56%}

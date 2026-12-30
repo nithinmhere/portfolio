@@ -2,7 +2,7 @@
    the layout, some motion), and what is left standing is the real section from index.html: the headline, picture
    and text are the same elements all the way through, only their layout changes (data-look, see "Hero" in style.css).
    Plays once every time the page is loaded or refreshed, when the section comes into view. Nothing is stored, so a refresh always
-   plays it again. The prompt is only there while it plays. Skip ends it at any point, and "Play again" starts it over. */
+   plays it again. The prompt is only there while it plays. Skip ends it at any point. */
 addEventListener("DOMContentLoaded", () => {
   const about = document.getElementById("about");
   if (!about || !about.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -25,7 +25,6 @@ addEventListener("DOMContentLoaded", () => {
   title.append(...firstTitle.map(text => make(`<span class="ln was" aria-hidden="true"><span>${text}</span></span>`)));
   const words = lines.map(l => l.firstElementChild), oldWords = [...title.querySelectorAll(".was > span")];
   const pick = make(`<span class="pick" aria-hidden="true"></span>`);
-  const again = make(`<button class="again" type="button">Play again<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10.800 6a4.800 4.800 0 1 1-1.500-3.500M9.600 0v2.800H6.800"/></svg></button>`);
   const desk = make(`<div class="desk">
     <span class="mark" aria-hidden="true"></span>
     <span class="hand" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M2 2l15 7.500-6.500 2L7.500 18z"/></svg><span>Nithin</span></span>
@@ -35,7 +34,6 @@ addEventListener("DOMContentLoaded", () => {
       <b aria-hidden="true">AI</b><span class="reply" aria-hidden="true"></span><button type="button" aria-label="Skip the animation">Skip</button>
     </div>
   </div>`);
-  me.append(again);
   photo.append(pick);
   const mark = desk.querySelector(".mark"), hand = desk.querySelector(".hand"), prompt = desk.querySelector(".prompt");
   const say = prompt.querySelector(".say"), send = prompt.querySelector(".send"), reply = prompt.querySelector(".reply"), skip = prompt.querySelector("button");
@@ -169,7 +167,7 @@ addEventListener("DOMContentLoaded", () => {
     return dpr;
   };
   const prepare = () => {
-    if (brush && !brush.gl.isContextLost()) return;   /* kept for the next showing */
+    if (brush && !brush.gl.isContextLost()) return;   /* already made */
     brush = null;
     const canvas = document.createElement("canvas");
     fit(canvas);   /* before there is a context: resizing one that is in use stalls the page */
@@ -282,25 +280,17 @@ addEventListener("DOMContentLoaded", () => {
     title.classList.remove("old");
     about.classList.remove("live");
     about.style.minHeight = "";
-    play(again, { opacity: [0, 1] }, 600, { fill: "none" });
-    if (focused) again.focus({ preventScroll: true });
+    if (focused) bio.querySelector("a").focus({ preventScroll: true });   /* Skip is gone, so its focus moves on to the first button */
   };
 
-  const show = async replay => {
+  const show = async () => {
     const mine = ++showing;
     hold = ms => new Promise((ok, no) => setTimeout(() => mine === showing ? ok() : no(STOP), ms));
     try {
       about.append(desk);
       play(prompt, [{ opacity: 0, transform: "translateY(36px) scale(.94)" }, { opacity: 1, transform: "none" }], 800);
       prepare();
-      if (replay) {
-        /* What is there drifts off (no blur here: it stalls the page) */
-        skip.focus({ preventScroll: true });
-        if (about.getBoundingClientRect().top < 0) about.scrollIntoView({ behavior: "smooth" });
-        [title, photo, bio].forEach((el, i) => play(el, { opacity: 0, transform: "translateY(-14px) scale(.985)" }, 560, { delay: i * 70, easing: "ease-in-out" }));
-        await hold(720);
-        blank();
-      } else await hold(450);
+      await hold(450);
 
       /* 1. The first draft */
       await type(script.draft[0]);
@@ -396,7 +386,6 @@ addEventListener("DOMContentLoaded", () => {
   watch.observe(about);
 
   skip.addEventListener("click", finish);
-  again.addEventListener("click", () => { setUp(); show(true); });
 
   /* The pointer and its boxes are measured for one width. If that changes halfway, go straight to the result.
      (Height alone changes all the time on phones, as the address bar comes and goes.) */
