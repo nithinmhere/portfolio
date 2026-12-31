@@ -1,211 +1,205 @@
-/* Focus case study. Loads after the portfolio's style.css, which holds the shared top bar, buttons and footer.
-   This page uses Focus's own look: cobalt, thin graph-paper lines, light grotesk type and stepped layouts. */
-:root{
-  --blue:#1e47dd;        /* deep brand blue: backgrounds and text */
-  --bright:#4f75ff;      /* the app's button blue: too light for small text on white */
-  --lilac:#cad5ff;
-  --tint:#f3f5ff;
-  --ink:#060606;
-  --soft:#50535e;
-  --line:#d5dbf2;
-  --body:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --gap:clamp(28px,5vw,80px);
-  --cell:clamp(64px,8vw,116px);
+/* Focus case study.
+   The look comes from two stylesheets loaded before this one: the home page's (../../../style.css, turned on by <body class="front">)
+   and the Design Control case study's (../../design-control/case-study/assets/css/styles.css, <body class="case">), which has the tiles
+   and facts. This file only adds what this page needs on top. */
+@property --cut { syntax: "<percentage>"; inherits: true; initial-value: 100%; }   /* where the wireframe ends and the final screen begins */
+.fo { --sky: #b4c6ff; --rust: #c8350c; }   /* the tiles' blue, from the app's, and orange for small text */
+.fo .sky { --tone: var(--sky); }
+.fo .night { --tone: var(--ink); }
+/* One quiet background for every drawing and screen. The hero keeps the app's blue, and orange is the only accent */
+.fo .calm { --tone: #f2f3f7; }
+
+/* ---------- Drawings ---------- */
+.fo .tile.draw { padding: 0; }
+.fo .draw svg { display: block; width: 100%; height: auto; }
+.fo .d-pencil { fill: none; stroke: #4a4a4e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fo .d-dash { stroke-dasharray: 5 7; }
+.fo .d-hand, .fo .d-go { fill: none; stroke: var(--orange); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.fo .d-go { stroke-width: 4; stroke-dasharray: 1 2; }
+.fo .d-track { fill: none; stroke: #dcdfe8; stroke-width: 4; }
+.fo .d-wide { stroke-width: 14; stroke-linecap: butt; }
+.fo .d-line { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.fo circle.d-line { fill: none; }
+.fo .d-dot { fill: var(--orange); }
+.fo .d-ink { fill: var(--ink); }
+.fo .d-ok { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.fo .d-goal { fill: var(--ink); font: 600 19px "Inter Tight", var(--body); letter-spacing: -.02em; }
+.fo .d-pill { fill: #2f55e6; font: 600 12px "Inter Tight", var(--body); text-anchor: middle; }
+.fo .d-day { fill: #fff; font: 600 15px "Inter Tight", var(--body); text-anchor: middle; }
+
+/* A drawing beside the text, on the left of the middle line. The interview one stays in view while the questions go by */
+.fo .beside { grid-area: 3/1; align-self: start; display: grid; gap: var(--mid); margin: clamp(24px, 2.4vw, 52px) var(--mid) 0 0; }
+.fo .beside + .side { padding-top: clamp(20px, 2.2vw, 48px); }
+.fo .asks { position: sticky; top: 84px; }
+.fo .asks .q { opacity: 0; transition: opacity .45s ease; }
+.fo .asks .q.on { opacity: 1; }
+.fo .say { max-width: 20em; margin-top: 14px; font: 400 clamp(26px, 2.3vw, 50px)/1.16 var(--serif); letter-spacing: -.012em; }
+.fo .questions { display: grid; gap: clamp(28px, 2.9vw, 56px); margin-top: clamp(40px, 4.4vw, 84px); }
+.fo .questions h3 { max-width: 24em; font: 500 clamp(17px, 1.3vw, 24px)/1.4 var(--body); text-wrap: pretty; }
+.fo .questions p { max-width: 28em; margin-top: 6px; color: var(--soft); font-size: 16px; line-height: 1.5; }
+
+
+/* ---------- Hero: three phones, the first screen on the page's middle line, all running off the bottom edge ---------- */
+.fo .cover { display: flex; justify-content: center; align-items: flex-start; gap: 4%; aspect-ratio: 1340 / 690; padding: 5% 0 0; }
+.fo .cover img { flex: none; width: 28%; }
+.fo .cover img:not(:nth-child(2)) { margin-top: 9%; }
+
+/* ---------- Competitors: a table on the page's four columns, so the third starts on the middle line ---------- */
+.fo .compare-box { margin-top: var(--step); padding-inline: var(--edge); }
+.fo .compare { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.fo .compare :is(th, td) { padding: 24px clamp(16px, 2vw, 40px) 28px 0; border-top: 1px solid var(--line); vertical-align: top; font-size: 16px; font-weight: 400; line-height: 1.5; }
+.fo .compare thead th { padding-block: 0 14px; border: 0; font-weight: 500; line-height: 1.4; }
+.fo .compare tbody th { padding-top: 18px; font: 400 clamp(28px, 2.2vw, 48px)/1.15 var(--serif); letter-spacing: -.018em; }
+.fo .compare td { color: var(--soft); }
+.fo .compare td:last-child { color: var(--ink); }
+
+/* ---------- Personas: three columns, with matching rows in line ---------- */
+.fo .personas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--mid); margin-top: var(--step); padding-inline: var(--edge); }
+.fo .personas article { display: grid; grid-template-rows: subgrid; grid-row: span 7; }
+.fo .personas article > :not(:first-child) { padding-right: clamp(0px, 3vw, 64px); }
+.fo .personas dl { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+.fo :is(.personas, .story) h3 { font: 400 clamp(28px, 2.2vw, 48px)/1.05 var(--serif); letter-spacing: -.018em; }
+.fo .personas .mini { display: block; width: clamp(104px, 8.4vw, 160px); height: auto; padding: 0 !important; background: #f2f3f7; }
+.fo .personas h3 { padding-top: 18px; }
+.fo .story h3 { margin-top: 20px; }
+.fo .personas .who { margin: 8px 0 12px; color: var(--soft); font-size: 16px; }
+.fo .personas dl > div { padding-top: 18px; font-size: 16px; line-height: 1.5; }
+.fo .personas dt { font-weight: 500; }
+.fo .personas dd { max-width: 26em; margin-top: 2px; color: var(--soft); }
+.fo .personas dl > :last-child dd { color: var(--ink); }
+
+/* ---------- Steps: a thin orange line runs from each one to the next ---------- */
+.fo .story { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px var(--mid); margin-top: var(--step); padding-inline: var(--edge); }
+.fo .story p { max-width: 24em; margin-top: 10px; padding-right: 16px; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.fo :is(.story h3, .path h4) { display: flex; align-items: center; gap: 14px; }
+.fo :is(.story h3, .path h4)::before { content: ""; order: 1; flex: 1 0 16px; height: 1px; background: var(--orange); }
+.fo :is(.story h3, .path h4)::after { content: ""; order: 2; flex: none; width: 7px; height: 7px; margin-left: -21px; border: solid var(--orange); border-width: 1px 1px 0 0; transform: rotate(45deg); }
+.fo :is(.story, .path) li:last-child > :is(h3, h4)::before, .fo :is(.story, .path) li:last-child > :is(h3, h4)::after { content: none; }
+
+/* ---------- User flow: a grey line for the main path, an orange one for the optional step ---------- */
+.fo .legend { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 20px; font-size: 16px; font-weight: 500; }
+.fo .legend li { display: flex; align-items: center; gap: 10px; }
+.fo .legend li::before { content: ""; width: 24px; height: 1px; background: #8a8a8f; }
+.fo .legend .now { color: var(--rust); }
+.fo .legend .now::before { height: 2px; background: var(--orange); }
+.fo .flow-box { margin-top: var(--step); padding-inline: var(--edge); }
+.fo .flow { display: block; width: 100%; height: auto; }
+.fo .flow path { fill: none; stroke: #a1a1a6; stroke-width: 1; }
+.fo .flow circle { fill: var(--ink); stroke: #fff; stroke-width: 4; paint-order: stroke; }
+.fo .flow text { fill: var(--ink); font: 400 15px/1 var(--body); }
+.fo .flow .now path { stroke: var(--orange); stroke-width: 1.5; }
+.fo .flow .now circle { fill: var(--orange); }
+.fo .flow .now text { fill: var(--rust); font-weight: 500; }
+.fo .flow-tall { display: none; max-width: 400px; }
+
+/* ---------- Screens: phones on tiles. The bezel is part of each picture ---------- */
+.fo .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mid); margin-top: var(--step); padding-inline: var(--edge); }
+.fo .shots:not(.night) { column-gap: 0; }   /* the screens in a row stand on one band */
+.fo .shots:not(.night) li:not(:last-child) .tile { box-shadow: 1px 0 var(--tone); }   /* closes the hairline between two tiles */
+.js .fo .shots .tile.seen { animation-fill-mode: backwards; }   /* once open, nothing clips that pixel */
+.fo .path li:not(:last-child) h4 { padding-right: 14px; }
+.fo .shots .tile { padding: 12% 22%; }
+.fo .shots.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fo .shots.two .tile { padding: 8% 31%; }
+.fo .shots.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fo .shots.four .tile { padding: 13% 16%; }
+.fo .shots h4 { margin: 16px 0 0; font: 500 16px/1.4 var(--body); }
+.fo .shots.path h4 { margin-top: 20px; font: 400 clamp(26px, 2.2vw, 48px)/1.05 var(--serif); letter-spacing: -.018em; }
+.fo .shots p { max-width: 24em; margin-top: 8px; padding-right: 20px; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.fo .shots + .quad { margin-top: clamp(36px, 3.6vw, 72px); }
+
+/* Wireframes: the final screen lies over each one and is uncovered from the right. Without the script only the wireframe shows */
+.fo .cmp { position: relative; }
+.fo .cmp .after, .fo .modes .lite { position: absolute; inset: 0; }
+.fo .cmp .after { clip-path: inset(0 0 0 var(--cut)); }
+.fo .cmp :is(input, i) { display: none; }
+.js .fo .cmp input { display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.js .fo .cmp i { display: block; position: absolute; inset: -3% auto -3% var(--cut); width: 2px; margin-left: -1px; background: var(--orange); pointer-events: none; }
+.js .fo .cmp i::before { content: ""; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='white' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 12l-5 5 5 5M21 12l5 5-5 5'/%3E%3C/svg%3E"); }
+.fo .cmp:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 6px; }
+.js .fo .tile.seen .cmp { --cut: 64%; transition: --cut 1.2s var(--ease) .5s; }
+.js .fo .tile.seen .cmp.held { transition: none; }
+.fo .hint { margin-top: 16px; }
+html:not(.js) .fo :is(.hint, .switch) { display: none; }
+
+/* Dark mode: the switch swaps the four screens for their light versions */
+.fo .modes { position: relative; }
+.fo .modes .lite { opacity: 0; transition: opacity .5s ease; }
+.fo .night .tile { transition: background .5s ease; }
+.fo .night.day { --tone: var(--sky); }
+.fo .day .lite { opacity: 1; }
+.fo .switch { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 12px; padding: 0; border: 0; background: none; color: var(--ink); font: 500 16px/1.4 var(--body); cursor: pointer; }
+.fo .switch i { position: relative; width: 46px; height: 26px; border-radius: 13px; background: #a1a1a6; transition: background .3s; }
+.fo .switch i::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .35s var(--ease); }
+.fo .switch[aria-checked=true] i { background: var(--ink); }
+.fo .switch[aria-checked=true] i::before { transform: translateX(20px); }
+
+/* Two wireframes have a blue fade in the picture, left from an earlier background */
+.fo .shots img[src*="wire-"] { filter: grayscale(1); }
+
+/* ---------- Typography and color: the typeface on the left of the middle line, the colors on its right ---------- */
+.fo .style-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mid); margin-top: var(--step); padding-inline: var(--edge); }
+.fo .face { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(20px, 2.8vw, 56px); background: #f2f3f7; font-family: "Inter Tight", var(--body); }
+.fo .face-name { font-size: clamp(120px, 13vw, 280px); font-weight: 600; line-height: .8; letter-spacing: -.05em; }
+.fo .face h3 { font: 600 clamp(20px, 1.6vw, 32px)/1.2 "Inter Tight", var(--body); }
+.fo .face p:not(.face-name) { margin-top: 8px; font-size: clamp(15px, 1.2vw, 22px); line-height: 1.45; overflow-wrap: anywhere; }
+.fo .palette { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mid); }
+.fo .palette li { display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(104px, 9vw, 200px); padding: clamp(14px, 1.2vw, 24px); background: var(--c); font-size: 14px; line-height: 20px; }
+.fo .palette .on { color: #fff; }
+.fo .palette b { font-weight: 500; }
+
+.fo .links + .fine { margin-top: 24px; }
+.fo .text + .text { margin-top: 1em; }
+
+/* ---------- Motion: orange lines draw themselves the first time they are seen ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .fo .now path { stroke-dasharray: 1 2; }
+  .js .fo :is(.d-go, .now path) { stroke-dashoffset: 1.02; }
+  .js .fo .seen :is(.d-go, .now path) { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s ease .7s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fo :is(.q, .cmp, .modes .lite, .night .tile, .switch i, .switch i::before) { transition: none !important; }
 }
 
-/* ---------- Base ---------- */
-body{font-size:18px;line-height:1.55}
-h1,h2,h3{font-family:var(--body)}
-h2{font-size:clamp(38px,5vw,68px);font-weight:500;line-height:1.05;letter-spacing:-.03em;color:var(--blue);text-wrap:balance}
-h3{font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
-main p{margin:0;text-wrap:pretty}
-main strong{font-weight:600;color:var(--ink)}
-code{font:500 15px/1.3 var(--body)}
-a:focus-visible,.btn:focus-visible{outline-color:var(--blue)}
-.btn{gap:8px}
-.btn.primary{background:var(--blue)}
-.btn.primary:hover{background:#1638b8;filter:none;box-shadow:none}
-
-/* ---------- Top bar ---------- */
-/* Laid out by style.css, as on the home page, but in the cover's blue with everything on it white. The wrapper takes no
-   space, so the bar can stick for the whole page, and it puts back the home page's font, which this page changes. */
-.bar{display:contents;--ink:#fff;--orange:#fff;--body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
-.bar .topbar{background:var(--blue)}
-.bar a:focus-visible{outline-color:#fff}
-
-/* ---------- Cover ---------- */
-/* Sizes use the smaller of a width and a height value, so the word, the phone and the intro share the first screen */
-.cover{background:var(--blue);color:#fff;overflow:clip;
-  background-image:linear-gradient(#0b1f7a80 1px,#0000 1px),linear-gradient(90deg,#0b1f7a80 1px,#0000 1px);
-  background-size:20vw 20vw;background-position:0 -1px}
-.cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;
-  height:clamp(560px,calc(100svh - 40px - clamp(20px,4.4svh,40px)),940px);padding-bottom:clamp(24px,4vh,48px)}
-.cover h1{position:absolute;inset:clamp(4px,1vh,16px) 0 auto;text-align:center;color:#fff;font-weight:300;font-size:min(40vw,63svh,500px);line-height:1;letter-spacing:-.045em}
-.cover-phone{position:absolute;left:50%;bottom:clamp(20px,4vh,48px);width:auto;height:min(72%,640px,52vw);max-width:none;transform:translateX(-47%);
-  filter:drop-shadow(60px 50px 44px #04156bb3)}
-.cover-intro,.cover-type{position:relative;font-size:clamp(17px,1.5vw,21px);line-height:1.4}
-.cover-intro{max-width:12em}
-.cover-type{justify-self:end}
-@media (prefers-reduced-motion:no-preference){
-  .cover-phone{animation:land 1.1s var(--ease) backwards}
+/* ---------- Narrow screens ---------- */
+@media (max-width: 1080px) {
+  .fo .story { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@keyframes land{from{opacity:0;transform:translate(-47%,48px)}}
-
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,48px);margin-block:0;padding-block:clamp(28px,3vw,40px)}
-.facts dt{color:var(--soft);font-size:15px}
-.facts dd{margin:2px 0 0;font-weight:500;line-height:1.35}
-
-/* ---------- Sections ---------- */
-.sec{padding-block:clamp(72px,9vw,132px)}
-.tint{background:var(--tint)}
-.lilac{background:var(--lilac)}
-.blue{background:var(--blue)}
-.dark{background:#3f3f3f}   /* matches the fade baked into two of the dark screens */
-.blue :is(h2,p),.dark :is(h2,p){color:#fff}
-/* Graph paper that fades out before the content below it */
-.lined{position:relative;isolation:isolate}
-.lined::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:calc(var(--cell)*5);
-  background:linear-gradient(var(--line) 1px,#0000 1px) 0 -1px/100% var(--cell),linear-gradient(90deg,var(--line) 1px,#0000 1px) 50% 0/var(--cell) 100%;
-  -webkit-mask:linear-gradient(#0000,#000 35%,#0000);mask:linear-gradient(#0000,#000 35%,#0000)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px var(--gap);align-items:start}
-.head p{padding-top:.5em;max-width:56ch}
-
-/* ---------- Problem ---------- */
-.statement{margin-top:clamp(24px,3vw,40px)!important;max-width:24em;font-size:clamp(27px,3.5vw,48px);font-weight:300;line-height:1.22;letter-spacing:-.025em}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px var(--gap);margin-top:clamp(40px,5vw,72px)}
-.pair p{margin-top:8px;max-width:52ch;color:var(--soft)}
-
-/* ---------- Competitor analysis ---------- */
-.compare{width:100%;margin-top:clamp(40px,5vw,72px);border-collapse:collapse;text-align:left;table-layout:fixed;background:#fff}
-.compare :is(th,td){padding:24px 28px 24px 0;border-top:1px solid var(--ink);vertical-align:top;font-weight:400;font-size:17px;line-height:1.5}
-.compare tr>:last-child{padding-right:0}
-.compare thead th{padding-block:0 12px;border:0;color:var(--soft);font-size:15px}
-.compare tbody th{font-size:clamp(24px,2.4vw,32px);font-weight:500;line-height:1.15;letter-spacing:-.02em}
-.compare td{color:var(--soft)}
-.compare td:last-child,.compare thead th:last-child{color:var(--blue)}
-.compare td:last-child{font-weight:500}
-
-/* ---------- Interviews: questions step down the page ---------- */
-.stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin:clamp(40px,5vw,72px) 0 0;padding:0;list-style:none}
-.stairs li{margin-top:calc(var(--i,0)*clamp(24px,4vw,56px));padding-top:18px;border-top:2px solid var(--blue)}
-.stairs li:nth-child(2){--i:1}.stairs li:nth-child(3){--i:2}.stairs li:nth-child(4){--i:3}.stairs li:nth-child(5){--i:4}
-.stairs h3{font-size:18px;color:var(--blue)}
-.stairs p{margin-top:12px;color:var(--soft);font-size:16px;line-height:1.5}
-
-/* ---------- Personas ---------- */
-.personas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(32px,4vw,56px)}
-.personas article{padding:clamp(24px,2.4vw,34px);border-radius:36px;background:#fff}
-.personas h3{font-size:clamp(24px,2vw,28px);font-weight:500;line-height:1.15;letter-spacing:-.02em}
-.who{margin-top:4px!important;color:var(--soft);font-size:16px}
-.personas dl{margin:24px 0 0}
-.personas dt{margin-top:20px;font-weight:600;font-size:16px}
-.personas dd{margin:2px 0 0;color:var(--soft);font-size:16px;line-height:1.5}
-.personas div:last-child dt{color:var(--blue)}
-.personas div:last-child dd{color:var(--ink)}
-/* Matching rows line up across the three cards */
-@media (min-width:881px){
-  @supports (grid-template-rows:subgrid){
-    .personas article{display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0}
-    .personas dl{display:grid;grid-template-rows:subgrid;grid-row:span 4;margin-top:8px}
-  }
+@media (max-width: 959px) {
+  .fo .flow-wide { display: none; }
+  .fo .flow-tall { display: block; }
 }
-
-/* ---------- Raj's story ---------- */
-.story{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 28px;margin:clamp(40px,5vw,72px) 0 0;padding:0;list-style:none}
-.story li{counter-increment:s}
-.story li::before{content:counter(s);display:block;margin-bottom:12px;color:var(--blue);font-size:clamp(56px,6vw,88px);font-weight:300;line-height:1;letter-spacing:-.04em}
-.story p{margin-top:8px;color:var(--soft);font-size:17px}
-
-/* ---------- User flow ---------- */
-.flow-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px var(--gap);align-items:start}
-.flow-copy p{margin-top:20px;max-width:44ch}
-.flow{display:block;width:100%;max-width:520px;height:auto;justify-self:center}
-.flow rect{fill:#fff;stroke:var(--ink);stroke-width:1.3}
-.flow text{fill:var(--ink);font:500 20px/1 var(--body);text-anchor:middle}
-.flow .key rect{fill:var(--blue);stroke:var(--blue)}
-.flow .key text{fill:#fff}
-.flow .l path{fill:none;stroke:var(--ink);stroke-width:1.6;marker-end:url(#arrow)}
-
-/* ---------- Phones ---------- */
-/* The bezel is part of each image; the screens are 377px wide, so they are never shown larger than that */
-.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin:0;padding:0;list-style:none}
-.phones img,.solo{width:100%;max-width:300px;height:auto;margin-inline:auto;filter:drop-shadow(0 18px 28px #1e2f7a2e)}
-.phones p{margin-top:16px;text-align:center;font-weight:500}
-.four{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,5vw,72px)}
-.blue img,.dark img{filter:drop-shadow(0 18px 28px #0004)}
-
-/* ---------- Typography and color ---------- */
-.face{display:flex;flex-wrap:wrap;align-items:end;gap:20px clamp(28px,5vw,72px);margin-top:clamp(24px,3vw,40px);font-family:Lato,sans-serif}
-.face-name{font-size:clamp(130px,22vw,300px);line-height:.95;letter-spacing:-.03em;color:var(--blue)}
-.face-set{padding-bottom:clamp(0px,2vw,30px);font-size:clamp(17px,1.9vw,25px);line-height:1.45;overflow-wrap:anywhere}
-.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(20px,3vw,44px);margin-top:clamp(48px,6vw,88px)}
-.palette ul{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);height:clamp(230px,24vw,320px);margin:0;padding:0;list-style:none}
-.palette li{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;text-align:center}
-.palette li span{height:calc((100% - 30px)*1);max-height:var(--h);border:1px solid #0606062e;border-radius:24px;background:var(--c)}
-.palette h3{margin-top:18px;padding-top:12px;border-top:2px solid var(--blue);font-size:17px;text-align:center}
-
-/* ---------- Final design ---------- */
-.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:36px var(--gap);align-items:center;margin-top:clamp(64px,8vw,120px)}
-h2+.show{margin-top:clamp(36px,4.6vw,64px)}
-.show.three{grid-template-columns:minmax(0,1fr) minmax(0,2.7fr)}
-.show.three .phones{grid-template-columns:repeat(3,minmax(0,1fr))}
-.flip .show-copy{order:2}
-.show.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
-.show.three.flip{grid-template-columns:minmax(0,2.7fr) minmax(0,1fr)}
-.show-copy h3{font-size:clamp(26px,2.5vw,36px);font-weight:500;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
-.show-copy p{margin-top:14px;color:var(--soft)}
-.show-copy dl{margin:24px 0 0}
-.show-copy dl div{padding-block:14px;border-top:1px solid var(--line)}
-.show-copy dt{font-weight:600}
-.show-copy dd{margin:2px 0 0;color:var(--soft);font-size:17px}
-/* Phones step down, or up when mirrored */
-.show .phones li:nth-child(2){margin-top:clamp(0px,3.4vw,48px)}
-.show .phones li:nth-child(3){margin-top:clamp(0px,6.8vw,96px)}
-
-.ai-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px var(--gap);align-items:center}
-.ai-row p{margin-top:20px;max-width:46ch;font-size:clamp(18px,1.5vw,21px)}
-
-/* ---------- Closing ---------- */
-.end{text-align:center}
-.mark{width:52px;height:auto;margin-bottom:20px}
-.end h2{font-size:clamp(56px,9vw,128px);font-weight:300;letter-spacing:-.045em}
-
-/* ---------- Responsive ---------- */
-@media (max-width:880px){
-  .head,.flow-row,.personas,.ai-row,.show,.show.flip,.show.three,.show.three.flip{grid-template-columns:minmax(0,1fr)}
-  .head p{padding-top:0}
-  .flip .show-copy{order:0}
-  .show-copy{max-width:60ch}
-  .facts,.story{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stairs{grid-template-columns:minmax(0,1fr);gap:24px}
-  .stairs li{margin:0 0 0 calc(var(--i,0)*5vw);max-width:30em}
-  .four{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+@media (max-width: 900px) {
+  .fo .beside { margin: 0 0 32px; }
+  .fo .beside + .side { padding-top: 0; }
+  .fo .asks { position: static; }
+  .fo .shots .tile { padding: 11% 10%; }
+  .fo .shots.two .tile { padding: 9% 16%; }
 }
-/* The cover stacks: word, phone, then intro */
-@media (max-width:1000px){
-  .cover{background-size:25vw 25vw}
-  .cover .wrap{display:block;height:auto;padding-bottom:32px}
-  .cover h1{position:static;font-size:42vw}
-  .cover-phone{position:relative;left:auto;bottom:auto;display:block;width:min(86%,560px);height:auto;margin:-17vw auto 28px;transform:none;filter:drop-shadow(24px 28px 24px #04156bb3)}
-  .cover-intro{max-width:24em;font-size:19px}
-  .cover-type{justify-self:start;margin-top:14px;font-size:16px}
-  @keyframes land{from{opacity:0;transform:translateY(32px)}}
+@media (max-width: 800px) {
+  /* Swipe through the screens instead of shrinking them */
+  .fo .shots:is(*, .two, .four) { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); padding-bottom: 12px; }
+  .fo .shots li { flex: none; width: min(280px, 74vw); scroll-snap-align: start; }
+  .fo .shots:is(*, .two, .four) .tile { padding: 28px 32px; }
+  .fo .personas { grid-template-columns: minmax(0, 1fr); row-gap: 56px; }
+  .fo .personas :is(article, dl) { display: block; }
+  .fo .shots.four.reveal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 0; padding-bottom: 0; }   /* a swipe here moves the handle, so these don't scroll sideways */
+  .fo .shots.four.reveal li { width: auto; }
+  .fo .shots.four.reveal .tile { padding: 20px 18px; }
+    /* Each app becomes a stacked entry with its own labels */
+  .fo .compare :is(tbody, tr, th, td), .fo .compare { display: block; }
+  .fo .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fo .compare tbody tr { padding-block: 20px 28px; border-top: 1px solid var(--line); }
+  .fo .compare tbody tr > * { padding: 0; border: 0; }
+  .fo .compare td { margin-top: 14px; }
+  .fo .compare td::before { content: attr(data-label); display: block; color: var(--ink); font-weight: 500; }
 }
-@media (max-width:700px){
-  .pair,.story{grid-template-columns:minmax(0,1fr)}
-  .personas article{border-radius:28px}
-  .palette{grid-template-columns:minmax(0,1fr)}
-  .palette ul{height:190px}
-  /* Each app becomes a stacked entry with its own labels */
-  .compare,.compare tbody,.compare tr,.compare tbody th,.compare td{display:block}
-  .compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .compare tr{padding-block:24px;border-top:1px solid var(--ink)}
-  .compare tbody tr>:nth-child(n){padding:0;border:0}
-  .compare td{margin-top:12px}
-  .compare td::before{content:attr(data-label);display:block;color:var(--soft);font-size:14px;font-weight:400}
-  /* Swipe through the phones instead of shrinking them */
-  .phones,.show.three .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin-inline:calc(-1*max(4vw,16px));padding:28px max(4vw,16px) 72px;margin-bottom:-36px;scroll-padding-inline:max(4vw,16px)}
-  .phones li{flex:none;width:min(230px,64vw);scroll-snap-align:start}
-  .show .phones li:nth-child(n){margin-top:0}
-  .solo{max-width:260px}
+@media (max-width: 700px) {
+  .fo .cover { gap: 5%; aspect-ratio: 1 / 1.1; padding-top: 9%; }
+  .fo .cover img { width: 56%; }
+  .fo .style-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .fo .story { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .fo .story h3::before, .fo .story h3::after { content: none; }   /* stacked, so there is nothing to point at */
 }

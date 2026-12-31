@@ -7,7 +7,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:#e9edfb;color:#12131a;font:16px/1.5 var(--page);-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:#1d1d1f;font:16px/1.5 var(--page);-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit;letter-spacing:inherit}
 button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 h1,h2,h3,p,ol,ul{margin:0;padding:0}
@@ -18,24 +18,40 @@ img{display:block}
 :focus-visible{outline:2.500px solid var(--brand);outline-offset:2px}
 [tabindex="-1"]:focus{outline:none}
 
-/* ---------- Around the phone ---------- */
-.stage{min-height:100%;display:grid;grid-template-columns:minmax(260px,360px) auto;justify-content:center;align-items:center;gap:clamp(40px,9vw,150px);padding:16px 32px}
-.guide a{color:inherit;text-underline-offset:3px}
-.home-link{display:inline-block;font-size:15px;text-decoration:none}
-.home-link:hover{text-decoration:underline}
-.guide h1{margin-top:28px;font:400 72px/1 var(--serif);letter-spacing:-.02em}
-.lead{margin-top:12px;font-size:17px;color:#4b4d57}
-.steps{margin-top:22px}
-.steps a{display:block;width:max-content;max-width:100%;margin-left:-14px;padding:4px 14px;border-radius:99px;color:#595c68;text-decoration:none;transition:background .2s}
-.steps a:hover{color:#12131a}
-.steps a[aria-current]{background:#fff;color:#2f55e6;font-weight:500}
-.hint{min-height:3em;margin-top:18px;max-width:34ch}
-.tools{display:flex;gap:10px;margin-top:18px}
-.tools button{padding:9px 18px;border-radius:99px;font-size:15px;background:#fff}
-.tools button:hover{color:#2f55e6}
-.tools [aria-pressed=true],.tools [aria-pressed=true]:hover{background:#12131a;color:#fff}
-.note{margin-top:18px;font-size:13px;color:#595c68}
-.phone{width:415px;height:874px;padding:11px;border-radius:66px;background:#08090c;box-shadow:inset 0 0 0 2px #3b3e49,0 50px 90px -40px rgba(30,50,130,.55)}
+/* ---------- Around the phone ----------
+   The same language as the portfolio's homepage (style.css there): white page, large serif names in a list, square orange
+   buttons, and text that arrives through the hero's colors. */
+.stage{--orange:#ff4c1f;--soft:#6e6e73;min-height:100%;display:grid;grid-template-columns:minmax(260px,400px) auto;justify-content:center;align-items:center;gap:clamp(40px,9vw,150px);padding:16px 32px}
+.guide :focus-visible{outline:2px solid #1d1d1f;outline-offset:4px}
+.guide a{color:inherit;text-decoration:none}
+.home-link{display:inline-block;font-size:14px;line-height:20px;font-weight:500}
+.home-link:hover{text-decoration:underline;text-underline-offset:4px}
+.guide h1{margin:clamp(14px,3.6svh,36px) 0 0 -.03em;font:400 clamp(68px,12.4svh,116px)/.95 var(--serif);letter-spacing:-.03em}
+.lead{margin-top:clamp(10px,1.8svh,18px);font-size:20px;line-height:1.42;text-wrap:pretty}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tools :is(a,button){position:relative;display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 13px;border:1px solid var(--orange);color:var(--orange);font-size:14px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.tools :is(a,button)::after{content:"";position:absolute;inset:-6px -1px}   /* the area you can tap stays 44px tall */
+.tools svg{width:9px;height:9px;transition:transform .3s var(--ease)}
+.tools a:hover svg{transform:translate(2px,-2px)}
+.tools .solid,.tools button:hover{background:var(--orange);color:#fff}
+.tools .solid:hover{background:#e23c10;border-color:#e23c10}
+.tools [aria-pressed=true],.tools [aria-pressed=true]:hover{background:#1d1d1f;border-color:#1d1d1f;color:#fff}
+/* The screens, as a list of names. The one on the phone is dark, with its tip underneath */
+.steps{margin-top:clamp(22px,4.6svh,46px)}
+.steps a{display:block;width:fit-content;color:#8a8a8f;font:400 clamp(23px,3.35svh,31px)/1.24 var(--serif);letter-spacing:-.018em;transition:color .3s}
+.steps a:hover,.steps a[aria-current]{color:#1d1d1f}
+.hint{display:grid;grid-template-rows:0fr;font-size:15px;line-height:22px;transition:grid-template-rows .45s var(--ease)}
+.hint>div{overflow:hidden}
+.hint p{min-height:52px;padding-top:2px;color:var(--soft);text-wrap:pretty}
+[aria-current]+.hint{grid-template-rows:1fr}
+.note{margin-top:clamp(12px,2.4svh,24px);font-size:13px;color:var(--soft);text-wrap:pretty}
+.live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Words arrive as they do in the homepage hero: nothing, then the colors, then ink. The gradient is three times as wide as the text and slides past. */
+.sweep,.steps a[aria-current],[aria-current]+.hint span{--to:#1d1d1f;background:linear-gradient(100deg,var(--to) 36%,#ff7a3d 43%,#ff8fc0 49%,#9568f5 55%,#4ab4f7 60%,transparent 66%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:sweep 1.100s cubic-bezier(.4,.1,.3,1) backwards}
+.lead .sweep{animation-duration:1.600s;animation-delay:.25s}
+[aria-current]+.hint span{--to:var(--soft);animation-delay:.12s}
+@keyframes sweep{from{color:transparent;background-position:100% 0}99%{color:transparent}to{background-position:0 0}}
+.phone{width:415px;height:874px;padding:11px;border-radius:66px;background:#08090c;box-shadow:inset 0 0 0 2px #3b3e49,0 50px 90px -40px rgba(29,29,31,.45)}
 
 /* ---------- App ---------- */
 .app{
@@ -87,10 +103,9 @@ img{display:block}
 .skip{position:absolute;z-index:2;right:16px;top:calc(var(--top) + 4px);padding:11px 14px;color:var(--soft);font-weight:500}
 .track{flex:1;display:flex;transition:transform .45s var(--ease);touch-action:pan-y}
 .slide{flex:0 0 100%;display:flex;flex-direction:column;padding:0 20px}
-/* The pictures have a white background; multiply lets the panel show through it */
 .art{flex:1;max-height:400px;display:grid;place-items:center;border-radius:36px;background:#dbe4ff}
 .art.ai{background:#dcecff}.art.reminders{background:#e8e0ff}
-.art img{width:211px;height:211px;mix-blend-mode:multiply}
+.art img{width:211px;height:211px}
 .slide h2{margin-top:30px;padding:0 8px;font-size:38px;font-weight:700;line-height:1.1;letter-spacing:-.035em}
 .slide p{margin-top:10px;padding:0 8px;max-width:310px;font-size:17px;line-height:1.45;color:var(--soft)}
 .pager{padding:24px 20px 0}
@@ -363,9 +378,9 @@ button.num .ic{--w:3;width:16px;height:16px;color:#fff;opacity:0;transform:scale
 @media (max-width:820px){
   .stage{display:flex;flex-direction:column;align-items:stretch;gap:0;height:var(--vh,100dvh);min-height:0;padding:0}
   .guide{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px;padding-top:max(6px,env(safe-area-inset-top))}
-  .guide h1,.lead,.guide nav,.hint,.note{display:none}
+  .guide h1,.lead,.guide nav,.live,.note,.tools a{display:none}
   .home-link{padding:8px 0}
-  .tools{margin:0;gap:6px}.tools button{padding:6px 13px;font-size:14px}
+  .tools{margin:0;gap:8px;flex-wrap:nowrap}
   .phone{flex:1;width:100%;height:auto;min-height:0;padding:0;border-radius:0;background:none;box-shadow:none}
   .app{--top:6px;--foot:max(14px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0}
   .status,.bar{display:none}

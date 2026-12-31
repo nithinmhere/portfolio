@@ -11,7 +11,7 @@ A working prototype of the Focus app, built from the designs in `../Screens` and
 | `js/data.js` | People, communities, messages and replies. Start here to change content. |
 | `js/logic.js` | Ask Ai plans: reading a goal, splitting the time, follow-ups |
 | `js/app.js` | Screens, navigation and the on-screen keyboard |
-| `css/styles.css` | Page around the phone, light and dark app themes |
+| `css/styles.css` | Page around the phone, light and dark app themes. The page follows the portfolio's homepage |
 
 ## What is simulated
 
@@ -24,4 +24,4 @@ A real version would hold accounts, messages and health-related goals such as we
 
 ## Images
 
-`assets/img` was cropped from the exported screens, so it is low resolution. Replace the files with the originals, keeping the names, for a sharper result. Check that the photos and illustrations are licensed for web use.
+The three onboarding illustrations are SVG drawings, so they stay sharp at any size. The rest of `assets/img` was cropped from the exported screens, so it is low resolution. Replace the files with the originals, keeping the names, for a sharper result. Check that the photos and illustrations are licensed for web use.

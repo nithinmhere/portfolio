@@ -94,7 +94,7 @@
 
   const screens = {
     splash: () => `${mark}<b>Focus</b><div class="load"><i></i></div>`,
-    intro: () => `<button type="button" class="skip" data-act="skip">Skip</button><div class="track">${slides.map(([img, title, text]) => `<section class="slide"><div class="art ${img}"><img src="assets/img/onboarding-${img}.webp" width="211" height="211" alt="" draggable="false"></div><h2>${title}</h2><p>${text}</p></section>`).join("")}</div>
+    intro: () => `<button type="button" class="skip" data-act="skip">Skip</button><div class="track">${slides.map(([img, title, text]) => `<section class="slide"><div class="art ${img}"><img src="assets/img/onboarding-${img}.svg" width="211" height="211" alt="" draggable="false"></div><h2>${title}</h2><p>${text}</p></section>`).join("")}</div>
       <div class="pager"><span class="dots" aria-hidden="true">${slides.map(() => "<i></i>").join("")}</span><button type="button" class="cta" data-act="next">Next</button></div>`,
     signup: () => `<div class="scroll">${mark}<h2>Sign up</h2><p class="sent">Goals go better with people around you.</p><form data-submit="signup" novalidate>${authInputs(true)}<p class="err" role="alert" hidden></p><button class="cta">Next</button></form>
       ${social}<p class="terms">By signing up you agree to our <b>terms and conditions</b></p><p class="swap">Already have an account? <button type="button" data-act="to-login">Log in</button></p></div>`,
@@ -626,12 +626,13 @@
   });
 
   /* ---------- Beside the phone ---------- */
-  const theme = document.getElementById("theme"), hint = document.querySelector(".hint");
+  const theme = document.getElementById("theme"), live = document.querySelector(".live"), steps = [...document.querySelectorAll(".steps a")];
+  steps.forEach(a => a.insertAdjacentHTML("afterend", `<div class="hint" aria-hidden="true"><div><p><span>${esc(HINTS[a.hash.slice(1)])}</span></p></div></div>`));
   const STEP = { splash: "onboarding", intro: "onboarding", signup: "signup", login: "signup", otp: "signup", home: "home", chat: "chat", goal: "goal", aichat: "ask-ai" };
   function track() {
     const at = S.sheet === "create" ? "new-community" : STEP[S.view];
-    document.querySelectorAll(".steps a").forEach(a => a.hash === "#" + at ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"));
-    if (hint.textContent !== HINTS[at]) hint.textContent = HINTS[at];
+    steps.forEach(a => a.hash === "#" + at ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"));
+    if (live.textContent !== HINTS[at]) live.textContent = HINTS[at];
   }
   const jumps = {
     onboarding: () => { S.slide = 0; go("intro", null, "fade"); },
