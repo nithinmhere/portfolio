@@ -69,3 +69,46 @@ test("community letters", () => {
 test("escapes typed text", () => {
   assert.equal(L.esc(`<img src=x onerror="a('b')">&`), "&lt;img src=x onerror=&quot;a(&#39;b&#39;)&quot;&gt;&amp;");
 });
+
+const club = () => ({ admin: "liya", members: [{ id: "liya" }, { id: "sara" }], requests: [] });
+
+test("asking to join waits for an answer, and only once", () => {
+  const c = club();
+  assert.equal(L.request(c, "arjun", "Hi"), true);
+  assert.deepEqual(c.requests, [{ who: "arjun", note: "Hi" }]);
+  assert.equal(c.members.length, 2, "asking doesn't make you a member");
+  for (const who of ["arjun", "sara", "liya"]) assert.equal(L.request(c, who), false, who);
+  assert.equal(c.requests.length, 1);
+});
+
+test("the admin's answer settles a request", () => {
+  const c = club();
+  L.request(c, "arjun"); L.request(c, "helen");
+  assert.equal(L.settle(c, "arjun", true), true);
+  assert.equal(L.settle(c, "helen", false), true);
+  assert.deepEqual(c.members.map(m => m.id), ["liya", "sara", "arjun"]);
+  assert.deepEqual(c.requests, []);
+  assert.equal(L.settle(c, "arjun", true), false, "no request left to answer");
+  assert.equal(c.members.length, 3);
+  assert.equal(L.request(c, "helen"), true, "someone declined can ask again");
+});
+
+test("says who is waiting", () => {
+  assert.equal(L.waiting(["Anjali"]), "Anjali wants to join");
+  assert.equal(L.waiting(["Anjali", "Sara"]), "Anjali and Sara want to join");
+  assert.equal(L.waiting(["Anjali", "Sara", "Arjun"]), "Anjali and 2 more want to join");
+});
+
+test("the sample communities fit the joining rules", () => {
+  globalThis.window = {};
+  require("../js/data.js");
+  const D = globalThis.window.DATA, all = [...D.communities, ...D.discover];
+  delete globalThis.window;
+  assert.equal(new Set(all.map(c => c.id)).size, all.length, "ids are unique");
+  for (const c of all) {
+    const ids = c.members.map(m => m.id);
+    assert.ok(c.admin === "you" ? D.communities.includes(c) : ids.includes(c.admin), c.name + " has an admin who is in it");
+    for (const r of c.requests || []) assert.ok(c.admin === "you" && D.people[r.who] && !ids.includes(r.who), c.name + ": " + r.who);
+  }
+  for (const a of D.alerts) assert.ok(!a.ask || D.communities.find(c => c.id === a.c).requests.some(r => r.who === a.who), a.text);
+});

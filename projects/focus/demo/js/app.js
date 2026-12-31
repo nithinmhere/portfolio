@@ -2,7 +2,7 @@
    Everything lives in memory: a reload starts again, and nothing is stored or sent. */
 (() => {
   "use strict";
-  const { answer, totalLabel, plural, badge, clock, esc } = window.Logic;
+  const { answer, totalLabel, plural, badge, request, settle, waiting, clock, esc } = window.Logic;
   const D = window.DATA;
   const app = document.getElementById("app");
   const views = app.querySelector(".views"), kb = app.querySelector(".kb"), toastBox = app.querySelector(".toast");
@@ -13,6 +13,7 @@
     onboarding: "Swipe or tap Next. Skip goes straight to sign up.",
     signup: "Sample details are filled in, so tap Next. A social button skips the code.",
     home: "The people at the top are falling behind. Tap one to send a reminder.",
+    join: "Ask to join and the admin answers in a few seconds. The bell on Home has a request for you.",
     "new-community": "Name it, tap people to add them, then tap Create.",
     chat: "Send a message and someone answers. Tap New to announce a goal.",
     goal: "Name the goal and Ask Ai lights up. It can fill in the checkpoints.",
@@ -23,16 +24,21 @@
   let S, uid = 0, run = 0;
   const point = () => ({ name: "", desc: "", n: 5, unit: "day" });
   const blankForm = () => ({ name: "", points: [point(), point()], voice: 0 });
+  const copy = c => ({ ...c, members: c.members.map(m => ({ ...m })), requests: (c.requests || []).map(r => ({ ...r })), messages: c.messages.map(([from, text, time]) => ({ id: ++uid, from, text, time, day: "Yesterday" })) });
   function reset() {
     run++;   /* anything still waiting from before is dropped */
     S = {
       view: "", arg: null, tab: "community", find: null, slide: 0, sheet: null, forms: {}, ai: {}, alerts: D.alerts.map(a => ({ ...a })), unread: true, replies: 0, recording: 0,
-      communities: D.communities.map(c => ({ ...c, members: c.members.map(m => ({ ...m })), messages: c.messages.map(([from, text, time]) => ({ id: ++uid, from, text, time, day: "Yesterday" })) }))
+      communities: D.communities.map(copy), others: D.discover.map(copy)   /* the ones you are in, and the ones you could join */
     };
     S.ai.uiux = [{ id: ++uid, from: "you", text: D.askFirst }, { id: ++uid, from: "ai", plan: answer(D.askFirst).plan }];
   }
   const later = (fn, ms) => { const mine = run; return setTimeout(() => { if (mine === run) fn(); }, ms); };
   const comm = id => S.communities.find(c => c.id === id);
+  const other = id => S.others.find(c => c.id === id);
+  const asked = c => c.requests.find(r => r.who === "you");
+  const size = c => { const n = c.members.length + (comm(c.id) ? 1 : 0); return n === 1 ? "1 member" : `${n} members`; };   /* you count too, once you are in */
+  const line = c => waiting(c.requests.map(r => first(r.who)));
   const formOf = id => S.forms[id] ||= blankForm();
   const time = () => new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).toLowerCase();
   const first = id => D.people[id].split(" ")[0];
@@ -66,7 +72,8 @@
   }
   /* Messages in a row from one person show the name and face once */
   const message = (m, before) => {
-    const me = m.from === "you", same = before && before.from === m.from && before.day === m.day;
+    if (m.note) return `<p class="day" data-id="${m.id}">${esc(m.text)}</p>`;
+    const me = m.from === "you", same = before && !before.note && before.from === m.from && before.day === m.day;
     return `<div class="msg ${me ? "me" : ""} ${m.goal ? "card-msg" : ""} ${same ? "same" : ""}" data-id="${m.id}">${me ? "" : face(m.from, "", 30)}
       <div class="body">${me || same ? "" : `<b class="by">${esc(D.people[m.from])}</b>`}${m.goal ? goalCard(m) : `<p class="bub">${esc(m.text)}</p>`}<span class="meta">${me ? "You, " : ""}${m.time}</span></div></div>`;
   };
@@ -105,7 +112,8 @@
     home: () => `<header class="top"></header><div class="scroll list"></div>
       <div class="dock"><div class="tabs" role="tablist" aria-label="Lists"><button type="button" role="tab" data-act="tab" data-tab="community">${ic("people")}Community</button><button type="button" role="tab" data-act="tab" data-tab="ai">${ic("spark")}Ai Chats</button></div>
       <button type="button" class="fab" data-act="create" aria-label="New community">${ic("plus")}</button></div>`,
-    chat: id => { const c = comm(id); return `${chatTop(c, "home", "Back to communities", c.members.length === 1 ? "1 member" : `${c.members.length} members`)}
+    explore: () => `<header class="chat-top"><button type="button" class="icon" data-act="home" aria-label="Back to communities">${ic("back")}</button><div><h1>Find a community</h1><p>Ask to join, and the admin lets you in</p></div></header><div class="scroll list"></div>`,
+    chat: id => { const c = comm(id); return `${chatTop(c, "home", "Back to communities", `<button type="button" class="count-btn" data-act="members">${size(c)}</button>`)}
       <div class="scroll log" role="log" aria-label="Messages" tabindex="0"></div>
       <div class="compose"><button type="button" class="new" data-act="new-goal">${ic("plus")}New</button><form class="write" data-submit="send"><input placeholder="Message" aria-label="Message" maxlength="400" autocomplete="off"><button aria-label="Send">${ic("send")}</button></form></div>`; },
     goal: id => `${chatTop(comm(id), "close-goal", "Back to chat", "New goal")}<form class="form" data-submit="announce" novalidate></form>`,
@@ -121,7 +129,8 @@
     intro: () => { drawSlides(); swipe($(".view:last-child .track")); },
     otp: el => [..."482915"].forEach((n, i) => later(() => { const box = el.querySelectorAll(".code input")[i]; if (el.isConnected && box && !box.value) box.value = n; }, 700 + i * 110)),
     home: () => drawHome(),
-    chat: el => { drawLog(el); drawOwners(el); },
+    explore: () => drawExplore(),
+    chat: el => { drawLog(el); drawOwners(el); drawKnock(el); },
     goal: el => drawForm(el),
     aichat: el => drawAi(el)
   };
@@ -179,15 +188,20 @@
   }
   function drawList() {
     const ai = S.tab === "ai", q = (S.find || "").trim().toLowerCase();
-    const found = S.communities.filter(c => c.name.toLowerCase().includes(q));
-    $(".list", now()).innerHTML = (q ? "" : ai ? `<p class="lede">Bring a goal. Get checkpoints back.</p>` : myGoal() + behind()) + (found.map(ai ? aiRow : row).join("")
+    const match = c => c.name.toLowerCase().includes(q), found = S.communities.filter(match), more = q && !ai ? S.others.filter(match) : [];
+    const title = `<h2>Communities<button type="button" class="more" data-act="explore">Find more</button></h2>`;
+    $(".list", now()).innerHTML = (q ? "" : ai ? `<p class="lede">Bring a goal. Get checkpoints back.</p>` : myGoal() + behind() + title) + (found.map(ai ? aiRow : row).join("") + (more.length ? `<h2>You can join</h2>${more.map(joinRow).join("")}` : "")
       || `<p class="none">Nothing called “${esc(S.find.trim())}”.</p>`);
   }
   function row(c) {
     const last = c.messages.at(-1), who = last && (last.from === "you" ? "You" : first(last.from));
-    const text = !last ? c.about || "No messages yet" : last.goal ? `${who} announced ${last.goal.name}` : `${who}: ${last.text}`;
-    return `<article class="card">${logo(c)}<div><button type="button" class="open" data-act="open" data-c="${c.id}">${esc(c.name)}</button><p>${esc(text)}</p></div>
+    const text = c.requests.length ? line(c) : !last ? c.about || "No messages yet" : last.note ? last.text : last.goal ? `${who} announced ${last.goal.name}` : `${who}: ${last.text}`;
+    return `<article class="card">${logo(c)}<div><button type="button" class="open" data-act="open" data-c="${c.id}">${esc(c.name)}</button><p${c.requests.length ? ' class="hot"' : ""}>${esc(text)}</p></div>
       <div class="side"><span>${last ? last.day === "Today" ? last.time : last.day : "New"}</span><span class="stack" aria-hidden="true">${c.members.slice(0, 3).map(m => face(m.id, m.ring || "")).join("")}${c.members.length > 3 ? `<i>+${c.members.length - 3}</i>` : ""}</span></div></article>`;
+  }
+  const joinRow = c => `<article class="card">${logo(c)}<div><button type="button" class="open" data-act="join" data-c="${c.id}">${esc(c.name)}</button><p>${esc(c.about)}</p></div><span class="pill${asked(c) ? "" : " done"}">${asked(c) ? "Requested" : "Join"}</span></article>`;
+  function drawExplore() {
+    $(".list", now()).innerHTML = S.others.map(joinRow).join("") || `<p class="none">You're in every community here. Start your own from the home screen.</p>`;
   }
   function aiRow(c) {
     const plan = (S.ai[c.id] || []).findLast(m => m.plan)?.plan;
@@ -204,7 +218,7 @@
   function behind() {
     const late = S.communities.flatMap(c => c.members.filter(m => m.ring).map(m => ({ c, m }))).sort((a, b) => (a.m.ring === "yellow") - (b.m.ring === "yellow"));
     const once = late.filter((x, i) => late.findIndex(y => y.m.id === x.m.id) === i);
-    return once.length ? `<h2>Needs a reminder</h2><div class="who drag">${once.map(({ c, m }) => `<button type="button" data-act="person" data-c="${c.id}" data-m="${m.id}" aria-label="${esc(D.people[m.id])}, ${m.ring === "red" ? "overdue" : "due soon"}">${face(m.id, m.ring)}<span>${esc(first(m.id))}</span><small class="${m.ring}">${m.ring === "red" ? "Overdue" : "Due soon"}</small></button>`).join("")}</div><h2>Communities</h2>` : "";
+    return once.length ? `<h2>Needs a reminder</h2><div class="who drag">${once.map(({ c, m }) => `<button type="button" data-act="person" data-c="${c.id}" data-m="${m.id}" aria-label="${esc(D.people[m.id])}, ${m.ring === "red" ? "overdue" : "due soon"}">${face(m.id, m.ring)}<span>${esc(first(m.id))}</span><small class="${m.ring}">${m.ring === "red" ? "Overdue" : "Due soon"}</small></button>`).join("")}</div>` : "";
   }
 
   /* Community chat */
@@ -220,6 +234,54 @@
     $(".owners", el)?.remove();
     if (with_.length) $(".chat-top", el).insertAdjacentHTML("beforeend", `<div class="owners">${with_.slice(-3).map(id => `<button type="button" data-act="to-goal" data-m="${id}" aria-label="Show the goal from ${esc(D.people[id])}">${face(id)}</button>`).join("")}</div>`);
   }
+  /* Under the header of a community you run, while someone waits for an answer */
+  function drawKnock(el) {
+    const c = comm(S.arg);
+    $(".knock", el)?.remove();
+    $(".count-btn", el).textContent = size(c);
+    if (c.requests.length) $(".chat-top", el).insertAdjacentHTML("afterend", `<button type="button" class="knock" data-act="members">${face(c.requests[0].who, "", 32)}<span>${esc(line(c))}</span><b>Review</b></button>`);
+  }
+  /* Something changed elsewhere: redraw the screen that shows it, without taking the search field away from someone typing */
+  function refresh() {
+    if (S.view === "home") S.find === null ? drawHome() : drawList();
+    else if (S.view === "explore") drawExplore();
+    else if (S.view === "chat") drawKnock(now());
+  }
+  function notify(alert) {
+    S.alerts.unshift(alert);
+    S.unread = true;
+    refresh();
+  }
+
+  /* Your request was accepted: the community moves to your home screen, with its chat */
+  function letIn(c) {
+    if (!settle(c, "you", true)) return;   /* you cancelled it */
+    const admin = first(c.admin), stamp = { time: time(), day: "Today" };
+    S.others = S.others.filter(x => x !== c);
+    S.communities.unshift(c);
+    c.messages.push({ id: ++uid, from: c.admin, note: true, text: `${admin} let you in`, ...stamp }, { id: ++uid, from: c.admin, text: D.replies.letIn, ...stamp });
+    notify({ c: c.id, who: c.admin, text: `let you into ${c.name}` });
+    if (S.sheet === "join" && S.joining === c) { drawJoin(); $(".sheet").focus({ preventScroll: true }); }
+    else toast(`${admin} let you into ${c.name}`);
+  }
+  /* Someone asks to join a community you run */
+  function knock(c, who) {
+    if (!request(c, who, D.replies.asking)) return;
+    notify({ c: c.id, who, text: `asked to join ${c.name}`, ask: true });
+    toast(`${first(who)} wants to join ${c.name}`);
+  }
+  function answerRequest(b, yes) {
+    const c = comm(S.arg), who = b.dataset.m;
+    if (!settle(c, who, yes)) return;
+    S.alerts = S.alerts.filter(a => !(a.ask && a.c === c.id && a.who === who));
+    drawKnock(now());
+    if (c.requests.length) { $(".sheet.members").innerHTML = membersBody(c); $(".sheet").focus({ preventScroll: true }); }
+    else closeSheet();
+    toast(yes ? `${first(who)} is in` : `Request from ${first(who)} declined`);
+    if (!yes) return;
+    post(c.id, "you", `You let ${first(who)} in`, { note: true });
+    reply(c.id, who, D.replies.admitted, 900);
+  }
   function post(id, from, text, extra = {}) {
     const c = comm(id);
     if (!c) return;
@@ -232,7 +294,7 @@
       log.insertAdjacentHTML("beforeend", (newDay ? day("Today") : "") + message(m, c.messages.at(-2)));
       if (m.goal) drawOwners(now());
       toEnd(log);
-    } else if (from !== "you") {
+    } else if (from !== "you" && !extra.note) {
       S.alerts.unshift({ c: id, who: from, text: `wrote in ${c.name}` });
       S.unread = true;
       if (S.view === "home" && S.find === null) drawHome();
@@ -323,9 +385,25 @@
     S.sheet = null;
     $(".veil")?.remove();
     now().inert = false;
-    if (!quiet) { opener?.isConnected && opener.focus({ preventScroll: true }); track(); }
+    if (!quiet) { (opener?.isConnected ? opener : now()).focus({ preventScroll: true }); track(); }
   }
   const shut = `<button type="button" class="shut" data-act="shut" aria-label="Close">${ic("close")}</button>`;
+  /* A community you are not in: ask, wait, or go in */
+  function drawJoin() {
+    const c = S.joining, admin = first(c.admin), sent = asked(c);
+    $(".sheet.join").innerHTML = `${shut}${logo(c, 84)}<h2>${esc(c.name)}</h2><p>${esc(c.about)}</p>
+      <div class="run"><span class="stack" aria-hidden="true">${c.members.slice(0, 3).map(m => face(m.id)).join("")}</span>${size(c)}, run by ${esc(admin)}</div>${comm(c.id)
+      ? `<p class="state">${esc(admin)} let you in. Go and say hello.</p><button type="button" class="cta" data-act="open" data-c="${c.id}">Open the chat</button>`
+      : sent ? `<p class="state">Request sent. You'll get a notification when ${esc(admin)} answers.${sent.note ? `<q>${esc(sent.note)}</q>` : ""}</p><button type="button" class="cta quiet" data-act="unjoin">Cancel request</button>`
+      : `<form data-submit="join"><input class="find" placeholder="Add a note for ${esc(admin)} (optional)" aria-label="Note for ${esc(admin)}, optional" maxlength="100" autocomplete="off"><button class="cta">Request to join</button></form><small>Only members can read the chat.</small>`}`;
+  }
+  /* Who is in, and for the admin, who would like to be */
+  function membersBody(c) {
+    const person = id => `<li>${face(id, "", 44)}<span>${esc(D.people[id])}</span>${id === c.admin ? `<b class="pill done">Admin</b>` : ""}</li>`;
+    return `<header><h2>${size(c)}</h2>${shut}</header><div class="scroll">${c.requests.map(r => `<article class="request"><div>${face(r.who, "", 44)}<p><b>${esc(D.people[r.who])}</b> wants to join${r.note ? `<q>${esc(r.note)}</q>` : ""}</p></div>
+      <footer><button type="button" class="cta quiet" data-act="decline" data-m="${r.who}" aria-label="Decline ${esc(first(r.who))}">Decline</button><button type="button" class="cta" data-act="admit" data-m="${r.who}" aria-label="Admit ${esc(first(r.who))}">Admit</button></footer></article>`).join("")}
+      <ul>${["you", ...c.members.map(m => m.id)].sort((a, b) => (b === c.admin) - (a === c.admin)).map(person).join("")}</ul></div>`;
+  }
   function createSheet() {
     S.draft = { name: "", about: "", color: 0, find: "", members: [] };
     openSheet("create", `<header><h2>New Community</h2>${shut}</header>
@@ -356,6 +434,13 @@
     "ai-back": () => { if (S.aiFrom === "form") return go("goal", S.arg, "back"); S.tab = "ai"; go("home", null, "back"); },
     shut: () => closeSheet(), veil: (b, e) => { if (e.target === b) closeSheet(); },
 
+    explore: () => { S.find = null; go("explore"); },
+    join: b => { S.joining = other(b.dataset.c); openSheet("join", ""); drawJoin(); },
+    unjoin: () => { settle(S.joining, "you", false); drawJoin(); $(".sheet").focus({ preventScroll: true }); refresh(); toast("Request cancelled"); },
+    members: () => openSheet("members", membersBody(comm(S.arg))),
+    review: b => { go("chat", b.dataset.c); acts.members(); },
+    admit: b => answerRequest(b, true), decline: b => answerRequest(b, false),
+
     create: createSheet,
     recolor: () => { S.draft.color = (S.draft.color + 1) % COLORS.length; drawDraft(); },
     pick: b => { const d = S.draft, id = b.dataset.m; d.members = d.members.includes(id) ? d.members.filter(x => x !== id) : [...d.members, id]; drawDraft(); $(`.pick [data-m=${id}]`).focus({ preventScroll: true }); },
@@ -363,15 +448,17 @@
       const d = S.draft, name = d.name.trim();
       if (!name) return fail($(".about input"), "Give your community a name.");
       if (!d.members.length) return toast("Add at least one person to keep you accountable.");
-      const c = { id: "c" + ++uid, name, about: d.about.trim(), color: COLORS[d.color], active: true, members: d.members.map(id => ({ id })), messages: [] };
+      const c = { id: "c" + ++uid, name, about: d.about.trim(), color: COLORS[d.color], active: true, admin: "you", requests: [], members: d.members.map(id => ({ id })), messages: [] };
       S.communities.unshift(c);
       go("chat", c.id);
       toast(`${name} created`);
       reply(c.id, c.members[0].id, D.replies.welcome, 1200);
+      const outside = Object.keys(D.people).find(id => id !== "you" && !d.members.includes(id));
+      if (outside) later(() => knock(c, outside), 9000);
     },
 
     alerts: () => {
-      openSheet("alerts", `<header><h2>Notifications</h2>${shut}</header><ul>${S.alerts.slice(0, 8).map(a => `<li><button type="button" data-act="open" data-c="${a.c}">${face(a.who)}<span><b>${esc(first(a.who))}</b> ${esc(a.text)}</span></button></li>`).join("")}</ul>`);
+      openSheet("alerts", `<header><h2>Notifications</h2>${shut}</header><ul>${S.alerts.slice(0, 8).map(a => `<li><button type="button" data-act="${a.ask ? "review" : "open"}" data-c="${a.c}">${face(a.who)}<span><b>${esc(first(a.who))}</b> ${esc(a.text)}</span></button></li>`).join("")}</ul>`);
       S.unread = false;
       $(".top .dot")?.remove();
     },
@@ -464,6 +551,13 @@
       post(id, "you", text);
       const who = someone(id);
       if (who) reply(id, who, D.replies.message[(S.replies - 1) % D.replies.message.length]);
+    },
+    join: f => {
+      const c = S.joining, mine = asked(c) || (request(c, "you", $("input", f).value.trim()), asked(c));
+      drawJoin();
+      $(".sheet").focus({ preventScroll: true });
+      refresh();
+      later(() => { if (asked(c) === mine) letIn(c); }, 5000);   /* not if this one was cancelled and sent again */
     },
     ask: f => { const input = $("input", f), text = input.value.trim(); if (!text) return; input.value = ""; ask(S.arg, text); },
     announce: f => {
@@ -628,9 +722,9 @@
   /* ---------- Beside the phone ---------- */
   const theme = document.getElementById("theme"), live = document.querySelector(".live"), steps = [...document.querySelectorAll(".steps a")];
   steps.forEach(a => a.insertAdjacentHTML("afterend", `<div class="hint" aria-hidden="true"><div><p><span>${esc(HINTS[a.hash.slice(1)])}</span></p></div></div>`));
-  const STEP = { splash: "onboarding", intro: "onboarding", signup: "signup", login: "signup", otp: "signup", home: "home", chat: "chat", goal: "goal", aichat: "ask-ai" };
+  const STEP = { splash: "onboarding", intro: "onboarding", signup: "signup", login: "signup", otp: "signup", home: "home", explore: "join", chat: "chat", goal: "goal", aichat: "ask-ai" };
   function track() {
-    const at = S.sheet === "create" ? "new-community" : STEP[S.view];
+    const at = S.sheet === "create" ? "new-community" : S.sheet === "join" ? "join" : STEP[S.view];
     steps.forEach(a => a.hash === "#" + at ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"));
     if (live.textContent !== HINTS[at]) live.textContent = HINTS[at];
   }
@@ -638,6 +732,7 @@
     onboarding: () => { S.slide = 0; go("intro", null, "fade"); },
     signup: () => go("signup", null, "fade"),
     home: () => { S.tab = "community"; S.find = null; go("home", null, "fade"); },
+    join: () => { S.find = null; go("explore", null, "fade"); },
     "new-community": () => { jumps.home(); createSheet(); },
     chat: () => go("chat", "uiux", "fade"),
     goal: () => go("goal", S.view === "chat" || S.view === "aichat" ? S.arg : "uiux", "fade"),

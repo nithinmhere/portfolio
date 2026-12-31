@@ -6,7 +6,7 @@
 .fo { --sky: #b4c6ff; --rust: #c8350c; }   /* the tiles' blue, from the app's, and orange for small text */
 .fo .sky { --tone: var(--sky); }
 .fo .night { --tone: var(--ink); }
-/* One quiet background for every drawing and screen. Only the hero has a gradient, and orange is the only accent */
+/* One quiet background for every drawing and screen. Orange is the only accent */
 .fo .calm { --tone: #f2f3f7; }
 
 /* ---------- Drawings ---------- */
@@ -39,41 +39,9 @@
 .fo .questions p { max-width: 28em; margin-top: 6px; color: var(--soft); font-size: 16px; line-height: 1.5; }
 
 
-/* ---------- Hero: the home screen, and three parts of the app lifted out of it ----------
-   The parts are the demo's own components (../demo/css/styles.css), drawn larger than on the phone. --u is one of the app's pixels. */
-.fo .wide .cover { --u: .076cqw; container-type: inline-size; position: relative; aspect-ratio: 1340 / 690; padding: 0;
-  background:   /* soft light: a white glow behind the phone, then the app's blue into lavender, pink and peach */
-    radial-gradient(38% 62% at 50% 46%, #ffffffd9, #fff0),
-    radial-gradient(58% 92% at -6% -12%, #7fa8ff, #7fa8ff00),
-    radial-gradient(56% 88% at 106% -14%, #b7a3ff, #b7a3ff00),
-    radial-gradient(56% 78% at 102% 114%, #ffc9b0, #ffc9b000),
-    radial-gradient(56% 74% at 62% 118%, #ffc0e2, #ffc0e200),
-    radial-gradient(56% 82% at -4% 116%, #a9dcff, #a9dcff00),
-    #dcdcff; }
-.fo .cover .phone { position: absolute; top: 5.5cqw; left: 36cqw; width: 28cqw; }
-.fo .ui { position: absolute; margin: 0; color: #12131a; font: 400 calc(var(--u) * 16)/1.35 "Inter Tight", var(--body); letter-spacing: -.01em; }
-.fo .ui :is(p, ul) { margin: 0; }
-.fo .ui svg { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.fo :is(.ask, .goal, .cheer p) { box-shadow: 0 calc(var(--u) * 16) calc(var(--u) * 40) calc(var(--u) * -12) #4a3f9e4d; }
-.fo :is(.goal, .cheer p) { background: #ffffffe0; -webkit-backdrop-filter: blur(calc(var(--u) * 18)) saturate(1.4); backdrop-filter: blur(calc(var(--u) * 18)) saturate(1.4); outline: 1px solid #ffffffd9; outline-offset: -1px; }   /* frosted glass */
-.fo .ask { top: 13.5cqw; right: 62.7cqw; width: calc(var(--u) * 262); padding: calc(var(--u) * 13) calc(var(--u) * 17); border-radius: calc(var(--u) * 22) calc(var(--u) * 22) calc(var(--u) * 6); background: linear-gradient(120deg, #3d63f5, #6a5cf5); color: #fff; text-wrap: balance; }
-.fo .goal { top: 19cqw; left: 63.1cqw; width: calc(var(--u) * 304); padding: calc(var(--u) * 20); border-radius: calc(var(--u) * 26); }
-.fo .goal .tag { display: flex; align-items: center; gap: calc(var(--u) * 6); color: #2f55e6; font-size: calc(var(--u) * 14); font-weight: 600; }
-.fo .goal .tag svg { width: calc(var(--u) * 17); }
-.fo .goal .name { margin: calc(var(--u) * 3) 0 calc(var(--u) * 12); font-size: calc(var(--u) * 23); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
-.fo .goal .prog { height: calc(var(--u) * 6); border-radius: 9px; background: #3d4a8c1f; }
-.fo .goal .prog i { display: block; width: 40%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #3d63f5, #8b6cf8); }
-.fo .goal .count { display: flex; justify-content: space-between; margin-top: calc(var(--u) * 8); color: #555a6c; font-size: calc(var(--u) * 13); }
-.fo .goal ul { display: grid; gap: calc(var(--u) * 14); margin-top: calc(var(--u) * 18); }
-.fo .goal li { display: flex; align-items: center; gap: calc(var(--u) * 11); font-weight: 600; }
-.fo .goal li i { flex: none; width: calc(var(--u) * 26); height: calc(var(--u) * 26); padding: calc(var(--u) * 4); border-radius: 50%; box-shadow: inset 0 0 0 calc(var(--u) * 2) #636879; color: #fff; }
-.fo .goal li b { margin-left: auto; padding: calc(var(--u) * 5) calc(var(--u) * 11); border-radius: 99px; background: #eceef6; font-size: calc(var(--u) * 13); font-weight: 500; }
-.fo .goal .done { color: #555a6c; }
-.fo .goal .done i { background: #3d63f5; box-shadow: none; }
-.fo .goal .done b { background: #e9eeff; color: #2f55e6; }
-.fo .cheer { top: 32cqw; right: 62.7cqw; display: flex; align-items: flex-end; gap: calc(var(--u) * 10); }
-.fo .cheer img { flex: none; width: calc(var(--u) * 42); border-radius: 50%; }
-.fo .cheer p { width: calc(var(--u) * 208); padding: calc(var(--u) * 13) calc(var(--u) * 17); border-radius: calc(var(--u) * 22) calc(var(--u) * 22) calc(var(--u) * 22) calc(var(--u) * 6); }
+/* ---------- Hero: a photo that fills its tile, cropped around the phone on narrow screens ---------- */
+.fo .wide .cover { aspect-ratio: 1340 / 690; padding: 0; }
+.fo .cover img { height: 100%; object-fit: cover; object-position: 43.5% 50%; }
 .js .fo .wide .cover { clip-path: none; animation: none; }   /* the hero stands still */
 
 /* ---------- Competitors: a table on the page's four columns, so the third starts on the middle line ---------- */
@@ -195,7 +163,6 @@ html:not(.js) .fo :is(.hint, .switch) { display: none; }
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 1080px) {
-  .fo .wide .cover { --u: .088cqw; }
   .fo .story { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 959px) {
@@ -228,11 +195,7 @@ html:not(.js) .fo :is(.hint, .switch) { display: none; }
   .fo .compare td::before { content: attr(data-label); display: block; color: var(--ink); font-weight: 500; }
 }
 @media (max-width: 700px) {
-  /* Only the goal, over the lower half of the phone */
-  .fo .wide .cover { --u: .172cqw; aspect-ratio: 1 / 1.1; }
-  .fo .cover .phone { top: 9cqw; left: 8cqw; width: 58cqw; }
-  .fo .goal { top: 54cqw; left: auto; right: 6cqw; }
-  .fo :is(.ask, .cheer) { display: none; }
+  .fo .wide .cover { aspect-ratio: 1 / 1.1; }
   .fo .style-row { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {

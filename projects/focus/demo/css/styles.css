@@ -178,6 +178,8 @@ img{display:block}
 .open{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-size:16.500px;font-weight:600;line-height:1.35;letter-spacing:-.015em}
 .open::after{content:"";position:absolute;inset:0;border-radius:24px}
 .open:focus-visible{outline:none}.open:focus-visible::after{outline:2.500px solid var(--brand);outline-offset:2px}
+.list h2 .more{float:right}
+.card .hot{color:var(--on-tint);font-weight:500}
 .card p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--soft)}
 .side{flex:none;display:grid;justify-items:end;gap:7px;font-size:12.500px;color:var(--soft)}
 .stack{display:flex;align-items:center}
@@ -241,6 +243,13 @@ img{display:block}
 .chips{flex:none;gap:8px;padding:6px var(--pad) 2px}
 .chips button{flex:none;padding:10px 15px;border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:500}
 .chips button:hover{color:var(--on-tint)}
+
+/* Requests to join: a line under the header, for the admin */
+.chat-top>div:not(.owners){position:relative}
+.count-btn::after{content:"";position:absolute;inset:-6px 0}   /* the name opens the members too */
+.knock{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px;background:var(--tint);color:var(--ink);font-size:15px;font-weight:500;text-align:left}
+.knock span{flex:1}
+.knock b{color:var(--on-tint);font-weight:600}
 
 /* Goals: the card in a chat, the Ai's plan, and the form share one timeline */
 .card-msg,.has-plan{width:100%;max-width:100%}
@@ -347,12 +356,34 @@ button.num .ic{--w:3;width:16px;height:16px;color:#fff;opacity:0;transform:scale
 .pick em .ic{--w:2.800;width:15px;height:15px}
 .pick small{font-size:13px;font-weight:500}
 .pick p{grid-column:1/-1;padding:24px;text-align:center;color:var(--soft)}
-.person{align-items:center;text-align:center;padding-top:36px}
+/* Join a community, and its members */
+.explore .list{padding-top:16px}
+.cta.quiet{background:var(--tint);color:var(--on-tint)}
+.cta.quiet:hover{background:var(--fill)}
+.join .logo{border-radius:27px}
+.run{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--soft)}
+.run .stack{padding-left:5px}
+.run .face,.join .stack .face{--s:26px;box-shadow:0 0 0 2px var(--bg)}
+.join form{width:100%;margin-top:22px}
+.join form .cta{margin-top:10px}
+.join small{margin-top:12px;font-size:13.500px;color:var(--soft)}
+.join .state{max-width:300px;margin-top:20px;color:var(--ink);text-wrap:balance}
+.sheet q{display:block;margin-top:4px;color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.members .scroll{margin:10px -20px 0;padding:0 20px}
+.members li{display:flex;align-items:center;gap:12px;padding:7px 0;font-size:16px;font-weight:500}
+.members li span{flex:1}
+.request{margin-bottom:12px;padding:14px;border-radius:24px;background:var(--surface);box-shadow:var(--shadow)}
+.request div{display:flex;gap:12px}
+.request p{flex:1;font-size:16px}
+.request b{font-weight:600}
+.request footer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.request .cta{height:46px;border-radius:16px;font-size:16px}
+.person,.join{align-items:center;text-align:center;padding-top:36px}
 .person .face{--s:92px}
-.person h2{margin-top:14px;font-size:24px;font-weight:700;letter-spacing:-.03em}
-.person p{margin-top:2px;font-size:16px;color:var(--soft)}
-.person .cta{margin-top:22px}
-.person .shut{position:absolute;top:14px;right:16px;margin:0}
+:is(.person,.join) h2{margin-top:14px;font-size:24px;font-weight:700;letter-spacing:-.03em}
+:is(.person,.join)>p:not(.state){margin-top:2px;font-size:16px;color:var(--soft)}
+:is(.person,.join)>.cta{margin-top:22px}
+:is(.person,.join) .shut{position:absolute;top:14px;right:16px;margin:0}
 .alerts ul{margin:10px -8px 0;overflow:auto;scrollbar-width:none}
 .alerts li button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 8px;border-radius:20px;text-align:left;font-size:16px}
 .alerts li button:hover{background:var(--fill)}

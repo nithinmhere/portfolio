@@ -135,10 +135,27 @@
     return words.slice(0, 2).map(w => [...w][0]).join("").toUpperCase();
   }
 
+  /* ---------- Joining: only the admin's answer turns a request into a membership ---------- */
+  const request = (c, who, note = "") => {
+    if (who === c.admin || c.members.some(m => m.id === who) || c.requests.some(r => r.who === who)) return false;
+    c.requests.push({ who, note });
+    return true;
+  };
+  /* Answers a request. False when there is none, for example after it was withdrawn. */
+  const settle = (c, who, yes) => {
+    const at = c.requests.findIndex(r => r.who === who);
+    if (at < 0) return false;
+    c.requests.splice(at, 1);
+    if (yes && who !== "you") c.members.push({ id: who });   /* "you" is never in the list: being in it is what puts a community on your home screen */
+    return true;
+  };
+  /* names: first names of the people waiting */
+  const waiting = names => names.length < 2 ? `${names[0]} wants to join` : names.length === 2 ? `${names[0]} and ${names[1]} want to join` : `${names[0]} and ${names.length - 1} more want to join`;
+
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const api = { parseDays, split, spread, titleFrom, makePlan, answer, totalDays, totalLabel, plural, badge, clock, esc };
+  const api = { parseDays, split, spread, titleFrom, makePlan, answer, totalDays, totalLabel, plural, badge, request, settle, waiting, clock, esc };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Logic = api;
 })(typeof window !== "undefined" ? window : globalThis);
