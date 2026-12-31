@@ -60,10 +60,22 @@
         <p class="links"><a class="btn solid" href="../demo/index.html" target="_blank" rel="noopener">Try the interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
       </div>
     </div>
-    <figure class="plate wide open sky"><div class="tile cover">
-      <img src="images/chat.webp" width="830" height="1748" alt="Community chat, where a member writes: Announce a goal here. We'll keep you on it">
-      <img src="images/home.webp" width="830" height="1748" fetchpriority="high" alt="Focus home screen: the people who need a reminder in a row at the top, and a list of communities below">
-      <img src="images/ask-ai.webp" width="830" height="1748" alt="Chat with AI: a goal to learn UI/UX design in three months, broken into five checkpoints">
+    <!-- The home screen, with three parts of the app lifted out of it: ask for a plan, work through it, and hear from a friend -->
+    <figure class="plate wide"><div class="tile cover" role="img" aria-label="Focus home screen with parts of the app around it: a question to the AI about learning UI/UX design in three months, the goal it became with two of five checkpoints done, and a friend's message cheering the last one on">
+      <img class="phone" src="images/home.webp" width="830" height="1748" fetchpriority="high" alt="">
+      <p class="ui ask">I have a goal to learn UI/UX design in 3 months. How should I break it down?</p>
+      <div class="ui goal">
+        <p class="tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.500"/></svg>Goal</p>
+        <p class="name">UIUX Study</p>
+        <p class="prog"><i></i></p>
+        <p class="count"><span>2 of 5 done</span><span>12 Weeks</span></p>
+        <ul>
+          <li class="done"><i><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-10"/></svg></i>Color Theory<b>Done</b></li>
+          <li class="done"><i><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-10"/></svg></i>Typography<b>Done</b></li>
+          <li><i></i>Layout<b>2 Weeks</b></li>
+        </ul>
+      </div>
+      <div class="ui cheer"><img src="../demo/assets/img/liya.webp" width="88" height="88" alt=""><p>Typography done already? Great&nbsp;work!</p></div>
     </div></figure>
     <dl class="facts quad">
       <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
