@@ -398,11 +398,6 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 }
 
 /* ---------- Used by the other pages, not by the homepage ---------- */
-/* The Eventzy case study builds on these */
-.process{margin-top:clamp(44px,5vw,72px);padding-top:clamp(40px,4.5vw,64px);border-top:1px solid #dcdce1}
-.process h3{letter-spacing:-.02em;max-width:13ch}
-.card{position:relative}
-
 /* ---------- The cycle ---------- */
 /* Five steps in a row. The line underneath runs from the last step back to the first, because it's a loop. */
 .cycle{position:relative;display:flex;justify-content:space-between;margin:0;padding:0 0 46px;list-style:none;font:400 clamp(28px,4.2vw,58px)/1.1 var(--serif);letter-spacing:-.02em}
