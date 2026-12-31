@@ -26,6 +26,7 @@ Every community has one `admin` in `data.js`, and only the admin's answer makes 
 - **Requests to join** are always accepted, after five seconds. Someone asks to join a community you create after nine.
 - **Community replies** are fixed text from `data.js`.
 - **Voice notes** show a timer and moving bars. The microphone is never used and there is no sound.
+- **The on-screen keyboard** is a picture. It opens with a field, and you type on your computer's keyboard. Phones and tablets show their own.
 - **Sign up** accepts any details. Nothing is stored or sent, and a reload starts again.
 
 A real version would hold accounts, messages and health-related goals such as weight loss, so GDPR would need review first.

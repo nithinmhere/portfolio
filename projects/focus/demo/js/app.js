@@ -28,7 +28,7 @@
   function reset() {
     run++;   /* anything still waiting from before is dropped */
     S = {
-      view: "", arg: null, tab: "community", find: null, slide: 0, sheet: null, forms: {}, ai: {}, alerts: D.alerts.map(a => ({ ...a })), unread: true, replies: 0, recording: 0,
+      view: "", arg: null, name: "Alex Morgan", tab: "community", find: null, slide: 0, sheet: null, forms: {}, ai: {}, alerts: D.alerts.map(a => ({ ...a })), unread: true, replies: 0, recording: 0,
       communities: D.communities.map(copy), others: D.discover.map(copy)   /* the ones you are in, and the ones you could join */
     };
     S.ai.uiux = [{ id: ++uid, from: "you", text: D.askFirst }, { id: ++uid, from: "ai", plan: answer(D.askFirst).plan }];
@@ -97,7 +97,7 @@
   ];
   const social = `<p class="or"><span>or continue with</span></p><div class="social">${["Google", "Facebook", "X", "Apple"].map(n => `<button type="button" data-act="enter" aria-label="Continue with ${n}"><img src="assets/img/${n.toLowerCase()}.webp" alt=""></button>`).join("")}</div>`;
   const field = (label, attrs) => `<label><span>${label}</span><input ${attrs} autocomplete="off"></label>`;
-  const authInputs = isNew => (isNew ? field("Your name", `name="name" value="Alex Morgan"`) : "") + field("Email", `name="email" inputmode="email" value="alex@example.com" autocapitalize="off"`) + field("Password", `name="pass" type="password" value="sample-only"`);
+  const authInputs = isNew => (isNew ? field("Your name", `name="name" value="${esc(S.name)}" maxlength="40"`) : "") + field("Email", `name="email" inputmode="email" value="alex@example.com" autocapitalize="off"`) + field("Password", `name="pass" type="password" value="sample-only"`);
 
   const screens = {
     splash: () => `${mark}<b>Focus</b><div class="load"><i></i></div>`,
@@ -178,7 +178,7 @@
   function drawHome() {
     const el = now(), ai = S.tab === "ai";
     $(".top", el).innerHTML = S.find === null
-      ? `${mark}<h1>Focus</h1><button type="button" class="icon" data-act="find" aria-label="Search">${ic("search")}</button>${ai ? "" : `<button type="button" class="icon" data-act="alerts" aria-label="Notifications${S.unread ? ", new" : ""}">${ic("bell")}${S.unread ? `<span class="dot"></span>` : ""}</button>`}`
+      ? `${mark}<h1>Focus</h1><button type="button" class="icon" data-act="find" aria-label="Search">${ic("search")}</button>${ai ? "" : `<button type="button" class="icon" data-act="alerts" aria-label="Notifications${S.unread ? ", new" : ""}">${ic("bell")}${S.unread ? `<span class="dot"></span>` : ""}</button>`}<button type="button" class="icon" data-act="profile" aria-label="Your profile">${face("you", "", 32)}</button>`
       : `${mark}<input data-set="find" value="${esc(S.find)}" placeholder="Search" aria-label="Search by name" autocomplete="off"><button type="button" class="icon" data-act="find-close" aria-label="Close search">${ic("close")}</button>`;
     $(".tabs", el).classList.toggle("two", ai);
     el.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", (b.dataset.tab === "ai") === ai));
@@ -462,6 +462,11 @@
       S.unread = false;
       $(".top .dot")?.remove();
     },
+    profile: () => {
+      const n = S.communities.length, goals = S.communities.flatMap(c => c.messages).filter(m => m.goal && m.from === "you").length;
+      openSheet("person", `${shut}${face("you")}<h2>${esc(S.name)}</h2><p>${n} ${n === 1 ? "community" : "communities"}, ${goals} ${goals === 1 ? "goal" : "goals"} announced</p>
+        <button type="button" class="cta quiet" data-act="to-login">Log out</button>`);
+    },
     person: b => {
       const c = comm(b.dataset.c), m = c.members.find(x => x.id === b.dataset.m);
       openSheet("person", `${shut}${face(m.id)}<h2>${esc(D.people[m.id])}</h2><p>${m.ring ? `${esc(m.due)} is ${m.ring === "red" ? "overdue" : "due tomorrow"}` : `On track in ${esc(c.name)}`}</p>
@@ -541,7 +546,7 @@
   /* ---------- Forms ---------- */
   const oops = (form, text, input) => { const e = $(".err", form); e.textContent = text; e.hidden = false; input?.focus(); };
   const submits = {
-    signup: f => checkAccount(f) && go("otp"),
+    signup: f => { if (!checkAccount(f)) return; S.name = f.elements.name.value.trim(); go("otp"); },
     login: f => checkAccount(f) && go("home"),
     otp: f => { const boxes = [...f.querySelectorAll(".code input")], gap = boxes.find(b => !/^\d$/.test(b.value)); gap ? oops(f, "Enter all six digits.", gap) : go("home"); },
     send: f => {
@@ -610,12 +615,16 @@
   app.addEventListener("change", e => { if (/\.n$/.test(e.target.dataset.set || "")) e.target.value = Math.min(365, Math.max(1, Number(e.target.value) || 1)); });
   app.addEventListener("submit", e => { e.preventDefault(); submits[e.target.dataset.submit]?.(e.target); });
 
+  let pressed = null;
   app.addEventListener("click", e => {
     const b = e.target.closest("[data-act]");
     const before = document.activeElement;
     if (b) acts[b.dataset.act]?.(b, e);
-    /* A tap anywhere but a field puts the keyboard away, unless the tap itself moved to another field */
-    if (kbOpen && document.activeElement === before && !e.composedPath().includes(kb) && !e.target.closest("input,[data-submit=send],[data-submit=ask]")) before?.blur?.();
+    /* A tap anywhere but a field puts the keyboard away, unless the tap itself moved to another field. Where the press began counts too:
+       opening the keyboard moves the field, so the mouse is often let go over something else */
+    const onField = [e.target, pressed].some(el => el?.closest("input,.kb,[data-submit=send],[data-submit=ask]"));
+    pressed = null;
+    if (kbOpen && document.activeElement === before && !onField) before?.blur?.();
   });
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && S.sheet) closeSheet();
@@ -670,16 +679,17 @@
     toastTimer = setTimeout(() => toastBox.classList.remove("on"), 2600);
   }
 
-  /* ---------- On-screen keyboard ---------- */
+  /* ---------- On-screen keyboard ----------
+     A picture of one, so the phone looks right while a field is in use. The typing happens on the computer's own keyboard. */
   const mouse = matchMedia("(hover:hover) and (pointer:fine) and (min-width:821px)");
-  let kbOpen = false, numbers = false, shift = false;
+  let kbOpen = false;
   const isField = el => el?.matches?.("#app input");
-  function drawKb() {
-    const key = k => `<button type="button" tabindex="-1" data-key="${esc(k)}">${esc(k)}</button>`;
+  function drawKb(numbers) {
+    const key = (k, cls = "") => `<span class="${cls}">${k}</span>`, row = keys => [...keys].map(k => key(esc(k))).join("");
     const rows = numbers ? ["1234567890", "-/:;()&@\"", ".,?!'+="] : ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
-    kb.innerHTML = `<div>${[...rows[0]].map(key).join("")}</div><div>${[...rows[1]].map(key).join("")}</div>
-      <div><button type="button" tabindex="-1" class="side gap-r${shift ? " lock" : ""}" data-key="shift">${ic("shift")}</button>${[...rows[2]].map(key).join("")}<button type="button" tabindex="-1" class="side gray gap-l" data-key="erase">${ic("erase")}</button></div>
-      <div><button type="button" tabindex="-1" class="wide gray" data-key="mode">${numbers ? "ABC" : "123"}</button><button type="button" tabindex="-1" class="space" data-key=" ">space</button><button type="button" tabindex="-1" class="wide gray" data-key="go">Go</button></div>`;
+    kb.innerHTML = `<div>${row(rows[0])}</div><div>${row(rows[1])}</div>
+      <div>${key(ic("shift"), "side gap-r")}${row(rows[2])}${key(ic("erase"), "side gray gap-l")}</div>
+      <div>${key(numbers ? "ABC" : "123", "wide gray")}${key("space", "space")}${key("Go", "wide gray")}</div>`;
   }
   function showKb(on) {
     if (on === kbOpen) return;
@@ -692,33 +702,13 @@
   }
   app.addEventListener("focusin", e => {
     if (!isField(e.target) || !mouse.matches) return;
-    numbers = e.target.inputMode === "numeric";
-    shift = !e.target.value && e.target.type !== "password" && e.target.inputMode !== "email";
-    drawKb();
+    drawKb(e.target.inputMode === "numeric");
     showKb(true);
     e.target.scrollIntoView({ block: "nearest" });
   });
   app.addEventListener("focusout", () => setTimeout(() => { if (!isField(document.activeElement)) showKb(false); }));
   /* Keep the field focused while something else is pressed, so the layout doesn't move before the click lands */
-  app.addEventListener("mousedown", e => { if (kbOpen && !e.target.closest("input")) e.preventDefault(); });
-  /* Keys answer on press, not on release, so fast typing never drops a letter */
-  kb.addEventListener("pointerdown", e => {
-    const k = e.target.closest("[data-key]")?.dataset.key, el = document.activeElement;
-    if (!k || !isField(el)) return;
-    if (k === "mode") { numbers = !numbers; return drawKb(); }
-    if (k === "shift") { shift = !shift; return drawKb(); }
-    if (k === "go") {
-      if (el.closest(".form,.create,.plan")) return nextField(el);
-      return el.form ? el.form.requestSubmit() : el.blur();
-    }
-    let from = el.selectionStart, to = el.selectionEnd, text = k === "erase" ? "" : shift ? k : k.toLowerCase();
-    if (k === "erase" && from === to) from = Math.max(0, from - 1);
-    if (text && el.maxLength > 0 && el.value.length - (to - from) >= el.maxLength) return;
-    el.setRangeText(text, from, to, "end");
-    el.dispatchEvent(new Event("input", { bubbles: true }));
-    if (shift && k !== "erase") { shift = false; drawKb(); }
-  });
-
+  app.addEventListener("mousedown", e => { pressed = e.target; if (kbOpen && !e.target.closest("input")) e.preventDefault(); });
   /* ---------- Beside the phone ---------- */
   const theme = document.getElementById("theme"), live = document.querySelector(".live"), steps = [...document.querySelectorAll(".steps a")];
   steps.forEach(a => a.insertAdjacentHTML("afterend", `<div class="hint" aria-hidden="true"><div><p><span>${esc(HINTS[a.hash.slice(1)])}</span></p></div></div>`));

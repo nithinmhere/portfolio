@@ -393,17 +393,15 @@ button.num .ic{--w:3;width:16px;height:16px;color:#fff;opacity:0;transform:scale
 .dark .toast{background:#fff;color:#12131a}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* On-screen keyboard, for mouse users only: phones and tablets bring their own */
+/* On-screen keyboard, a picture for mouse users only: phones and tablets bring their own */
 .kb{flex:none;height:300px;padding:8px 6px 0;background:#d6d9e2;color:#12131a;font:400 22px/1 var(--app);animation:kb .28s var(--ease)}
 @keyframes kb{from{transform:translateY(60%)}}
 .dark .kb{background:#23252e;color:#fff}
 .kb div{display:flex;justify-content:center;gap:6px;margin-bottom:11px}
-.kb button{flex:0 0 32px;height:43px;display:grid;place-items:center;border-radius:8px;background:#fff;box-shadow:0 1px 0 rgba(20,26,60,.28)}
-.kb button:active{background:#c3c8d6}
+.kb span{flex:0 0 32px;height:43px;display:grid;place-items:center;border-radius:8px;background:#fff;box-shadow:0 1px 0 rgba(20,26,60,.28)}
 .kb .side{flex-basis:42px}.kb .wide{flex-basis:87px;font-size:16px}.kb .space{flex:0 0 184px;font-size:16px}
 .kb .gray{background:#b6bbc9}.kb .side.gap-r{margin-right:8px}.kb .side.gap-l{margin-left:8px}
-.dark .kb button{background:#4b4e5b;box-shadow:0 1px 0 rgba(0,0,0,.4)}.dark .kb .gray{background:#343743}.dark .kb button:active{background:#6a6e7e}
-.kb .lock,.dark .kb .lock{background:#fff;color:#2f55e6}
+.dark .kb span{background:#4b4e5b;box-shadow:0 1px 0 rgba(0,0,0,.4)}.dark .kb .gray{background:#343743}
 
 /* ---------- Phones: the app fills the screen ---------- */
 @media (max-width:820px){
