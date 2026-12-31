@@ -37,6 +37,7 @@ addEventListener("DOMContentLoaded", () => {
       name: "Focus",
       size: "large",
       href: "projects/focus/case-study/index.html",
+      demo: "projects/focus/demo/index.html",
       img: "assets/images/focus_app_casestudy.png",
       alt: "Focus app on a phone, showing the New Community screen with members being added",
       desc: "A productivity app that helps people stay accountable to their goals through community-driven groups, with AI-powered support."

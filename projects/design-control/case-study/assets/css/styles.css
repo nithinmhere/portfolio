@@ -3,7 +3,8 @@
    The look comes from the home page: its stylesheet (../../../../../style.css) is loaded first, and <body class="front">
    turns on its sections (.duo, .title, .side, .strip, .facts, .links, .rail, the top bar). This file only adds what the
    case study needs on top. The product screens drawn in HTML are styled in screens.css.
-   The Document Control case study (../../../../document-control/case-study) loads this file too: check both after a change.
+   The Document Control and WhatsApp case studies (../../../../document-control/case-study and ../../../../whatsapp/case-study)
+   load this file too: check all three after a change.
    ========================================================== */
 .case { --violet: #b9b0fb; --peach: #ffc7a6; --grey: #dfe0e2; --step: clamp(40px, 5vw, 96px); }
 .case :is(figure, dl, dd, ol, ul) { margin: 0; padding: 0; }

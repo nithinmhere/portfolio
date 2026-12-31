@@ -1,0 +1,483 @@
+ORG CHART - FRONTEND BLUEPRINT (current implementation)
+====================================================================================
+
+Screens, dialogs and workflows of the Organizational Charts page as built today.
+Names and numbers in the diagrams are placeholders, not real data.
+
+CONTENTS
+   1. Files and entry points           7. Tab 4: Org Chart View
+   2. Who sees what                    8. Workflows
+   3. Page shell                       9. Form rules
+   4. Tab 1: Position Setup           10. Loading, empty and error states
+   5. Tab 2: Role Assignment          11. Component tree and hooks
+   6. Tab 3: User Assignment          12. Known frontend gaps
+
+
+1. FILES AND ENTRY POINTS
+====================================================================================
+
+Files (under client/src)
+  pages/organizational-charts.tsx                            page, tabs 1, 3 and 4
+  components/organizational-chart/PositionRoleAssignment.tsx tab 2
+  hooks/organizational-chart/use-organizational-chart.tsx    all data hooks
+
+Route
+  /organization-settings?n=<tab index>
+      n=0  Position Setup          n=2  User Assignment
+      n=1  Role Assignment         n=3  Org Chart View
+  &pid=<positionId>   pre-selects the position filter on User Assignment
+  &jt=<jobTitleId>    pre-selects the job title filter on Position Setup
+
+Ways in
+  Sidebar             Organization Settings, one sub-item per visible tab
+  Header quick access "Organization Settings" (super admin) or "Org Chart" (admin)
+  Tenant setup        Set Up Positions (n=0), Assign Roles (n=1), Assign Users (n=2)
+  Approval chains     links to n=0
+  CAPA                action ownership links to n=1
+
+
+2. WHO SEES WHAT
+====================================================================================
+
+                        Super admin        Admin           Everyone else
+  Page                  yes                yes             redirected to /
+  Position Setup        yes                -               -
+  Role Assignment       yes                -               -
+  User Assignment       yes                -               -
+  Org Chart View        yes (n=3)          yes (n=0)       -
+
+The tab index counts visible tabs only, so an admin's single tab is n=0.
+
+
+3. PAGE SHELL
+====================================================================================
+
++----------------------------------------------------------------------------------+
+| Organizational Charts               [ Total  ] [ Filled ] [ Vacant ] [ Utiliz. ] |
+| ISO 13485:2016 compliant ...        [   12   ] [   9    ] [   3    ] [   75%   ] |
++----------------------------------------------------------------------------------+
+| Position Setup    | Role Assignment   | User Assignment   | Org Chart View       |
+| Define positions  | Assign module     | Map users to      | Visual hierarchy     |
+| & departments     | roles per position| positions         | & reporting          |
++==================================================================================+
+| Tab title                                       [filters] [search] [main button] |
+| Tab subtitle                                                                     |
+|----------------------------------------------------------------------------------|
+|                              TAB CONTENT                                         |
++----------------------------------------------------------------------------------+
+
+  Header      blue to teal gradient, four count cards (2 x 2 on small screens)
+  Tabs        row of tabs on large screens, a dropdown below the lg breakpoint
+  Toolbar     changes per tab (sections 4 to 7). Role Assignment has none.
+  State       search text and filters are kept while switching tabs
+
+
+4. TAB 1: POSITION SETUP
+====================================================================================
+
+Toolbar:  [Job Titles]  [All Titles v]  [Search positions...]  [+ Add Position]
+
++----------------+-----------------+---------+------------+--------+---------+-----+
+| Position Name  | Roles           | Title / | Department | Appr.  | Users   | Act.|
+|                |                 | Func.   |            | Level  |         |     |
++----------------+-----------------+---------+------------+--------+---------+-----+
+| Position A [^] | [Role 1][Role 2]| Title 1 | Dept 1 [^] | Level 1| User 1  | o / |
+| POS-001        | +2 more         |         |            |        |         |     |
+| Position B [^] | No roles        | Title 2 | Dept 2 [^] | Level 2| [+Assign| o / |
+| POS-002        | assigned        |         |            |        |   User] |     |
++----------------+-----------------+---------+------------+--------+---------+-----+
+  o = view    / = edit    [^] = opens a linked view
+
+  Order         newest position first
+  Search        position name, code or department
+
+  Click                     Result
+  ------------------------  ------------------------------------------------------
+  Row, or view icon         Position details dialog
+  Position name             User Assignment tab, filtered to that position
+  Department                Department details dialog
+  User name                 User details dialog
+  "+n more"                 popover with the full list
+  + Assign User             quick assign dialog (only on a position with no users)
+  Edit icon                 Edit Position dialog
+
+4.1 Position details dialog
+
+  +--------------------------------------------------------------+
+  | Position A                                                 x |
+  | Position code     POS-001      Approval level   Level 2      |
+  | Title/Func. Area  Title 1      Department       Dept 1       |
+  | Reports to        Top Position Assigned users   [User 1]     |
+  | Assigned roles    [Role 1] [Role 2]                          |
+  | Position description ...                                     |
+  | [Close]                          [Delete]  [Edit Position]   |
+  +--------------------------------------------------------------+
+
+4.2 Create / Edit Position dialog
+
+  +--------------------------------------------------------------+
+  | Create New Position                                        x |
+  | Position Name *  [____________]  Job Grade/Title * [______ v]|
+  | Position Code *  [____________]  Department *      [______ v]|
+  | Org. Level *     [Level 1    v]  Reports To        [______ v]|
+  | Position Description [_____________________________________] |
+  |                              [Cancel]  [Create Position]     |
+  +--------------------------------------------------------------+
+
+  Job Grade/Title   searchable, with "+ Add New Job Title" at the bottom
+  Reports To        lists only positions above the chosen level;
+                    disabled and cleared at Level 1
+  Position Code     locked when editing
+  Edit mode         title "Edit Position", button "Save Changes"
+
+4.3 Job title dialogs
+
+  Manage Job Titles
+    LIST    search, title + code, edit icon, delete icon, [+ Add Job Title] [Close]
+            delete icon shows only for titles not used by a position
+    EDIT    same dialog; the name can change, the code is locked
+            warning: the new name appears on all attached positions
+
+  Create Job Title     Title Name *, Title Code *
+  Delete Job Title     confirmation: [Cancel] [Delete]
+
+
+5. TAB 2: ROLE ASSIGNMENT
+====================================================================================
+
++------------------------+---------------------------+-----------------------------+
+| SELECT POSITION        | ASSIGN MODULE ROLES       | ASSIGNED ROLES PREVIEW      |
+|       [Search Position]|             [Search Role] |                    [Filter] |
+|------------------------|---------------------------|-----------------------------|
+| | Position A - POS-001 | v Module 1          [2/4] | Position A (2 roles)        |
+| | Lv 1 - Dept 1        |    [x] Role 1             | (Role 1) (Role 2)           |
+| | 2 Active Users  2 rls|    [x] Role 2             |                             |
+|------------------------|    [ ] Role 3             | Inherited Authorities [3]   |
+|   Position B - POS-002 |    [ ] Role 4             |   ok  Function 1            |
+|   Lv 2 - Dept 2        | > Module 2                |   ok  Function 2            |
+|   Vacant               |       [No roles assigned] |   ok  Function 3            |
+|                        |                           |-----------------------------|
+|                        |                           | [Reset Roles] [Update Role  |
+|                        |                           |                Assignment]  |
++------------------------+---------------------------+-----------------------------+
+  Three columns on xl screens, stacked below that.
+
+  Left      The first position is selected on open. "n Active Users" or "Vacant"
+            opens a dialog listing active and inactive users.
+  Middle    Roles grouped by module in an accordion. The badge shows
+            selected / total.
+  Right     Updates live as roles are ticked. Click a role, or use Filter, to see
+            only that role's authorities. Duplicates are shown once.
+  Save      Enabled only when something changed. The label is "Save Role Assignment"
+            for a position with no roles yet, otherwise "Update Role Assignment".
+
+
+6. TAB 3: USER ASSIGNMENT
+====================================================================================
+
+Toolbar:  [All Positions v]  [Search assignments...]  [+ Assign User]
+
++----------------+--------------+-------------+------------+------------+----------+
+| User Name      | Position     | Primary     | Start Date | Position   | Actions  |
+|                |              |             |            | Assignment |          |
++----------------+--------------+-------------+------------+------------+----------+
+| User 1 [^]     | Position A   | * Primary   | 01/01/2026 | Active     | edit del |
+| User 1 [^]     | Position B   | Secondary   | 05/02/2026 | Active     | edit del |
+| User 2 [^]     | Position C   | Secondary   | 10/03/2025 | Inactive   | edit del |
++----------------+--------------+-------------+------------+------------+----------+
+
+  Order       newest first; the assignment just edited moves to the top
+  Search      user name, position name or position code
+  User name   opens the User details dialog
+  Inactive    the assignment's end date has passed
+
+6.1 Assign / Edit dialog
+
+  +--------------------------------------------------------------+
+  | Assign User to Position                                    x |
+  | Position *   [Select position                             v] |
+  | User *       [Select user                                 v] |
+  | +----------------------------------------------------------+ |
+  | | The user will be assigned to this position effective     | |
+  | | from <today>.                                            | |
+  | +----------------------------------------------------------+ |
+  | [ ] Primary Position                                         |
+  |     This will be the user's main position for reporting...   |
+  |                                   [Cancel]  [Assign Users]   |
+  +--------------------------------------------------------------+
+
+  Create      The primary checkbox appears only if the user already has a primary
+              position. Otherwise the assignment is made primary automatically.
+  Edit        Position is locked; user and primary can change. Choosing a different
+              user resets the start date to today.
+  Start date  shown as a notice, not editable here
+
+
+7. TAB 4: ORG CHART VIEW
+====================================================================================
+
+Toolbar:  [All Departments v]  [Select format v]  [Export chart ->]
+
++----------------------------------------------------------------------------------+
+| L1 purple                    +--------------------+                              |
+|                              |    Top Position    |                              |
+|                              |    Dep : Dept 1    |                              |
+|                              |     (Title 1)      |                              |
+|                              | [1 User] [2 Roles] |                              |
+|                              +---------+----------+                              |
+|                                        |                                         |
+|                 +----------------------+----------------------+                  |
+|                 |                      |                      |                  |
+| L2 blue  +------+-------+       +------+-------+       +------+-------+          |
+|          |  Position A  |       |  Position B  |       |  Position C  |          |
+|          | Dep : Dept 1 |       | Dep : Dept 2 |       | Dep : Dept 3 |          |
+|          | [2 Users]    |       | [1 User]     |       | [Vacant]     |          |
+|          +------+-------+       +------+-------+       +--------------+          |
+|                 |                      |                                         |
+| L3 green +------+-------+       +------+-------+                                 |
+|          | Position A1  |       | Position B1  |                                 |
+|          +------+-------+       +--------------+                                 |
+|                 |                                                                |
+| L4 yellow+------+-------+                                              +-------+ |
+|          | Position A2  |   L5 to L10 use grey cards                   |minimap| |
+| [+][-][] +--------------+                                              +-------+ |
++----------------------------------------------------------------------------------+
+
+Canvas (React Flow)
+  Height            600px, dotted background, zoom controls, minimap
+  Card              260px wide, grows slightly on hover
+  Column spacing    300px, each row centred against the widest row
+  Row spacing       250px per approval level
+  Lines             smoothstep, indigo #6366f1, 2px
+  First view        fitted to the canvas, zoom between 0.2 and 0.8
+
+  Row comes from the approval level. Line comes from the "Reports To" position.
+
+7.1 Card and detail panel
+
+  +--------------------------+      +--------------------------------------+
+  |      Position Name       |      | Position Name                      x |
+  |    Dep : Department      | ---> | Department : ...                     |
+  |       (Job Title)        | click| Title/Functional Areas : ...         |
+  |  [n Users]   [n Roles]   |      | USERS (n)                            |
+  +--------------------------+      |   User name  *      (* = primary)    |
+    no users: red "Vacant"          | ROLES                                |
+                                    |   Role name                          |
+                                    +--------------------------------------+
+  Opens to the right of a card in the left half of the canvas, and to the left of a
+  card in the right half. Closes on x, on a click outside, or on export.
+
+7.2 Department filter
+
+  In the selected department                     normal card
+  Other department, below a selected position    dimmed card, dashed border
+  Anything else                                  hidden
+
+  If a parent is hidden, its child connects to the nearest visible ancestor.
+
+7.3 Export
+
+  JPEG      org-chart-<date>.jpeg
+  PDF       org-chart-<date>.pdf, A4 portrait: title, generated date, chart, and a
+            "Confidential - Internal Use Only" footer
+  Report    in the list, but the Export button stays disabled
+
+
+8. WORKFLOWS
+====================================================================================
+
+8.1 Overall setup
+
+  Departments      Position       Role           User           Org Chart
+  (other page) --> Setup     -->  Assignment --> Assignment --> View
+                   n=0            n=1            n=2            n=3
+
+  Position Setup needs departments and job titles. Job titles can be created while
+  adding a position; departments cannot.
+
+8.2 Create a position
+
+  [+ Add Position]
+        |
+        v
+  Fill in the form ----- job title missing? ---> "+ Add New Job Title"
+        |                                               |
+        |                                         Create Job Title
+        |                                               |
+        | <------- new title selected in the form ------+
+        v
+  Choose the level
+        |-- Level 1        Reports To cleared and disabled
+        +-- Level 2 to 10  Reports To lists the levels above
+        |
+        v
+  [Create Position]
+        |-- invalid        messages under the fields
+        |-- API error      error toast, dialog stays open
+        +-- success        toast, dialog closes, table refreshes
+
+8.3 Edit a position
+
+  Edit icon, or details dialog > [Edit Position]
+        --> details load --> change fields (code is locked) --> [Save Changes]
+        --> toast, dialog closes, table refreshes
+
+8.4 Delete a position
+
+  Row --> details dialog --> [Delete] --> confirm
+        |-- users still assigned    rejected with an error toast
+        +-- success                 toast, table refreshes
+
+8.5 Assign roles to a position
+
+  Select position --> tick or untick roles --> check Inherited Authorities
+        --> [Save / Update Role Assignment]
+              |-- newly ticked roles are added in one request
+              +-- each unticked role is switched off in its own request
+        --> the position's roles reload
+
+  [Reset Roles] --> confirm
+        |-- position has saved roles    all are removed immediately
+        +-- nothing saved yet           ticks are cleared
+
+  Switching position before saving discards the ticks without a warning.
+
+8.6 Assign a user
+
+  [+ Assign User] --> choose position and user
+        |
+        v
+  Does the user already have a primary position?
+        |-- no     assigned as primary, no checkbox shown
+        +-- yes    checkbox shown
+                     |-- unticked    added as secondary
+                     +-- ticked      becomes the new primary
+        |
+        v
+  [Assign Users]
+        |-- already in this position    error toast, dialog stays open
+        +-- success    toast; table, chart and header counts refresh
+                       if it is the signed-in user, their token and profile
+                       refresh too, so new access applies at once
+
+8.7 Edit an assignment
+
+  Edit icon --> change user and/or primary
+        |-- nothing changed                     dialog closes, nothing is sent
+        |-- new user already has a primary      red message, Save is disabled until
+        |   and "Primary" is ticked             Primary is unticked
+        +-- success                             toast, row moves to the top
+
+8.8 Remove an assignment
+
+  Delete icon
+        |-- primary      error toast: "Primary user cannot be deleted. Please
+        |                reassign primary first."
+        +-- secondary    confirm --> toast, table refreshes
+
+8.9 View and export the chart
+
+  Open tab --> chart loads and fits the canvas
+        |-- choose a department    chart redraws and scrolls into view
+        |-- click a card           detail panel opens, its roles load
+        +-- choose a format --> [Export chart] --> panel closes --> file downloads
+
+
+9. FORM RULES
+====================================================================================
+
+  Position
+    Position Name          required, 2 to 100 characters
+    Position Code          required, up to 20 characters
+    Job title              required
+    Department             required
+    Organizational Level   required, 1 to 10, starts at 1
+    Reports To             optional, even for Level 2 and below
+    Description            optional, up to 500 characters
+
+  Job title
+    Title Name             required, 3 to 100 characters
+    Title Code             required, 2 to 20 characters
+
+  Assignment
+    Position, User         required
+    Start date             required, defaults to today
+    End date               never shown. Primary: none.
+                           Secondary: set to 100 years after the start date.
+
+
+10. LOADING, EMPTY AND ERROR STATES
+====================================================================================
+
+  Place               Loading          Empty
+  ------------------  ---------------  ---------------------------------------------
+  Position Setup      table skeleton   "No positions found", + Clear filters
+  Manage Job Titles   spinner          "No job titles found", + Add Job Title
+  Role Assignment     skeleton rows    "No positions found", + Create Position
+                                       (goes to tab 1 and opens the create dialog)
+  User Assignment     table skeleton   "No assignments found", + Clear filters
+  Org Chart View      spinner          "No Position yet in your organization", or
+                                       "No positions in <department>"
+
+  "Clear filters" shows only when a search or filter is active.
+  The chart shows "Failed to load org chart" if its data cannot load.
+  API errors appear as toasts, shown centrally by lib/apiClient.ts.
+  Export controls are hidden while there is no chart.
+  The header count cards are hidden until the counts load.
+
+
+11. COMPONENT TREE AND HOOKS
+====================================================================================
+
+  OrganizationalChartsPage               holds tab, search, filter and export state
+    |-- Header count cards
+    |-- UnderlineTab
+    |-- PositionSetupTab
+    |     |-- DataTable (makePositionColumns)
+    |     +-- Dialogs: details, create/edit, delete, manage job titles,
+    |         create job title, delete job title, quick assign, user, department
+    |-- PositionRoleAssignment
+    |     |-- position list / role accordion / preview
+    |     +-- AssignedUsersList, DeleteConfirmationDialog
+    |-- UserAssignmentTab
+    |     |-- DataTable
+    |     +-- Dialogs: assign/edit, remove, user details
+    +-- OrgChartViewTab                  filters the tree, places cards and lines
+          +-- OrgChartFlow               canvas, zoom, export
+                |-- OrgChartNode         card
+                +-- OrgChartDetailPanel
+
+  Area             Read hooks                        Change hooks
+  ---------------  --------------------------------  -------------------------------
+  Header           useGetOrgChartMetrics             -
+  Job titles       useGetJobTitles                   useCreateJobTitle
+                                                     useUpdateJobTitle
+                                                     useDeleteJobTitle
+  Positions        useGetPositions                   useCreatePosition
+                   useGetPositionById                useUpdatePosition
+                                                     useDeletePosition
+  Roles            useGetRoles                       useCreatePositionRoles
+                   useGetPositionRoles               useUpdatePositionRole
+                   useGetRoleFunctionsForCodes       useDeletePositionRole
+  Assignments      useGetPositionAssignments         useCreateUserAssignments
+                   useFindPositionAssignments        useUpdatePositionAssignment
+                                                     useDeletePositionAssignment
+  Chart            useGetOrgChartHierarchy           -
+
+
+12. KNOWN FRONTEND GAPS
+====================================================================================
+
+  1. Quick assign (from Position Setup) saves a user's first position as Secondary.
+     The same action on the User Assignment tab saves it as Primary.
+  2. Header counts do not refresh after creating or deleting a position, or after
+     removing an assignment. They update on a page reload.
+  3. The highlight ring on a clicked chart card does not appear, because the cards
+     are not recalculated when the selection changes.
+  4. Cards in a row are not grouped under their parent, so lines can cross.
+  5. "Export as Report" can be selected but does nothing.
+  6. Unsaved role ticks are lost without a warning when switching position.
+  7. Removing or resetting roles shows no success message; adding roles does.
+  8. Manage Job Titles says titles linked to positions cannot be modified, but
+     their name can be edited.
+  9. TitleGradeSetupTab is still in the page file but is no longer shown.
