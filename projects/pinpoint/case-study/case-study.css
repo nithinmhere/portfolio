@@ -1,0 +1,91 @@
+/* Pinpoint case study.
+   The look comes from two stylesheets loaded before this one: the home page's (../../../style.css, turned on by <body class="front">)
+   and the Design Control case study's (../../design-control/case-study/assets/css/styles.css, <body class="case">), which has the tiles
+   and facts. This file only adds what this page needs on top. */
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("../demo/assets/fonts/AtkinsonHyperlegibleNext-Variable.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+.pp { --tone: #d5dfe7; --app: "Atkinson Hyperlegible Next", var(--body); }   /* the demo's own background, for the tiles */
+.pp .tile a { display: block; cursor: zoom-in; }
+.pp .tile a:focus-visible { outline-offset: -4px; }
+.pp .bare { padding: 0; }   /* pictures of the body are cut out: the tile is their background */
+.pp .source { max-width: none; margin-top: 32px; padding-inline: var(--edge); }
+.pp .source a { color: var(--ink); }
+
+/* ---------- Problem: a picture on the left of the middle line ---------- */
+.pp .beside { grid-area: 3/1; align-self: start; margin: clamp(24px, 2.4vw, 52px) var(--mid) 0 0; }
+.pp .beside + .side { padding-top: clamp(20px, 2.2vw, 48px); }
+
+/* ---------- Evidence: a table on the page's four columns, so the answers start on the middle line ---------- */
+.pp .compare-box { margin-top: var(--step); padding-inline: var(--edge); }
+.pp .compare { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.pp .compare :is(th, td) { width: 25%; padding: 24px clamp(16px, 2vw, 40px) 28px 0; border-top: 1px solid var(--line); vertical-align: top; font-size: 16px; font-weight: 400; line-height: 1.5; }
+.pp .compare tr > :last-child { width: 50%; }
+.pp .compare thead th { padding-block: 0 14px; border: 0; font-weight: 500; line-height: 1.4; }
+.pp .compare tbody th { padding-top: 18px; font: 400 clamp(28px, 2.2vw, 48px)/1.1 var(--serif); letter-spacing: -.018em; }
+.pp .compare td { color: var(--soft); }
+.pp .compare td:last-child { max-width: 34em; color: var(--ink); }
+
+/* ---------- One consultation: a thin orange line runs from each step to the next ---------- */
+.pp .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px var(--mid); margin-top: var(--step); padding-inline: var(--edge); }
+.pp .steps h3 { display: flex; align-items: center; gap: 12px; font: 400 clamp(26px, 2.2vw, 48px)/1.05 var(--serif); letter-spacing: -.018em; }
+.pp .steps h3::before { content: ""; order: 1; flex: 1 0 12px; height: 1px; background: var(--orange); }
+.pp .steps h3::after { content: ""; order: 2; flex: none; width: 7px; height: 7px; margin-left: -19px; border: solid var(--orange); border-width: 1px 1px 0 0; transform: rotate(45deg); }
+.pp .steps li:last-child h3::before, .pp .steps li:last-child h3::after { content: none; }
+.pp .steps p { max-width: 24em; margin-top: 10px; padding-right: 12px; color: var(--soft); font-size: 16px; line-height: 1.5; }
+
+/* ---------- Pictures in a row stand on one band ---------- */
+.pp .shots { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); margin-top: var(--step); padding-inline: var(--edge); }
+.pp .shots.three { --n: 3; }
+.pp .shots.six { --n: 6; }
+.pp .shots .tile { padding: 0; }
+.pp .shots li:not(:last-child) .tile { box-shadow: 1px 0 var(--tone); }   /* closes the hairline between two tiles */
+.js .pp .shots .tile.seen { animation-fill-mode: backwards; }   /* once open, nothing clips that pixel */
+.pp .shots.two .tile img { aspect-ratio: 1/.86; object-fit: cover; }
+.pp .shots h4 { margin: 16px 0 0; font: 500 16px/1.4 var(--body); }
+.pp .shots li > p { max-width: 26em; margin-top: 2px; padding-right: 20px; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.pp .shots .now { display: flex; align-items: baseline; gap: 10px; }
+.pp .shots .now b { font: 400 clamp(34px, 3vw, 64px)/1 var(--serif); letter-spacing: -.018em; }
+
+/* ---------- Typography and color ---------- */
+.pp .style-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mid); margin-top: var(--step); padding-inline: var(--edge); }
+.pp .face { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(20px, 2vw, 40px); background: #f2f5f7; font-family: var(--app); }
+.pp .face-name { font-size: clamp(110px, 11vw, 240px); font-weight: 700; line-height: 1.05; letter-spacing: -.04em; }
+.pp .face h3 { font: 700 clamp(20px, 1.6vw, 32px)/1.2 var(--app); }
+.pp .face div p { margin-top: 8px; color: var(--soft); font-size: 16px; line-height: 1.45; }
+.pp .face .alike { color: var(--ink); font-size: clamp(24px, 2.2vw, 46px); line-height: 1.3; letter-spacing: .04em; }
+.pp .colors { display: grid; grid-template-rows: 1fr auto; gap: var(--mid); }
+.pp .palette { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mid); }
+.pp .palette li { display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(112px, 9vw, 200px); padding: clamp(14px, 1.2vw, 24px); background: var(--c); color: var(--t); font-size: 14px; line-height: 20px; }
+.pp .palette b { font-weight: 500; }
+.pp .ramp { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); }
+.pp .ramp li { display: grid; place-items: center; height: clamp(56px, 5vw, 104px); background: var(--c); color: var(--t); font: 700 clamp(15px, 1.3vw, 26px)/1 var(--app); }
+.pp .ramp-name { margin-top: 8px; color: var(--soft); font-size: 14px; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 900px) {
+  .pp .beside { margin: 0 0 32px; }
+  .pp .beside + .side { padding-top: 0; }
+  .pp .style-row { grid-template-columns: minmax(0, 1fr); }
+  .pp .shots.six { --n: 3; row-gap: 24px; }
+}
+@media (max-width: 800px) {
+  .pp .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Each finding becomes a stacked entry with its own labels */
+  .pp .compare :is(tbody, tr, th, td), .pp .compare { display: block; }
+  .pp .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pp .compare tbody tr { padding-block: 20px 28px; border-top: 1px solid var(--line); }
+  .pp .compare tbody tr > :nth-child(n) { width: auto; padding: 0; border: 0; }
+  .pp .compare td { margin-top: 14px; }
+  .pp .compare td::before { content: attr(data-label); display: block; color: var(--ink); font-weight: 500; }
+  .pp .compare td:last-child { color: var(--soft); }
+}
+@media (max-width: 640px) {
+  .pp .plate.wide .tile:not(.bare) { padding: 16px; }
+  .case.pp .shots .tile, .case.pp .tile.bare { padding: 0; }
+  .pp .shots:is(.two, .three) { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .pp .shots.three .tile img { aspect-ratio: 1/.8; object-fit: cover; object-position: 50% 45%; }
+  .pp .shots.six { --n: 2; }
+}
+@media (max-width: 480px) {
+  .pp .steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .pp .steps h3::before, .pp .steps h3::after { content: none; }   /* stacked, so there is nothing to point at */
+}

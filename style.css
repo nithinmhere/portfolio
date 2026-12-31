@@ -254,13 +254,15 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 @media (prefers-reduced-motion:reduce){.relay *{transition:none!important}}
 .front .facts.rows{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:clamp(32px,4vw,76px)}
 
-/* More work: three tiles stepping down gently, each a little smaller than the one before.
+/* More work: three tiles stepping down gently, each a little smaller than the one before, then a wide one in a row of its own.
    "size" in script.js picks the step. */
 #work .title{margin-bottom:clamp(32px,3.5vw,72px)}   /* space between the heading and the projects */
-.front .pieces{display:flex;align-items:flex-start;gap:var(--mid);padding-inline:var(--edge)}
+.front .pieces{display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(64px,7vw,136px) var(--mid);padding-inline:var(--edge)}
 .front .piece.lead{width:41%}
 .front .piece.large{width:31%}
 .front .piece.medium{flex:1}
+.front .piece.wide{width:100%}
+.front .wide .shot{aspect-ratio:2400/960}
 .front .piece>a{display:block;text-decoration:none}
 .front .piece .shot{background:#dfe0e2}
 .front .lead .shot{aspect-ratio:6/5}
@@ -270,7 +272,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .medium .shot{aspect-ratio:14/15}
 .front .medium .shot img{width:123%;max-width:none;height:123%;margin:-3.7% 0 0 -11.5%;object-position:36% 50%;mix-blend-mode:multiply}   /* this picture is on white, which would vanish into the page */
 .front .piece h3{margin-top:22px;font:400 clamp(28px,2.2vw,48px)/1.05 var(--serif);letter-spacing:-.018em}
-.front .piece.lead h3{font-size:clamp(34px,3vw,64px)}
+.front .piece:is(.lead,.wide) h3{font-size:clamp(34px,3vw,64px)}
 .front .piece.large h3{font-size:clamp(31px,2.6vw,56px)}
 .front .piece .desc{max-width:32em;margin-top:8px;color:var(--soft);font-size:16px;line-height:1.5}
 
@@ -363,7 +365,8 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
   .front #about[data-look] .photo{order:0;justify-self:start;margin:0 0 18px}
   .front .bio,.front #about[data-look] .bio{width:auto;margin:22px 0 0;padding:0}
   .front #about[data-look] .title{margin:0}
-  .front .pieces{flex-wrap:wrap;gap:56px 4%}
+  .front .pieces{gap:56px 4%}
+  .front .wide .shot{aspect-ratio:3/2}
   .front .piece.lead{width:100%}
   .front .lead .shot{aspect-ratio:3/2}
   .front .piece.large{width:51%}

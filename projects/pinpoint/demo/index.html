@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Pinpoint · Demo</title>
+  <meta name="description" content="Interactive demo: a doctor marks where it hurts on a 3D body, explains it to the patient and follows it from visit to visit.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/AtkinsonHyperlegibleNext-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#panel">Skip to the marks</a>
+  <div class="app" id="app">
+    <aside class="people" id="people" aria-label="Patients"></aside>
+
+    <main class="stage" id="stage">
+      <canvas id="body" role="img" aria-label="3D body. Marks can also be added by name in the panel beside it."></canvas>
+      <div class="tags" aria-hidden="true"><span class="tag" id="tag-left"><i>Patient’s</i> Left</span><span class="tag" id="tag-right"><i>Patient’s</i> Right</span><span class="tag" id="tag-left2">Left</span><span class="tag" id="tag-right2">Right</span></div>
+      <div class="pins" id="pins"></div>
+      <span class="tip" id="tip" hidden></span>
+      <header class="who" id="who"></header>
+      <p class="hint" id="hint" role="status"></p>
+      <div class="tools" id="tools"></div>
+      <noscript>This demo needs JavaScript.</noscript>
+    </main>
+
+    <section class="panel" id="panel" tabindex="-1" aria-label="Visit"></section>
+    <section class="talk" id="talk" aria-label="Explanation for the patient" hidden></section>
+  </div>
+
+  <dialog class="dialog" id="dialog"></dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- Classic scripts (not ES modules) so the page also works when opened straight from disk. Order matters. -->
+  <script src="assets/vendor/three/three.min.js"></script>
+  <script src="js/body-data.js"></script>
+  <script src="js/surface.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

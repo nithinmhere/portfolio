@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinpoint case study · Nithin Mohan</title>
+<meta name="description" content="Pinpoint case study: a 3D body chart that lets doctors mark where it hurts, explain it to the patient, and follow it from visit to visit. With an interactive demo.">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<!-- The home page's stylesheet gives this page its look, the Design Control case study's adds the parts the case studies share,
+     and case-study.css has what only this page needs -->
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../design-control/case-study/assets/css/styles.css">
+<link rel="stylesheet" href="case-study.css">
+<!-- Tiles only wait to open when this script can run -->
+<script>document.documentElement.classList.add("js")</script>
+<script src="case-study.js" defer></script>
+</head>
+<body class="front case pp">
+
+<!-- The arrow used on every link, as on the home page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ne" viewBox="0 0 10 10"><path d="M.5 9.500l9-9M1.500.5h8v8"/></symbol></svg>
+
+<header class="topbar" id="topbar">
+  <a class="name" href="../../../index.html#work">Back to portfolio</a>
+  <div class="slot">
+    <nav aria-label="On this page">
+      <ul>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#evidence">Evidence</a></li>
+        <li><a href="#flow">Flow</a></li>
+        <li><a href="#decisions">Decisions</a></li>
+        <li><a href="#style">Style</a></li>
+      </ul>
+    </nav>
+  </div>
+  <a class="cv" href="../demo/index.html" target="_blank" rel="noopener">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+</header>
+
+<main>
+  <!-- Laid out like the home page: a line down the middle, headlines that end on it, text that starts one step down on its other side.
+       Every picture is a capture of the interactive demo (../demo). The patients in it are made up. -->
+
+  <!-- ============ Hero ============ -->
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="duo">
+      <h1 class="title" id="intro-title"><span class="w"><span>Pinpoint</span></span></h1>
+      <div class="side">
+        <p class="sub">A 3D body chart for the consultation room. The doctor marks where it hurts, explains what has happened, and follows it from visit to visit.</p>
+        <p class="links"><a class="btn solid" href="../demo/index.html" target="_blank" rel="noopener">Try the interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+      </div>
+    </div>
+    <figure class="plate wide"><div class="tile"><img src="images/hero.webp" width="2160" height="1215" fetchpriority="high" alt="Pinpoint on a desktop: a see-through male body from behind, with pain glowing in the right lower back and a dotted trail down to the calf. Beside it, the doctor's panel with a pain scale, kinds of pain and depth"></div></figure>
+    <dl class="facts quad">
+      <div><dt>Role</dt><dd>UI/UX Designer and Front-end Developer</dd></div>
+      <div><dt>Type</dt><dd>Concept project</dd></div>
+      <div><dt>Platform</dt><dd>Web app for desktop, tablet and phone</dd></div>
+      <div><dt>Deliverable</dt><dd>Working 3D prototype</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============ Problem ============ -->
+  <section id="problem" aria-labelledby="problem-title">
+    <div class="duo">
+      <div class="strip"><p>The problem</p></div>
+      <h2 class="title" id="problem-title">Pain is easy to point at and hard to put into words.</h2>
+      <figure class="beside"><div class="tile bare"><img src="images/problem.webp" width="1300" height="988" loading="lazy" alt="A female body from behind with three marks: the neck, the left shoulder blade and the right lower back"></div></figure>
+      <div class="side">
+        <p class="sub">A patient points. The doctor writes a sentence. The exact place, how far it spreads and how deep it goes are easily lost on the way, and the patient leaves without seeing any of it.</p>
+        <ul class="facts rows">
+          <li><h3>The goal</h3><p>Give the doctor and the patient one picture to look at together: a body they can turn, mark and talk about.</p></li>
+          <li><h3>Who it is for</h3><p>Doctors and physiotherapists during a consultation, and the patient sitting beside them.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Evidence ============ -->
+  <section id="evidence" aria-labelledby="evidence-title">
+    <div class="duo">
+      <div class="strip"><p>Desk research</p></div>
+      <h2 class="title" id="evidence-title">What patients said about 3D body charts.</h2>
+      <div class="side"><p class="sub">Before drawing anything, I looked for published evidence. One study asked women with chronic pain to draw it on different body charts. It supports the idea, and it also shows where 3D goes wrong.</p></div>
+    </div>
+    <div class="compare-box">
+      <table class="compare">
+        <thead><tr><th scope="col">Theme</th><th scope="col">What the study found</th><th scope="col">What Pinpoint does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A body like mine</th><td data-label="What the study found">35 of 41 women chose the feminine chart over the masculine one.</td><td data-label="What Pinpoint does">Every patient has a female or a male body, chosen with their details. If it is changed later, the marks stay where they were.</td></tr>
+          <tr><th scope="row">Contours help</th><td data-label="What the study found">Patients said the 3D chart let them show pain more accurately, because they could see muscles and bones.</td><td data-label="What Pinpoint does">A body that really turns, so the inner side of a knee is marked on the inner side of the knee.</td></tr>
+          <tr><th scope="row">Too human</th><td data-label="What the study found">They also found it “too human”, and felt that the skin-like look limited how they could show deep pain.</td><td data-label="What Pinpoint does">A plain plaster figure with closed eyes. For pain in a joint, in the bone or deep inside, the skin turns to glass.</td></tr>
+          <tr><th scope="row">Not for everyone</th><td data-label="What the study found">23 preferred the 3D chart, 18 the flat one.</td><td data-label="What Pinpoint does">One switch changes the 3D body to a flat chart with front and back. The marks are the same on both.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine source">Egsgaard et al., <a href="https://doi.org/10.2196/humanfactors.5693" target="_blank" rel="noopener">Do gender-specific and high-resolution three dimensional body charts facilitate the communication of pain for women?</a> JMIR Human Factors, 2016.</p>
+  </section>
+
+  <!-- ============ Flow ============ -->
+  <section id="flow" aria-labelledby="flow-title">
+    <div class="duo">
+      <div class="strip"><p>User flow</p></div>
+      <h2 class="title" id="flow-title">One consultation,<br>five steps.</h2>
+      <div class="side"><p class="sub">The order follows the conversation, so the doctor can keep talking while marking.</p></div>
+    </div>
+    <ol class="steps">
+      <li><h3>Choose</h3><p>Open the patient. Their female or male body is ready, turned to where it hurts most.</p></li>
+      <li><h3>Mark</h3><p>Click the place that hurts. It gets a name, such as “Left knee, inner side”.</p></li>
+      <li><h3>Describe</h3><p>Rate the pain, say how it feels, how deep it is and where it spreads.</p></li>
+      <li><h3>Explain</h3><p>Turn the screen to the patient and go through each mark in plain words.</p></li>
+      <li><h3>Follow up</h3><p>Next time, the same marks are waiting to be rated again.</p></li>
+    </ol>
+  </section>
+
+  <!-- ============ Decisions ============ -->
+  <section id="decisions" aria-labelledby="decisions-title">
+    <div class="duo">
+      <div class="strip"><p>Key design decisions</p></div>
+      <h2 class="title" id="decisions-title">Six decisions behind the design.</h2>
+      <div class="side">
+        <p class="sub">Each one can be tried in the demo.</p>
+        <p class="links"><a class="btn outline" href="../demo/index.html" target="_blank" rel="noopener">Open the demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+      </div>
+    </div>
+
+    <article class="decision">
+      <div class="duo">
+        <h3 class="title small">One click is enough</h3>
+        <div class="side"><p class="text"><b>A click makes a mark and names the place.</b> Everything else is optional and can wait. Doctors who prefer the keyboard can type “left temple” instead.</p></div>
+      </div>
+      <figure class="plate wide"><div class="tile"><a href="images/mark.webp" target="_blank" rel="noopener" aria-label="Describing a mark: open full-size screenshot"><img src="images/mark.webp" width="2160" height="1350" loading="lazy" alt="The doctor's screen: a female body from the side with marks on the left temple and the neck. The panel shows the pain going from 7 to 3 since the last visit"></a></div></figure>
+    </article>
+
+    <article class="decision">
+      <div class="duo">
+        <h3 class="title small">Left is the patient’s left</h3>
+        <div class="side"><p class="text"><b>Mixing up sides is the one mistake this product can’t make.</b> The labels move with the body as it turns, and every place is named from the patient’s side. Automated tests check this across the skin of both bodies.</p></div>
+      </div>
+      <ul class="shots two">
+        <li><div class="tile"><img src="images/side-front.webp" width="1080" height="1080" loading="lazy" alt="A male body from the front. The patient's right is on the left of the picture, with a mark on the right shoulder"></div><h4>From the front</h4></li>
+        <li><div class="tile"><img src="images/side-back.webp" width="1080" height="1080" loading="lazy" alt="The same body from the back. The labels have changed places, and the mark is still on the right shoulder"></div><h4>From the back</h4></li>
+      </ul>
+    </article>
+
+    <article class="decision">
+      <div class="duo">
+        <h3 class="title small">Deep pain needs clear skin</h3>
+        <div class="side"><p class="text"><b>A spot on the skin says little about a joint.</b> When the doctor picks “Joint or bone” or “Deep inside”, the body turns to glass and the pain glows underneath, where it is felt.</p></div>
+      </div>
+      <ul class="shots two">
+        <li><div class="tile"><img src="images/depth-skin.webp" width="1080" height="1080" loading="lazy" alt="A plaster body from the side, with a mark painted on the shoulder"></div><h4>On the surface</h4></li>
+        <li><div class="tile"><img src="images/depth-glass.webp" width="1080" height="1080" loading="lazy" alt="The same body, now see-through, with the pain glowing inside the shoulder joint"></div><h4>In the joint</h4></li>
+      </ul>
+    </article>
+
+    <article class="decision">
+      <div class="duo">
+        <h3 class="title small">Never by color alone</h3>
+        <div class="side"><p class="text"><b>Color shows how strong the pain is. The pattern shows how it feels.</b> The marks still make sense to someone who can’t tell red from orange, and on a black-and-white printout. The number is always there too.</p></div>
+      </div>
+      <ul class="shots six">
+        <li><div class="tile"><img src="images/feel-aching.webp" width="630" height="630" loading="lazy" alt="A soft round spot"></div><h4>Aching</h4></li>
+        <li><div class="tile"><img src="images/feel-sharp.webp" width="630" height="630" loading="lazy" alt="Diagonal stripes"></div><h4>Sharp</h4></li>
+        <li><div class="tile"><img src="images/feel-burning.webp" width="630" height="630" loading="lazy" alt="Crossed lines"></div><h4>Burning</h4></li>
+        <li><div class="tile"><img src="images/feel-throbbing.webp" width="630" height="630" loading="lazy" alt="Rings"></div><h4>Throbbing</h4></li>
+        <li><div class="tile"><img src="images/feel-tingling.webp" width="630" height="630" loading="lazy" alt="Dots"></div><h4>Tingling</h4></li>
+        <li><div class="tile"><img src="images/feel-numb.webp" width="630" height="630" loading="lazy" alt="Horizontal lines"></div><h4>Numb</h4></li>
+      </ul>
+    </article>
+
+    <article class="decision">
+      <div class="duo">
+        <h3 class="title small">The patient gets their own screen</h3>
+        <div class="side"><p class="text"><b>Large type, plain words, one mark at a time.</b> Everything meant only for the doctor is gone: the tools, the private notes and the names of other patients. The same words go home on a one-page summary.</p></div>
+      </div>
+      <figure class="plate wide"><div class="tile"><a href="images/patient.webp" target="_blank" rel="noopener" aria-label="The patient's view: open full-size screenshot"><img src="images/patient.webp" width="2160" height="1350" loading="lazy" alt="The patient's view: the body from behind on the left. On the right, Right lower back, moderate pain, down from 8 last time, how it feels, what happened, what it is and what we do next"></a></div></figure>
+    </article>
+
+    <article class="decision">
+      <div class="duo">
+        <h3 class="title small">Progress you can see</h3>
+        <div class="side"><p class="text"><b>“Is it getting better?” has an answer.</b> A mark keeps its place from visit to visit, so the change is easy to see. Earlier visits are closed and can’t be edited.</p></div>
+      </div>
+      <ol class="shots three">
+        <li><div class="tile"><img src="images/visit-1.webp" width="910" height="988" loading="lazy" alt="A knee with a large, dark red, striped mark"></div><h4 class="now"><b>7</b>First visit, sharp</h4></li>
+        <li><div class="tile"><img src="images/visit-2.webp" width="910" height="988" loading="lazy" alt="The same knee with an orange striped mark"></div><h4 class="now"><b>5</b>Two weeks later, sharp</h4></li>
+        <li><div class="tile"><img src="images/visit-3.webp" width="910" height="988" loading="lazy" alt="The same knee with a small yellow spot. The mark on the calf is gone"></div><h4 class="now"><b>3</b>Four weeks later, aching</h4></li>
+      </ol>
+    </article>
+  </section>
+
+  <!-- ============ Typography and color: the values the demo uses ============ -->
+  <section id="style" aria-labelledby="style-title">
+    <div class="duo">
+      <div class="strip"><p>Typography and color</p></div>
+      <h2 class="title" id="style-title">Quiet, so the pain stands out.</h2>
+      <div class="side">
+        <p class="sub">The body is the color of plaster, the room around it a cool grey. Strong color is kept for the pain scale, and one blue for actions.</p>
+        <p class="text">Atkinson Hyperlegible Next comes from the Braille Institute and was made for people with low vision. Its letters and numbers are hard to mix up, which suits medical notes, and patients who left their glasses at home.</p>
+      </div>
+    </div>
+    <div class="style-row">
+      <div class="face">
+        <p class="face-name" aria-hidden="true">Aa</p>
+        <div><p class="alike" aria-hidden="true">Il1 &nbsp;O0 &nbsp;B8 &nbsp;rn m</p><h3>Atkinson Hyperlegible Next</h3><p>Everything in the app, from labels to the patient’s view</p></div>
+      </div>
+      <div class="colors">
+        <ul class="palette">
+          <li style="--c:#e9ddcd;--t:#16202a"><b>Plaster</b><span>The body</span><span>#E9DDCD</span></li>
+          <li style="--c:#d5dfe7;--t:#16202a"><b>Room</b><span>Around the body</span><span>#D5DFE7</span></li>
+          <li style="--c:#16202a;--t:#fff"><b>Ink</b><span>Text and what is selected</span><span>#16202A</span></li>
+          <li style="--c:#1d4ed8;--t:#fff"><b>Blue</b><span>Main actions</span><span>#1D4ED8</span></li>
+        </ul>
+        <div>
+          <ol class="ramp" start="0" aria-label="Pain scale from 0 to 10">
+            <li style="--c:#a9b8c2;--t:#16202a">0</li><li style="--c:#f5cf6b;--t:#16202a">1</li><li style="--c:#f3bf55;--t:#16202a">2</li><li style="--c:#f1ad45;--t:#16202a">3</li><li style="--c:#ee9a3b;--t:#16202a">4</li><li style="--c:#ea8433;--t:#16202a">5</li><li style="--c:#e46c2e;--t:#16202a">6</li><li style="--c:#c93a26;--t:#fff">7</li><li style="--c:#b0252a;--t:#fff">8</li><li style="--c:#93172e;--t:#fff">9</li><li style="--c:#74102e;--t:#fff">10</li>
+          </ol>
+          <p class="ramp-name">Pain scale. It gets darker as well as redder, and every number has a contrast of at least 4.5 to 1.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Development ============ -->
+  <section aria-labelledby="dev-title">
+    <div class="duo">
+      <div class="strip"><p>Beyond design. Into development.</p></div>
+      <h2 class="title" id="dev-title">A real body,<br>in a browser.</h2>
+      <div class="side">
+        <p class="sub">The prototype is built with HTML, CSS, JavaScript and Three.js. It runs without an installation or a server.</p>
+        <ul class="facts rows">
+          <li><h3>Marks are painted, not pasted</h3><p>The body’s own shader draws them, so they follow every curve and never slip off an edge.</p></li>
+          <li><h3>Two bodies, one map</h3><p>Both bodies are built from the same 27,036 triangles. A mark is kept as a triangle, not as a point in space, so it fits either one.</p></li>
+          <li><h3>Pain that travels</h3><p>When pain spreads, the app finds the shortest way along the skin and draws it, instead of a straight line through the body.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Limits ============ -->
+  <section aria-labelledby="next-title">
+    <div class="duo">
+      <div class="strip"><p>What comes next</p></div>
+      <h2 class="title" id="next-title">A concept, not a medical device.</h2>
+      <div class="side">
+        <p class="sub">The design still has to prove itself with the people it is for.</p>
+        <ul class="facts rows">
+          <li><h3>Test it in consultations</h3><p>Watch clinicians use it while they talk. Is marking faster than writing? Do patients remember more?</p></li>
+          <li><h3>Review the medical wording</h3><p>The findings and explanations are sample text. Clinicians need to check and own them.</p></li>
+          <li><h3>Protect the data</h3><p>Pain records are health data. Real use needs sign-in, encryption, an audit trail, and a HIPAA and GDPR review.</p></li>
+          <li><h3>Show more kinds of bodies</h3><p>Children, older people, and people with other builds or a limb difference should find a body like theirs too.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Closing ============ -->
+  <section class="duo" aria-labelledby="outro-title">
+    <h2 class="title" id="outro-title">Show me<br>where it hurts.</h2>
+    <div class="side">
+      <p class="sub">Pick a patient, turn the body, and make a mark. Then choose “Show the patient” to see the other side of the conversation.</p>
+      <p class="links"><a class="btn solid" href="../demo/index.html" target="_blank" rel="noopener">Try the interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+        <a class="btn outline" href="../../../index.html#work">See more work<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="duo">
+  <span>© 2027 Nithin Mohan</span>
+  <span>Body meshes from MakeHuman (CC0)</span>
+</footer>
+
+</body>
+</html>
