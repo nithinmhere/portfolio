@@ -8,11 +8,11 @@
   const views = app.querySelector(".views"), kb = app.querySelector(".kb"), toastBox = app.querySelector(".toast");
   const reduced = matchMedia("(prefers-reduced-motion:reduce)");
   const $ = (sel, from = app) => from.querySelector(sel);
-  const COLORS = ["#fff500", "#cad5ff", "#ffd9b8", "#c9f2dc", "#ffc9d6"];
+  const COLORS = ["#fff04a", "#cad5ff", "#ffd9b8", "#c9f2dc", "#ffc9d6"];
   const HINTS = {
     onboarding: "Swipe or tap Next. Skip goes straight to sign up.",
     signup: "Sample details are filled in, so tap Next. A social button skips the code.",
-    home: "Tap a face with a red or yellow ring to send that person a reminder.",
+    home: "The people at the top are falling behind. Tap one to send a reminder.",
     "new-community": "Name it, tap people to add them, then tap Create.",
     chat: "Send a message and someone answers. Tap New to announce a goal.",
     goal: "Name the goal and Ask Ai lights up. It can fill in the checkpoints.",
@@ -42,39 +42,45 @@
   const ic = (name, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const mark = `<svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg>`;
   const face = (id, cls = "", s = 0) => `<img class="face ${cls}" src="assets/img/${id}.webp" alt=""${s ? ` style="--s:${s}px"` : ""}>`;
-  const logo = (c, s = 60) => c.img ? face(c.img, "", s) : `<span class="logo" style="--s:${s}px;--c:${c.color}" aria-hidden="true">${esc(badge(c.name))}</span>`;
+  const logo = (c, s = 52) => c.img ? face(c.img, "pic", s) : `<span class="logo" style="--s:${s}px;--c:${c.color}" aria-hidden="true">${esc(badge(c.name))}</span>`;
   const waveBars = [3, 9, 14, 6, 18, 14, 9, 14, 9, 14, 18, 9, 14, 6, 3];
-  const player = (sec, key) => `<div class="player" data-player="${key}" data-sec="${sec}"><button type="button" data-act="play" aria-label="Play voice note, ${sec} seconds">${ic("play")}</button><span class="wave" aria-hidden="true">${waveBars.map(h => `<i style="height:${h}px"></i>`).join("")}</span><span class="t">${clock(sec)}</span>${ic("sound")}</div>`;
-  const pillText = p => `${p.n}<span>${plural(p.n, p.unit)}</span>`;
+  const player = (sec, key) => `<div class="player" data-player="${key}" data-sec="${sec}"><button type="button" data-act="play" aria-label="Play voice note, ${sec} seconds">${ic("play")}</button><span class="wave" aria-hidden="true">${waveBars.map(h => `<i style="height:${h}px"></i>`).join("")}</span><span class="t">${clock(sec)}</span></div>`;
+  const pillText = p => `${p.n} ${plural(p.n, p.unit)}`;
 
   /* Checkpoints as inputs; "where" tells the input handler what they belong to */
-  const pointInputs = (points, where, sep = "") => points.map((p, i) => `
-    <li class="point"><input class="pn" data-set="${where}.points.${i}.name" value="${esc(p.name)}" placeholder="Checkpoint ${i + 1}" aria-label="Checkpoint ${i + 1}" maxlength="40" autocomplete="off">
-      <span class="pill"><input data-set="${where}.points.${i}.n" value="${p.n}" inputmode="numeric" maxlength="3" aria-label="Length of checkpoint ${i + 1}" autocomplete="off">${sep}<button type="button" data-act="unit" data-where="${where}" data-i="${i}" aria-label="${plural(p.n, p.unit)}, switch between days and weeks">${plural(p.n, p.unit)}</button></span>
-      <input class="pd" data-set="${where}.points.${i}.desc" value="${esc(p.desc)}" placeholder="Description" aria-label="Description of checkpoint ${i + 1}" maxlength="60" autocomplete="off"></li>`).join("");
+  const pointInputs = (points, where) => points.map((p, i) => `
+    <li class="point"><span class="num" aria-hidden="true">${i + 1}</span>
+      <div><input class="pn" data-set="${where}.points.${i}.name" value="${esc(p.name)}" placeholder="Checkpoint ${i + 1}" aria-label="Checkpoint ${i + 1}" maxlength="40" autocomplete="off">
+      <input class="pd" data-set="${where}.points.${i}.desc" value="${esc(p.desc)}" placeholder="Description" aria-label="Description of checkpoint ${i + 1}" maxlength="60" autocomplete="off"></div>
+      <span class="pill"><input data-set="${where}.points.${i}.n" value="${p.n}" inputmode="numeric" maxlength="3" aria-label="Length of checkpoint ${i + 1}" autocomplete="off"><button type="button" data-act="unit" data-where="${where}" data-i="${i}" aria-label="${plural(p.n, p.unit)}, switch between days and weeks">${plural(p.n, p.unit)}</button></span></li>`).join("");
 
+  const doneCount = g => g.points.filter(p => p.done).length;
+  const progress = g => `<div class="prog" aria-hidden="true"><i style="width:${100 * doneCount(g) / g.points.length}%"></i></div>`;
   function goalCard(m) {
     const g = m.goal, mine = m.from === "you";
-    return `<div class="goal"><header><h2>${esc(g.name)}</h2></header><div class="inner"><ul class="points">${g.points.map((p, i) => `
-      <li class="point"><h3 class="med">${esc(p.name)}</h3>${mine
-        ? `<button type="button" class="pill${p.done ? " done" : ""}" data-act="tick" data-id="${m.id}" data-i="${i}" aria-pressed="${!!p.done}" aria-label="${esc(p.name)}, ${p.n} ${plural(p.n, p.unit)}, mark as done">${p.done ? `${ic("check")}Done` : pillText(p)}</button>`
-        : `<span class="pill">${pillText(p)}</span>`}${p.desc ? `<p>${esc(p.desc)}</p>` : ""}</li>`).join("")}</ul>
-      <span class="total">Total Duration: ${totalLabel(g.points)}</span>${g.voice ? player(g.voice, "m" + m.id) : ""}</div></div>`;
+    return `<div class="goal"><header><p class="tag">${ic("target")}Goal</p><h2>${esc(g.name)}</h2>${progress(g)}<p class="count"><span>${doneCount(g)} of ${g.points.length} done</span><span class="total">Total Duration: ${totalLabel(g.points)}</span></p></header>
+      <ul class="points">${g.points.map((p, i) => `<li class="point${p.done ? " done" : ""}">${mine
+        ? `<button type="button" class="num" data-act="tick" data-id="${m.id}" data-i="${i}" aria-pressed="${!!p.done}" aria-label="${esc(p.name)}, mark as done">${ic("check")}</button>`
+        : `<span class="num" aria-hidden="true">${i + 1}</span>`}<div><h3>${esc(p.name)}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ""}</div><span class="pill${p.done ? " done" : ""}">${p.done ? "Done" : pillText(p)}</span></li>`).join("")}</ul>
+      ${g.voice ? player(g.voice, "m" + m.id) : ""}</div>`;
   }
-  const message = m => `<div class="msg ${m.from === "you" ? "me" : ""} ${m.goal ? "card-msg" : ""}" data-id="${m.id}">
-      ${m.goal ? goalCard(m) : `<p class="bub">${esc(m.text)}</p>`}
-      <div class="meta">${m.from === "you" ? `<span>You</span><i></i><span>${m.time}</span>${face("you")}` : `${face(m.from)}<span>${m.time}</span><i></i><span>${esc(D.people[m.from])}</span>`}</div></div>`;
-  const typing = who => `<div class="msg wait"><div class="bub typing" aria-label="${who} is typing"><i></i><i></i><i></i></div></div>`;
+  /* Messages in a row from one person show the name and face once */
+  const message = (m, before) => {
+    const me = m.from === "you", same = before && before.from === m.from && before.day === m.day;
+    return `<div class="msg ${me ? "me" : ""} ${m.goal ? "card-msg" : ""} ${same ? "same" : ""}" data-id="${m.id}">${me ? "" : face(m.from, "", 30)}
+      <div class="body">${me || same ? "" : `<b class="by">${esc(D.people[m.from])}</b>`}${m.goal ? goalCard(m) : `<p class="bub">${esc(m.text)}</p>`}<span class="meta">${me ? "You, " : ""}${m.time}</span></div></div>`;
+  };
+  const typing = (who, id) => `<div class="msg wait">${id ? face(id, "", 30) : ""}<div class="body"><div class="bub typing" aria-label="${who} is typing"><i></i><i></i><i></i></div></div></div>`;
   const day = d => `<p class="day">${d}</p>`;
 
   function planCard(m, c) {
     const p = m.plan, where = `plan:${c.id}:${m.id}`;
-    return `<div class="plan"><header>${m.editing ? `<input data-set="${where}.title" value="${esc(p.title)}" aria-label="Goal name" maxlength="40" autocomplete="off">` : `<h2>${esc(p.title)}</h2>`}
-      <button type="button" data-act="edit" data-id="${m.id}" aria-label="${m.editing ? "Finish editing" : "Edit this plan"}">${ic(m.editing ? "check" : "edit")}</button></header>
-      <ul class="points">${m.editing ? pointInputs(p.points, where, "<s></s>") : p.points.map(x => `<li class="point"><h3 class="med">${esc(x.name)}</h3><span class="pill">${x.n}<s></s><span>${plural(x.n, x.unit)}</span></span><p>${esc(x.desc)}</p></li>`).join("")}</ul>
+    return `<div class="plan"><header><div>${m.editing ? `<input data-set="${where}.title" value="${esc(p.title)}" aria-label="Goal name" maxlength="40" autocomplete="off">` : `<h2>${esc(p.title)}</h2>`}<p>${p.points.length} checkpoints, ${totalLabel(p.points)}</p></div>
+      <button type="button" class="icon" data-act="edit" data-id="${m.id}" aria-label="${m.editing ? "Finish editing" : "Edit this plan"}">${ic(m.editing ? "check" : "edit")}</button></header>
+      <ul class="points">${m.editing ? pointInputs(p.points, where) : p.points.map((x, i) => `<li class="point"><span class="num" aria-hidden="true">${i + 1}</span><div><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p></div><span class="pill">${pillText(x)}</span></li>`).join("")}</ul>
       <button type="button" class="export" data-act="export" data-id="${m.id}">Export this to Community</button></div>`;
   }
-  const aiMessage = (m, c) => `<div class="msg ${m.from === "you" ? "me" : ""}" data-id="${m.id}">${m.text ? `<p class="bub">${esc(m.text)}</p>` : ""}${m.plan ? `<div${m.text ? ` style="margin-top:8px"` : ""}>${planCard(m, c)}</div>` : ""}</div>`;
+  const aiMessage = (m, c) => `<div class="msg ${m.from === "you" ? "me" : ""} ${m.plan ? "has-plan" : ""}" data-id="${m.id}"><div class="body">${m.text ? `<p class="bub">${esc(m.text)}</p>` : ""}${m.plan ? planCard(m, c) : ""}</div></div>`;
 
   /* ---------- Screens ---------- */
   const slides = [
@@ -82,38 +88,38 @@
     ["ai", "Ask Ai", "Not sure where to start? Get any goal broken down into checkpoints."],
     ["reminders", "Reminders", "Get reminders on your community to stay on track."]
   ];
-  const social = `<p class="or">OR</p><div class="social">${["Google", "Facebook", "X", "Apple"].map(n => `<button type="button" data-act="enter" aria-label="Continue with ${n}"><img src="assets/img/${n.toLowerCase()}.webp" alt=""></button>`).join("")}</div>`;
-  const authInputs = isNew => `${isNew ? `<input name="name" value="Alex Morgan" placeholder="Your Name" aria-label="Your name" autocomplete="off">` : ""}
-    <input name="email" inputmode="email" value="alex@example.com" placeholder="Email" aria-label="Email" autocomplete="off" autocapitalize="off">
-    <input name="pass" type="password" value="sample-only" placeholder="Password" aria-label="Password" autocomplete="off">`;
+  const social = `<p class="or"><span>or continue with</span></p><div class="social">${["Google", "Facebook", "X", "Apple"].map(n => `<button type="button" data-act="enter" aria-label="Continue with ${n}"><img src="assets/img/${n.toLowerCase()}.webp" alt=""></button>`).join("")}</div>`;
+  const field = (label, attrs) => `<label><span>${label}</span><input ${attrs} autocomplete="off"></label>`;
+  const authInputs = isNew => (isNew ? field("Your name", `name="name" value="Alex Morgan"`) : "") + field("Email", `name="email" inputmode="email" value="alex@example.com" autocapitalize="off"`) + field("Password", `name="pass" type="password" value="sample-only"`);
 
   const screens = {
-    splash: () => `${mark}<b class="grad">Focus</b><div class="load"><i></i></div>`,
-    intro: () => `<div class="track">${slides.map(([img, title, text]) => `<section class="slide"><img src="assets/img/onboarding-${img}.webp" width="211" height="211" alt="" draggable="false"><h2 class="grad">${title}</h2><p>${text}</p></section>`).join("")}</div>
-      <div class="pager"><button type="button" data-act="skip">Skip</button><span class="dots" aria-hidden="true">${slides.map(() => "<i></i>").join("")}</span><button type="button" data-act="next">Next</button></div>`,
-    signup: () => `<div class="scroll">${mark}<h2 class="grad">Sign Up</h2><form data-submit="signup" novalidate>${authInputs(true)}<p class="err" role="alert" hidden></p><button class="cta">Next</button></form>
-      <p class="terms" style="margin-top:12px">By sign up you agree to our <b>terms and conditions</b></p>${social}<p class="swap">Already have an account? <button type="button" data-act="to-login">Log In</button></p></div>`,
-    login: () => `<div class="scroll">${mark}<h2 class="grad">Log In</h2><form data-submit="login" novalidate>${authInputs(false)}<p class="err" role="alert" hidden></p><button class="cta">Log In</button></form>
-      ${social}<p class="swap">New to Focus? <button type="button" data-act="to-signup">Sign Up</button></p></div>`,
-    otp: () => `<div class="scroll">${mark}<h2 class="grad">Sign Up</h2><form data-submit="otp" novalidate><p class="sent">Enter the six-digit code sent to your email. For this demo it fills itself in.</p>
-      <div class="otp">${[1, 2, 3, 4, 5, 6].map(i => `<input inputmode="numeric" maxlength="1" aria-label="Digit ${i}" autocomplete="off">`).join("")}</div><p class="err" role="alert" hidden></p><button class="cta">Next</button></form></div>`,
+    splash: () => `${mark}<b>Focus</b><div class="load"><i></i></div>`,
+    intro: () => `<button type="button" class="skip" data-act="skip">Skip</button><div class="track">${slides.map(([img, title, text]) => `<section class="slide"><div class="art ${img}"><img src="assets/img/onboarding-${img}.webp" width="211" height="211" alt="" draggable="false"></div><h2>${title}</h2><p>${text}</p></section>`).join("")}</div>
+      <div class="pager"><span class="dots" aria-hidden="true">${slides.map(() => "<i></i>").join("")}</span><button type="button" class="cta" data-act="next">Next</button></div>`,
+    signup: () => `<div class="scroll">${mark}<h2>Sign up</h2><p class="sent">Goals go better with people around you.</p><form data-submit="signup" novalidate>${authInputs(true)}<p class="err" role="alert" hidden></p><button class="cta">Next</button></form>
+      ${social}<p class="terms">By signing up you agree to our <b>terms and conditions</b></p><p class="swap">Already have an account? <button type="button" data-act="to-login">Log in</button></p></div>`,
+    login: () => `<div class="scroll">${mark}<h2>Log in</h2><p class="sent">Welcome back. Your communities are waiting.</p><form data-submit="login" novalidate>${authInputs(false)}<p class="err" role="alert" hidden></p><button class="cta">Log in</button></form>
+      ${social}<p class="swap">New to Focus? <button type="button" data-act="to-signup">Sign up</button></p></div>`,
+    otp: () => `<div class="scroll">${mark}<h2>Check your email</h2><p class="sent">Enter the six-digit code we sent. For this demo it fills itself in.</p><form data-submit="otp" novalidate>
+      <div class="code">${[1, 2, 3, 4, 5, 6].map(i => `<input inputmode="numeric" maxlength="1" aria-label="Digit ${i}" autocomplete="off">`).join("")}</div><p class="err" role="alert" hidden></p><button class="cta">Confirm</button></form></div>`,
     home: () => `<header class="top"></header><div class="scroll list"></div>
-      <button type="button" class="fab" data-act="create" aria-label="New community">${ic("plus")}</button>
-      <div class="tabs" role="tablist" aria-label="Lists"><button type="button" role="tab" data-act="tab" data-tab="community">Community</button><button type="button" role="tab" data-act="tab" data-tab="ai">Ai Chats</button></div>`,
-    chat: id => { const c = comm(id); return `<header class="chat-top"><div><button type="button" class="icon" data-act="home" aria-label="Back to communities">${ic("back")}</button>${logo(c)}<h1 class="med">${esc(c.name)}</h1></div></header>
+      <div class="dock"><div class="tabs" role="tablist" aria-label="Lists"><button type="button" role="tab" data-act="tab" data-tab="community">${ic("people")}Community</button><button type="button" role="tab" data-act="tab" data-tab="ai">${ic("spark")}Ai Chats</button></div>
+      <button type="button" class="fab" data-act="create" aria-label="New community">${ic("plus")}</button></div>`,
+    chat: id => { const c = comm(id); return `${chatTop(c, "home", "Back to communities", c.members.length === 1 ? "1 member" : `${c.members.length} members`)}
       <div class="scroll log" role="log" aria-label="Messages" tabindex="0"></div>
-      <div class="compose"><button type="button" class="new med" data-act="new-goal">${ic("plus")}New</button><form class="write" data-submit="send"><input placeholder="Message" aria-label="Message" maxlength="400" autocomplete="off"><button aria-label="Send">${ic("send")}</button></form></div>`; },
-    goal: id => { const c = comm(id); return `<header class="chat-top"><div><button type="button" class="icon" data-act="close-goal" aria-label="Back to chat">${ic("back")}</button>${logo(c)}<h1 class="med">${esc(c.name)}</h1></div></header><form class="goal form" data-submit="announce" novalidate></form>`; },
-    aichat: id => { const c = comm(id); return `<header class="chat-top"><div><button type="button" class="icon" data-act="ai-back" aria-label="Back">${ic("back")}</button>${logo(c)}<div><h1 class="med">${esc(c.name)}</h1><p>Chat with Ai</p></div></div></header>
-      <div class="scroll log" role="log" aria-label="Conversation with Ai" tabindex="0"></div><div class="chips"></div>
-      <div class="compose"><button type="button" class="mic" data-act="speak" aria-label="Speak your goal">${ic("wave")}</button><form class="write" data-submit="ask"><input placeholder="Message" aria-label="Message to Ai" maxlength="300" autocomplete="off"><button aria-label="Send">${ic("send")}</button></form></div>`; }
+      <div class="compose"><button type="button" class="new" data-act="new-goal">${ic("plus")}New</button><form class="write" data-submit="send"><input placeholder="Message" aria-label="Message" maxlength="400" autocomplete="off"><button aria-label="Send">${ic("send")}</button></form></div>`; },
+    goal: id => `${chatTop(comm(id), "close-goal", "Back to chat", "New goal")}<form class="form" data-submit="announce" novalidate></form>`,
+    aichat: id => `${chatTop(comm(id), "ai-back", "Back", "Chat with Ai")}
+      <div class="scroll log" role="log" aria-label="Conversation with Ai" tabindex="0"></div><div class="chips drag"></div>
+      <div class="compose"><button type="button" class="mic" data-act="speak" aria-label="Speak your goal">${ic("wave")}</button><form class="write" data-submit="ask"><input placeholder="Message" aria-label="Message to Ai" maxlength="300" autocomplete="off"><button aria-label="Send">${ic("send")}</button></form></div>`
   };
+  const chatTop = (c, act, label, sub) => `<header class="chat-top"><button type="button" class="icon" data-act="${act}" aria-label="${label}">${ic("back")}</button>${logo(c, 40)}<div><h1>${esc(c.name)}</h1><p>${sub}</p></div></header>`;
 
   /* What happens once a screen is on the page */
   const ready = {
     splash: () => later(() => { if (S.view === "splash") go("intro", null, "fade"); }, 1900),
     intro: () => { drawSlides(); swipe($(".view:last-child .track")); },
-    otp: el => [..."482915"].forEach((n, i) => later(() => { const box = el.querySelectorAll(".otp input")[i]; if (el.isConnected && box && !box.value) box.value = n; }, 700 + i * 110)),
+    otp: el => [..."482915"].forEach((n, i) => later(() => { const box = el.querySelectorAll(".code input")[i]; if (el.isConnected && box && !box.value) box.value = n; }, 700 + i * 110)),
     home: () => drawHome(),
     chat: el => { drawLog(el); drawOwners(el); },
     goal: el => drawForm(el),
@@ -145,6 +151,7 @@
     $(".track", el).style.transform = `translateX(${-100 * S.slide}%)`;
     el.querySelectorAll(".slide").forEach((s, i) => { s.inert = i !== S.slide; });
     el.querySelectorAll(".dots i").forEach((d, i) => d.classList.toggle("on", i === S.slide));
+    $(".pager .cta", el).textContent = S.slide === slides.length - 1 ? "Get started" : "Next";
   }
   function slideTo(i) {
     if (i >= slides.length) return go("signup");
@@ -166,16 +173,38 @@
       : `${mark}<input data-set="find" value="${esc(S.find)}" placeholder="Search" aria-label="Search by name" autocomplete="off"><button type="button" class="icon" data-act="find-close" aria-label="Close search">${ic("close")}</button>`;
     $(".tabs", el).classList.toggle("two", ai);
     el.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", (b.dataset.tab === "ai") === ai));
-    $(".fab", el).hidden = ai;
+    $(".fab", el).classList.toggle("off", ai);
+    $(".fab", el).inert = ai;
     drawList();
   }
   function drawList() {
     const ai = S.tab === "ai", q = (S.find || "").trim().toLowerCase();
     const found = S.communities.filter(c => c.name.toLowerCase().includes(q));
-    $(".list", now()).innerHTML = found.map(c => ai
-      ? `<article class="card ai">${logo(c)}<button type="button" class="open med" data-act="open-ai" data-c="${c.id}">${esc(c.name)}</button>${ic("spark", `spark${S.ai[c.id]?.length ? " on" : ""}`)}</article>`
-      : `<article class="card">${logo(c)}<button type="button" class="open med" data-act="open" data-c="${c.id}">${esc(c.name)}</button>${c.active && c.members.length ? `<div class="who">${c.members.slice(0, 5).map(m => `<button type="button" data-act="person" data-c="${c.id}" data-m="${m.id}" aria-label="${esc(D.people[m.id])}${m.ring ? `, ${m.ring === "red" ? "overdue" : "due soon"}` : ""}">${face(m.id, m.ring || "")}</button>`).join("")}</div>` : ""}</article>`).join("")
-      || `<p class="none">Nothing called “${esc(S.find.trim())}”.</p>`;
+    $(".list", now()).innerHTML = (q ? "" : ai ? `<p class="lede">Bring a goal. Get checkpoints back.</p>` : myGoal() + behind()) + (found.map(ai ? aiRow : row).join("")
+      || `<p class="none">Nothing called “${esc(S.find.trim())}”.</p>`);
+  }
+  function row(c) {
+    const last = c.messages.at(-1), who = last && (last.from === "you" ? "You" : first(last.from));
+    const text = !last ? c.about || "No messages yet" : last.goal ? `${who} announced ${last.goal.name}` : `${who}: ${last.text}`;
+    return `<article class="card">${logo(c)}<div><button type="button" class="open" data-act="open" data-c="${c.id}">${esc(c.name)}</button><p>${esc(text)}</p></div>
+      <div class="side"><span>${last ? last.day === "Today" ? last.time : last.day : "New"}</span><span class="stack" aria-hidden="true">${c.members.slice(0, 3).map(m => face(m.id, m.ring || "")).join("")}${c.members.length > 3 ? `<i>+${c.members.length - 3}</i>` : ""}</span></div></article>`;
+  }
+  function aiRow(c) {
+    const plan = (S.ai[c.id] || []).findLast(m => m.plan)?.plan;
+    return `<article class="card">${logo(c)}<div><button type="button" class="open" data-act="open-ai" data-c="${c.id}">${esc(c.name)}</button><p>${plan ? `${esc(plan.title)}, ${totalLabel(plan.points)}` : "No plan yet"}</p></div><span class="spark${plan ? " on" : ""}">${ic("spark")}</span></article>`;
+  }
+  /* Your latest goal, with how far you are */
+  function myGoal() {
+    const all = S.communities.flatMap(c => c.messages.filter(m => m.goal && m.from === "you").map(m => ({ c, m }))).sort((a, b) => b.m.id - a.m.id);
+    if (!all.length) return "";
+    const { c, m: { goal: g } } = all[0], next = g.points.find(p => !p.done);
+    return `<article class="mine"><p>Your goal in ${esc(c.name)}</p><button type="button" class="open" data-act="open" data-c="${c.id}">${esc(g.name)}</button>${progress(g)}<p><span>${doneCount(g)} of ${g.points.length} done</span><span>${next ? `Next: ${esc(next.name)}` : "All done"}</span></p></article>`;
+  }
+  /* Everyone with a ring, once each, overdue first */
+  function behind() {
+    const late = S.communities.flatMap(c => c.members.filter(m => m.ring).map(m => ({ c, m }))).sort((a, b) => (a.m.ring === "yellow") - (b.m.ring === "yellow"));
+    const once = late.filter((x, i) => late.findIndex(y => y.m.id === x.m.id) === i);
+    return once.length ? `<h2>Needs a reminder</h2><div class="who drag">${once.map(({ c, m }) => `<button type="button" data-act="person" data-c="${c.id}" data-m="${m.id}" aria-label="${esc(D.people[m.id])}, ${m.ring === "red" ? "overdue" : "due soon"}">${face(m.id, m.ring)}<span>${esc(first(m.id))}</span><small class="${m.ring}">${m.ring === "red" ? "Overdue" : "Due soon"}</small></button>`).join("")}</div><h2>Communities</h2>` : "";
   }
 
   /* Community chat */
@@ -183,13 +212,13 @@
   function drawLog(el) {
     const c = comm(S.arg), log = $(".log", el);
     let last = "";
-    log.innerHTML = c.messages.map(m => { const d = m.day !== last ? day(m.day) : ""; last = m.day; return d + message(m); }).join("") || `<p class="empty">${esc(c.name)} is ready. Say hello, or tap New to announce the first goal.</p>`;
+    log.innerHTML = c.messages.map((m, i) => { const d = m.day !== last ? day(m.day) : ""; last = m.day; return d + message(m, c.messages[i - 1]); }).join("") || `<p class="empty">${esc(c.name)} is ready. Say hello, or tap New to announce the first goal.</p>`;
     toEnd(log, false);
   }
   function drawOwners(el) {
     const c = comm(S.arg), with_ = [...new Set(c.messages.filter(m => m.goal).map(m => m.from))];
     $(".owners", el)?.remove();
-    if (with_.length) $(".chat-top", el).insertAdjacentHTML("beforeend", `<div class="owners">${with_.map(id => `<button type="button" data-act="to-goal" data-m="${id}" aria-label="Show the goal from ${esc(D.people[id])}">${face(id)}</button>`).join("")}</div>`);
+    if (with_.length) $(".chat-top", el).insertAdjacentHTML("beforeend", `<div class="owners">${with_.slice(-3).map(id => `<button type="button" data-act="to-goal" data-m="${id}" aria-label="Show the goal from ${esc(D.people[id])}">${face(id)}</button>`).join("")}</div>`);
   }
   function post(id, from, text, extra = {}) {
     const c = comm(id);
@@ -200,7 +229,7 @@
       const log = $(".log", now());
       $(".empty", log)?.remove();
       $(".wait", log)?.remove();
-      log.insertAdjacentHTML("beforeend", (newDay ? day("Today") : "") + message(m));
+      log.insertAdjacentHTML("beforeend", (newDay ? day("Today") : "") + message(m, c.messages.at(-2)));
       if (m.goal) drawOwners(now());
       toEnd(log);
     } else if (from !== "you") {
@@ -211,7 +240,7 @@
   }
   function reply(id, who, text, wait = 900) {
     later(() => {
-      if (showing("chat", id) && !$(".wait", now())) { const log = $(".log", now()); log.insertAdjacentHTML("beforeend", typing(first(who))); toEnd(log); }
+      if (showing("chat", id) && !$(".wait", now())) { const log = $(".log", now()); log.insertAdjacentHTML("beforeend", typing(first(who), who)); toEnd(log); }
       later(() => post(id, who, text), 1200);
     }, wait);
   }
@@ -223,9 +252,10 @@
   /* Goal form */
   function drawForm(el = now()) {
     const f = formOf(S.arg);
-    $(".form", el).innerHTML = `<header><input data-set="form.name" value="${esc(f.name)}" placeholder="Goal Name" aria-label="Goal name" maxlength="40" autocomplete="off"><button type="button" class="ask" data-act="ask-ai">${ic("spark", "")}Ask Ai</button></header>
-      <div class="inner"><ul class="points">${pointInputs(f.points, "form")}</ul>
-      <div class="extras"></div><button class="cta">Announce</button></div>`;
+    $(".form", el).innerHTML = `<div class="scroll"><header><input data-set="form.name" value="${esc(f.name)}" placeholder="Goal Name" aria-label="Goal name" maxlength="40" autocomplete="off"></header>
+      <button type="button" class="ask" data-act="ask-ai">${ic("spark")}<span>Ask Ai<small>Break this goal into checkpoints</small></span></button>
+      <div class="block"><h2>Checkpoints${f.points.length < 8 ? `<button type="button" class="more" data-act="add-point">Add checkpoint</button>` : ""}</h2><ul class="points">${pointInputs(f.points, "form")}</ul></div>
+      <div class="block extras"></div></div><button class="cta">Announce</button>`;
     drawExtras(el);
     lightAsk(el);
   }
@@ -235,8 +265,7 @@
     if (!box) return;
     box.innerHTML = S.recording
       ? `<button type="button" class="rec" data-act="voice" aria-label="Stop recording">${ic("wave")}<span>Recording <span class="t">0:00</span>. Tap to stop</span></button>`
-      : (f.voice ? `${player(f.voice, "form")}<button type="button" class="more" data-act="voice-remove">Remove</button>` : `<button type="button" data-act="voice">${ic("wave")}Add a voice note</button>`)
-        + (f.points.length < 8 && !f.voice ? `<button type="button" class="more" data-act="add-point">Add checkpoint</button>` : "");
+      : (f.voice ? `${player(f.voice, "form")}<button type="button" class="more" data-act="voice-remove">Remove</button>` : `<button type="button" data-act="voice">${ic("wave")}Add a voice note</button>`);
   }
   let recTimer;
   function stopRecording() {
@@ -250,7 +279,7 @@
   /* AI chat */
   function drawAi(el = now()) {
     const c = comm(S.arg), list = S.ai[c.id] || [], log = $(".log", el);
-    log.innerHTML = list.map(m => aiMessage(m, c)).join("") || `<div class="empty">${ic("spark", "")}<p>Tell me your goal and how long you have. I'll break it into checkpoints.</p></div>`;
+    log.innerHTML = list.map(m => aiMessage(m, c)).join("") || `<div class="empty"><span class="spark on">${ic("spark")}</span><p>Tell me your goal and how long you have. I'll break it into checkpoints.</p></div>`;
     drawChips(el);
     toEnd(log, false);
   }
@@ -280,12 +309,12 @@
 
   /* ---------- Sheets ---------- */
   let opener;
-  function openSheet(name, html, under = false) {
+  function openSheet(name, html) {
     closeSheet(true);
     opener = document.activeElement;
     S.sheet = name;
     now().inert = true;
-    views.insertAdjacentHTML("beforeend", `<div class="veil${under ? " under" : ""}" data-act="veil"><div class="sheet ${name}" role="dialog" aria-modal="true" tabindex="-1">${html}</div></div>`);
+    views.insertAdjacentHTML("beforeend", `<div class="veil" data-act="veil"><div class="sheet ${name}" role="dialog" aria-modal="true" tabindex="-1">${html}</div></div>`);
     $(".sheet").focus({ preventScroll: true });
     track();
   }
@@ -299,10 +328,10 @@
   const shut = `<button type="button" class="shut" data-act="shut" aria-label="Close">${ic("close")}</button>`;
   function createSheet() {
     S.draft = { name: "", about: "", color: 0, find: "", members: [] };
-    openSheet("create", `<header><h2 class="med">New Community</h2>${shut}</header>
+    openSheet("create", `<header><h2>New Community</h2>${shut}</header>
       <div class="about"><button type="button" class="logo" data-act="recolor" aria-label="Change the picture's color"></button><div><input data-set="draft.name" placeholder="Community name" aria-label="Community name" maxlength="32" autocomplete="off"><input data-set="draft.about" placeholder="Description" aria-label="Description" maxlength="60" autocomplete="off"></div></div>
       <h3>Add members</h3><input class="find" data-set="draft.find" placeholder="Search members" aria-label="Search members" autocomplete="off"><div class="pick"></div>
-      <button type="button" class="cta" data-act="create-done">Create</button>`, true);
+      <button type="button" class="cta" data-act="create-done">Create</button>`);
     drawDraft();
   }
   function drawDraft() {
@@ -310,7 +339,7 @@
     pic.style.setProperty("--c", COLORS[d.color]);
     pic.textContent = badge(d.name);
     const people = Object.keys(D.people).filter(id => id !== "you" && D.people[id].toLowerCase().includes(q));
-    $(".pick").innerHTML = people.map(id => { const on = d.members.includes(id); return `<button type="button" data-act="pick" data-m="${id}" aria-pressed="${on}" aria-label="${esc(D.people[id])}"><span>${face(id)}<em>${ic(on ? "minus" : "plus")}</em></span><small>${esc(D.people[id])}</small></button>`; }).join("") || `<p>No one called “${esc(d.find.trim())}”.</p>`;
+    $(".pick").innerHTML = people.map(id => { const on = d.members.includes(id); return `<button type="button" data-act="pick" data-m="${id}" aria-pressed="${on}" aria-label="${esc(D.people[id])}"><span>${face(id)}<em>${ic(on ? "check" : "plus")}</em></span><small>${esc(first(id))}</small></button>`; }).join("") || `<p>No one called “${esc(d.find.trim())}”.</p>`;
   }
 
   /* ---------- Taps ---------- */
@@ -342,7 +371,7 @@
     },
 
     alerts: () => {
-      openSheet("alerts", `<header><h2 class="med">Notifications</h2>${shut}</header><ul>${S.alerts.slice(0, 8).map(a => `<li><button type="button" data-act="open" data-c="${a.c}">${face(a.who)}<span><b>${esc(first(a.who))}</b> ${esc(a.text)}</span></button></li>`).join("")}</ul>`);
+      openSheet("alerts", `<header><h2>Notifications</h2>${shut}</header><ul>${S.alerts.slice(0, 8).map(a => `<li><button type="button" data-act="open" data-c="${a.c}">${face(a.who)}<span><b>${esc(first(a.who))}</b> ${esc(a.text)}</span></button></li>`).join("")}</ul>`);
       S.unread = false;
       $(".top .dot")?.remove();
     },
@@ -355,8 +384,8 @@
       const { c: id, m: who } = b.dataset, m = comm(id).members.find(x => x.id === who), step = m.due;
       m.ring = null;
       closeSheet();
-      drawHome();
       post(id, "you", `Hey ${first(who)}, how is ${step} going? You've got this.`);
+      drawHome();
       reply(id, who, D.replies.reminder.replace("{step}", step), 1500);
       toast(`Reminder sent to ${first(who)}`);
     },
@@ -378,7 +407,7 @@
     "voice-remove": () => { formOf(S.arg).voice = 0; drawExtras(); },
     "ask-ai": () => {
       const name = formOf(S.arg).name.trim();
-      if (!name) return fail($(".goal header input"), "Name your goal first.");
+      if (!name) return fail($(".form header input"), "Name your goal first.");
       S.aiFrom = "form";
       go("aichat", S.arg);
       ask(S.arg, `How to break down this goal: ${name}`, { title: name });
@@ -427,7 +456,7 @@
   const submits = {
     signup: f => checkAccount(f) && go("otp"),
     login: f => checkAccount(f) && go("home"),
-    otp: f => { const boxes = [...f.querySelectorAll(".otp input")], gap = boxes.find(b => !/^\d$/.test(b.value)); gap ? oops(f, "Enter all six digits.", gap) : go("home"); },
+    otp: f => { const boxes = [...f.querySelectorAll(".code input")], gap = boxes.find(b => !/^\d$/.test(b.value)); gap ? oops(f, "Enter all six digits.", gap) : go("home"); },
     send: f => {
       const input = $("input", f), text = input.value.trim(), id = S.arg;
       if (!text) return;
@@ -471,7 +500,7 @@
   app.addEventListener("input", e => {
     const el = e.target, path = el.dataset.set;
     el.classList.remove("bad"); el.removeAttribute("aria-invalid");
-    if (el.closest(".otp")) { el.value = el.value.replace(/\D/g, ""); if (el.value) el.nextElementSibling?.focus(); return; }
+    if (el.closest(".code")) { el.value = el.value.replace(/\D/g, ""); if (el.value) el.nextElementSibling?.focus(); return; }
     if (!path) return;
     if (path === "find") { S.find = el.value; return drawList(); }
     const [where, ...keys] = path.split("."), key = keys.pop(), obj = keys.reduce((o, k) => o[k], find(where));
@@ -499,7 +528,7 @@
     else if (e.key === "Escape" && S.find !== null && S.view === "home") acts["find-close"]();
     /* Enter in the goal form moves on to the next field: announcing is a deliberate tap */
     else if (e.key === "Enter" && e.target.matches?.("#app .form input, #app .create input, #app .plan input")) { e.preventDefault(); nextField(e.target); }
-    else if (e.key === "Backspace" && e.target.matches?.(".otp input") && !e.target.value) e.target.previousElementSibling?.focus();
+    else if (e.key === "Backspace" && e.target.matches?.(".code input") && !e.target.value) e.target.previousElementSibling?.focus();
   });
   function nextField(el) {
     const all = [...el.closest(".form,.create,.plan").querySelectorAll("input")], next = all[all.indexOf(el) + 1];
@@ -527,6 +556,17 @@
     $("use", b).setAttribute("href", on ? "#i-pause" : "#i-play");
     b.setAttribute("aria-label", on ? "Stop voice note" : `Play voice note, ${sec} seconds`);
   }
+
+  /* Rows that run off the side can be dragged with a mouse. A drag doesn't count as a tap. */
+  let drag;
+  app.addEventListener("pointerdown", e => { const row = e.pointerType === "mouse" && e.target.closest(".drag"); drag = row ? { row, x: e.clientX, from: row.scrollLeft, moved: false } : null; });
+  app.addEventListener("pointermove", e => {
+    if (!drag || !e.buttons) return;
+    const by = e.clientX - drag.x;
+    if (Math.abs(by) > 5) drag.moved = true;
+    if (drag.moved) drag.row.scrollLeft = drag.from - by;
+  });
+  app.addEventListener("click", e => { if (drag?.moved) { e.stopPropagation(); e.preventDefault(); } drag = null; }, true);
 
   let toastTimer;
   function toast(text) {

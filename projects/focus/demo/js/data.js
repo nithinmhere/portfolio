@@ -14,13 +14,13 @@ window.DATA = {
   /* ring: red = overdue, yellow = due soon. "due" is the checkpoint the reminder is about.
      active: someone has a goal running, so the home card shows the members. */
   communities: [
-    { id: "uiux", name: "UIUX Study", about: "Learning UI/UX design together", topic: "uiux", color: "#fff500", active: true,
+    { id: "uiux", name: "UIUX Study", about: "Learning UI/UX design together", topic: "uiux", color: "#fff04a", active: true,
       members: [{ id: "nithin", ring: "red", due: "Color Theory" }, { id: "liya", ring: "yellow", due: "Typography" }, { id: "helen", ring: "yellow", due: "Wireframes" }, { id: "arjun" }, { id: "jason" }],
       messages: [["you", "Hey, wassup guys. How's everybody's UIUX going?", "4:45 pm"], ["liya", "Good! Color theory is done, I start typography tomorrow.", "4:46 pm"], ["you", "Nice. I'm still deciding what to focus on.", "4:48 pm"], ["liya", "Announce a goal here. We'll keep you on it.", "4:49 pm"]] },
-    { id: "weight", name: "Weightloss Challenge", about: "Small steps, every day", topic: "weight", img: "weightloss",
+    { id: "weight", name: "Weightloss Challenge", about: "Small steps, every day", topic: "weight", img: "group-weightloss",
       members: [{ id: "sara" }, { id: "helen" }, { id: "arjun" }],
       messages: [["sara", "Evening walk done. Who else got out today?", "7:10 pm"], ["arjun", "Me! 40 minutes with the dog.", "7:18 pm"]] },
-    { id: "python", name: "Python Study", about: "From syntax to a first project", topic: "code", img: "liya", active: true,
+    { id: "python", name: "Python Study", about: "From syntax to a first project", topic: "code", img: "group-python", active: true,
       members: [{ id: "jason", ring: "red", due: "Data Structures" }, { id: "liya", ring: "yellow", due: "Algorithms" }, { id: "helen" }],
       messages: [["helen", "Dictionaries finally make sense.", "2:05 pm"], ["liya", "Try the word count exercise next, it's a fun one.", "2:12 pm"]] },
     { id: "fitness", name: "60 days Fitness Challenge", about: "Sixty days, no excuses", topic: "fitness", color: "#cad5ff", active: true,
