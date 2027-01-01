@@ -65,7 +65,7 @@ addEventListener("DOMContentLoaded", () => {
       href: "projects/eventzy/case-study/index.html",
       demo: "projects/eventzy/demo/index.html",
       img: "assets/images/eventzy_billboard.webp",
-      alt: "Ticket-shaped Eventzy billboard on a tree-lined street, with a singer in silhouette and the headline Host it. Manage it. Be there.",
+      alt: "Eventzy digital billboard in a grey studio, with a performer at a microphone, the orange ticket logo and the headline Host it. Manage it. Be there.",
       desc: "An event hosting and management platform for both sides of the ticket. Organizers create events and track sales, and attendees find concerts, theatre, food events and meetups to book."
     },
     {
