@@ -21,8 +21,8 @@
 }
 
 addEventListener("DOMContentLoaded", () => {
-  /* More selected work, most important first. "size" sets how much room a project gets (lead, large or medium in
-     one row, wide for a row of its own; see "More work" in style.css). Add href to a project once it has a case study to open, and demo once it has an interactive demo. */
+  /* More selected work, most important first. "size" sets how much room a project gets (lead, large or medium;
+     see "More work" in style.css). Add href to a project once it has a case study to open, and demo once it has an interactive demo. */
   const projects = [
     {
       name: "Eventzy",
@@ -49,15 +49,6 @@ addEventListener("DOMContentLoaded", () => {
       img: "assets/images/whatsapp_casestudy.png",
       alt: "Phone showing a New group screen with a Group type dialog: permanent, or temporary for 24 hours, 7 days or 90 days",
       desc: "A feature concept for a messaging app: group chats that close themselves after 24 hours, 7 days or 90 days."
-    },
-    {
-      name: "Pinpoint",
-      size: "wide",
-      href: "projects/pinpoint/case-study/index.html",
-      demo: "projects/pinpoint/demo/index.html",
-      img: "assets/images/pinpoint_casestudy.webp",
-      alt: "Four 3D bodies, female and male, with pain marked on the knee, the back, the shoulder and down a leg",
-      desc: "A healthcare concept: a 3D body chart that lets doctors mark where it hurts, explain it to the patient, and follow it from visit to visit."
     }
   ];
 
