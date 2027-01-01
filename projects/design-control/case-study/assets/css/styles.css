@@ -56,6 +56,7 @@
 .case .tile { overflow: hidden; padding: 6%; background: var(--tone); }
 .case .wide .tile { padding: 5.5% 8%; }
 .case .open .tile { padding-bottom: 0; }
+.case .plate.full .tile { padding: 0; background: #98a1ae; }   /* a mockup picture that fills its tile; the colour is its wall, until it loads */
 .case .violet { --tone: var(--violet); }
 .case .peach { --tone: var(--peach); }
 .case .grey { --tone: var(--grey); }

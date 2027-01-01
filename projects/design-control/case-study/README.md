@@ -31,8 +31,11 @@ The tablet around it is drawn in CSS (`.tablet` in `styles.css`), landscape on d
 
 ## Adding screenshots
 
-The hero monitor shows `hero-design-inputs.webp`, a 3200 × 1800 capture of the Design Inputs register in `../demo`
-(sample project, fictional data). Replace that file with another 16:9 image to change it.
+The hero is the same mockup as the Design Control card on the home page: `assets/images/design_control_mockup.webp` in the
+portfolio's root folder. Replacing that file changes both.
+
+The tablet in the "Interactive demo" section shows `hero-design-inputs.webp` before the demo starts: a 3200 × 1800 capture of
+the Design Inputs register in `../demo` (sample project, fictional data). Replace that file with another 16:9 image to change it.
 
 The four "Key design decisions" screens are captures of `../demo` (demo data, fictional), 3200 px wide:
 `decision-planning.webp`, `decision-inputs.webp`, `decision-review.webp`, `decision-approvals.webp`.
