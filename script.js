@@ -77,55 +77,6 @@ addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".yr").forEach(el => { el.textContent = Math.max(2027, new Date().getFullYear()); });
 });
 
-/* Design Control: point at a phase to read about it. Wording follows projects/design-control/case-study/assets/js/data.js */
-addEventListener("DOMContentLoaded", () => {
-  const phases = [
-    /* [name, page in case-study/gates, what happens] */
-    ["Planning", "design-planning", "Scope, team, milestones and approvers are set before any design work begins."],
-    ["Inputs", "design-input", "Requirements become testable records, each with acceptance criteria."],
-    ["Outputs", "design-output", "Inputs turn into measurable specifications, drawings, builds and labels."],
-    ["Verification", "design-verification", "Tests prove that outputs meet inputs, and every run is kept, including the failed ones."],
-    ["Validation", "design-validation", "The finished device is checked against user needs and its intended use."],
-    ["Transfer", "design-transfer", "The approved design is confirmed ready for manufacturing, then handed over."],
-    ["Post-market", "post-market-surveillance", "The device is monitored after launch, and real-world findings feed back into design."]
-  ];
-  const rail = document.querySelector(".rail"), panel = document.querySelector(".phase");
-  const buttons = [...rail.querySelectorAll("button")];
-  const put = (name, text) => { panel.querySelector(name).textContent = text; };
-  const show = at => {
-    if (buttons[at].getAttribute("aria-pressed") === "true") return;
-    const [name, page, what] = phases[at];
-    buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === at));
-    put(".phase-what", what);
-    put(".phase-link", "See " + name);
-    panel.querySelector("a").href = "projects/design-control/case-study/gates/" + page + ".html";
-    panel.classList.remove("swap");
-    void panel.offsetWidth;   /* restarts the entrance */
-    panel.classList.add("swap");
-  };
-  /* The mouse only has to rest on a phase. A pointer heading right is on its way to the link, so the phases it
-     crosses don't take over. On narrow screens the link is above the list and every way there crosses it, so
-     there, and with touch and keyboard, a phase is picked with a click, a tap or Enter. */
-  const beside = matchMedia("(min-width:901px)");
-  let wait, x = 0, y = 0;
-  buttons.forEach((button, at) => {
-    const rest = () => { clearTimeout(wait); wait = setTimeout(show, 90, at); };
-    button.addEventListener("pointerenter", e => {
-      if (e.pointerType !== "mouse" || !beside.matches) return;
-      x = e.clientX; y = e.clientY;
-      rest();
-    });
-    button.addEventListener("pointermove", e => {
-      if (e.pointerType !== "mouse" || !beside.matches) return;
-      const right = e.clientX - x, down = Math.abs(e.clientY - y);
-      x = e.clientX; y = e.clientY;
-      if (right > down / 2) rest();   /* starts the wait again */
-    });
-    button.addEventListener("pointerleave", () => clearTimeout(wait));
-    button.addEventListener("click", () => show(at));
-  });
-});
-
 /* Smooth scrolling for the mouse wheel and the in-page links (Lenis, MIT, in assets/vendor/lenis).
    Touch scrolling stays native, and Lenis steps aside when the visitor prefers reduced motion. */
 addEventListener("DOMContentLoaded", () => {

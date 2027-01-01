@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nithin Mohan portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean editorial style. The white opening screen introduces the designer with a serif headline, an abstract silk image and a short text, which an AI appears to draft while the designer directs it into its final layout. The rest of the page keeps that layout: headlines ending on a centre line, square flat tiles and small captions with orange arrows. The page then embeds an animated, video-like walkthrough of a medical device design-controls app, followed by its seven phases, a document-control project, more projects, and contact. Also known as a designer portfolio, personal site or case study page.">
+<meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean editorial style. The white opening screen introduces the designer with a serif headline, an abstract silk image and a short text, which an AI appears to draft while the designer directs it into its final layout. The rest of the page keeps that layout: headlines ending on a centre line, square flat tiles and small captions with orange arrows. The page then embeds an animated, video-like walkthrough of a medical device design-controls app, followed by a document-control project, more projects, and contact. Also known as a designer portfolio, personal site or case study page.">
 <meta name="description" content="Nithin Mohan — UI/UX designer and front-end developer creating experiences with code and creativity.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -40,7 +40,8 @@
 </header>
 
 <main>
-  <!-- Every section is drawn like the hero: a line down the middle of the page, a headline that ends on it, and flat tiles hung from it -->
+  <!-- Every section is drawn like the hero: a line down the middle of the page, a headline that ends on it, and flat tiles hung from it.
+       The major project is the exception: text on the left, and a tile on the right that runs off the page -->
 
   <!-- Hero, which is also the about section. This is the finished version. hero.js plays how it was made each time the page loads: an AI drafts it,
        Nithin directs it, and these same elements end up where they are here. Without the script, or with reduced motion, it just shows. -->
@@ -57,41 +58,16 @@
   </section>
 
   <section id="design-control" aria-labelledby="dc-title">
-    <div class="duo">
-      <div class="strip"><p>Major project</p><p>Healthcare<br>Web app<br>UI/UX</p></div>
-      <h2 class="title" id="dc-title">Design Control</h2>
-      <div class="side">
-        <p class="sub">Design Control is a module within an eQMS platform that helps medical device design and manufacturing organizations manage the entire product development lifecycle, from initial planning through to market release.</p>
-        <p class="links"><a class="btn solid" href="projects/design-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View Design Control case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
-          <a class="btn outline" href="projects/design-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Design Control">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
-      </div>
+    <div class="strip"><p>Major project</p><p>Healthcare<br>Web app<br>UI/UX</p></div>
+    <h2 class="title" id="dc-title">Design <br>Control</h2>
+    <div class="side">
+      <p class="sub">Design Control is a module within an eQMS platform that helps medical device design and manufacturing organizations manage the entire product development lifecycle, from initial planning through to market release.</p>
+      <p class="links"><a class="btn solid" href="projects/design-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View Design Control case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+        <a class="btn outline" href="projects/design-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Design Control">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
     </div>
-
     <!-- Reusable walkthrough component: see design-control-demo/README.md. -->
-    <div class="stage"><div class="stage-in">
+    <div class="stage">
       <iframe class="dc-embed" scrolling="no" src="design-control-demo/index.html" title="Design Control walkthrough: an animated tour of the app, step by step"></iframe>
-    </div></div>
-
-    <!-- Seven phases. script.js swaps the sentence and link when a phase is picked; the first one is written out here -->
-    <div class="duo phases">
-      <h3 class="title">The entire workflow was divided into seven distinct phases for an easier user experience.</h3>
-      <div class="phase" aria-live="polite">
-        <p class="phase-what">Scope, team, milestones and approvers are set before any design work begins.</p>
-        <p class="links"><a href="projects/design-control/case-study/gates/design-planning.html" target="_blank" rel="noopener"><span class="phase-link">See Planning</span><svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
-      </div>
-      <ol class="rail">
-        <li><button type="button" aria-pressed="true">Planning</button></li>
-        <li><button type="button" aria-pressed="false">Inputs</button></li>
-        <li><button type="button" aria-pressed="false">Outputs</button></li>
-        <li><button type="button" aria-pressed="false">Verification</button></li>
-        <li><button type="button" aria-pressed="false">Validation</button></li>
-        <li><button type="button" aria-pressed="false">Transfer</button></li>
-        <li><button type="button" aria-pressed="false">Post-market</button></li>
-      </ol>
-      <ul class="facts">
-        <li><h3>Clear ownership</h3><p>Clearly defined roles and responsibilities ensure every reviewer and approver knows what is expected of them at each phase of the project.</p></li>
-        <li><h3>Full traceability</h3><p>Records are interconnected across phases, with a traceability matrix providing a clear view of linked records and their relationships throughout the project.</p></li>
-      </ul>
     </div>
   </section>
 

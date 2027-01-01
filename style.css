@@ -173,30 +173,37 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .prompt button{border-radius:8px}
 .front .prompt button:hover{text-decoration:underline;text-underline-offset:3px}
 
-/* Design Control. The walkthrough lives in design-control-demo/ and is embedded here. --f is the frame's width. */
-.front .stage{container-type:inline-size;margin:clamp(36px,4.6vw,88px) var(--edge) 0}
-/* On short windows the frame gives way, so the laptop and its controls fit on one screen under the top bar. The 266px are the bar (60),
-   the laptop's drop (16), the controls and caption (166) and a little air (24); --air is some more, on larger windows. It stops at 720px, where the app is still readable. */
-.front .stage-in{--air:clamp(20px,min(5cqw,5svh),88px);--f:min(76cqw,1248px,max(720px,(100svh - 266px - var(--air))/.582 + 48px))}
-.front .dc-embed{display:block;position:relative;width:var(--f);margin-inline:auto;border:0;aspect-ratio:1200/860;background:transparent}
+/* Design Control, the major project. It leaves the middle line: the text is a column on the left, label and headline at the top and the rest at
+   the bottom, and the walkthrough (design-control-demo/, embedded) plays on a warm tile that runs off the right edge of the page.
+   --py is the space above and below, --air the space between the tile's edge and the laptop. */
+#design-control{--py:clamp(56px,6vw,120px);--air:clamp(20px,2.3vw,48px);display:grid;grid-template:"strip stage" auto "title stage" auto "side stage" 1fr/clamp(300px,23vw,450px) minmax(0,1fr);column-gap:clamp(32px,3vw,72px);padding-block:var(--py);padding-left:var(--edge);scroll-margin-top:calc(-12px - var(--py))}   /* links to it land on the tile, not on the space above */
+#design-control .strip{grid-area:strip;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(28px,3.2vw,64px)}
+#design-control .title{grid-area:title;justify-self:start;margin:0 0 32px -.03em;font-size:clamp(68px,6.7vw,136px);line-height:.97;text-align:left}
+#design-control .side{grid-area:side;align-self:end;padding-top:0}
+#design-control .sub{font-size:clamp(17px,1.25vw,24px)}
+#design-control .stage{grid-area:stage;display:flex;align-items:center;padding:var(--air) calc(var(--air)/2);background:linear-gradient(#ffc6a3,#fff1e8 70%)}   /* pale at the bottom, where the controls and captions have to be read */
+/* On short windows the laptop gives way, so the tile fits on one screen under the top bar. The 274px are the bar (60), the controls and caption
+   with the laptop's drop (182) and a little room around the tile (32). It stops at 720px, where the app is still readable. */
+.front .dc-embed{display:block;width:min(100%,1248px,max(720px,(100svh - 274px - 2*var(--air))/.582 + 48px));margin-inline:auto;border:0;aspect-ratio:1200/860;background:transparent}
+/* No room for both side by side: the text goes on top, and the tile takes the full width */
+@media (max-width:1100px){
+  #design-control{grid-template:"strip strip" auto "title side" auto "stage stage" auto/minmax(0,1fr) minmax(0,1fr);column-gap:0;padding-left:0}
+  #design-control>:not(.stage){margin-inline:var(--edge)}
+  #design-control .side{margin-left:0}
+  #design-control .stage{margin-top:clamp(32px,4.6vw,56px)}
+}
+@media (max-width:900px){
+  #design-control{grid-template:"strip" auto "title" auto "side" auto "stage" auto/minmax(0,1fr)}
+  #design-control .title{margin-bottom:clamp(16px,3vw,26px);font-size:min(19vw,120px)}
+  #design-control .side{margin-left:var(--edge)}
+  #design-control .stage{padding-inline:0}
+}
+/* The list of gates that closes each Design Control gate page (drawn in its case study's main.js) */
 .front .phases{margin-top:clamp(80px,9vw,176px)}
 .front .phase{grid-area:2/1;justify-self:end;margin:clamp(14px,1.4vw,28px) var(--mid) 0 0;text-align:right}
 .front .phase-what{max-width:25em;min-height:2.9em;font-size:clamp(17px,1.25vw,24px);line-height:1.42}
 .front .phase .links{justify-content:flex-end;padding-top:0}
 .front .rail{grid-area:2/2;margin:0;padding:0;list-style:none}
-.front .rail button{display:block;width:100%;padding:0;border:0;background:none;color:#8a8a8f;font:400 clamp(36px,3.5vw,76px)/1.16 var(--serif);letter-spacing:-.018em;text-align:left;cursor:pointer;transition:color .3s}
-.front .rail button:hover,.front .rail [aria-pressed=true]{color:var(--ink)}
-.front .phases .facts{grid-area:3/2;margin-top:clamp(40px,4.4vw,84px)}
-/* On the homepage the headline is a small label on the left edge, like the ones that open each project, and the text stands
-   at the top right, beside the list, in line with the second fact below. The case study's gate pages keep the layout above. */
-#design-control .phases{align-items:baseline}
-#design-control .phases .title{grid-area:1/1;justify-self:start;max-width:22em;margin:0;font:500 14px/20px var(--body);letter-spacing:0;text-align:left;text-wrap:pretty}
-#design-control .phase{grid-area:1/2;width:calc(50% - clamp(10px,1.2vw,24px));margin:0;text-align:left}
-#design-control .phase-what{min-height:4.3em}
-#design-control .phase .links{justify-content:flex-start}
-#design-control .rail{grid-area:1/2;justify-self:start}   /* only as wide as the names, so the way from a name to the text is clear */
-#design-control .rail button{width:fit-content;font-size:clamp(28px,2.4vw,52px);line-height:1.25}
-#design-control .phases .facts{grid-area:2/2}
 
 /* Document Control: one document, three people. .relay is the violet stage: the names on top, then a tablet with the app as
    whoever is picked sees it, and a paper copy that collects their signatures. Sizes in the scene are in cqw, so it scales as one picture. */
@@ -344,15 +351,8 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
   .front .duo>*{grid-area:auto!important}
   .front .title{justify-self:start;margin:0 0 clamp(16px,3vw,26px);font-size:min(11.3vw,72px);text-align:left}
   .front .strip{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(32px,7vw,56px)}
-  .front .stage-in{--f:min(100cqw,1248px)}
   .front .phase{justify-self:start;margin:0 0 20px;text-align:left}
   .front .phase .links{justify-content:flex-start}
-  .front .rail button{font-size:min(10vw,56px)}
-  #design-control .phases .title{margin-bottom:20px}
-  #design-control .phase{width:auto;margin-bottom:20px}
-  #design-control .phase-what{min-height:2.9em}
-  #design-control .rail{justify-self:stretch}
-  #design-control .rail button{width:100%;min-height:44px;font-size:min(7.6vw,42px)}
   /* About: headline, photo, text. The photo starts on the left and gets sent to the right. */
   .front #about{padding-top:20px}
   .front .opening .me{padding-top:calc(10px + clamp(32px,8vw,64px))}
@@ -446,13 +446,12 @@ h1 .w>span{display:inline-block;padding-bottom:.2em;transform-origin:0 100%}
   .anim .front .shot.seen{clip-path:none;animation:unveil 1.3s var(--ease) both}
   /* The hero is on screen from the start, so keep it out of sight until hero.js has cleared it for the first draft */
   .anim:not(.go) .opening .me{visibility:hidden}
-  .phase.swap>*{animation:up .5s var(--ease)}
   .busy .halo::before,.busy .halo::after{animation:turn 3.2s linear infinite}
   .prompt:not(.busy) .say:empty::after{animation:blink 1.1s steps(1) infinite}
   .busy .reply::before{animation:quarter .8s steps(4) infinite}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.front .topbar nav li,.front .mail,.shot img,.ne,.rail button{transition:none}
+  .btn,.front .topbar nav li,.front .mail,.shot img,.ne{transition:none}
   .front a:hover>.shot img,.front a:hover>.ne{transform:none}
 }
