@@ -1,0 +1,64 @@
+/* Eventzy — Reports. Tabs come from events.css; the totals and table from bookings.css. Both load first. */
+.rp-tools .sortsel{margin-left:0;width:15rem}
+.rp-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.rp-chips button{display:inline-flex;align-items:center;gap:.5rem;min-height:2.25rem;padding:0 .75rem 0 .875rem;border:1px solid var(--acc);border-radius:999px;background:var(--acc-soft);font-size:max(12px,.8125rem);font-weight:500;cursor:pointer}
+.rp-chips button:hover{background:var(--quiet-hover)}
+.rp-chips .i{width:.875rem;height:.875rem;stroke-width:2.4}
+.rp-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+.rp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1rem}
+.rp-grid .card{display:flex;flex-direction:column}
+
+/* Bars: every one is a button that filters the report. One color, since they all show the same measure. */
+.rp-bars,.rp-cols{margin:0;padding:0;list-style:none}
+.rp-bars{display:grid;gap:.125rem;margin-inline:-.5rem}
+.rp-bars button{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 5.75rem;align-items:center;gap:.75rem;width:100%;min-height:2.5rem;padding:0 .5rem;border:0;border-radius:.625rem;background:none;font-size:max(12px,.875rem);text-align:left;cursor:pointer}
+.rp-track{display:block;height:1.125rem}
+.rp-track i{display:block;height:100%;border-radius:0 .25rem .25rem 0;background:var(--acc);transition:width .25s}
+.rp-val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rp-val small{display:inline-block;min-width:2.5rem;font-size:max(11px,.75rem);font-weight:400;color:var(--mute)}
+.rp-cols{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem;min-height:13rem}
+.rp-cols li{display:flex}
+.rp-cols button{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:.375rem;width:100%;padding:.375rem 0;border:0;border-radius:.625rem;background:none;font-size:max(12px,.8125rem);cursor:pointer}
+.rp-cols .rp-track{order:1;display:flex;align-items:end;width:min(60%,2.5rem);height:100%}
+.rp-cols .rp-track i{width:100%;border-radius:.25rem .25rem 0 0;transition:height .25s}
+.rp-cols .rp-name{order:2;color:var(--mute)}
+.rp-cols .rp-val small{display:none}
+:is(.rp-bars,.rp-cols) button:hover{background:var(--hover)}
+:is(.rp-bars,.rp-cols) button:hover i{background:var(--acc-hi)}
+:is(.rp-bars,.rp-cols) button[aria-pressed=true]{background:var(--acc-soft)}
+.picked button[aria-pressed=false] i{opacity:.35}
+
+/* Table */
+.rp-scroll{overflow-x:auto}
+.rp th button{display:inline-flex;align-items:center;gap:.25rem;min-height:2.25rem;padding:0;border:0;background:none;font-size:inherit;font-weight:600;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.rp th.num button{flex-direction:row-reverse}
+.rp th button:hover,.rp th[aria-sort] button{color:var(--ink)}
+.rp th .i{width:.8125rem;height:.8125rem;stroke-width:2.4;visibility:hidden}
+.rp th[aria-sort] .i{visibility:visible}
+.rp th{padding-bottom:.25rem}
+.rp td{white-space:nowrap}
+.rp td:last-child,.rp th:last-child{text-align:right}
+.rp .num{font-weight:400}
+.rp tr[data-on] td{background:var(--acc-soft)}
+.rp-pick{display:flex;align-items:center;gap:.875rem;min-height:2.75rem;padding:0 .5rem 0 0;border:0;background:none;text-align:left;cursor:pointer}
+.rp-pick b{display:block;font-weight:600!important;white-space:normal;min-width:9rem}
+.rp-pick:hover b{color:var(--acc-ink)}
+
+@media (max-width:1180px){
+  .rp-stats{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .rp-stats .bk-stat{grid-column:span 2}
+  .rp-stats .bk-stat:nth-child(n+4){grid-column:span 3}
+}
+@media (max-width:960px){.rp-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:960px),(pointer:coarse){.rp-bars button,.rp-chips button{min-height:2.75rem}}
+@media (max-width:640px){
+  .rp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rp-stats .bk-stat:nth-child(n){grid-column:auto}
+  .rp-stats .bk-stat:first-child{grid-column:1/-1}
+  .rp-tools .sortsel{flex:1 1 100%;width:auto}
+  .rp-tools .seg{display:flex;width:100%}
+  .rp-tools .seg button{flex:auto;padding:0 .375rem}
+  .rp-bars button{grid-template-columns:6rem minmax(0,1fr) 5.25rem}
+  .rp .thumb{display:none}
+}

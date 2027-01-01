@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-page="settings" data-auth="required">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Eventzy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/create-event.css">
+<link rel="stylesheet" href="../assets/css/settings.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+  <aside class="sb" id="sidebar" aria-label="Sidebar"></aside>
+
+  <div class="app-main">
+    <main class="page" id="main" tabindex="-1">
+      <div class="phead">
+        <div>
+          <h1>Settings</h1>
+          <p>Your profile, how Eventzy looks, and what new events start with.</p>
+        </div>
+      </div>
+
+      <div class="st">
+        <form class="card st-sec" id="profile" novalidate aria-labelledby="pT">
+          <div class="st-h"><h2 id="pT">Profile</h2><p>Your name is shown in the top bar and on your payouts.</p></div>
+          <div class="st-b">
+            <div class="field"><label for="name">Name</label><input class="input" id="name" type="text" maxlength="60" autocomplete="name" aria-describedby="nameErr"><p class="err" id="nameErr" hidden></p></div>
+            <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" readonly aria-describedby="emailHint"><p class="hint" id="emailHint">This is how you sign in, so it can’t be changed here.</p></div>
+            <div><button class="btn" type="submit" id="saveProfile" disabled>Save profile</button></div>
+          </div>
+        </form>
+
+        <section class="card st-sec" aria-labelledby="aT">
+          <div class="st-h"><h2 id="aT">Appearance</h2><p>Applies to your organizer pages in this browser.</p></div>
+          <div class="st-b"><div class="opts" id="themes" role="radiogroup" aria-labelledby="aT"></div></div>
+        </section>
+
+        <section class="card st-sec" aria-labelledby="dT">
+          <div class="st-h"><h2 id="dT">Event defaults</h2><p>Filled in for you on <a class="sublink" href="../create-event/index.html">Create event</a>. You can change them for each event.</p></div>
+          <div class="st-b row2">
+            <div class="field"><label for="city">City</label><select class="input" id="city"></select></div>
+            <div class="field"><label for="maxOrder">Most tickets per booking</label><select class="input" id="maxOrder"></select></div>
+          </div>
+        </section>
+
+        <section class="card st-sec" aria-labelledby="nT">
+          <div class="st-h"><h2 id="nT">Email notifications</h2><p>Your choices are saved, but this demo doesn’t send emails.</p></div>
+          <ul class="st-b st-sw" id="notify"></ul>
+        </section>
+
+        <section class="card st-sec" aria-labelledby="yT">
+          <div class="st-h"><h2 id="yT">Your data</h2><p>The demo keeps everything in this browser. Nothing is on a server.</p></div>
+          <div class="st-b st-data">
+            <p id="dataSum"></p>
+            <div class="st-acts"><button class="btn quiet" type="button" id="dl">Download my data</button><button class="btn st-del" type="button" id="reset">Delete my data</button></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<dialog class="st-dlg" id="dlg" aria-labelledby="rT" aria-describedby="rP">
+  <h2 id="rT">Delete your data?</h2>
+  <p id="rP"></p>
+  <div class="st-acts"><button class="btn quiet" type="button" id="rNo">Keep it</button><button class="btn st-del" type="button" id="rYes">Delete my data</button></div>
+</dialog>
+
+<script src="../assets/js/settings.js"></script>
+</body>
+</html>

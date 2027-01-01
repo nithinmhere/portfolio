@@ -18,10 +18,15 @@
     dashboard: 'dashboard/index.html',
     'create-event': 'create-event/index.html',
     events: 'events/index.html',
-    bookings: 'bookings/index.html'
+    bookings: 'bookings/index.html',
+    attendees: 'attendees/index.html',
+    payouts: 'payouts/index.html',
+    reports: 'reports/index.html',
+    settings: 'settings/index.html',
+    help: 'help/index.html'
   };
   // Where the login page may send someone back to. A fixed list, so ?next= can never point off-site.
-  const RETURN_TO = ['dashboard', 'create-event', 'events', 'bookings'];
+  const RETURN_TO = ['dashboard', 'create-event', 'events', 'bookings', 'attendees', 'payouts', 'reports', 'settings', 'help'];
 
   // Sidebar. Items whose id has no entry in PAGES show as "Soon".
   const NAV = [
@@ -61,6 +66,13 @@
     set(user, remember) {
       session.clear();
       (remember ? local : tab).set(SESSION, { name: user.name, email: user.email, at: Date.now() });
+    },
+    // New display name, kept in whichever store holds the session, and shown in the top bar and menu.
+    rename(name) {
+      const user = { ...session.get(), name };
+      (valid(tab.get(SESSION)) ? tab : local).set(SESSION, user);
+      document.querySelectorAll('.sb-who b').forEach(el => { el.textContent = name; });
+      document.querySelectorAll('.sb-av').forEach(el => { el.textContent = initials(name); });
     },
     clear() { tab.del(SESSION); local.del(SESSION); }
   };
@@ -123,6 +135,24 @@
     add(ev) { local.set(evKey(), [ev, ...events.all()]); }
   };
 
+  // ---------- Small per-user stores (settings, check-ins, support requests) ----------
+  // One browser-storage key per email. Keep other people's personal data out of these.
+  // TODO(backend): save each of these to the organizer's account instead.
+  const keyFor = (name, email = session.get()?.email || '') => `eventzy.${name}:${email.toLowerCase()}`;
+  const store = (name, email) => ({
+    get: () => local.get(keyFor(name, email)),
+    set: v => local.set(keyFor(name, email), v) // can throw when storage is full: callers handle it
+  });
+  // Everything this browser keeps for the signed-in user (Settings → Your data).
+  const saved = {
+    keys() {
+      const end = keyFor('').slice('eventzy.'.length);
+      try { return Object.keys(localStorage).filter(k => k.startsWith('eventzy.') && k.endsWith(end)); } catch { return []; }
+    },
+    all: () => Object.fromEntries(saved.keys().map(k => [k.slice('eventzy.'.length, k.indexOf(':')), local.get(k)])),
+    clear() { saved.keys().forEach(k => local.del(k)); }
+  };
+
   // ---------- Helpers ----------
   const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ESC[c]);
@@ -135,6 +165,18 @@
   const parseDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
   const time12 = s => { const m = /^(\d{2}):(\d{2})/.exec(s || ''); if (!m) return ''; const h = +m[1]; return `${h % 12 || 12}:${m[2]} ${h < 12 ? 'AM' : 'PM'}`; };
   const initials = name => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
+
+  // Download a file made in the browser.
+  function download(name, text, type) {
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  // Rows to a CSV file. Cells starting with = + - @ would run as formulas in Excel, so text like that gets an apostrophe.
+  const csvCell = v => { const s = String(v ?? ''); return `"${(typeof v !== 'number' && /^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`; };
+  const csv = (name, rows) => download(name, '\ufeff' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
 
   // Line icons on a 24px grid, stroked with currentColor.
   const I = {
@@ -160,6 +202,10 @@
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     image: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="M21 15.5l-5-5L6 20"/>',
     trash: '<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 11.5a2 2 0 0 0 2 1.8h6a2 2 0 0 0 2-1.8L18 7M9 7V4.5h6V7"/>',
+    next: '<path d="M9 6l6 6-6 6"/>',
+    bank: '<path d="M3.5 9.5L12 4l8.5 5.5zM5.5 9.5v8M10 9.5v8M14 9.5v8M18.5 9.5v8M3.5 20h17"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>',
+    bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
     eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 5.6c.5-.1.9-.1 1.4-.1 6 0 9.5 6.5 9.5 6.5a16.6 16.6 0 0 1-3 3.7M6.6 6.6A16.3 16.3 0 0 0 2.5 12s3.5 6.5 9.5 6.5c1.6 0 3.1-.4 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
@@ -276,7 +322,7 @@
   document.addEventListener('DOMContentLoaded', () => { if (ready) shell(); });
 
   window.Eventzy = {
-    ready, url, PAGES, nextUrl, session, events, theme,
+    ready, url, PAGES, nextUrl, session, events, theme, store, saved, download, csv,
     esc, num, money, price, today, isoDate, parseDate, time12, initials,
     icon, CATS, CAT, CITIES, toast
   };

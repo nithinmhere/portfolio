@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-page="attendees" data-auth="required">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendees · Eventzy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/events.css">
+<link rel="stylesheet" href="../assets/css/bookings.css">
+<link rel="stylesheet" href="../assets/css/attendees.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+  <aside class="sb" id="sidebar" aria-label="Sidebar"></aside>
+
+  <div class="app-main">
+    <main class="page" id="main" tabindex="-1">
+      <div class="phead">
+        <div>
+          <h1>Attendees</h1>
+          <p>The guest list for each event, and who has arrived.</p>
+        </div>
+        <div class="bk-head"><span class="tag" title="The guests and arrivals are made up for this preview">Sample data</span><button class="btn quiet" type="button" id="export"></button></div>
+      </div>
+
+      <label class="at-ev"><span class="lbl">Event</span><select class="input" id="evSel"></select></label>
+
+      <div class="at-top" id="top">
+        <section class="card at-desk" aria-labelledby="deskT">
+          <div class="card-h"><div><h2 id="deskT">Check-in desk</h2><p class="card-sub" id="deskSub"></p></div></div>
+          <form id="desk" novalidate>
+            <label class="lbl" for="code">Ticket code or booking ID</label>
+            <div class="at-code">
+              <input class="input" id="code" type="text" placeholder="EVZ-7K2MPQ-1" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" aria-describedby="deskHint">
+              <button class="btn" type="submit">Check in</button>
+            </div>
+            <p class="hint" id="deskHint">A booking ID checks in everyone on that booking. <button class="linkbtn" type="button" id="sample">Use a sample code</button></p>
+          </form>
+          <div class="at-res" id="result" role="status"></div>
+        </section>
+
+        <section class="card at-prog" aria-labelledby="progT">
+          <div class="card-h"><div><h2 id="progT"></h2><p class="card-sub" id="progSub"></p></div></div>
+          <div id="prog"></div>
+        </section>
+      </div>
+
+      <div class="ev-tools bk-tools" id="tools">
+        <label class="search"><span class="sr">Search guests</span><span id="searchIc"></span><input class="input" id="q" type="search" placeholder="Search name, email or ticket code" autocomplete="off" maxlength="100"></label>
+        <div class="seg sm" id="stTabs" role="group" aria-label="Show guests"></div>
+        <label class="sortsel at-type"><span class="sr">Ticket type</span><select class="input" id="typeSel"></select></label>
+      </div>
+
+      <section class="card bk-card" aria-label="Guest list">
+        <table class="bk at" id="table" role="table" aria-label="Guests">
+          <thead role="rowgroup">
+            <tr role="row"><th scope="col" role="columnheader">Guest</th><th scope="col" role="columnheader">Ticket</th><th scope="col" role="columnheader">Code</th><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader"><span class="sr">Actions</span></th></tr>
+          </thead>
+          <tbody id="rows" role="rowgroup"></tbody>
+        </table>
+        <div class="evempty" id="empty" hidden></div>
+        <div class="bk-foot" id="foot">
+          <p id="count" aria-live="polite"></p>
+          <nav class="bk-pages" id="pages" aria-label="Guest list pages">
+            <button class="btn quiet sm" type="button" id="prev">Previous</button>
+            <span id="pageNo"></span>
+            <button class="btn quiet sm" type="button" id="next">Next</button>
+          </nav>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/event-data.js"></script>
+<script src="../assets/js/booking-data.js"></script>
+<script src="../assets/js/attendee-data.js"></script>
+<script src="../assets/js/attendees.js"></script>
+</body>
+</html>

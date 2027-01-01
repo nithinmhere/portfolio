@@ -1,0 +1,71 @@
+/* Eventzy — Attendees. Search and tabs come from events.css, the list from bookings.css; both load first. */
+.at-ev{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.at-ev .input{width:min(26rem,100%);min-height:2.875rem;border-radius:999px;background-color:var(--card);font-weight:600}
+.at-type{width:12rem}
+
+.at-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-bottom:1rem}
+.at-top.one{grid-template-columns:minmax(0,1fr)}
+
+/* Check-in desk */
+.at-desk .lbl{display:block;margin-bottom:.5rem}
+.at-code{display:flex;gap:.625rem;margin-bottom:.5rem}
+.at-code .input{flex:1;text-transform:uppercase;letter-spacing:.04em;font-weight:600;font-variant-numeric:tabular-nums}
+.at-code .input::placeholder{font-weight:400}
+.at-code .btn{min-height:3rem}
+.linkbtn{padding:0;border:0;background:none;color:var(--acc-ink);font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn:hover{color:var(--ink)}
+.at-res{display:flex;align-items:center;gap:.875rem;min-height:4.25rem;margin-top:1rem;padding:.75rem 1rem;border-radius:1rem;background:var(--card2);font-size:max(12px,.875rem)}
+.at-res>.i{width:1.5rem;height:1.5rem;color:var(--mute)}
+.at-res div{flex:1}
+.at-res b{display:block;font-size:.9375rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.at-res span{color:var(--mute)}
+.at-res.ok{background:color-mix(in srgb,var(--up) 14%,transparent)}
+.at-res.ok>.i{color:var(--up);stroke-width:2.6}
+.at-res.bad{background:color-mix(in srgb,var(--down) 12%,transparent)}
+.at-res.bad>.i{color:var(--down);stroke-width:2.6}
+
+/* Arrivals */
+.at-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .625rem;margin:0 0 .75rem;color:var(--mute)}
+.at-big b{font:400 3.5rem/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.at-prog .meter{height:.625rem}
+.at-prog .meter i{transition:width .3s}
+.at-types{display:grid;gap:.75rem;margin:1.25rem 0 0;padding:0;list-style:none;font-size:max(12px,.875rem)}
+.at-types li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.375rem 1rem}
+.at-types .meter{grid-column:1/-1;height:.375rem}
+.at-types span:nth-child(2){color:var(--mute);font-variant-numeric:tabular-nums}
+
+.at-prog{display:flex;flex-direction:column}
+.at-prog #prog{flex:1;display:flex;flex-direction:column}
+.at-sub{margin:1.25rem 0 .5rem;font-size:max(12px,.8125rem);font-weight:500;color:var(--mute)}
+.at-time{flex:1;display:flex;gap:2px;min-height:6.5rem;margin:0;padding:0;list-style:none;font-size:max(11px,.75rem)}
+.at-time li{flex:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:.25rem}
+.at-time b{min-height:1.2em;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.at-time i{align-self:end;width:min(70%,2.5rem);border-radius:.25rem .25rem 0 0;background:var(--acc)}
+.at-time span{color:var(--mute);white-space:nowrap}
+.at-wait{margin:1.25rem 0 0;font-size:max(12px,.875rem);color:var(--mute)}
+
+/* List */
+.at .c-code b{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.at .c-st>span:not(.pill,.sr){display:inline;margin-left:.5rem;white-space:nowrap}
+.at .c-act .btn{min-width:6.5rem}
+.pill.in{background:color-mix(in srgb,var(--up) 14%,transparent);color:var(--up)}
+.pill.due{background:var(--pill-draft);color:var(--pill-draft-ink)}
+.pill.missed{background:var(--pill-ended);color:var(--mute)}
+@container (max-width:820px){
+  .at .c-st>span:not(.pill,.sr){display:block;margin:.125rem 0 0}
+  .bk.at tr{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;grid-template-areas:"who tix act" "code st act"}
+  .at .c-code{grid-area:code}
+  .at .c-st{justify-self:start}
+}
+@container (max-width:560px){
+  .bk.at tr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who st" "tix code" "act act"}
+  .at .c-st{justify-self:end;text-align:right}
+  .bk.at .c-act:empty{display:none}
+}
+@media (max-width:960px){.at-top{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .at-ev{display:grid;gap:.5rem}
+  .at-time .alt span{visibility:hidden}
+  .at-time span{width:0;display:flex;justify-content:center}
+  .bk-tools .at-type{flex:1 1 100%}
+}

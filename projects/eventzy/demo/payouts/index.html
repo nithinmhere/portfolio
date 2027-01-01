@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-page="payouts" data-auth="required">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payouts · Eventzy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/events.css">
+<link rel="stylesheet" href="../assets/css/bookings.css">
+<link rel="stylesheet" href="../assets/css/payouts.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+  <aside class="sb" id="sidebar" aria-label="Sidebar"></aside>
+
+  <div class="app-main">
+    <main class="page" id="main" tabindex="-1">
+      <div class="phead">
+        <div>
+          <h1>Payouts</h1>
+          <p id="intro"></p>
+        </div>
+        <div class="bk-head"><span class="tag" title="The sales, fee and bank account are made up for this preview">Sample data</span><button class="btn quiet" type="button" id="export"></button></div>
+      </div>
+
+      <div class="po-top">
+        <section class="card po-next" id="nextCard" aria-labelledby="nextT"></section>
+        <section class="card po-bank" aria-labelledby="bankT">
+          <div class="card-h"><div><h2 id="bankT">Paid into</h2></div></div>
+          <div id="bank"></div>
+          <button class="btn quiet sm" type="button" id="bankEdit">Change account</button>
+        </section>
+      </div>
+
+      <section class="bk-stats" id="stats" aria-label="Totals"></section>
+
+      <div class="ev-tools"><div class="seg sm" id="stTabs" role="group" aria-label="Show payouts"></div></div>
+
+      <section class="card bk-card" aria-label="Payout list">
+        <table class="bk po" id="table" role="table" aria-label="Payouts">
+          <thead role="rowgroup">
+            <tr role="row"><th scope="col" role="columnheader">Event</th><th scope="col" role="columnheader">Payout date</th><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader" class="num">Gross</th><th scope="col" role="columnheader" class="num">Fee</th><th scope="col" role="columnheader" class="num">You get</th><th scope="col" role="columnheader"><span class="sr">Actions</span></th></tr>
+          </thead>
+          <tbody id="rows" role="rowgroup"></tbody>
+        </table>
+        <div class="evempty" id="empty" hidden></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog class="bk-dlg" id="dlg" aria-labelledby="dName">
+  <button class="bk-x" type="button" data-close aria-label="Close"></button>
+  <div id="dBody"></div>
+</dialog>
+
+<dialog class="bk-dlg" id="bankDlg" aria-labelledby="bT">
+  <button class="bk-x" type="button" data-close aria-label="Close"></button>
+  <h2 id="bT">Change bank account</h2>
+  <p class="po-warn">This is a demo, so please don’t enter a real account. Only the name, IFSC and last 4 digits are kept, in this browser. <button class="linkbtn" type="button" id="fill">Fill in sample details</button></p>
+  <form id="bankForm" novalidate>
+    <div class="field"><label for="holder">Account holder</label><input class="input" id="holder" type="text" maxlength="80" autocomplete="off" aria-describedby="holderErr"><p class="err" id="holderErr" hidden></p></div>
+    <div class="field"><label for="acct">Account number</label><input class="input" id="acct" type="text" inputmode="numeric" maxlength="22" autocomplete="off" aria-describedby="acctErr"><p class="err" id="acctErr" hidden></p></div>
+    <div class="field"><label for="acct2">Account number again</label><input class="input" id="acct2" type="text" inputmode="numeric" maxlength="22" autocomplete="off" aria-describedby="acct2Err"><p class="err" id="acct2Err" hidden></p></div>
+    <div class="field"><label for="ifsc">IFSC</label><input class="input" id="ifsc" type="text" maxlength="11" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD0123456" aria-describedby="ifscErr"><p class="err" id="ifscErr" hidden></p></div>
+    <div class="po-acts"><button class="btn quiet" type="button" data-close>Cancel</button><button class="btn" type="submit">Save account</button></div>
+  </form>
+</dialog>
+
+<script src="../assets/js/event-data.js"></script>
+<script src="../assets/js/payout-data.js"></script>
+<script src="../assets/js/payouts.js"></script>
+</body>
+</html>

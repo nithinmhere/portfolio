@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-page="reports" data-auth="required">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports · Eventzy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/common.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/events.css">
+<link rel="stylesheet" href="../assets/css/bookings.css">
+<link rel="stylesheet" href="../assets/css/reports.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+  <aside class="sb" id="sidebar" aria-label="Sidebar"></aside>
+
+  <div class="app-main">
+    <main class="page" id="main" tabindex="-1">
+      <div class="phead">
+        <div>
+          <h1>Reports</h1>
+          <p>How people book your events. Select any bar or event to filter the whole report by it.</p>
+        </div>
+        <div class="bk-head"><span class="tag" title="The bookings are made up for this preview">Sample data</span><button class="btn quiet" type="button" id="export"></button></div>
+      </div>
+
+      <div class="ev-tools rp-tools">
+        <div class="seg sm" id="range" role="group" aria-label="Bookings made in">
+          <button type="button" data-r="30">Last 30 days</button>
+          <button type="button" data-r="90">Last 90 days</button>
+          <button type="button" data-r="180">Last 180 days</button>
+        </div>
+        <label class="sortsel rp-ev"><span class="sr">Event</span><select class="input" id="evSel"></select></label>
+        <ul class="rp-chips" id="chips" aria-label="Active filters"></ul>
+      </div>
+
+      <section class="bk-stats rp-stats" id="stats" aria-label="Totals"></section>
+      <p class="sr" id="say" role="status"></p>
+
+      <div class="rp-grid" id="charts">
+        <section class="card" aria-labelledby="leadT"><div class="card-h"><div><h2 id="leadT">How far ahead people book</h2><p class="card-sub" id="leadSub"></p></div></div><ul class="rp-bars" id="lead"></ul></section>
+        <section class="card" aria-labelledby="dayT"><div class="card-h"><div><h2 id="dayT">Which day they book</h2><p class="card-sub" id="daySub"></p></div></div><ul class="rp-cols" id="day"></ul></section>
+        <section class="card" aria-labelledby="sizeT"><div class="card-h"><div><h2 id="sizeT">How many tickets they buy at once</h2><p class="card-sub" id="sizeSub"></p></div></div><ul class="rp-bars" id="size"></ul></section>
+        <section class="card" aria-labelledby="payT"><div class="card-h"><div><h2 id="payT">How they pay</h2><p class="card-sub" id="paySub"></p></div></div><ul class="rp-bars" id="pay"></ul></section>
+      </div>
+
+      <section class="card bk-card" aria-labelledby="evT">
+        <div class="card-h"><div><h2 id="evT">Event comparison</h2><p class="card-sub">Turnout is the share of tickets that were checked in, once an event is over.</p></div></div>
+        <div class="rp-scroll">
+          <table class="bk rp" id="table" aria-labelledby="evT">
+            <thead><tr id="heads"></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="evempty" id="empty" hidden></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/event-data.js"></script>
+<script src="../assets/js/booking-data.js"></script>
+<script src="../assets/js/attendee-data.js"></script>
+<script src="../assets/js/reports.js"></script>
+</body>
+</html>

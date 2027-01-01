@@ -58,7 +58,7 @@
     // and let the server set the session cookie. The password must never be kept in the browser.
     const addr = email.value.trim();
     try {
-      E.session.set({ name: nameFrom(addr), email: addr }, $('remember').checked);
+      E.session.set({ name: E.store('settings', addr).get()?.name || nameFrom(addr), email: addr }, $('remember').checked);
     } catch {
       show(email, 'This browser is blocking site storage, so you can’t stay signed in. Allow site data and try again.');
       return;

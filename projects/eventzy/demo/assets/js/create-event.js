@@ -23,7 +23,9 @@
   $('modePick').innerHTML = [['venue', 'pin', 'In person'], ['online', 'globe', 'Online']]
     .map(([v, ic, t], k) => `<label class="chip"><input class="sr" type="radio" name="mode" value="${v}"${k ? '' : ' checked'}><span>${E.icon(ic)}${t}</span></label>`).join('');
   $('city').innerHTML = '<option value="">Choose a city</option>' + E.CITIES.map(c => `<option>${c}</option>`).join('');
-  $('maxOrder').innerHTML = Array.from({ length: 10 }, (_, i) => `<option${i === 9 ? ' selected' : ''}>${i + 1}</option>`).join('');
+  const defaults = E.store('settings').get() || {}; // Settings → Event defaults
+  if (E.CITIES.includes(defaults.city)) $('city').value = defaults.city;
+  $('maxOrder').innerHTML = Array.from({ length: 10 }, (_, i) => `<option${i + 1 === (defaults.maxOrder || 10) ? ' selected' : ''}>${i + 1}</option>`).join('');
   $('dropIc').innerHTML = E.icon('image');
   $('coverRm').innerHTML = `${E.icon('trash')}Remove`;
   $('addTier').innerHTML = `${E.icon('add')}Add ticket type`;
