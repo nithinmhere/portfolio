@@ -21,7 +21,8 @@
 }
 
 addEventListener("DOMContentLoaded", () => {
-  /* The two major projects. "id" is what the case studies link back to. Their pictures are screenshots, which style.css sets in a coloured tile. */
+  /* The two major projects. "id" is what the case studies link back to. Design Control's picture is a mockup that fills its tile;
+     Document Control's is a screenshot, which style.css sets in a coloured tile. */
   const majors = [
     {
       id: "design-control",
@@ -29,8 +30,8 @@ addEventListener("DOMContentLoaded", () => {
       size: "first",
       href: "projects/design-control/case-study/index.html",
       demo: "projects/design-control/demo/index.html",
-      img: "assets/images/design_control.png",
-      alt: "Design Control app: the design inputs of an infusion pump, locked and in review",
+      img: "assets/images/design_control_mockup.webp",
+      alt: "Design Control app on a desktop monitor, showing the design inputs of an infusion pump in progress",
       desc: "Design Control is a module within an eQMS platform that helps medical device design and manufacturing organizations manage the entire product development lifecycle, from initial planning through to market release."
     },
     {
