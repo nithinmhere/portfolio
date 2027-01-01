@@ -55,8 +55,8 @@ addEventListener("DOMContentLoaded", () => {
       size: "lead",
       href: "projects/document-control/case-study/index.html",
       demo: "projects/document-control/demo/index.html",
-      img: "assets/images/document_control_mockup.webp",
-      alt: "Document Control app on a desktop monitor, showing the quality manager’s list of drafts with two documents that need action",
+      img: "assets/images/document_control_monitor.webp",
+      alt: "Document Control app on a desktop monitor seen from below on an aluminium plinth, showing the quality manager’s list of drafts with two documents that need action",
       desc: "Document Control is a module within an *electronic quality management system (eQMS)* platform that helps *medical device* organizations manage *controlled documents* in compliance with *ISO 13485 and FDA 21 CFR Part 820* through structured review, approval, and release workflows."
     },
     {

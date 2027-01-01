@@ -20,8 +20,8 @@
 /* ---------- Screens on tiles. Each opens full size ---------- */
 .ez .tile a { display: block; cursor: zoom-in; }
 
-/* The hero's screen stops above the next section's heading, which the picture cuts through */
-.ez .intro .tile img { aspect-ratio: 2160 / 1060; object-fit: cover; object-position: 0 0; }
+/* The hero's billboard is a photo, so it fills its tile edge to edge and is never cropped */
+.ez .intro .plate.wide .tile { padding: 0; }
 
 /* ---------- Problem: a fan of tickets on the left of the middle line ---------- */
 .ez .beside { grid-area: 3/1; align-self: start; margin: clamp(24px, 2.4vw, 52px) var(--mid) 0 0; }

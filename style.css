@@ -208,8 +208,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .piece.medium{flex:1}
 .front .piece>a{display:block;text-decoration:none}
 .front .piece .shot{background:#dfe0e2}
-.front .lead .shot{aspect-ratio:6/5}
-.front .lead .shot img{object-position:0 16%}   /* keeps the whole height of the monitor in view when the tile changes shape */
+.front .lead .shot{aspect-ratio:6/5;background:#e9e9ea}   /* the mockup's own shape and wall; kept at every width so the monitor and plinth are never cut off */
 .front .large .shot{aspect-ratio:1}
 .front .large .shot img{object-position:50% 50%}   /* keeps the billboard in the middle */
 .front .medium .shot{aspect-ratio:14/15}
@@ -304,7 +303,6 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
   .front #about[data-look] .title{margin:0}
   .front .pieces{flex-wrap:wrap;gap:56px 4%}
   .front .piece.lead{width:100%}
-  .front .lead .shot{aspect-ratio:3/2}
   .front .piece.large{width:51%}
   .front .piece.medium{flex:none;width:45%}
   .front footer.duo{grid-template-columns:repeat(2,auto);column-gap:20px;justify-content:space-between}
@@ -313,7 +311,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
   .front footer.duo{grid-template-columns:auto;row-gap:12px;justify-content:start}
   .front .title{font-size:11.3vw}
   .front .piece.large,.front .piece.medium{width:100%}
-  .front .piece .shot{aspect-ratio:1}
+  .front .piece:not(.lead) .shot{aspect-ratio:1}
   .front .large .shot{width:90%;margin-left:10%}
   .front .medium .shot{width:80%;margin-left:20%}
   .front .piece h3{font-size:29px}
