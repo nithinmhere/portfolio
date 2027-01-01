@@ -21,6 +21,30 @@
 }
 
 addEventListener("DOMContentLoaded", () => {
+  /* The two major projects. "id" is what the case studies link back to. Their pictures are screenshots, which style.css sets in a coloured tile. */
+  const majors = [
+    {
+      id: "design-control",
+      name: "Design Control",
+      size: "first",
+      href: "projects/design-control/case-study/index.html",
+      demo: "projects/design-control/demo/index.html",
+      img: "assets/images/design_control.png",
+      alt: "Design Control app: the design inputs of an infusion pump, locked and in review",
+      desc: "Design Control is a module within an eQMS platform that helps medical device design and manufacturing organizations manage the entire product development lifecycle, from initial planning through to market release."
+    },
+    {
+      id: "document-control",
+      name: "Document Control",
+      size: "second",
+      href: "projects/document-control/case-study/index.html",
+      demo: "projects/document-control/demo/index.html",
+      img: "assets/images/document_control.png",
+      alt: "Document Control app: a sterilization validation protocol waiting for the quality manager’s review",
+      desc: "Document Control is an eQMS module that helps medical device organizations manage controlled documents in compliance with ISO 13485 and FDA 21 CFR Part 820 through structured review, approval, and release workflows."
+    }
+  ];
+
   /* More selected work, most important first. "size" sets how much room a project gets (lead, large or medium;
      see "More work" in style.css). Add href to a project once it has a case study to open, and demo once it has an interactive demo. */
   const projects = [
@@ -55,8 +79,8 @@ addEventListener("DOMContentLoaded", () => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const arrow = `<svg class="ne" aria-hidden="true"><use href="#ne"/></svg>`;
-  document.getElementById("projects").innerHTML = projects.map(p => `
-    <article class="piece ${esc(p.size)}">
+  const draw = (list, where) => document.getElementById(where).innerHTML = list.map(p => `
+    <article class="piece ${esc(p.size)}"${p.id ? ` id="${esc(p.id)}"` : ""}>
       <a href="${esc(p.href || "#work")}"${p.href ? ` target="_blank" rel="noopener"` : ""} aria-label="${esc(p.name)}${p.href ? " case study" : ""}">
         <span class="shot"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy"></span>
         <h3>${esc(p.name)}</h3>
@@ -64,6 +88,8 @@ addEventListener("DOMContentLoaded", () => {
       <p class="desc">${esc(p.desc)}</p>
       ${p.href || p.demo ? `<p class="links">${p.href ? `<a class="btn solid" href="${esc(p.href)}" target="_blank" rel="noopener" aria-label="View ${esc(p.name)} case study">Case study${arrow}</a>` : ""}${p.demo ? `<a class="btn outline" href="${esc(p.demo)}" target="_blank" rel="noopener" aria-label="Try the interactive demo of ${esc(p.name)}">Interactive demo${arrow}</a>` : ""}</p>` : ""}
     </article>`).join("");
+  draw(majors, "majors");
+  draw(projects, "projects");
 
   /* Tiles open the first time they come into view (.seen in style.css) */
   const watch = new IntersectionObserver(seen => seen.forEach(e => {
@@ -96,60 +122,4 @@ addEventListener("DOMContentLoaded", () => {
     target.focus({ preventScroll: true });
     lenis.scrollTo(target);
   });
-
-  /* The walkthrough is an iframe, so the page never sees wheel events over it. Pass them on. */
-  const frame = document.querySelector(".dc-embed");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const passWheel = () => {
-    try {
-      frame.contentWindow.document.addEventListener("wheel", e => {
-        if (e.ctrlKey || reduced.matches) return;
-        e.preventDefault();
-        frame.dispatchEvent(new WheelEvent("wheel", {
-          deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode,
-          shiftKey: e.shiftKey, bubbles: true, cancelable: true
-        }));
-      }, { passive: false });
-    } catch { /* opened from disk (file://): the frame is off limits and scrolls natively */ }
-  };
-  if (frame) {
-    frame.addEventListener("load", passWheel);
-    try { if (frame.contentDocument.readyState === "complete" && frame.contentWindow.location.href !== "about:blank") passWheel(); } catch {}
-  }
-});
-
-/* Document Control: pick a person to see their step. The first time the scene comes into view the document makes the trip
-   by itself, once, in under five seconds; picking someone stops that, and with reduced motion it never starts. */
-addEventListener("DOMContentLoaded", () => {
-  const relay = document.querySelector(".relay");
-  if (!relay) return;
-  const buttons = [...relay.querySelectorAll(".relay-who button")];
-  let trip;
-  const show = at => {
-    relay.dataset.at = at;
-    buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === at));
-  };
-  const watch = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    watch.disconnect();
-    trip = setTimeout(() => { show(1); trip = setTimeout(() => show(2), 1900); }, 1600);
-  }, { threshold: 0.6 });
-  buttons.forEach((b, i) => b.addEventListener("click", () => {
-    watch.disconnect();
-    clearTimeout(trip);
-    show(i);
-  }));
-  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) watch.observe(relay.querySelector(".relay-scene"));
-});
-
-/* Size the embedded Design Control walkthrough to its content */
-addEventListener("message", e => {
-  const frame = document.querySelector(".dc-embed");
-  const d = e.data;
-  if (!frame || e.source !== frame.contentWindow || !d || d.type !== "dc-demo:height") return;
-  const h = Number(d.height);
-  if (Number.isFinite(h) && h > 100 && h < 5000) {
-    frame.style.aspectRatio = "auto";
-    frame.style.height = h + "px";
-  }
 });

@@ -173,31 +173,6 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .prompt button{border-radius:8px}
 .front .prompt button:hover{text-decoration:underline;text-underline-offset:3px}
 
-/* Design Control, the major project. It leaves the middle line: the text is a column on the left, label and headline at the top and the rest at
-   the bottom, and the walkthrough (design-control-demo/, embedded) plays on a warm tile that runs off the right edge of the page.
-   --py is the space above and below, --air the space between the tile's edge and the laptop. */
-#design-control{--py:clamp(56px,6vw,120px);--air:clamp(20px,2.3vw,48px);display:grid;grid-template:"strip stage" auto "title stage" auto "side stage" 1fr/clamp(300px,23vw,450px) minmax(0,1fr);column-gap:clamp(32px,3vw,72px);padding-block:var(--py);padding-left:var(--edge);scroll-margin-top:calc(-12px - var(--py))}   /* links to it land on the tile, not on the space above */
-#design-control .strip{grid-area:strip;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(28px,3.2vw,64px)}
-#design-control .title{grid-area:title;justify-self:start;margin:0 0 32px -.03em;font-size:clamp(68px,6.7vw,136px);line-height:.97;text-align:left}
-#design-control .side{grid-area:side;align-self:end;padding-top:0}
-#design-control .sub{font-size:clamp(17px,1.25vw,24px)}
-#design-control .stage{grid-area:stage;display:flex;align-items:center;padding:var(--air) calc(var(--air)/2);background:linear-gradient(#ffc6a3,#fff1e8 70%)}   /* pale at the bottom, where the controls and captions have to be read */
-/* On short windows the laptop gives way, so the tile fits on one screen under the top bar. The 274px are the bar (60), the controls and caption
-   with the laptop's drop (182) and a little room around the tile (32). It stops at 720px, where the app is still readable. */
-.front .dc-embed{display:block;width:min(100%,1248px,max(720px,(100svh - 274px - 2*var(--air))/.582 + 48px));margin-inline:auto;border:0;aspect-ratio:1200/860;background:transparent}
-/* No room for both side by side: the text goes on top, and the tile takes the full width */
-@media (max-width:1100px){
-  #design-control{grid-template:"strip strip" auto "title side" auto "stage stage" auto/minmax(0,1fr) minmax(0,1fr);column-gap:0;padding-left:0}
-  #design-control>:not(.stage){margin-inline:var(--edge)}
-  #design-control .side{margin-left:0}
-  #design-control .stage{margin-top:clamp(32px,4.6vw,56px)}
-}
-@media (max-width:900px){
-  #design-control{grid-template:"strip" auto "title" auto "side" auto "stage" auto/minmax(0,1fr)}
-  #design-control .title{margin-bottom:clamp(16px,3vw,26px);font-size:min(19vw,120px)}
-  #design-control .side{margin-left:var(--edge)}
-  #design-control .stage{padding-inline:0}
-}
 /* The list of gates that closes each Design Control gate page (drawn in its case study's main.js) */
 .front .phases{margin-top:clamp(80px,9vw,176px)}
 .front .phase{grid-area:2/1;justify-self:end;margin:clamp(14px,1.4vw,28px) var(--mid) 0 0;text-align:right}
@@ -205,60 +180,25 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .phase .links{justify-content:flex-end;padding-top:0}
 .front .rail{grid-area:2/2;margin:0;padding:0;list-style:none}
 
-/* Document Control: one document, three people. .relay is the violet stage: the names on top, then a tablet with the app as
-   whoever is picked sees it, and a paper copy that collects their signatures. Sizes in the scene are in cqw, so it scales as one picture. */
-/* A very light grey band, edge to edge, sets it apart from the white sections around it */
-#document-control{margin-bottom:var(--room);padding-block:clamp(56px,6vw,120px);background:#f7f7f8}
-.relay{margin:clamp(36px,4.6vw,88px) var(--edge) 0;background:#b9b0fb;overflow:hidden}   /* the app's own violet, lighter */
-.relay-who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,48px);margin:0;padding:clamp(24px,2.6vw,52px) clamp(20px,2.8vw,56px) 0;list-style:none}
-.relay-who button{display:block;width:100%;height:100%;padding:14px 0 0;border:0;border-top:1px solid #1d1d1f4d;background:none;color:#1d1d1fc7;font:500 16px/1.45 var(--body);text-align:left;cursor:pointer;transition:color .3s,border-color .3s,box-shadow .3s}
-.relay-who button:hover{color:var(--ink)}
-.relay-who [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 1px var(--ink);color:var(--ink)}
-.relay-who button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.relay-name{display:block;font:400 clamp(24px,1.9vw,42px)/1.15 var(--serif);letter-spacing:-.018em}
-.relay-does{display:block;max-width:24em;margin-top:4px;font-size:15px;transition:opacity .3s}
-.relay-who [aria-pressed=false] .relay-does{opacity:0}   /* only the picked one is explained; the others keep their room */
-.relay-scene{container-type:inline-size;margin-top:clamp(28px,3vw,60px)}
-.relay-scene>*{position:absolute}
-.relay-scene{position:relative;aspect-ratio:1/.36;overflow:hidden}
-.relay-tablet{top:0;left:21cqw;width:60cqw;aspect-ratio:1240/800;border:.8cqw solid #161618;border-radius:1.9cqw;background:#fff;overflow:hidden;box-shadow:0 2.4cqw 5cqw -1.6cqw #2a1f7a8c}
-.relay-tablet img{transition:opacity .45s ease,visibility 0s .45s;opacity:0;visibility:hidden}
-.relay-tablet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.relay[data-at="0"] .relay-tablet img:nth-child(1),.relay[data-at="1"] .relay-tablet img:nth-child(2),.relay[data-at="2"] .relay-tablet img:nth-child(3){opacity:1;visibility:visible;transition-delay:0s}
-/* The paper copy. Each signature is written from left to right when its turn comes, and the stamp lands last */
-.relay-paper{left:11cqw;bottom:3cqw;width:22cqw;padding:1.7cqw 1.8cqw 1.5cqw;background:#fff;color:var(--ink);font:500 .92cqw/1.4 var(--body);box-shadow:0 0 0 1px #1d1d1f0f,0 1.8cqw 4cqw -1cqw #2a1f7a99;transform:rotate(-3deg) scale(.92);transform-origin:0 100%}
-.relay-paper :is(p,dl,dd){margin:0}
-.relay-no{display:flex;justify-content:space-between;color:var(--soft)}
-.relay-paper .relay-doc{margin:.9cqw 0 1.1cqw;font:400 2.1cqw/1.05 var(--serif);letter-spacing:-.012em}
-.relay-paper i{display:block;height:.42cqw;margin-top:.62cqw;background:#e6e6ea}
-.relay-paper i:nth-of-type(3){width:62%}
-.relay-paper dl{margin-top:1.3cqw}
-.relay-paper dl div{display:flex;align-items:flex-end;justify-content:space-between;height:2.9cqw;padding-bottom:.4cqw;border-bottom:1px solid #d2d2d7}
-.relay-paper dt{color:var(--soft)}
-.relay-paper dd{padding:0 .3cqw;font:400 1.9cqw/1 "Humble Signation",cursive;white-space:nowrap;clip-path:inset(-50% 100% -50% 0);transition:clip-path .9s ease .25s}
-.relay-paper dl div:nth-child(1) dd,.relay:not([data-at="0"]) dl div:nth-child(2) dd,.relay[data-at="2"] dl div:nth-child(3) dd{clip-path:inset(-50% -5% -50% 0)}
-.relay-paper b{position:absolute;right:1.2cqw;top:8.4cqw;padding:.3cqw .8cqw;border:.2cqw solid #c8350c;background:#fff;color:#c8350c;font-size:1.35cqw;font-weight:600;opacity:0;transform:rotate(9deg) scale(1.5);transition:opacity .2s,transform .4s var(--ease)}
-.relay[data-at="2"] .relay-paper b{opacity:1;transform:rotate(9deg);transition-delay:1s}
-#document-control .three{grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(36px,3.6vw,72px) var(--edge) 0;padding-inline:clamp(20px,2.8vw,56px)}   /* in line with the names above */
+/* Major projects: two tiles drawn like the ones in "More work" below, only bigger. A very light grey band, edge to edge, sets them apart from
+   the white sections around them; --py is the space above and below. Each tile has a flat colour and a screenshot of the app that runs off its
+   right edge; the colour above and below it keeps the tile's shape. Sizes in a tile are in cqw, so it scales as one picture. */
+#major{--py:clamp(56px,6vw,120px);margin-bottom:var(--room);padding-block:var(--py);background:#f7f7f8;scroll-margin-top:calc(-1*var(--py))}
+#major .title{margin-bottom:clamp(32px,3.5vw,72px)}
+#major .first{width:58%}
+#major .second{flex:1}
+#major .shot{container-type:inline-size;display:flex;align-items:center;background:#ffb088}
+#major .first .shot{aspect-ratio:6/5}
+#major .second .shot{aspect-ratio:1;background:#b9b0fb}   /* the app's own violet, lighter */
+#major .shot img{flex:none;width:142cqw;max-width:none;height:auto;margin-left:9cqw;border:1.1cqw solid #161618;border-radius:2.6cqw;box-shadow:0 2.4cqw 5cqw -1.6cqw #7a2a0a8c;transform-origin:0 50%}
+#major .second .shot img{width:112cqw;border-width:1.5cqw;border-radius:3.6cqw;box-shadow:0 2.4cqw 5cqw -1.6cqw #2a1f7a8c}
+#major .first h3{font-size:clamp(38px,3.6vw,76px)}
+#major .second h3{font-size:clamp(34px,3vw,64px)}
 @media (max-width:900px){
-  .relay-who{gap:0;grid-template-columns:minmax(0,1fr)}
-  .relay-who button{min-height:48px;padding:10px 0}
-  .relay-who [aria-pressed=false] .relay-does{display:none}
-  .relay-does{max-width:none}
-  /* Closer in: the tablet runs off the right edge, with the paper in front of it */
-  .relay-scene{aspect-ratio:1/.7}
-  .relay-tablet{left:14cqw;width:112cqw;border-width:1.8cqw;border-radius:4cqw}
-  .relay-paper{left:5cqw;bottom:5cqw;width:43cqw;padding:3.4cqw 3.4cqw 3cqw;font-size:2.1cqw}
-  .relay-paper .relay-doc{margin:1.8cqw 0 2.2cqw;font-size:4.3cqw}
-  .relay-paper i{height:.85cqw;margin-top:1.2cqw}
-  .relay-paper dl{margin-top:2.4cqw}
-  .relay-paper dl div{height:5.6cqw;padding-bottom:.8cqw}
-  .relay-paper dd{font-size:3.7cqw}
-  .relay-paper b{right:2.4cqw;top:16.5cqw;border-width:.4cqw;padding:.6cqw 1.5cqw;font-size:2.7cqw}
-  #document-control .three{padding-inline:0}
+  #major :is(.first,.second){flex:none;width:100%}
+  #major .second .shot{width:90%;margin-left:10%}
 }
-@media (max-width:600px){#document-control .three{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.relay *{transition:none!important}}
+@media (max-width:600px){#major :is(.first,.second) h3{font-size:34px}}
 .front .facts.rows{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:clamp(32px,4vw,76px)}
 
 /* More work: three tiles stepping down gently, each a little smaller than the one before.
@@ -293,7 +233,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .reach a{display:flex;align-items:center;gap:.4em;width:fit-content;max-width:100%;padding-block:.1em;font:400 clamp(28px,3vw,66px)/1.2 var(--serif);letter-spacing:-.018em;text-decoration:none}
 .front .reach .ne{width:.36em;height:.36em;stroke-width:.8}
 .front footer{padding-block:0 clamp(24px,3vw,40px);font:500 14px/20px var(--body)}
-/* The homepage closes on one block of the same light grey as Document Control */
+/* The homepage closes on one block of the same light grey as the major projects */
 #contact,#top>footer{background:#f7f7f8}
 #contact{padding-top:clamp(56px,6vw,120px)}
 

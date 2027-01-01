@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nithin Mohan portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean editorial style. The white opening screen introduces the designer with a serif headline, an abstract silk image and a short text, which an AI appears to draft while the designer directs it into its final layout. The rest of the page keeps that layout: headlines ending on a centre line, square flat tiles and small captions with orange arrows. The page then embeds an animated, video-like walkthrough of a medical device design-controls app, followed by a document-control project, more projects, and contact. Also known as a designer portfolio, personal site or case study page.">
+<meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean editorial style. The white opening screen introduces the designer with a serif headline, an abstract silk image and a short text, which an AI appears to draft while the designer directs it into its final layout. The rest of the page keeps that layout: headlines ending on a centre line, square flat tiles and small captions with orange arrows. The page then shows two major projects, a medical device design-controls app and a document-control app, followed by more projects and contact. Also known as a designer portfolio, personal site or case study page.">
 <meta name="description" content="Nithin Mohan — UI/UX designer and front-end developer creating experiences with code and creativity.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
   <div class="slot">
     <nav aria-label="Main">
       <ul>
-        <li><a href="#design-control">Major project</a></li>
+        <li><a href="#major">Major projects</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -40,8 +40,7 @@
 </header>
 
 <main>
-  <!-- Every section is drawn like the hero: a line down the middle of the page, a headline that ends on it, and flat tiles hung from it.
-       The major project is the exception: text on the left, and a tile on the right that runs off the page -->
+  <!-- Every section is drawn like the hero: a line down the middle of the page, a headline that ends on it, and flat tiles hung from it -->
 
   <!-- Hero, which is also the about section. This is the finished version. hero.js plays how it was made each time the page loads: an AI drafts it,
        Nithin directs it, and these same elements end up where they are here. Without the script, or with reduced motion, it just shows. -->
@@ -51,70 +50,16 @@
       <div class="photo"><span class="frame"><img src="assets/images/about-silk.webp" width="1200" height="1600" alt="Abstract render of folds of orange, pink and violet silk" fetchpriority="high" decoding="async"></span></div>
       <div class="bio">
         <p>I'm Nithin Mohan, a product designer and front-end developer. I bring a blend of product design and front-end development expertise. I take products from the first user flow to a working interface, ensuring the ideas we test are the ones that ship. My experience spans healthcare, entertainment, fintech, edtech, and technology.</p>
-        <p class="links"><a class="btn solid" href="#design-control">My projects</a>
+        <p class="links"><a class="btn solid" href="#major">My projects</a>
           <a class="btn outline" href="writing/ai-in-my-design-process/index.html" target="_blank" rel="noopener">How I work with AI<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
       </div>
     </div>
   </section>
 
-  <section id="design-control" aria-labelledby="dc-title">
-    <div class="strip"><p>Major project</p><p>Healthcare<br>Web app<br>UI/UX</p></div>
-    <h2 class="title" id="dc-title">Design <br>Control</h2>
-    <div class="side">
-      <p class="sub">Design Control is a module within an eQMS platform that helps medical device design and manufacturing organizations manage the entire product development lifecycle, from initial planning through to market release.</p>
-      <p class="links"><a class="btn solid" href="projects/design-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View Design Control case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
-        <a class="btn outline" href="projects/design-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Design Control">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
-    </div>
-    <!-- Reusable walkthrough component: see design-control-demo/README.md. -->
-    <div class="stage">
-      <iframe class="dc-embed" scrolling="no" src="design-control-demo/index.html" title="Design Control walkthrough: an animated tour of the app, step by step"></iframe>
-    </div>
-  </section>
-
-  <!-- Second featured project. One document passes through three people: picking a person changes the app on the tablet
-       and the signatures on the paper copy. script.js sets data-at (0, 1 or 2) -->
-  <section id="document-control" aria-labelledby="doc-title">
-    <div class="duo">
-      <div class="strip"><p>Featured project</p><p>Quality<br>Web app<br>UI/UX</p></div>
-      <h2 class="title" id="doc-title">Document Control</h2>
-      <div class="side">
-        <p class="sub">Document Control is an eQMS module that helps medical device organizations manage controlled documents in compliance with ISO 13485 and FDA 21 CFR Part 820 through structured review, approval, and release workflows.</p>
-        <p class="links"><a class="btn solid" href="projects/document-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View Document Control case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
-          <a class="btn outline" href="projects/document-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Document Control">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
-      </div>
-    </div>
-
-    <div class="relay" data-at="0">
-      <ol class="relay-who">
-        <li><button type="button" aria-pressed="true"><span class="relay-name">Author</span><span class="relay-does">Writes it and requests approval.</span></button></li>
-        <li><button type="button" aria-pressed="false"><span class="relay-name">Quality Manager</span><span class="relay-does">Reviews it and signs to approve.</span></button></li>
-        <li><button type="button" aria-pressed="false"><span class="relay-name">Document Controller</span><span class="relay-does">Signs to release it.</span></button></li>
-      </ol>
-      <div class="relay-scene">
-        <div class="relay-tablet">
-          <img src="assets/images/document-control/screen-author.webp" width="1984" height="1280" alt="Document Control app: the author’s draft, ready to request approval" loading="lazy">
-          <img src="assets/images/document-control/screen-manager.webp" width="1984" height="1280" alt="Document Control app: the same document approved by the quality manager and waiting for the document controller" loading="lazy">
-          <img src="assets/images/document-control/screen-controller.webp" width="1984" height="1280" alt="Document Control app: the same document released by the document controller, with every step complete" loading="lazy">
-        </div>
-        <div class="relay-paper" aria-hidden="true">
-          <p class="relay-no">SOP-QA-2026-002<span>v1.0</span></p>
-          <p class="relay-doc">Sterilization Validation Protocol</p>
-          <i></i><i></i><i></i>
-          <dl>
-            <div><dt>Prepared by</dt><dd>Alex Morgan</dd></div>
-            <div><dt>Approved by</dt><dd>Priya Nair</dd></div>
-            <div><dt>Released by</dt><dd>Jordan Blake</dd></div>
-          </dl>
-          <b>Released</b>
-        </div>
-      </div>
-    </div>
-
-    <ul class="facts three">
-      <li><h3>Role-based approvals</h3><p>Authors, Quality Managers, and Document Controllers work through one structured workflow.</p></li>
-      <li><h3>Clear workflow progression</h3><p>Documents move through review, rework, approval, and release.</p></li>
-      <li><h3>Controlled revisions</h3><p>Feedback and revision cycles maintain accountability throughout the document lifecycle.</p></li>
-    </ul>
+  <section id="major" aria-labelledby="major-title">
+    <div class="duo"><h2 class="title" id="major-title">Major projects</h2></div>
+    <!-- Filled in by script.js: Design Control and Document Control -->
+    <div class="pieces" id="majors"></div>
   </section>
 
   <section id="work" aria-labelledby="work-title">
