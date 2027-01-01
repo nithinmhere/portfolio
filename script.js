@@ -21,8 +21,8 @@
 }
 
 addEventListener("DOMContentLoaded", () => {
-  /* The two major projects. "id" is what the case studies link back to. Design Control's picture is a mockup that fills its tile;
-     Document Control's is a screenshot, which style.css sets in a coloured tile. */
+  /* The two major projects. "id" is what the case studies link back to (Document Control, below, has one too). Both pictures are mockups that fill their tile.
+     In a "desc", *stars* around a phrase make it dark; the rest stays grey. */
   const majors = [
     {
       id: "design-control",
@@ -32,17 +32,17 @@ addEventListener("DOMContentLoaded", () => {
       demo: "projects/design-control/demo/index.html",
       img: "assets/images/design_control_mockup.webp",
       alt: "Design Control app on a desktop monitor, showing the design inputs of an infusion pump in progress",
-      desc: "Design Control is a module within an eQMS platform that helps medical device design and manufacturing organizations manage the entire product development lifecycle, from initial planning through to market release."
+      desc: "Design Control is a module within an *electronic quality management system (eQMS)* platform that helps *medical device* design and manufacturing organizations manage the *entire product development lifecycle*, from initial planning through to market release."
     },
     {
-      id: "document-control",
-      name: "Document Control",
+      id: "focus",
+      name: "Focus",
       size: "second",
-      href: "projects/document-control/case-study/index.html",
-      demo: "projects/document-control/demo/index.html",
-      img: "assets/images/document_control.png",
-      alt: "Document Control app: a sterilization validation protocol waiting for the quality manager’s review",
-      desc: "Document Control is an eQMS module that helps medical device organizations manage controlled documents in compliance with ISO 13485 and FDA 21 CFR Part 820 through structured review, approval, and release workflows."
+      href: "projects/focus/case-study/index.html",
+      demo: "projects/focus/demo/index.html",
+      img: "assets/images/focus_app_casestudy_v2.png",
+      alt: "Focus app on a phone, showing the New Community screen with members being added",
+      desc: "A productivity app that helps people stay accountable to their goals through community-driven groups, with AI-powered support."
     }
   ];
 
@@ -50,22 +50,23 @@ addEventListener("DOMContentLoaded", () => {
      see "More work" in style.css). Add href to a project once it has a case study to open, and demo once it has an interactive demo. */
   const projects = [
     {
-      name: "Eventzy",
+      id: "document-control",
+      name: "Document Control",
       size: "lead",
-      href: "projects/eventzy/case-study/index.html",
-      demo: "projects/eventzy/demo/index.html",
-      img: "assets/images/bukup_app_casestudy.png",
-      alt: "Eventzy event booking site on a desktop monitor, headline Book moments not just tickets",
-      desc: "An event hosting and management platform for both sides of the ticket. Organizers create events and track sales, and attendees find concerts, theatre, food events and meetups to book."
+      href: "projects/document-control/case-study/index.html",
+      demo: "projects/document-control/demo/index.html",
+      img: "assets/images/document_control_mockup.webp",
+      alt: "Document Control app on a desktop monitor, showing the quality manager’s list of drafts with two documents that need action",
+      desc: "Document Control is a module within an *electronic quality management system (eQMS)* platform that helps *medical device* organizations manage *controlled documents* in compliance with *ISO 13485 and FDA 21 CFR Part 820* through structured review, approval, and release workflows."
     },
     {
-      name: "Focus",
+      name: "Eventzy",
       size: "large",
-      href: "projects/focus/case-study/index.html",
-      demo: "projects/focus/demo/index.html",
-      img: "assets/images/focus_app_casestudy_v2.png",
-      alt: "Focus app on a phone, showing the New Community screen with members being added",
-      desc: "A productivity app that helps people stay accountable to their goals through community-driven groups, with AI-powered support."
+      href: "projects/eventzy/case-study/index.html",
+      demo: "projects/eventzy/demo/index.html",
+      img: "assets/images/eventzy_billboard.webp",
+      alt: "Ticket-shaped Eventzy billboard on a tree-lined street, with a singer in silhouette and the headline Host it. Manage it. Be there.",
+      desc: "An event hosting and management platform for both sides of the ticket. Organizers create events and track sales, and attendees find concerts, theatre, food events and meetups to book."
     },
     {
       name: "Temporary groups",
@@ -86,7 +87,7 @@ addEventListener("DOMContentLoaded", () => {
         <span class="shot"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy"></span>
         <h3>${esc(p.name)}</h3>
       </a>
-      <p class="desc">${esc(p.desc)}</p>
+      <p class="desc">${esc(p.desc).replace(/\*(.+?)\*/g, "<b>$1</b>")}</p>
       ${p.href || p.demo ? `<p class="links">${p.href ? `<a class="btn solid" href="${esc(p.href)}" target="_blank" rel="noopener" aria-label="View ${esc(p.name)} case study">Case study${arrow}</a>` : ""}${p.demo ? `<a class="btn outline" href="${esc(p.demo)}" target="_blank" rel="noopener" aria-label="Try the interactive demo of ${esc(p.name)}">Interactive demo${arrow}</a>` : ""}</p>` : ""}
     </article>`).join("");
   draw(majors, "majors");

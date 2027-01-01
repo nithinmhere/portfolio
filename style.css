@@ -181,17 +181,15 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .rail{grid-area:2/2;margin:0;padding:0;list-style:none}
 
 /* Major projects: two tiles drawn like the ones in "More work" below, only bigger. A very light grey band, edge to edge, sets them apart from
-   the white sections around them; --py is the space above and below. The first tile is a mockup picture that fills it. The second has a flat
-   colour and a screenshot of the app that runs off its right edge; the colour above and below it keeps the tile's shape. Sizes in that tile are
-   in cqw, so it scales as one picture. */
+   the white sections around them; --py is the space above and below. Both tiles are mockup pictures that fill them. */
 #major{--py:clamp(56px,6vw,120px);margin-bottom:var(--room);padding-block:var(--py);background:#f7f7f8;scroll-margin-top:calc(-1*var(--py))}
 #major .title{margin-bottom:clamp(32px,3.5vw,72px)}
 #major .first{width:58%}
 #major .second{flex:1}
 #major .first .shot{aspect-ratio:6/5;background:#98a1ae}   /* the mockup's wall, until the picture loads */
 #major .first .shot img{object-position:33% 50%}   /* keeps the monitor in the middle */
-#major .second .shot{container-type:inline-size;display:flex;align-items:center;aspect-ratio:1;background:#b9b0fb}   /* the app's own violet, lighter */
-#major .second .shot img{flex:none;width:112cqw;max-width:none;height:auto;margin-left:9cqw;border:1.5cqw solid #161618;border-radius:3.6cqw;box-shadow:0 2.4cqw 5cqw -1.6cqw #2a1f7a8c;transform-origin:0 50%}
+#major .second .shot{aspect-ratio:1;background:#b4b6ba}   /* this mockup's wall */
+#major .second .shot img{object-position:36% 50%}   /* keeps the phone in the middle */
 #major .first h3{font-size:clamp(38px,3.6vw,76px)}
 #major .second h3{font-size:clamp(34px,3vw,64px)}
 @media (max-width:900px){
@@ -211,15 +209,16 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .piece>a{display:block;text-decoration:none}
 .front .piece .shot{background:#dfe0e2}
 .front .lead .shot{aspect-ratio:6/5}
-.front .lead .shot img{object-position:53% 50%}
+.front .lead .shot img{object-position:0 16%}   /* keeps the whole height of the monitor in view when the tile changes shape */
 .front .large .shot{aspect-ratio:1}
-.front .large .shot img{object-position:36% 50%}
+.front .large .shot img{object-position:50% 50%}   /* keeps the billboard in the middle */
 .front .medium .shot{aspect-ratio:14/15}
 .front .medium .shot img{width:123%;max-width:none;height:123%;margin:-3.7% 0 0 -11.5%;object-position:36% 50%;mix-blend-mode:multiply}   /* this picture is on white, which would vanish into the page */
 .front .piece h3{margin-top:22px;font:400 clamp(28px,2.2vw,48px)/1.05 var(--serif);letter-spacing:-.018em}
 .front .piece.lead h3{font-size:clamp(34px,3vw,64px)}
 .front .piece.large h3{font-size:clamp(31px,2.6vw,56px)}
 .front .piece .desc{max-width:32em;margin-top:8px;color:var(--soft);font-size:16px;line-height:1.5}
+.front .piece .desc b{color:var(--ink);font-weight:inherit}   /* the phrases marked with *stars* in script.js */
 
 /* How the work gets done */
 /* The cycle, small, under the link. It stays a row on phones too, so this undoes the stacked version under "Responsive". */
