@@ -1,15 +1,17 @@
 # Design Control — UX case study (v2)
 
-A static, multi-page portfolio case study: a homepage plus one page per Design Control gate.
+A static portfolio case study: one page that introduces the product, its modules and, in seven tabs, what was designed for each stage.
+The older page per gate is still in `gates/`, but the overview no longer links to it.
 No build step. Open `index.html` in a browser.
 
 ## Structure
 
 ```
-index.html                  Overview: problem → solution → design decisions → workflow → demo → timeline → outcome
+index.html                  Overview: product → modules → seven stage tabs → demo → timeline → outcome
 gates/<gate>.html           One page per gate (thin shell, rendered from data.js)
-assets/js/data.js           All gate content: edit text here
-assets/js/main.js           Shared top bar, gate layout, workflow list, interactive demo
+assets/js/stages.js         The seven stage tabs on the overview: edit their text here
+assets/js/data.js           Gate page content (gates/) and the stage names
+assets/js/main.js           Shared top bar, module list, stage tabs, gate layout, interactive demo
 assets/css/styles.css       The case study's own page styles, on top of the home page's
 assets/css/screens.css      The product screens drawn in HTML
 assets/screens/             Your UI screenshots go here
@@ -37,9 +39,12 @@ portfolio's root folder. Replacing that file changes both.
 The tablet in the "Interactive demo" section shows `hero-design-inputs.webp` before the demo starts: a 3200 × 1800 capture of
 the Design Inputs register in `../demo` (sample project, fictional data). Replace that file with another 16:9 image to change it.
 
-The four "Key design decisions" screens are captures of `../demo` (demo data, fictional), 3200 px wide:
-`decision-planning.webp`, `decision-inputs.webp`, `decision-review.webp`, `decision-approvals.webp`.
-The numbered callouts are placed over each image in `index.html` as percentages; adjust them if a new capture moves things.
+Each stage tab opens with a capture of `../demo` (demo data, fictional): `stage-planning.webp`, `stage-input.webp`, `stage-output.webp`,
+`stage-verification.webp`, `stage-validation.webp`, `stage-transfer.webp` and `stage-pms.webp`. `shared-traceability.webp` is in the modules section.
+They are 3200 × 1800: the top 900 px of the app at 1600 × 1000, at double density. The two screens below each one are drawn in `screens.js`.
+A link to a stage opens its tab, for example `index.html#design-output`.
+
+The `decision-*.webp` captures are from the earlier version of the page and are no longer used.
 
 The "All projects" screen is still an HTML/CSS recreation. Save `projects-overview.png` into `assets/screens/` to replace it.
 

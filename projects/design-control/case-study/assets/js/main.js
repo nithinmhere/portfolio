@@ -22,7 +22,7 @@
   /* ---------- Top bar (all pages): the home page's, with this page's own sections ---------- */
   const chapters = slug
     ? [["problem", "Problem"], ["requirements", "Requirements"], ["solution", "Solution"], ["decisions", "Decisions"], ["screens", "Screens"], ["impact", "Impact"]]
-    : [["problem", "Problem"], ["solution", "Solution"], ["decisions", "Decisions"], ["workflow", "Workflow"], ["demo", "Demo"], ["outcome", "Outcome"]];
+    : [["product", "Product"], ["modules", "Modules"], ["design", "Stages"], ["demo", "Demo"], ["process", "Process"], ["outcome", "Outcome"]];
   const topbar = document.createElement("header");
   topbar.className = "topbar";
   topbar.innerHTML = `
@@ -35,7 +35,7 @@
     <a class="cv" href="${ROOT}../demo/index.html" target="_blank" rel="noopener">Interactive demo${ne}</a>`;
   body.prepend(topbar);
 
-  /* ---------- Workflow (overview): one line per stage ---------- */
+  /* ---------- Modules (overview): one line per stage, each opening its tab ---------- */
   const stages = document.getElementById("stages");
   if (stages) {
     /* [gate page, what happens, how the stage closes] */
@@ -43,15 +43,89 @@
       ["design-planning", "Scope, team and approvers agreed and signed.", "Signed approval"],
       ["design-input", "Requirements captured as testable records.", "Gate review"],
       ["design-output", "Specs, drawings, builds and labels linked to inputs.", "Gate review"],
-      ["design-verification", "Proves outputs meet inputs.", "Shares a gate"],
+      ["design-verification", "Proves outputs meet inputs.", "Gate review"],
       ["design-validation", "Proves the device meets user needs.", "Gate review"],
       ["design-transfer", "Hands the approved design to manufacturing.", "Gate review"],
       ["post-market-surveillance", "Feeds field data back into design.", "Always on"]
     ];
     stages.innerHTML = seq.map(([key, what, closes]) => {
       const g = GATES.find((x) => x.slug === key);
-      return `<li><a href="${gateHref(g)}"><span class="stage-what">${esc(what)}</span><b>${esc(g.title)}</b>${ne}<small>${esc(closes)}</small></a></li>`;
+      return `<li><a href="#${key}"><span class="stage-what">${esc(what)}</span><b>${esc(g.title)}</b>${ne}<small>${esc(closes)}</small></a></li>`;
     }).join("");
+  }
+
+  /* ---------- Stage tabs (overview): text in stages.js, drawn screens in screens.js ---------- */
+  const tabBox = document.getElementById("stageTabs");
+  const STAGES = window.CASE_STAGES || [];
+  if (tabBox && STAGES.length) {
+    const drawnScreens = window.CASE_SCREENS || {};
+    const colours = ["violet", "peach", "grey"];
+    const pair = (x, cls, item = "") => `<dl class="facts ${cls}">
+          <div${item}><dt>What was required</dt><dd>${esc(x.required)}</dd></div>
+          <div${item}><dt>What I designed</dt><dd>${esc(x.designed)}</dd></div>
+        </dl>`;
+    tabBox.innerHTML = `
+      <div class="tabs" role="tablist" aria-label="Design Control stages">
+        ${STAGES.map((s) => `<button type="button" role="tab" id="tab-${s.id}" aria-controls="${s.id}">${esc(s.tab)}</button>`).join("")}
+      </div>
+      ${STAGES.map((s, i) => `
+      <div class="stage-panel" role="tabpanel" id="${s.id}" aria-labelledby="tab-${s.id}" tabindex="-1" hidden>
+        <div class="duo"><h3 class="title small">${esc(s.title)}</h3><p class="side text">${esc(s.intro)}</p></div>
+        <figure class="plate wide open ${colours[i % 3]}"><div class="tile"><div class="swipe"><img class="capture" src="assets/screens/${s.lead.img}" width="3200" height="1800" loading="lazy" alt="${esc(s.lead.alt)}"></div></div></figure>
+        ${pair(s.lead, "quad", ' class="two"')}
+        ${s.screens.map((x, n) => `
+        <article class="duo screen">
+          <figure class="plate ${colours[(i + n + 1) % 3]}"><div class="tile"><div class="drawn swipe" data-src="assets/screens/${x.file}.png" data-alt="${esc(x.title)}">${drawnScreens[x.file] || ""}</div></div></figure>
+          <div class="screen-copy"><h4>${esc(x.title)}</h4>${pair(x, "rows")}</div>
+        </article>`).join("")}
+        ${STAGES[i + 1] ? `<div class="duo next"><p class="side links"><a class="btn outline" href="#${STAGES[i + 1].id}">Next: ${esc(STAGES[i + 1].title)}${ne}</a></p></div>` : ""}
+      </div>`).join("")}`;
+
+    const bar = tabBox.querySelector(".tabs");
+    const tabs = [...bar.children];
+    const show = (i) => {
+      tabs.forEach((t, n) => {
+        t.setAttribute("aria-selected", String(n === i));
+        t.tabIndex = n === i ? 0 : -1;
+        document.getElementById(STAGES[n].id).hidden = n !== i;
+      });
+      bar.scrollTo({ left: tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+      window.dispatchEvent(new Event("resize")); // the drawn screens can only be fitted once they are visible
+    };
+    /* Back to the top of the tabs, where the new stage starts */
+    const toTop = () => tabBox.scrollIntoView({ block: "start", behavior: "instant" });
+    const pick = (i) => {
+      show(i);
+      history.replaceState(null, "", `#${STAGES[i].id}`);
+      if (tabBox.getBoundingClientRect().top < 0) toTop(); // only when the reader is already further down the stage
+    };
+    tabs.forEach((t, i) => t.addEventListener("click", () => pick(i)));
+    bar.addEventListener("keydown", (e) => {
+      const i = tabs.indexOf(document.activeElement);
+      const to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+      if (i < 0 || to === undefined) return;
+      e.preventDefault();
+      pick(to);
+      tabs[to].focus({ preventScroll: true });
+    });
+    const fromHash = () => STAGES.findIndex((s) => `#${s.id}` === location.hash);
+    /* Links to a stage (the list of modules, "Next") open its tab. Handled on click, so a second click on the same link works too */
+    document.querySelectorAll('main a[href^="#"]').forEach((a) => {
+      const i = STAGES.findIndex((s) => `#${s.id}` === a.hash);
+      if (i < 0) return;
+      a.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        show(i);
+        history.pushState(null, "", a.hash);
+        toTop();
+        document.getElementById(STAGES[i].id).focus({ preventScroll: true });
+      });
+    });
+    window.addEventListener("popstate", () => { const i = fromHash(); if (i >= 0) { show(i); toTop(); } });
+    const first = fromHash();
+    show(Math.max(first, 0));
+    if (first >= 0) window.addEventListener("load", toTop);
   }
 
   /* ---------- Gate page ---------- */

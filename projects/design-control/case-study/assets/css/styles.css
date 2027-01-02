@@ -100,6 +100,23 @@
 .case .trace b { display: block; color: var(--ink); font-size: 16px; font-weight: 500; }
 .case .trace li:not(:last-child) b::after { content: "→" / ""; margin-left: 12px; color: var(--orange); font-weight: 400; }
 
+/* ---------- Stage tabs (overview) ---------- */
+/* Drawn like the gates row on the gate pages. The bar stays under the top bar while its stage is read. */
+.case #stageTabs { margin-top: var(--step); scroll-margin-top: -32px; }   /* the page keeps 92px free above a target; the top bar needs 60 */
+.case .tabs { position: sticky; top: 60px; z-index: 10; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding: 4px var(--edge) 0; background: #fff; }
+.case .tabs button { padding: 0 0 16px; border: 0; background: none; color: var(--soft); font: 500 16px/1.35 var(--body); text-align: left; cursor: pointer; }
+.case .tabs button::before { content: ""; display: block; height: 4px; margin-bottom: 12px; background: #f8d5c5; transition: background .2s; }
+.case .tabs button:hover { color: var(--ink); }
+.case .tabs button:hover::before { background: #ffa988; }
+.case .tabs [aria-selected="true"] { color: var(--ink); }
+.case .tabs [aria-selected="true"]::before { background: var(--orange); }
+.case .stage-panel { padding-top: clamp(40px, 4.4vw, 84px); }
+.case .stage-panel .screen { margin-top: clamp(56px, 6vw, 120px); }
+.case .stage-panel h4 { margin: 0; font: 400 clamp(28px, 2.2vw, 48px)/1.05 var(--serif); letter-spacing: -.018em; }
+.case .stage-panel .screen-copy .facts { margin-top: 24px; }
+.case .stage-panel .next { margin-top: clamp(40px, 4vw, 80px); }
+.case .shared { margin-top: clamp(88px, 9vw, 176px); }
+
 /* ---------- Interactive demo: the live app in a tablet ---------- */
 /* Tablet around the live app. The app needs 1280px, so main.js scales it down to the screen.
    Every part is sized from --tw, the tablet's width. */
@@ -216,6 +233,9 @@
   .tl-items li { margin: 0; }
 }
 @media (max-width: 900px) {
+  /* The tabs scroll sideways */
+  .case .tabs { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+  .case .tabs button { flex: none; min-width: 76px; padding-bottom: 14px; white-space: nowrap; }
   .case .title.small { font-size: min(8.6vw, 52px); }
   .case .stages a { grid-template-columns: auto auto 1fr; padding-block: 12px; }
   .case .stages b { font-size: min(8.6vw, 52px); }
@@ -244,14 +264,15 @@
   .case .open .tile { padding-bottom: 0; }
   .case .swipe { overflow-x: auto; }
   .shot-pins { width: 720px; }
+  .case .tile .capture { width: 720px; max-width: none; }
   .pin { width: 22px; height: 22px; font-size: 12px; }
   .mock-fit { width: fit-content; overflow: visible; }
   .case .plate:has(.swipe)::before { content: "Swipe to explore the screen →"; display: block; margin-bottom: 8px; color: var(--soft); font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .case :is(.stages b, .rail a, .gates a::before) { transition: none; }
+  .case :is(.stages b, .rail a, .gates a::before, .tabs button::before) { transition: none; }
 }
 @media print {
-  .case :is(.topbar, .gates, .tablet) { display: none; }
+  .case :is(.topbar, .gates, .tabs, .tablet) { display: none; }
   .js .case .tile { clip-path: none; }
 }

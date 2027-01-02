@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Design Control · UX case study</title>
-  <meta name="description" content="UX case study: a structured, traceable Design Control experience within a medical eQMS.">
+  <meta name="description" content="UX case study: Design Control, a new product that shows medical device teams where every stage of their design work stands.">
   <link rel="icon" href="../../../favicon.ico" sizes="32x32">
   <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
@@ -29,7 +29,7 @@
     <div class="duo">
       <h1 class="title" id="intro-title"><span class="w"><span>Design Control</span></span></h1>
       <div class="side">
-        <p class="sub">Design Control is a module within an <b>electronic quality management system (eQMS)</b> platform that helps <b>medical device</b> design and manufacturing organizations manage the <b>entire product development lifecycle</b>, from initial planning through to market release.</p>
+        <p class="sub">Design Control is a new product for <b>medical device companies</b>. It gives the <b>design and development team</b> one place to take a device from the first plan to market, and shows them <b>where every part of the work stands</b>.</p>
         <p class="links"><a class="btn solid" href="../demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Design Control">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
       </div>
     </div>
@@ -44,26 +44,26 @@
     </dl>
   </section>
 
-  <!-- ============ Problem ============ -->
-  <section id="problem" aria-labelledby="problem-title">
+  <!-- ============ The product ============ -->
+  <section id="product" aria-labelledby="product-title">
     <div class="duo">
-      <div class="strip"><p>The problem</p></div>
-      <h2 class="title" id="problem-title">The problem wasn't a lack of features. It was a lack of structure and direction.</h2>
+      <div class="strip"><p>The product</p></div>
+      <h2 class="title" id="product-title">One place to design and develop a medical device.</h2>
       <div class="side">
-        <p class="sub">Design teams lacked a centralized system to manage the design control lifecycle. Scattered workflows, unclear stakeholder responsibilities, and limited visibility into reviews and approvals made it difficult to coordinate activities and track development progress.</p>
+        <p class="sub">A medical device has to be planned, documented, tested and approved before it can be made. Design Control covers that path in seven stages, as a module of an electronic quality management system (eQMS).</p>
         <ul class="facts rows">
-          <li><h3>Fragmented workflows</h3><p>Activities spread across separate processes.</p></li>
-          <li><h3>Unclear responsibilities</h3><p>Ownership and approvals weren't defined.</p></li>
-          <li><h3>Limited visibility</h3><p>Reviews, risks and approvals were hard to track.</p></li>
+          <li><h3>Who it's for</h3><p>The team that designs and develops the device, and the Quality, Regulatory and Risk people who review and approve the work.</p></li>
+          <li><h3>What was asked for</h3><p>A module where the team can see where each stage, record and approval stands.</p></li>
+          <li><h3>What I did</h3><p>I designed the workflow, the information architecture and the interface.</p></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- ============ Showcase: product intro between problem and solution ============ -->
+  <!-- ============ Showcase: every project at a glance ============ -->
   <section aria-labelledby="showcase-title">
     <div class="duo flip">
-      <h2 class="title" id="showcase-title">Bringing structure, ownership, and visibility to every stage of medical device development.</h2>
+      <h2 class="title" id="showcase-title">Every project, and where it stands.</h2>
     </div>
     <figure class="plate wide open grey"><div class="tile"><div class="drawn swipe" data-src="assets/screens/projects-overview.png" data-alt="Design Control: all projects overview">
         <div class="mock-fit">
@@ -140,153 +140,41 @@
           </div>
         </div>
     </div></div></figure>
-    <div class="duo"><p class="side text">A stage-based Design Control workspace for medical device teams, connecting inputs, reviews, risks and approvals in one traceable flow.</p></div>
+    <div class="duo"><p class="side text">The projects screen shows which stage each device is in, how far it has come and how many review flags are still open.</p></div>
   </section>
 
-  <!-- ============ Solution ============ -->
-  <section id="solution" aria-labelledby="solution-title">
+  <!-- ============ Modules: the seven stages, filled in by main.js. Each one opens its tab below ============ -->
+  <section id="modules" aria-labelledby="modules-title">
     <div class="duo">
-      <div class="strip"><p>The solution</p></div>
-      <h2 class="title" id="solution-title">One connected workflow.<br>Clear ownership.<br>Better visibility.</h2>
-      <div class="side">
-        <p class="sub">I designed a stage-based Design Control experience that brings the entire development process into one structured environment.</p>
-        <ul class="facts rows">
-          <li><h3>A guided development workflow</h3><p>Design activities organized into sequential stages, so users always know where they are and what happens next.</p><p class="solves">Solves fragmented workflows</p></li>
-          <li><h3>Role-based collaboration</h3><p>Defined responsibilities for project managers, regulatory teams, R&amp;D representatives, EQR representatives and risk managers.</p><p class="solves">Solves unclear responsibilities</p></li>
-          <li><h3>Connected review and approval</h3><p>One structured process to review inputs, capture feedback, identify risks, assign actions and manage approvals.</p><p class="solves">Solves limited visibility</p></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Key design decisions ============ -->
-  <section id="decisions" aria-labelledby="decisions-title">
-    <div class="duo">
-      <div class="strip"><p>Key design decisions</p></div>
-      <h2 class="title" id="decisions-title">Four decisions that turned the process into a product.</h2>
-      <div class="side"><p class="links"><a class="btn outline" href="#demo">Try it yourself<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p></div>
-    </div>
-
-    <article class="decision">
-      <div class="duo">
-        <h3 class="title small">Structured project planning</h3>
-        <p class="side text">A guided project setup that organizes design activities and gives teams visibility into stages, progress and responsibilities. Every required role has to be assigned before the plan can be routed, and Quality is locked onto every gate's approver list.</p>
-      </div>
-      <figure class="plate wide violet"><div class="tile"><div class="swipe">
-        <div class="shot-pins">
-          <img src="assets/screens/decision-planning.webp" width="3200" height="2000" loading="lazy" alt="Design and development plan, Responsibilities tab: four required project roles with named people, and reviewers and approvers for each gate with Quality locked onto every one.">
-          <span class="pin" style="left:18.44%;top:26.00%" aria-hidden="true">1</span>
-          <span class="pin" style="left:18.56%;top:73.60%" aria-hidden="true">2</span>
-          <span class="pin" style="left:33.30%;top:73.60%" aria-hidden="true">3</span>
-        </div>
-      </div></div></figure>
-      <ol class="facts quad three">
-        <li><h4><span class="pdot">1</span>Clear ownership from start</h4><p>Every role on the project is named, explained and filled from the org chart before design work begins.</p></li>
-        <li><h4><span class="pdot">2</span>Approvals planned, not improvised</h4><p>Each stage gate&#8217;s reviewers and approvers are set in the plan, so nobody has to chase sign-offs later.</p></li>
-        <li><h4><span class="pdot">3</span>Quality can&#8217;t be skipped</h4><p>Quality is locked onto every gate, so no stage moves forward without it.</p></li>
-      </ol>
-    </article>
-
-    <article class="decision">
-      <div class="duo">
-        <h3 class="title small">Organized design records</h3>
-        <p class="side text">Design inputs, outputs, verification, validation and transfer all follow one structure. Each stage keeps its work as individual records with their own ID, required details and links to the work they build on, so gaps show up before review, not during it.</p>
-      </div>
-      <figure class="plate wide peach"><div class="tile"><div class="swipe">
-        <div class="shot-pins">
-          <img src="assets/screens/decision-inputs.webp" width="3200" height="2000" loading="lazy" alt="Add design input modal over the Design Inputs register: category, source, statement, an attached document, and the acceptance criteria field marked as required.">
-          <span class="pin" style="left:30.63%;top:30.00%" aria-hidden="true">1</span>
-          <span class="pin" style="left:30.63%;top:19.65%" aria-hidden="true">2</span>
-          <span class="pin" style="left:88.91%;top:41.55%" aria-hidden="true">3</span>
-        </div>
-      </div></div></figure>
-      <ol class="facts quad three">
-        <li><h4><span class="pdot">1</span>Every record is classified</h4><p>Inputs by category, outputs by type, and verification and validation by method, so each list is easy to scan.</p></li>
-        <li><h4><span class="pdot">2</span>One focused place to add a record</h4><p>Shown here for a design input: the requirement, its acceptance criteria and supporting documents sit in one modal, and it won&#8217;t save while required details are missing.</p></li>
-        <li><h4><span class="pdot">3</span>Linked by ID across stages</h4><p>User needs, hazards, inputs, outputs and tests connect as chips, not free text.</p></li>
-      </ol>
-    </article>
-
-    <article class="decision">
-      <div class="duo">
-        <h3 class="title small">Collaborative review experience</h3>
-        <p class="side text">A review workspace where reviewers inspect inputs, add comments, raise flags and identify risks in one place. Feedback lives on the exact requirement instead of in email, and a hazard can be linked without leaving the register.</p>
-      </div>
-      <figure class="plate wide grey"><div class="tile"><div class="swipe">
-        <div class="shot-pins">
-          <img src="assets/screens/decision-review.webp" width="3200" height="2000" loading="lazy" alt="Design Inputs in review with the drawer open on requirement REQ-014: an open Conflicting flag with a three-person comment thread, and tabs for details, risk and history.">
-          <span class="pin" style="left:42.25%;top:49.75%" aria-hidden="true">1</span>
-          <span class="pin" style="left:65.25%;top:21.85%" aria-hidden="true">2</span>
-          <span class="pin" style="left:79.85%;top:17.75%" aria-hidden="true">3</span>
-        </div>
-      </div></div></figure>
-      <ol class="facts quad three">
-        <li><h4><span class="pdot">1</span>Feedback on the exact row</h4><p>Flags are typed as ambiguous or conflicting.</p></li>
-        <li><h4><span class="pdot">2</span>Resolve in context</h4><p>The thread and its resolution stay on the record.</p></li>
-        <li><h4><span class="pdot">3</span>Risk where it's noticed</h4><p>Link or create a HAZ entry from the review.</p></li>
-      </ol>
-    </article>
-
-    <article class="decision">
-      <div class="duo">
-        <h3 class="title small">Actionable approvals</h3>
-        <p class="side text">Feedback connects to action items and the approval workflow, so project managers can track outstanding work and review status in one view. Signing stays locked until open items are closed, and the signature's meaning is stated before anyone signs.</p>
-      </div>
-      <figure class="plate wide violet"><div class="tile"><div class="swipe">
-        <div class="shot-pins">
-          <img src="assets/screens/decision-approvals.webp" width="3200" height="2480" loading="lazy" alt="Design Inputs gate approval, approved: four approver signatures with date and meaning, four confirmed reviewers, and five readiness checks passed.">
-          <span class="pin" style="left:18.00%;top:21.05%" aria-hidden="true">1</span>
-          <span class="pin" style="left:18.00%;top:46.05%" aria-hidden="true">2</span>
-          <span class="pin" style="left:18.00%;top:70.32%" aria-hidden="true">3</span>
-        </div>
-      </div></div></figure>
-      <ol class="facts quad three">
-        <li><h4><span class="pdot">1</span>Every signature on record</h4><p>Who signed, in what role, when, and what the signature means.</p></li>
-        <li><h4><span class="pdot">2</span>Review before approval</h4><p>Each reviewer's scope, progress and confirmation sit beside the sign-off.</p></li>
-        <li><h4><span class="pdot">3</span>Readiness is checked, not assumed</h4><p>Complete records, covered categories, resolved flags and assessed risks, all in one list.</p></li>
-      </ol>
-    </article>
-  </section>
-
-  <!-- ============ Workflow: the seven stages, filled in by main.js ============ -->
-  <section id="workflow" aria-labelledby="workflow-title">
-    <div class="duo">
-      <div class="strip"><p>The workflow</p></div>
-      <h2 class="title" id="workflow-title">From project initiation<br>to approval.</h2>
-      <div class="side">
-        <p class="sub">A structured development sequence that connects individual design activities into one continuous workflow. Select a stage for its full deep dive.</p>
-        <p class="links"><a class="btn solid" href="gates/design-planning.html">Explore full case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
-      </div>
+      <div class="strip"><p>The modules</p></div>
+      <h2 class="title" id="modules-title">Seven stages,<br>from plan to market.</h2>
+      <div class="side"><p class="sub">Each stage is its own module, and the next one opens when the one before it is approved. Select a stage to see what I designed for it.</p></div>
     </div>
     <ol class="stages" id="stages"></ol>
     <div class="duo"><p class="side fine">Every gate review is approved under a Part 11 signature.</p></div>
 
-    <div class="duo concepts">
-      <div>
-        <h3>Responsibility</h3>
-        <p class="text">Who owns each activity?</p>
-        <dl class="owners">
-          <div><dt>Project Manager</dt><dd>Owns the plan and builds approver lists</dd></div>
-          <div><dt>R&amp;D representative</dt><dd>Approves the plan</dd></div>
-          <div><dt>Regulatory team</dt><dd>Approves the plan, joins gates by invite</dd></div>
-          <div><dt>EQR representative</dt><dd>Reviews and approves stage records</dd></div>
-          <div><dt>Risk Manager</dt><dd>Owns hazard links and risk reviews</dd></div>
-        </dl>
-      </div>
-      <div>
-        <h3>Traceability</h3>
-        <p class="text">How are activities, requirements, reviews and decisions connected?</p>
-        <ol class="trace">
-          <li><b>UN-004</b>User need</li>
-          <li><b>REQ-012</b>Design input</li>
-          <li><b>HAZ-004</b>Hazard</li>
-          <li><b>OUT-021</b>Design output</li>
-          <li><b>VER-007</b>Verification</li>
-          <li><b>VAL-002</b>Validation</li>
-        </ol>
-        <p class="fine">One live matrix, generated from these links and reachable from every stage. Reviews and signatures stay attached to each record.</p>
-      </div>
+    <div class="duo shared">
+      <h3 class="title small">Shared by every stage</h3>
+      <p class="side text">Four more modules sit alongside the stages and can be opened from any of them.</p>
     </div>
+    <figure class="plate wide open grey"><div class="tile"><div class="swipe"><img class="capture" src="assets/screens/shared-traceability.webp" width="3200" height="1800" loading="lazy" alt="Traceability Matrix: each row follows one user need through its design inputs, risks, outputs, verification and validation, with a status at the end."></div></div></figure>
+    <ul class="facts quad">
+      <li><h3>Traceability Matrix</h3><p>Follows each user need through to validation. It builds itself from the links between records.</p></li>
+      <li><h3>Design History File</h3><p>The full record of the project, compiled from every stage.</p></li>
+      <li><h3>Design Changes</h3><p>The way to change something that has already been approved and locked.</p></li>
+      <li><h3>Risk log</h3><p>Every hazard in the project, where it came from and what mitigates it.</p></li>
+    </ul>
+  </section>
+
+  <!-- ============ Stage by stage: seven tabs, filled in by main.js from assets/js/stages.js ============ -->
+  <section id="design" aria-labelledby="design-title">
+    <div class="duo">
+      <div class="strip"><p>Stage by stage</p></div>
+      <h2 class="title" id="design-title">What I designed in&nbsp;each&nbsp;stage.</h2>
+      <div class="side"><p class="sub">Pick a stage to see what was required there, and what I designed for it.</p></div>
+    </div>
+    <div id="stageTabs"></div>
+    <noscript><p class="duo">The stages need JavaScript to display.</p></noscript>
   </section>
 
   <!-- ============ Try it: the working prototype (../demo) runs inside the page. See "Interactive demo" in README.md ============ -->
@@ -370,8 +258,8 @@
   <section class="duo" aria-labelledby="outro-title">
     <h2 class="title" id="outro-title">Complex processes.<br>Clear experiences.</h2>
     <div class="side">
-      <p class="sub">Each stage has its own deep dive, from planning to post-market surveillance.</p>
-      <p class="links"><a class="btn solid" href="gates/design-planning.html">Explore full case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+      <p class="sub">The prototype has all seven stages in it. Start as the project manager and take a device through them.</p>
+      <p class="links"><a class="btn solid" href="../demo/index.html" target="_blank" rel="noopener">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
         <a class="btn outline" href="../../../index.html#work">See more work<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
     </div>
   </section>
@@ -383,6 +271,8 @@
 </footer>
 
 <script src="assets/js/data.js"></script>
+<script src="assets/js/stages.js"></script>
+<script src="assets/js/screens.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
