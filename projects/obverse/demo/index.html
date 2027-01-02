@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Obverse: models and actors</title>
+  <meta name="description" content="Obverse represents models and actors of every age. Apply in two minutes, find talent by ID, or send us a casting.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Poppins-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/logic.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.800l2.800 6.200 6.700.7-5 4.500 1.400 6.600L12 17.400l-5.900 3.400 1.400-6.600-5-4.500 6.700-.7z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M2.500 8h11M9 3.500L13.500 8 9 12.500"/></symbol>
+  <symbol id="close" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></symbol>
+</svg>
+
+<header class="bar" id="bar">
+  <a class="logo" href="#top" aria-label="Obverse, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path class="sq" d="M0 0h32v32H0z"/><circle cx="16" cy="16" r="9.500"/><path class="half" d="M16 6.500a9.500 9.500 0 0 1 0 19z"/></svg>
+    <span>Obverse</span>
+  </a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <ul>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#apply">Talent</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><button type="button" data-open="login">Login</button></li>
+      <li><a href="#blog">Blog</a></li>
+    </ul>
+    <ul class="strong">
+      <li><a href="#pros">Industry Pros</a></li>
+      <li><a href="#stories">Success Stories</a></li>
+      <li><a href="#featured">Featured Talent</a></li>
+      <li><a href="#photographers">Photographers</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- The line where black meets grey (--seam in styles.css) runs down the whole page. Every section hangs from it. -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="pitch">
+      <h1 id="hero-title">Apply<br>Now To Be A<br>Model/Actor</h1>
+      <form class="find" id="find" role="search" novalidate>
+        <button type="submit" aria-label="Find talent"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg></button>
+        <input id="q" type="text" aria-label="Talent ID or name" placeholder="Talent ID..." autocomplete="off" spellcheck="false" maxlength="40" aria-describedby="found">
+      </form>
+      <p class="found" id="found" role="status"></p>
+      <p class="reach">
+        <a href="tel:+18005550142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1z"/></svg>(800) 555-0142</a>
+        <a href="mailto:hello@obverse.example"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2.200V8l8 5 8-5V6.200l-8 5z"/></svg>hello@obverse.example</a>
+      </p>
+    </div>
+    <div class="studio" id="studio">
+      <img class="sitter" src="assets/img/hero-portrait.webp" width="680" height="700" alt="Black and white profile of a model in a black turtleneck, hair in a large round bun" fetchpriority="high">
+      <ul class="ways">
+        <li><a href="#apply" data-role="model"><svg aria-hidden="true"><use href="#star"/></svg>Become a<br>Model</a></li>
+        <li><a href="#apply" data-role="actor"><svg aria-hidden="true"><use href="#star"/></svg>Become an<br>Actor</a></li>
+        <li><a href="#pros"><svg aria-hidden="true"><use href="#star"/></svg>Cast our<br>Talent</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="about split" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">The obverse is the side of a coin with the face on it.</h2>
+    <div class="col">
+      <p class="lead">We named the company after it because that is the job: making sure your face is the side people see.</p>
+      <dl class="does">
+        <div><dt>We build your card</dt><dd>One page with your photos, your details and your talent ID. It is what casting teams look at first.</dd></div>
+        <div><dt>We put you forward</dt><dd>When a role fits, we send your card and tell you who is asking before you say yes.</dd></div>
+        <div><dt>We handle the paperwork</dt><dd>Call times, usage rights, contracts and payment go through us, so you can think about the work.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="featured" id="featured" aria-labelledby="featured-title">
+    <div class="split head">
+      <h2 id="featured-title">Featured talent</h2>
+      <div class="filters" id="filters" role="group" aria-label="Show">
+        <button type="button" data-kind="all" aria-pressed="true">Everyone</button>
+        <button type="button" data-kind="model" aria-pressed="false">Models</button>
+        <button type="button" data-kind="actor" aria-pressed="false">Actors</button>
+      </div>
+    </div>
+    <!-- Filled in by app.js from data.js -->
+    <ul class="roster" id="roster"></ul>
+  </section>
+
+  <section class="stories" id="stories" aria-labelledby="stories-title">
+    <div class="shots" id="shots">
+      <img class="on" src="assets/img/story-romy.webp" width="1100" height="1200" alt="Romy, dark hair pinned up, in a denim jacket" loading="lazy">
+      <img src="assets/img/story-eli.webp" width="1100" height="1200" alt="Eli, smiling with arms folded, in a dark bomber jacket" loading="lazy">
+      <img src="assets/img/story-otis.webp" width="1100" height="1200" alt="Otis, curly hair under a wide-brimmed hat" loading="lazy">
+    </div>
+    <div class="told">
+      <h2 id="stories-title">Success stories</h2>
+      <details name="story" open>
+        <summary>Romy Castell</summary>
+        <p>Romy applied from a phone on a lunch break, with three photos a friend took by a window. Those same photos got the first casting. Today it is mostly denim and beauty work, still booked around a day job.</p>
+        <p class="first"><b>First booking</b> Denim lookbook, two days</p>
+      </details>
+      <details name="story">
+        <summary>Eli Santos</summary>
+        <p>Eli had never acted outside a school play. We suggested commercials, because they cast for warmth before experience. The fourth audition landed, and the director asked for Eli again the next season.</p>
+        <p class="first"><b>First booking</b> Coffee commercial, one line</p>
+      </details>
+      <details name="story">
+        <summary>Otis Brandt</summary>
+        <p>Otis was told elsewhere to lose the curls. We put them at the front of the card. A hat label was looking for exactly that, and the campaign ran in shop windows all winter.</p>
+        <p class="first"><b>First booking</b> Winter campaign, hats</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="doors">
+    <section id="pros" aria-labelledby="pros-title">
+      <img src="assets/img/pros.webp" width="1300" height="1000" alt="" loading="lazy">
+      <div>
+        <h2 id="pros-title">Industry pros</h2>
+        <p>Tell us the role, the dates and the usage. We reply with a shortlist of people who fit and are free.</p>
+        <a class="btn" href="mailto:casting@obverse.example?subject=Casting%20brief&amp;body=Role%3A%0AShoot%20dates%3A%0ALocation%3A%0AUsage%3A%0ABudget%3A">Send a casting brief<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <section id="photographers" aria-labelledby="photographers-title">
+      <img src="assets/img/photographers.webp" width="1300" height="1000" alt="" loading="lazy">
+      <div>
+        <h2 id="photographers-title">Photographers</h2>
+        <p>New faces need good first pictures. Shoot test days with our talent, and both of you leave with work to show.</p>
+        <a class="btn" href="mailto:photo@obverse.example?subject=Photographer%20introduction&amp;body=Name%3A%0ACity%3A%0APortfolio%20link%3A">Send your portfolio<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </div>
+
+  <section class="faq split" id="faq" aria-labelledby="faq-title">
+    <div>
+      <h2 id="faq-title">Questions people ask first</h2>
+      <p class="aside">Something else? Write to <a href="mailto:hello@obverse.example">hello@obverse.example</a>.</p>
+    </div>
+    <div class="col">
+      <details open><summary>Does it cost anything to apply?</summary><p>No. Applying is free, and we never ask for card details on this site. If anyone asks you to pay for an audition in our name, please tell us.</p></details>
+      <details><summary>Do I need experience or professional photos?</summary><p>No. Clear phone photos in daylight are enough to start: one of your face, one from the side and one full length. Leave off filters and heavy make-up.</p></details>
+      <details><summary>Is there a height or age I have to be?</summary><p>Not for most work. Runway castings often ask for a height range. Commercials, film and lifestyle shoots look for all kinds of people, at every age.</p></details>
+      <details><summary>Can I apply if I am under 18?</summary><p>Yes, with a parent or guardian. Add their name and email to your application. We speak to them first, and they come with you to every job.</p></details>
+      <details><summary>What is a talent ID?</summary><p>The four-digit number on every card, such as OB-2041. Casting teams use it to find the right person quickly. Type one into the search box at the top of this page to try it.</p></details>
+      <details><summary>What happens to my details?</summary><p>We use them only to review your application. You can ask for a copy, or ask us to delete them, at any time.</p></details>
+    </div>
+  </section>
+
+  <section class="blog" id="blog" aria-labelledby="blog-title">
+    <h2 id="blog-title">From the blog</h2>
+    <div class="posts">
+      <article>
+        <img src="assets/img/post-digitals.webp" width="1200" height="1300" alt="Model with long wavy hair in a plain black top against a dark backdrop" loading="lazy">
+        <h3><button type="button" data-open="post-digitals">What to wear for your first digitals</button></h3>
+        <p>Plain, fitted and a little boring. Here is why that works.</p>
+      </article>
+      <article>
+        <img src="assets/img/post-set.webp" width="800" height="600" alt="Hand holding a camera up against a bright sky" loading="lazy">
+        <h3><button type="button" data-open="post-set">Your first day on set</button></h3>
+        <p>Who everyone is, and when to eat.</p>
+      </article>
+      <article>
+        <img src="assets/img/post-light.webp" width="800" height="600" alt="Camera and two lenses on a black table" loading="lazy">
+        <h3><button type="button" data-open="post-light">Find the good light at home</button></h3>
+        <p>One window is all you need.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="apply" id="apply" aria-labelledby="apply-title">
+    <div class="next">
+      <h2 id="apply-title">Your turn in front of the camera</h2>
+      <ol>
+        <li><b>Send the form</b><span>It takes about two minutes. No photos needed yet.</span></li>
+        <li><b>Send three photos</b><span>We email you a short guide. A phone and a window will do.</span></li>
+        <li><b>Meet us on a call</b><span>We talk about the work you want, and the work you don’t.</span></li>
+        <li><b>Get your card</b><span>You receive a talent ID, and we start putting you forward.</span></li>
+      </ol>
+    </div>
+    <div class="desk">
+      <form class="sheet" id="form" novalidate>
+        <fieldset class="roles">
+          <legend>I want to be a</legend>
+          <label><input type="radio" name="role" value="model" checked><span>Model</span></label>
+          <label><input type="radio" name="role" value="actor"><span>Actor</span></label>
+          <label><input type="radio" name="role" value="both"><span>Both</span></label>
+        </fieldset>
+        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+        <div class="pair">
+          <div class="field"><label for="f-born">Date of birth</label><input id="f-born" name="born" type="date" autocomplete="bday" required></div>
+          <div class="field"><label for="f-city">City</label><input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required></div>
+        </div>
+        <fieldset class="minor" id="minor" hidden>
+          <legend>You are under 18, so we need a parent or guardian</legend>
+          <div class="field"><label for="f-guardian">Their full name</label><input id="f-guardian" name="guardian" type="text" autocomplete="off" maxlength="80"></div>
+          <div class="field"><label for="f-guardianEmail">Their email</label><input id="f-guardianEmail" name="guardianEmail" type="email" autocomplete="off" maxlength="120"></div>
+        </fieldset>
+        <div class="field tick"><label><input id="f-consent" name="consent" type="checkbox" required><span>Obverse may use these details to review my application.</span></label></div>
+        <button class="btn pink" type="submit">Send application<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </form>
+      <div class="sheet done" id="done" tabindex="-1" hidden>
+        <h3 id="done-title"></h3>
+        <p id="done-text"></p>
+        <p class="note">This is a concept site, so nothing was sent or saved.</p>
+        <button class="btn dark" type="button" id="again">Fill in another</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <a class="logo" href="#top" aria-label="Obverse, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path class="sq" d="M0 0h32v32H0z"/><circle cx="16" cy="16" r="9.500"/><path class="half" d="M16 6.500a9.500 9.500 0 0 1 0 19z"/></svg>
+      <span>Obverse</span>
+    </a>
+    <p>A concept site. The company, people and stories are invented, and the photos are stock.</p>
+  </div>
+  <div class="links">
+    <ul>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#featured">Featured Talent</a></li>
+      <li><a href="#stories">Success Stories</a></li>
+      <li><a href="#blog">Blog</a></li>
+    </ul>
+    <ul>
+      <li><a href="#pros">Industry Pros</a></li>
+      <li><a href="#photographers">Photographers</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#apply">Apply</a></li>
+    </ul>
+    <ul>
+      <li><a href="tel:+18005550142">(800) 555-0142</a></li>
+      <li><a href="mailto:hello@obverse.example">hello@obverse.example</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- A talent's card. Filled in by app.js -->
+<dialog class="card" id="card" aria-labelledby="card-name">
+  <button class="x" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <img id="card-img" src="data:," width="800" height="1000" alt="">
+  <div class="facts">
+    <p class="id" id="card-id"></p>
+    <h2 id="card-name"></h2>
+    <dl id="card-facts"></dl>
+    <a class="btn pink" id="card-ask" href="#pros">Ask about availability<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p class="turn"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></p>
+  </div>
+</dialog>
+
+<dialog class="small" id="login" aria-labelledby="login-title">
+  <button class="x" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <h2 id="login-title">Talent login</h2>
+  <p>Accounts are not part of this concept yet. Talent would sign in here to see their castings, call times and payments.</p>
+  <a class="btn dark" href="#apply" data-close>Apply instead<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</dialog>
+
+<dialog class="post" id="post-digitals" aria-labelledby="pd-title">
+  <button class="x" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <h2 id="pd-title">What to wear for your first digitals</h2>
+  <p>Digitals are the plain photos a casting team uses to see what you look like today. They are not a fashion shoot, and the best ones are almost dull.</p>
+  <p>Wear a fitted T-shirt or vest and straight jeans, in black, white or grey. Skip logos, patterns and anything loose, because they hide your shape and pull the eye away from your face.</p>
+  <p>Keep hair off your face in at least one picture. Go without make-up, or close to it. Take off jewellery and glasses, then add one extra photo with the glasses if you wear them every day.</p>
+  <p>Stand against a plain wall, a step away from it, and have someone hold the camera at chest height. Front, side, full length. That is the whole job.</p>
+</dialog>
+
+<dialog class="post" id="post-set" aria-labelledby="ps-title">
+  <button class="x" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <h2 id="ps-title">Your first day on set</h2>
+  <p>Your call sheet tells you where to be, when, and who to ask for. Arrive fifteen minutes early with clean hair, a bare face and a phone charger.</p>
+  <p>The first person you meet is usually an assistant or a producer. After that comes hair, make-up and wardrobe, which can take longer than the shoot. Eat when food appears, because the next break may be hours away.</p>
+  <p>On camera, listen to one voice: the photographer’s or the director’s. If you did not catch something, ask. Nobody minds.</p>
+  <p>If you are ever asked to do something that was not agreed, you can stop and call us. You do not need to give a reason.</p>
+</dialog>
+
+<dialog class="post" id="post-light" aria-labelledby="pl-title">
+  <button class="x" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <h2 id="pl-title">Find the good light at home</h2>
+  <p>Turn off every lamp in the room. Mixed light is what makes skin look yellow on one side and blue on the other.</p>
+  <p>Find a window without direct sun and stand about an arm’s length away, facing it. That gives soft, even light. Turn a quarter away and one side of your face falls into shadow, which shows bone structure.</p>
+  <p>If the shadow is too dark, have someone hold a white sheet or a piece of card on that side. It bounces light back for free.</p>
+  <p>Mid-morning and mid-afternoon are easiest. Wipe the phone lens, step back, and zoom in slightly so your features keep their real proportions.</p>
+</dialog>
+
+</body>
+</html>
