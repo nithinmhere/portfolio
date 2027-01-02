@@ -49,12 +49,12 @@
   <section class="about" id="about" aria-labelledby="about-title">
     <div class="about-pin">
       <div class="about-card">
-        <div class="about-head"><h2 class="blur-in" id="about-title">Creating Experiences with <br>Code and Creativity.</h2></div>
+        <div class="about-head"><h2 class="blur-in" id="about-title">Thinker and <br>a problem solver</h2></div>
         <div class="about-body">
-          <img src="assets/images/portrait_street.webp" width="800" height="919" alt="Nithin Mohan leaning against a lamp post in front of a wood-clad wall">
+          <img src="assets/images/portrait.webp" width="900" height="1195" alt="Nithin Mohan in sunglasses and a light green sweatshirt, looking to the side in front of a colourful fish mural">
           <div class="about-text" id="process">
-            <p class="about-name">Hey there, I'm Nithin Mohan.</p>
-            <p>I bring a blend of product design expertise and front-end development skills, crafting seamless digital experiences across industries like entertainment, fintech, edtech, healthcare, and more. My focus is on delivering user-centric solutions that not only look great but drive real business impact.</p>
+            <p class="about-name">I'm Nithin Mohan, a UI/UX design engineer.</p>
+            <p>At Waib3 Tech, I've led the design and development of 2 quality management software products, redesigned 20+ websites, and improved website performance up to 85 on PageSpeed and more.</p>
             <p class="links"><a href="writing/ai-in-my-design-process/index.html" target="_blank" rel="noopener">How I work with AI<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
           </div>
         </div>
@@ -66,49 +66,31 @@
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="work-head">
       <h2 class="blur-in" id="work-title">Here are some of <br>my projects</h2>
-      <p>All professional projects showcased here have been rebranded to maintain client confidentiality.</p>
+      <div class="work-side">
+        <p>All professional projects showcased here have been rebranded to maintain client confidentiality.</p>
+        <!-- One or two projects in a row, see stars.js -->
+        <div class="layout" role="group" aria-label="Project layout">
+          <button type="button" value="one" aria-pressed="true" aria-label="One project per row" title="One per row"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2"/></svg></button>
+          <button type="button" value="two" aria-pressed="false" aria-label="Two projects per row" title="Two per row"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="5.5" height="14" rx="1.5"/><rect x="10.5" y="2" width="5.5" height="14" rx="1.5"/></svg></button>
+        </div>
+      </div>
     </div>
     <div class="rows">
 
-      <article class="row" id="eventzy">
-        <div class="shot"><span><img src="assets/images/eventzy_monitor.webp" width="1320" height="900" loading="lazy" alt="Eventzy website on a desktop monitor, with the headline Book moments, not just tickets"></span></div>
+      <article class="row" id="design-control">
+        <div class="shot" style="--at:33% 50%"><span><img src="assets/images/design_control_mockup.webp" width="2400" height="1605" loading="lazy" alt="Design Control app on a desktop monitor, showing the design inputs of an infusion pump in progress"></span></div>
         <div class="row-text">
-          <p class="kind">Product Design <i></i> Entertainment</p>
+          <p class="kind">Product Design <i></i> MedTech</p>
           <div>
-            <h3><a href="projects/eventzy/case-study/index.html" target="_blank" rel="noopener">Eventzy - Event Booking and Management Platform</a></h3>
-            <p class="about-it">It's a complete event booking, hosting and management platform. I drove the UI/UX design from <b>Wireframes</b> to high-fidelity <b>Prototypes</b>, <b>Animations</b>, and <b>Usability Testing</b>. Crafted the <b>Front-end UI in React JS</b>, focusing on styling and interactive UI elements.</p>
-            <p class="links"><a href="projects/eventzy/case-study/index.html" target="_blank" rel="noopener" aria-label="View Eventzy case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a> <a href="projects/eventzy/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Eventzy">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
-          </div>
-        </div>
-      </article>
-
-      <article class="row" id="whatsapp">
-        <div class="shot"><span><img src="assets/images/whatsapp_group_type.webp" width="1328" height="900" loading="lazy" alt="Hand holding a phone with a New group screen and a Group type dialog: permanent, or temporary for 24 hours, 7 days or 90 days"></span></div>
-        <div class="row-text">
-          <p class="kind">Product Update <i></i> Social Media</p>
-          <div>
-            <h3><a href="projects/whatsapp/case-study/index.html" target="_blank" rel="noopener">WhatsApp - Temporary Groups</a></h3>
-            <p class="about-it">Introducing a 'Temporary Groups' feature concept for WhatsApp, enabling users to create groups that <b>auto-expire</b> after a <b>set time</b> or be made permanent—providing flexible, time-limited collaboration.</p>
-            <p class="links"><a href="projects/whatsapp/case-study/index.html" target="_blank" rel="noopener" aria-label="View WhatsApp Temporary Groups case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
-          </div>
-        </div>
-      </article>
-
-      <!-- Aimo has no case study yet, so its row opens the demo. When it has one, link it here like the others. -->
-      <article class="row" id="aimo">
-        <div class="shot"><span><img src="assets/images/aimo_tablet.webp" width="952" height="720" loading="lazy" alt="Aimo learning app on a tablet: an animated boy asks children to find his elephant friend among four animal cards"></span></div>
-        <div class="row-text">
-          <p class="kind">Product Design <i></i> EdTech</p>
-          <div>
-            <h3><a href="projects/aimo/demo/index.html" target="_blank" rel="noopener">Aimo - Autism Support Platform</a></h3>
-            <p class="about-it">This platform allows parents of children with autism to create <b>personalized AI avatars</b>, enabling children to engage in interactive, guided learning experiences that support their <b>social and developmental growth</b>.</p>
-            <p class="links"><a href="projects/aimo/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Aimo">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+            <h3><a href="projects/design-control/case-study/index.html" target="_blank" rel="noopener">Design Control - Medical Device Quality Software</a></h3>
+            <p class="about-it">A module within an electronic quality management system that helps medical device teams manage the <b>entire product development lifecycle</b>, from <b>initial planning</b> through to <b>market release</b>.</p>
+            <p class="links"><a href="projects/design-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View Design Control case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a> <a href="projects/design-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Design Control">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
           </div>
         </div>
       </article>
 
       <article class="row" id="focus">
-        <div class="shot"><span><img src="assets/images/focus_community.webp" width="1400" height="1045" loading="lazy" alt="Hand holding a phone with the Focus app, on the New Community screen with members being added"></span></div>
+        <div class="shot" style="--at:36% 50%"><span><img src="assets/images/focus_community_v2.webp" width="1600" height="1194" loading="lazy" alt="Focus app on a phone, showing the New Community screen with members being added"></span></div>
         <div class="row-text">
           <p class="kind">Product Design <i></i> Productivity Tech</p>
           <div>
@@ -119,14 +101,26 @@
         </div>
       </article>
 
-      <article class="row" id="design-control">
-        <div class="shot" style="--at:33% 50%"><span><img src="assets/images/design_control_mockup.webp" width="2400" height="1605" loading="lazy" alt="Design Control app on a desktop monitor, showing the design inputs of an infusion pump in progress"></span></div>
+      <article class="row" id="whatsapp">
+        <div class="shot" style="--at:36% 50%"><span><img src="assets/images/whatsapp_casestudy_doodles.webp" width="1328" height="900" loading="lazy" alt="Hand holding a phone with a New group screen and a Group type dialog: permanent, or temporary for 24 hours, 7 days or 90 days"></span></div>
         <div class="row-text">
-          <p class="kind">Product Design <i></i> MedTech</p>
+          <p class="kind">Product Update <i></i> Social Media</p>
           <div>
-            <h3><a href="projects/design-control/case-study/index.html" target="_blank" rel="noopener">Design Control - Medical Device Quality Software</a></h3>
-            <p class="about-it">A module within an electronic quality management system that helps medical device teams manage the <b>entire product development lifecycle</b>, from <b>initial planning</b> through to <b>market release</b>.</p>
-            <p class="links"><a href="projects/design-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View Design Control case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a> <a href="projects/design-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Design Control">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+            <h3><a href="projects/whatsapp/case-study/index.html" target="_blank" rel="noopener">WhatsApp - Temporary Groups</a></h3>
+            <p class="about-it">Introducing a 'Temporary Groups' feature concept for WhatsApp, enabling users to create groups that <b>auto-expire</b> after a <b>set time</b> or be made permanent—providing flexible, time-limited collaboration.</p>
+            <p class="links"><a href="projects/whatsapp/case-study/index.html" target="_blank" rel="noopener" aria-label="View WhatsApp Temporary Groups case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="row" id="eventzy">
+        <div class="shot" style="--at:50% 28%"><span><img src="assets/images/eventzy_billboard.webp" width="2400" height="2000" loading="lazy" alt="Eventzy digital billboard in a grey studio, with a performer at a microphone, the orange ticket logo and the headline Host it. Manage it. Be there."></span></div>
+        <div class="row-text">
+          <p class="kind">Product Design <i></i> Entertainment</p>
+          <div>
+            <h3><a href="projects/eventzy/case-study/index.html" target="_blank" rel="noopener">Eventzy - Event Booking and Management Platform</a></h3>
+            <p class="about-it">It's a complete event booking, hosting and management platform. I drove the UI/UX design from <b>Wireframes</b> to high-fidelity <b>Prototypes</b>, <b>Animations</b>, and <b>Usability Testing</b>. Crafted the <b>Front-end UI in React JS</b>, focusing on styling and interactive UI elements.</p>
+            <p class="links"><a href="projects/eventzy/case-study/index.html" target="_blank" rel="noopener" aria-label="View Eventzy case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a> <a href="projects/eventzy/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Eventzy">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
           </div>
         </div>
       </article>

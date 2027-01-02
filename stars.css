@@ -89,7 +89,15 @@ a:hover>.ne{transform:translate(2px,-2px)}
 .work,.contact,.foot{position:relative;z-index:2;background:var(--night)}
 .work-head{display:flex;align-items:flex-end;justify-content:space-between;padding:max(72px,var(--edge)) var(--edge) 36px}
 .work h2,.contact h2{font:400 clamp(52px,5vw,72px)/1 var(--serif);letter-spacing:-.04em}
-.work-head p{width:45%;padding:0 40px 6px 0;color:var(--grey)}
+.work-side{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;width:45%;padding-bottom:6px}
+.work-side p{max-width:520px;color:var(--grey)}
+/* The switch between one and two projects in a row. It needs the script, and phones always show one. */
+.layout{display:none;flex:none;gap:2px;padding:3px;border:1px solid var(--line-dark);border-radius:10px}
+.js .layout{display:flex}
+.layout button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:7px;background:none;color:var(--grey);cursor:pointer;transition:color .2s,background-color .2s}
+.layout button:hover{color:#fff}
+.layout button[aria-pressed=true]{background:#ffffff1f;color:#fff}
+.layout svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}
 .rows{padding:20px var(--edge) 20px}
 .row{position:relative;display:flex;padding:36px 0 80px;border-top:1px solid var(--line-dark);scroll-margin-top:64px}
 .shot{width:55%;aspect-ratio:5/3}
@@ -110,6 +118,17 @@ a:hover>.ne{transform:translate(2px,-2px)}
 .row .links a{position:relative}
 .row .ne,.contact .ne{stroke:var(--violet-soft)}
 .row:hover h3+.about-it+.links a:first-child .ne{transform:translate(2px,-2px)}
+/* Two in a row: the mockup on top, the text under it, and the links of both on one line */
+@media (min-width:577px){
+  .rows.two{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,3vw,48px)}
+  .two .row{flex-direction:column;gap:28px;padding-bottom:64px}
+  .two .shot{width:100%;aspect-ratio:auto}
+  .two .shot span{width:100%;height:auto;aspect-ratio:3/2}   /* the crop the mockups have one in a row */
+  .two .row-text{flex:1;justify-content:flex-start;gap:20px;width:100%;padding-right:0}
+  .two .row-text>div{display:flex;flex:1;flex-direction:column}
+  .two .row h3{margin-bottom:16px;font-size:clamp(24px,2.1vw,32px)}
+  .two .links{margin-top:auto;padding-top:10px}
+}
 
 /* ---------- Contact and footer ---------- */
 .contact{padding-inline:var(--edge)}
@@ -125,7 +144,7 @@ a:hover>.ne{transform:translate(2px,-2px)}
 /* ---------- Tablets ---------- */
 @media (max-width:900px){
   .row-text{padding-right:0}
-  .work-head p{padding-right:0}
+  .work-side{flex-direction:column;gap:20px}
 }
 
 /* ---------- Phones ---------- */
@@ -144,7 +163,8 @@ a:hover>.ne{transform:translate(2px,-2px)}
   .about-body img{width:100%;height:350px}
   .about-text{width:100%}
   .work-head{display:block}
-  .work-head p{width:100%;padding:20px 0 0}
+  .work-side{width:100%;padding:20px 0 0}
+  .js .layout{display:none}
   .row{flex-direction:column;padding-bottom:60px}
   .shot{width:100%;height:250px;aspect-ratio:auto}
   .shot span{width:100%}
@@ -164,5 +184,5 @@ a:hover>.ne{transform:translate(2px,-2px)}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .ne,.shot img,.blur-in .char{transition:none}
+  .ne,.shot img,.blur-in .char,.layout button{transition:none}
 }

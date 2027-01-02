@@ -153,6 +153,22 @@
     });
   }
 
+  /* ---------- Project layout ---------- */
+  /* One or two projects in a row, see .layout and .two in stars.css. The choice is remembered, because case studies link back here in a new page.
+     Storage can be switched off in the browser; the switch then works for this visit only. */
+  const rows = $(".rows"), layouts = document.querySelectorAll(".layout button");
+  function setLayout(layout) {
+    rows.classList.toggle("two", layout === "two");
+    layouts.forEach(button => button.setAttribute("aria-pressed", button.value === layout));
+  }
+  try { if (localStorage.getItem("project-layout") === "two") setLayout("two"); } catch {}
+  layouts.forEach(button => button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    setLayout(button.value);
+    try { localStorage.setItem("project-layout", button.value); } catch {}
+    if (!calm) rows.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: "cubic-bezier(.215,.61,.355,1)" });
+  }));
+
   /* ---------- Smooth scrolling ---------- */
   /* Mouse wheel and in-page links. Touch scrolling stays native, and nothing glides when the visitor prefers reduced motion. */
   const lenis = window.Lenis && !calm
