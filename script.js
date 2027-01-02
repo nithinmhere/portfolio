@@ -23,6 +23,7 @@
 addEventListener("DOMContentLoaded", () => {
   /* The Works section, most important first. Three to a row; the first six show, and a "View more" button brings in the rest.
      "id" is what the case studies link back to. Add href to a project once it has a case study to open, and demo once it has an interactive demo.
+     Keep each "desc" to about 50-65 characters, so it stays within two lines on its card (the third in a row is the narrowest).
      In a "desc", *stars* around a phrase make it dark; the rest stays grey.
      The picture fills its tile: "at" is the part that stays in view when the sides are cut off, "wall" the colour behind it until it loads,
      and onWhite is for a picture on plain white, which would vanish into the page. */
@@ -36,7 +37,7 @@ addEventListener("DOMContentLoaded", () => {
       at: "33% 50%",
       wall: "#98a1ae",
       alt: "Design Control app on a desktop monitor, showing the design inputs of an infusion pump in progress",
-      desc: "Design Control is a module within an *electronic quality management system (eQMS)* platform that helps *medical device* design and manufacturing organizations manage the *entire product development lifecycle*, from initial planning through to market release."
+      desc: "Quality software that takes medical devices from plan to market."
     },
     {
       id: "focus",
@@ -47,7 +48,7 @@ addEventListener("DOMContentLoaded", () => {
       at: "36% 50%",
       wall: "#b4b6ba",
       alt: "Focus app on a phone, showing the New Community screen with members being added",
-      desc: "A productivity app that helps people stay accountable to their goals through community-driven groups, with AI-powered support."
+      desc: "A goal-tracking app where friends keep each other accountable."
     },
     {
       id: "document-control",
@@ -58,7 +59,7 @@ addEventListener("DOMContentLoaded", () => {
       at: "43% 50%",
       wall: "#e9e9ea",
       alt: "Document Control app on a desktop monitor seen from below on an aluminium plinth, showing the quality manager’s list of drafts with two documents that need action",
-      desc: "Document Control is a module within an *electronic quality management system (eQMS)* platform that helps *medical device* organizations manage *controlled documents* in compliance with *ISO 13485 and FDA 21 CFR Part 820* through structured review, approval, and release workflows."
+      desc: "An approval workflow for medical device documents."
     },
     {
       name: "Eventzy",
@@ -66,16 +67,16 @@ addEventListener("DOMContentLoaded", () => {
       demo: "projects/eventzy/demo/index.html",
       img: "assets/images/eventzy_billboard.webp",
       alt: "Eventzy digital billboard in a grey studio, with a performer at a microphone, the orange ticket logo and the headline Host it. Manage it. Be there.",
-      desc: "An event hosting and management platform for both sides of the ticket. Organizers create events and track sales, and attendees find concerts, theatre, food events and meetups to book."
+      desc: "An event platform for selling, finding and booking tickets."
     },
     {
-      name: "Temporary groups",
+      name: "WhatsApp temporary groups",
       href: "projects/whatsapp/case-study/index.html",
-      img: "assets/images/whatsapp_casestudy.png",
+      img: "assets/images/whatsapp_casestudy_doodles.webp",
       at: "36% 50%",
       onWhite: true,
       alt: "Phone showing a New group screen with a Group type dialog: permanent, or temporary for 24 hours, 7 days or 90 days",
-      desc: "A feature concept for a messaging app: group chats that close themselves after 24 hours, 7 days or 90 days."
+      desc: "A concept for group chats that delete themselves after a set time."
     }
   ];
 

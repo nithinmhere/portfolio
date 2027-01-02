@@ -111,6 +111,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .bio p{font-size:clamp(16px,1.1vw,20px);line-height:1.5}
 .front .bio p+p{margin-top:1em}
 .front .bio b{font-weight:500}
+.front .bio p:not(.links) a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 /* Beside the photo, the buttons stand level with its bottom edge (or under the text, if that is longer) */
 @media (min-width:901px){
   .front .bio{display:flex;flex-direction:column}
@@ -198,6 +199,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 #work{--py:clamp(56px,6vw,120px);margin-bottom:var(--room);padding-block:var(--py);background:#f7f7f8;scroll-margin-top:calc(-1*var(--py))}
 #work .title{margin-bottom:clamp(32px,3.5vw,72px)}   /* space between the heading and the projects */
 .front .pieces{display:grid;grid-template-columns:41% 31% minmax(0,1fr);align-items:start;gap:clamp(56px,6vw,120px) var(--mid);padding-inline:var(--edge)}
+.front .piece{margin-bottom:clamp(24px,3vw,60px)}   /* extra space under every row, on top of the gap between rows */
 .front .piece>a{display:block;text-decoration:none}
 .front .piece .shot{aspect-ratio:6/5;background:var(--wall)}
 .front .piece:nth-child(3n+2) .shot{aspect-ratio:1}
@@ -211,6 +213,7 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .more button{background:none;cursor:pointer}
 .front .piece .desc{max-width:32em;margin-top:8px;color:var(--soft);font-size:16px;line-height:1.5}
 .front .piece .desc b{color:var(--ink);font-weight:inherit}   /* the phrases marked with *stars* in script.js */
+.front .piece .links{margin-top:16px}   /* on top of the 20px every row of buttons has above it */
 
 /* How the work gets done */
 /* The cycle, small, under the link. It stays a row on phones too, so this undoes the stacked version under "Responsive". */

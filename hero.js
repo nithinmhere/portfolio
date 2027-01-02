@@ -308,7 +308,7 @@ addEventListener("DOMContentLoaded", () => {
       await Promise.race([img.decode().catch(() => {}), hold(3000)]);
       await hold(0);
       about.dataset.look = "draft";
-      write([...oldWords, bio.firstElementChild], { delay: img.naturalWidth ? 2500 : 0 });   /* starts while the picture is still coming into focus */
+      write([...oldWords, ...bio.querySelectorAll("p:not(.links)")], { delay: img.naturalWidth ? 2500 : 0 });   /* starts while the picture is still coming into focus */
       await Promise.all([img.naturalWidth && generate(mine), hold(img.naturalWidth ? 4400 : 1900)]);
       await hold(0);
       answer(script.draft[2]);
