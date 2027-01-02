@@ -2,8 +2,8 @@
    the layout, some motion), and what is left standing is the real section from index.html: the headline, picture
    and text are the same elements all the way through, only their layout changes (data-look, see "Hero" in style.css).
    Plays once per browser, when the section first comes into view; after that (remembered in localStorage) the page opens with the
-   finished section. The prompt is only there while it plays. Skip ends it at any point, and the small replay button beside the
-   picture starts it over. */
+   finished section. The prompt is only there while it plays. Skip ends it at any point, and the small replay button after
+   the links starts it over. */
 addEventListener("DOMContentLoaded", () => {
   const about = document.getElementById("about");
   if (!about || !about.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -36,7 +36,8 @@ addEventListener("DOMContentLoaded", () => {
       <b aria-hidden="true">AI</b><span class="reply" aria-hidden="true"></span><button type="button" aria-label="Skip the animation">Skip</button>
     </div>
   </div>`);
-  photo.append(pick, again);
+  photo.append(pick);
+  bio.querySelector(".links").append(again);
   const mark = desk.querySelector(".mark"), hand = desk.querySelector(".hand"), prompt = desk.querySelector(".prompt");
   const say = prompt.querySelector(".say"), send = prompt.querySelector(".send"), reply = prompt.querySelector(".reply"), skip = prompt.querySelector("button");
 
@@ -374,6 +375,7 @@ addEventListener("DOMContentLoaded", () => {
       await type(script.done);
       await hold(700);
       play(prompt, { opacity: 0, transform: "translateY(24px) scale(.96)" }, 420, { easing: both });
+      play(again, { opacity: [0, 0] }, 420);   /* not before finish() fades it in */
       about.classList.remove("live");
       await hold(420);
       finish();

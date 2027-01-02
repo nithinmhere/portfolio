@@ -141,11 +141,15 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .me .old .ln:not(.was){position:absolute;opacity:0}
 /* Words the AI is writing. The gradient is three times as long as the text, and hero.js slides it: first nothing, then the colours, then ink */
 .front .writing{color:transparent;background:linear-gradient(100deg,var(--ink) 36%,#ff7a3d 43%,#ff8fc0 49%,#9568f5 55%,#4ab4f7 60%,transparent 66%) 100% 100%/300% 100%;-webkit-background-clip:text;background-clip:text}
-.front .bio .writing{background-image:linear-gradient(176deg,var(--soft) 39%,#ff7a3d 44%,#ff8fc0 49%,#9568f5 53%,#4ab4f7 57%,transparent 61%);background-size:100% 300%}
+/* Keep this nearly level: a steeper slant reaches past the hidden part, and a corner of the text shows before it is written */
+.front .bio .writing{background-image:linear-gradient(178deg,var(--soft) 39%,#ff7a3d 44%,#ff8fc0 49%,#9568f5 53%,#4ab4f7 57%,transparent 61%);background-size:100% 300%}
+/* The opening line is too flat for a sweep from the top, so it is written from left to right, like the headline */
+.front .bio p:first-child.writing{background-image:linear-gradient(100deg,var(--ink) 36%,#ff7a3d 43%,#ff8fc0 49%,#9568f5 55%,#4ab4f7 60%,transparent 66%);background-size:300% 100%}
 .front .bio .writing b{color:inherit}   /* the black words stay hidden until they are written too */
 .front #about[data-look] .photo{grid-area:1/1/3/2;justify-self:end;margin-right:calc(var(--gap)*1.5)}
 .front #about[data-look] .title{grid-area:1/2;justify-self:start;align-items:flex-start;margin:0 0 clamp(16px,1.6vw,32px);text-align:left}
 .front #about[data-look] .bio{margin-left:0;width:calc(100% - var(--pw) - var(--gap))}
+.front #about[data-look] .bio br{display:none}   /* the break is made for the final layout; the draft's column is narrower */
 .front #about[data-look] .bio .links:not(:focus-within){opacity:0;pointer-events:none}   /* the buttons are not in the AI's draft, they come with the final layout */
 /* The picture being generated: liquid colour over it (a canvas, see hero.js), and a blurred copy that clears from the lower right outwards */
 .front .liquid{position:absolute;top:-72px;left:-72px;width:calc(100% + 144px);height:calc(100% + 144px);pointer-events:none}
@@ -181,15 +185,16 @@ h1{font-size:clamp(44px,min(6.4vw,11vh),92px);line-height:1.04;letter-spacing:-.
 .front .prompt button{min-height:32px;padding:0 6px;border:0;background:none;color:var(--ink);font:500 14px/20px var(--body);white-space:nowrap;cursor:pointer}
 .front .prompt button{border-radius:8px}
 .front .prompt button:hover{text-decoration:underline;text-underline-offset:3px}
-/* Replay: only an icon, just outside the photo's bottom left corner, with its name in a tooltip */
-.front .again{position:absolute;right:calc(100% + 6px);bottom:0;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;background:none;color:var(--soft);cursor:pointer;transition:color .2s}
-.front .again::after{content:"";position:absolute;inset:-14px -6px -14px -14px}   /* the area you can tap is 44px, and stops at the photo */
+/* Replay: only an icon, after the last button under the text, with its name in a tooltip */
+.front .again{position:relative;align-self:center;margin:0 -28px 0 -6px;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;background:none;color:#6e6e73;cursor:pointer;transition:color .2s}   /* the margins cancel its width and the gap, so it takes no room in the row and never drops to a line of its own */
+.front .again::after{content:"";position:absolute;inset:-10px -17px -10px -3px}   /* the area you can tap is 44px, and stops at the button beside it */
 .front .again svg{width:12px;height:12px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.2}
 .front .again:is(:hover,:focus-visible){color:var(--orange)}
 .front .again:focus-visible{outline:2px solid var(--accent);outline-offset:0}
-.front .tip{position:absolute;right:0;bottom:calc(100% + 6px);padding:3px 8px;background:var(--ink);color:#fff;font:500 12px/18px var(--body);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s;pointer-events:none}
+.front .tip{position:absolute;right:0;bottom:calc(100% + 11px);padding:3px 8px;background:var(--ink);color:#fff;font:500 12px/18px var(--body);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s;pointer-events:none}
 .front .again:focus-visible .tip{opacity:1;visibility:inherit}
 @media (hover:hover){.front .again:hover .tip{opacity:1;visibility:inherit}}
+@media (max-width:359px){.front .again{margin-right:0} .front .tip{right:auto;left:0}}   /* no room past the buttons here, so it may go to the next line */
 .front #about:is(.live,[data-look]) .again{visibility:hidden}
 
 /* The list of gates that closes each Design Control gate page (drawn in its case study's main.js) */
