@@ -11,12 +11,12 @@ addEventListener("DOMContentLoaded", () => {
   /* What Nithin types and what the AI answers: [prompt, while working, when done] */
   const script = {
     draft: ["Design my hero section.", "Generating a first draft", "Here's a first draft."],
-    words: ["Too generic. Say how I work.", "Rewriting the headline", "How about this?"],
+    words: ["Change it to “Human-led design. AI-assisted execution.”", "Changing the headline", "Changed."],
     place: ["Put this over there.", "Moving the picture", "Moved."],
     motion: ["Now add some motion.", "Adding motion", "How's that?"],
     done: "That's the one."
   };
-  const firstTitle = ["UI/UX designer", "and developer."];   /* the AI's own headline, before it is told how Nithin works */
+  const firstTitle = ["UI/UX designer", "and developer."];   /* the AI's own headline, before Nithin gives it the real one */
 
   const make = html => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
   const me = about.querySelector(".me"), photo = me.querySelector(".photo"), frame = photo.querySelector(".frame"), img = frame.querySelector("img");
