@@ -1,18 +1,15 @@
-/* Home page script, paired with stars.css: the pixels that gather into the hero pictures, the About card that grows into the page, the letters, the menu and the smooth scrolling.
+/* Home page script, paired with stars.css: the pixels that gather into the hero pictures, the letters, the menu and the smooth scrolling.
    No libraries except Lenis (MIT, in assets/vendor/lenis). Without this script the page still shows everything, standing still. */
 (() => {
   "use strict";
 
   /* ---------- Settings ---------- */
-  const CARD = { early: 0.22, length: 0.9 };  // the card starts this much of a window before it is pinned, and is done after this much scrolling.
-                                              // .about in stars.css is 100vh + (length - early) + a short rest, so change them together
-  const LAG = 0.25;                           // seconds the animations trail behind the scroll, which makes them feel soft
+  const LAG = 0.25;                           // seconds the hero trails behind the scroll, which makes it feel soft
 
   const root = document.documentElement;
   const $ = selector => document.querySelector(selector);
   const clamp = value => Math.min(1, Math.max(0, value));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const pinned = matchMedia("(min-width:577px) and (min-height:560px) and (prefers-reduced-motion:no-preference)");   // same as in stars.css
   root.classList.add("js");
 
   /* The hero, in pixels of scrolling: the white pixels gather into the first picture, it turns sharp and stays a while,
@@ -20,7 +17,7 @@
   const GATHER = calm ? 0 : 600, SHARPEN = 120, STAY = 180, BLEND = 300;
   const pictures = [...document.querySelectorAll(".pictures img")], labels = document.querySelectorAll(".pictures figcaption");
   const HERO = GATHER + SHARPEN + STAY + (pictures.length - 1) * (BLEND + STAY);
-  root.style.setProperty("--hero-room", HERO - 200 + "px");   // .dusk only starts to show about 200px after this
+  root.style.setProperty("--hero-room", HERO + "px");
 
   const COLUMNS = 90, ROWS = 100;             // the pixels that make the first picture, in its own 9:10 shape
   const ADRIFT = 600;                         // and the ones that never join
@@ -229,17 +226,6 @@
     ? new Lenis({ duration: 2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true })
     : null;
 
-  const about = $(".about");
-  /* Where a link should land. For anything in About that is the end of the pinned stretch, where its text is there to read. */
-  const landing = target => {
-    if (!pinned.matches || !about.contains(target)) return target;
-    return about.getBoundingClientRect().bottom + scrollY - innerHeight;
-  };
-  const jump = target => {
-    const to = landing(target);
-    if (typeof to === "number") scrollTo(0, to);
-    else to.scrollIntoView();
-  };
   const targetOf = hash => hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
 
   document.addEventListener("click", e => {
@@ -251,62 +237,26 @@
     if (location.hash !== link.hash) history.pushState(null, "", link.hash);
     if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
     target.focus({ preventScroll: true });
-    if (lenis) lenis.scrollTo(target === document.body ? 0 : landing(target));
-    else jump(target);
-  });
-
-  /* Coming from a case study to index.html#about or #process */
-  const arrival = targetOf(location.hash);
-  if (arrival && about.contains(arrival)) addEventListener("load", () => jump(arrival));
-  addEventListener("hashchange", () => {
-    const target = targetOf(location.hash);
-    if (target && about.contains(target)) jump(target);
+    if (lenis) lenis.scrollTo(target === document.body ? 0 : target);
+    else target.scrollIntoView();
   });
 
   /* ---------- Everything that follows the scroll ---------- */
-  const bar = $(".bar"), card = $(".about-card"), head = $(".about-head"), body = $(".about-body"), work = $(".work");
+  const bar = $(".bar"), about = $(".about"), work = $(".work");
   const pictureFrame = $(".pictures"), title = $("#title");
   const draw = makeSky($("#sky"));
   const easeInOut = t => t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
-  const easeOut = t => 1 - (1 - t) ** 3;
 
-  /* Tabbing into About before its text has appeared brings it up */
-  card.addEventListener("focusin", () => { if (pinned.matches && grown < 0.95) jump(about); });
-
-  /* p is how far the card has come: it grows and turns white in the first half, then the headline and the text rise into place.
-     risen is how far it has come up from the bottom of the window; that alone makes it dark grey, so the screen is never empty. */
-  function setCard(p, risen) {
-    const size = easeInOut(clamp(p / 0.5));
-    const edge = (1 - size) * 25;
-    const light = Math.max(size, risen * 0.1);
-    const shade = [10, 10, 12].map(c => Math.round(c + (255 - c) * light));
-    card.style.clipPath = `inset(${edge}% round ${(1 - size) * 30}px)`;
-    card.style.backgroundColor = `rgb(${shade})`;
-    [[head, 0.4], [body, 0.5]].forEach(([part, start]) => {
-      const shown = easeOut(clamp((p - start) / 0.5));
-      part.style.opacity = shown;
-      part.style.transform = `translateY(${(1 - shown) * 60}px)`;
-      part.style.pointerEvents = shown < 0.5 ? "none" : "";
-    });
-  }
-  function clearCard() {
-    [card, head, body].forEach(part => part.removeAttribute("style"));
-  }
-
-  let seen = 0, grown = 0, angle = 0, last = 0, hung = "", drawn = "", wasPinned = false;
+  let seen = 0, angle = 0, last = 0, hung = "";
   function frame(now) {
     const first = !last;
     const dt = first ? 0 : Math.min(0.1, (now - last) / 1000);
     last = now;
     if (lenis) lenis.raf(now);
 
-    const high = innerHeight;
-    const aboutTop = about.getBoundingClientRect().top;
-    const follow = first ? 1 : 1 - Math.exp(-dt / LAG);
-
-    const covered = aboutTop <= 0;
+    const covered = about.getBoundingClientRect().top < 1;
     root.classList.toggle("covered", covered);
-    seen += (clamp(scrollY / HERO) * HERO - seen) * (calm ? 1 : follow);
+    seen += (clamp(scrollY / HERO) * HERO - seen) * (calm || first ? 1 : 1 - Math.exp(-dt / LAG));
     if (!covered) {
       const box = pictureFrame.getBoundingClientRect();
       if (!calm) angle += dt * 0.05;
@@ -315,18 +265,9 @@
       if (now !== hung) { setPictures(Number(seen.toFixed(1)), box.width); hung = now; }
     }
 
-    if (pinned.matches) {
-      grown += (clamp((CARD.early - aboutTop / high) / CARD.length) - grown) * follow;
-      const risen = clamp((1 - aboutTop / high) * 1.25);
-      const now = grown.toFixed(4) + risen.toFixed(3);
-      if (!wasPinned || now !== drawn) { setCard(grown, risen); drawn = now; }
-    } else if (wasPinned) clearCard();
-    wasPinned = pinned.matches;
-
     /* The menu, see .bar in stars.css. 64 is its height: while the edge of the projects passes through it, its text inverts */
     const workTop = work.getBoundingClientRect().top;
-    const tone = workTop < 1 ? "dark"
-      : workTop > 64 && (pinned.matches ? workTop < high - 2 : covered) ? "light" : "sky";
+    const tone = workTop < 1 ? "dark" : workTop > 64 && covered ? "light" : "sky";
     if (bar.dataset.tone !== tone) bar.dataset.tone = tone;
 
     requestAnimationFrame(frame);
