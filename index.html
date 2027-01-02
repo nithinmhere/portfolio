@@ -4,88 +4,166 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nithin Mohan portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean editorial style. The white opening screen introduces the designer with a serif headline, an abstract silk image and a short text, which an AI appears to draft while the designer directs it into its final layout. The rest of the page keeps that layout: headlines ending on a centre line, square flat tiles and small captions with orange arrows. The page then shows all projects in one works section, led by a medical device design-controls app and a goal accountability app, followed by contact. Also known as a designer portfolio, personal site or case study page.">
-<meta name="description" content="Nithin Mohan — UI/UX designer and front-end developer creating experiences with code and creativity.">
+<meta name="claude:search" content="A personal portfolio website for a product designer and front-end developer, with a space theme. The dark opening screen shows a sky of stars behind the headline From Pixels to Production; scrolling gathers the stars into a glowing blue and violet sphere. A card then grows into a white about section, a violet gradient leads back to black, and a list of projects follows, each with a large mockup that opens its case study, then contact. Also known as a designer portfolio, personal site or case study page.">
+<meta name="description" content="Nithin Mohan — product designer and front-end developer creating experiences with code and creativity.">
+<meta name="theme-color" content="#0a0a0c">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" href="assets/fonts/humble-signation.regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stars.css">
 <script src="assets/vendor/lenis/lenis.min.js" defer></script>
-<script src="script.js"></script>
-<script src="hero.js" defer></script>
+<script src="stars.js" defer></script>
 </head>
-<body class="front" id="top">
+<body id="top">
 
-<!-- The arrow used on every link below the hero -->
+<!-- The arrow used on the links -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ne" viewBox="0 0 10 10"><path d="M.5 9.500l9-9M1.500.5h8v8"/></symbol></svg>
 
-<!-- Top bar. It stays at the top of the window; the links in the middle appear once the page is scrolled (.at-top, see script.js and "Top bar" in style.css) -->
-<header class="topbar">
-  <a class="name" href="#top" aria-label="Portfolio, back to top">Portfolio</a>
-  <div class="slot">
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#work">Selected Works</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <a class="mail" href="mailto:nithinmhere@gmail.com">nithinmhere@gmail.com</a>
-  </div>
-  <a class="cv" href="assets/resume/Nithin_Mohan_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)">Resume<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+<!-- Menu. It stays at the top of the window and changes colour with what is behind it (data-tone, see stars.js) -->
+<header class="bar" data-tone="sky">
+  <a class="bar-name" href="#top" aria-label="Nithin Mohan, back to top">Nithin<span class="last-name">&nbsp;Mohan</span></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="assets/resume/Nithin_Mohan_Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF)">Résumé<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></li>
+    </ul>
+  </nav>
 </header>
 
 <main>
-  <!-- Every section is drawn like the hero: a line down the middle of the page, a headline that ends on it, and flat tiles hung from it -->
+  <!-- Hero. The stars (drawn by stars.js) gather into a sphere on scroll, then .dusk fades it all to black -->
+  <section class="hero" aria-labelledby="title">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <h1 id="title">From Pixels<br>to Production</h1>
+      <p class="hero-sub blur-in">Design and Development</p>
+      <a class="hero-arrow" href="#about" aria-label="Scroll to About"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 14l8.500 8.500 8.500-8.500"/></svg></a>
+    </div>
+  </section>
+  <div class="dusk"></div>
 
-  <!-- Hero, which is also the about section. This is the finished version. hero.js plays how it was made, once per browser: an AI drafts it,
-       Nithin directs it, and these same elements end up where they are here. Without the script, or with reduced motion, it just shows. -->
-  <section id="about" class="opening" aria-labelledby="about-title">
-    <div class="duo me">
-      <h1 class="title" id="about-title"><span class="ln"><span>Human-led design.</span></span> <span class="ln"><span>AI-assisted execution.</span></span></h1>
-      <div class="photo"><span class="frame"><img src="assets/images/about-silk.webp" width="1200" height="1600" alt="Abstract render of folds of orange, pink and violet silk" fetchpriority="high" decoding="async"></span></div>
-      <div class="bio">
-        <p><b>I'm Nithin Mohan, a UI/UX design engineer.</b></p>
-        <p>At <b><a href="https://waib3tech.com/" target="_blank" rel="noopener">Waib3 Tech</a></b>, I've led the design and development of <br><b>2</b>&nbsp;quality management software products, redesigned <b>20+</b> websites, and improved website performance up to <b>85</b> on PageSpeed and <b><a href="#work" aria-label="More of my work">more</a></b>.</p>
-        <p class="links"><a class="btn solid" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nithinmhere@gmail.com" target="_blank" rel="noopener">Work with me<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
-          <a class="btn outline" href="writing/ai-in-my-design-process/index.html" target="_blank" rel="noopener">How I work with AI<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+  <!-- About. A dark card grows until it is the white page, then the text rises into place -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about-pin">
+      <div class="about-card">
+        <div class="about-head"><h2 class="blur-in" id="about-title">Creating Experiences with <br>Code and Creativity.</h2></div>
+        <div class="about-body">
+          <img src="assets/images/portrait_street.webp" width="800" height="919" alt="Nithin Mohan leaning against a lamp post in front of a wood-clad wall">
+          <div class="about-text" id="process">
+            <p class="about-name">Hey there, I'm Nithin Mohan.</p>
+            <p>I bring a blend of product design expertise and front-end development skills, crafting seamless digital experiences across industries like entertainment, fintech, edtech, healthcare, and more. My focus is on delivering user-centric solutions that not only look great but drive real business impact.</p>
+            <p class="links"><a href="writing/ai-in-my-design-process/index.html" target="_blank" rel="noopener">How I work with AI<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
+  <div class="glow"></div>
 
-  <!-- Filled in by script.js, which also adds a "View more" button when there are more than six projects -->
-  <section id="work" aria-labelledby="work-title">
-    <div class="duo"><h2 class="title" id="work-title">Selected Works</h2>
-      <div class="side"><p class="sub">All professional projects showcased here have been rebranded to maintain client confidentiality.</p></div>
+  <!-- Projects. The name's link covers its whole row. Case studies link back to the ids. -->
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="work-head">
+      <h2 class="blur-in" id="work-title">Here are some of <br>my projects</h2>
+      <p>All professional projects showcased here have been rebranded to maintain client confidentiality.</p>
     </div>
-    <div class="pieces" id="projects"></div>
+    <div class="rows">
+
+      <article class="row" id="eventzy">
+        <div class="shot"><span><img src="assets/images/eventzy_monitor.webp" width="1320" height="900" loading="lazy" alt="Eventzy website on a desktop monitor, with the headline Book moments, not just tickets"></span></div>
+        <div class="row-text">
+          <p class="kind">Product Design <i></i> Entertainment</p>
+          <div>
+            <h3><a href="projects/eventzy/case-study/index.html" target="_blank" rel="noopener">Eventzy - Event Booking and Management Platform</a></h3>
+            <p class="about-it">It's a complete event booking, hosting and management platform. I drove the UI/UX design from <b>Wireframes</b> to high-fidelity <b>Prototypes</b>, <b>Animations</b>, and <b>Usability Testing</b>. Crafted the <b>Front-end UI in React JS</b>, focusing on styling and interactive UI elements.</p>
+            <p class="links"><a href="projects/eventzy/case-study/index.html" target="_blank" rel="noopener" aria-label="View Eventzy case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a> <a href="projects/eventzy/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Eventzy">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="row" id="whatsapp">
+        <div class="shot"><span><img src="assets/images/whatsapp_group_type.webp" width="1328" height="900" loading="lazy" alt="Hand holding a phone with a New group screen and a Group type dialog: permanent, or temporary for 24 hours, 7 days or 90 days"></span></div>
+        <div class="row-text">
+          <p class="kind">Product Update <i></i> Social Media</p>
+          <div>
+            <h3><a href="projects/whatsapp/case-study/index.html" target="_blank" rel="noopener">WhatsApp - Temporary Groups</a></h3>
+            <p class="about-it">Introducing a 'Temporary Groups' feature concept for WhatsApp, enabling users to create groups that <b>auto-expire</b> after a <b>set time</b> or be made permanent—providing flexible, time-limited collaboration.</p>
+            <p class="links"><a href="projects/whatsapp/case-study/index.html" target="_blank" rel="noopener" aria-label="View WhatsApp Temporary Groups case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Aimo has no case study yet, so its row opens the demo. When it has one, link it here like the others. -->
+      <article class="row" id="aimo">
+        <div class="shot"><span><img src="assets/images/aimo_tablet.webp" width="952" height="720" loading="lazy" alt="Aimo learning app on a tablet: an animated boy asks children to find his elephant friend among four animal cards"></span></div>
+        <div class="row-text">
+          <p class="kind">Product Design <i></i> EdTech</p>
+          <div>
+            <h3><a href="projects/aimo/demo/index.html" target="_blank" rel="noopener">Aimo - Autism Support Platform</a></h3>
+            <p class="about-it">This platform allows parents of children with autism to create <b>personalized AI avatars</b>, enabling children to engage in interactive, guided learning experiences that support their <b>social and developmental growth</b>.</p>
+            <p class="links"><a href="projects/aimo/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Aimo">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="row" id="focus">
+        <div class="shot"><span><img src="assets/images/focus_community.webp" width="1400" height="1045" loading="lazy" alt="Hand holding a phone with the Focus app, on the New Community screen with members being added"></span></div>
+        <div class="row-text">
+          <p class="kind">Product Design <i></i> Productivity Tech</p>
+          <div>
+            <h3><a href="projects/focus/case-study/index.html" target="_blank" rel="noopener">Focus - Productivity App</a></h3>
+            <p class="about-it">Focus is a <b>community-driven</b> platform where users publicly commit to their goals within a set time frame. By sharing their intentions with others, they <b>create external accountability</b>, fostering a supportive community that motivates them to follow through. The app <b>addresses the lack of personal accountability</b> by making success a shared journey.</p>
+            <p class="links"><a href="projects/focus/case-study/index.html" target="_blank" rel="noopener" aria-label="View Focus case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a> <a href="projects/focus/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Focus">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="row" id="design-control">
+        <div class="shot" style="--at:33% 50%"><span><img src="assets/images/design_control_mockup.webp" width="2400" height="1605" loading="lazy" alt="Design Control app on a desktop monitor, showing the design inputs of an infusion pump in progress"></span></div>
+        <div class="row-text">
+          <p class="kind">Product Design <i></i> MedTech</p>
+          <div>
+            <h3><a href="projects/design-control/case-study/index.html" target="_blank" rel="noopener">Design Control - Medical Device Quality Software</a></h3>
+            <p class="about-it">A module within an electronic quality management system that helps medical device teams manage the <b>entire product development lifecycle</b>, from <b>initial planning</b> through to <b>market release</b>.</p>
+            <p class="links"><a href="projects/design-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View Design Control case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a> <a href="projects/design-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Design Control">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="row" id="document-control">
+        <div class="shot"><span><img src="assets/images/document_control_monitor.webp" width="1920" height="1600" loading="lazy" alt="Document Control app on a desktop monitor, showing the quality manager’s list of drafts with two documents that need action"></span></div>
+        <div class="row-text">
+          <p class="kind">Product Design <i></i> MedTech</p>
+          <div>
+            <h3><a href="projects/document-control/case-study/index.html" target="_blank" rel="noopener">Document Control - Approval Workflow</a></h3>
+            <p class="about-it">A <b>multi-level approval workflow</b> that takes a controlled document from <b>preparation to final release</b>, and makes it clear at every step <b>who acts next</b>.</p>
+            <p class="links"><a href="projects/document-control/case-study/index.html" target="_blank" rel="noopener" aria-label="View Document Control case study">Case study<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a> <a href="projects/document-control/demo/index.html" target="_blank" rel="noopener" aria-label="Try the interactive demo of Document Control">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+          </div>
+        </div>
+      </article>
+
+    </div>
   </section>
 
-  <!-- Links to the article in writing/ai-in-my-design-process -->
-  <section id="process" class="duo" aria-labelledby="process-title">
-    <h2 class="title" id="process-title">How AI changed<br>the way I design</h2>
-    <div class="side">
-      <p class="sub">I use AI to accelerate repetitive, execution-heavy tasks. I remain responsible for the decisions behind the design.</p>
-      <p class="links"><a class="btn solid" href="writing/ai-in-my-design-process/index.html" target="_blank" rel="noopener">Read about my process<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
-      <ol class="cycle"><li>Prompt</li><li>Generate</li><li>Evaluate</li><li>Refine</li><li>Validate</li></ol>
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="contact-in">
+      <h2 class="blur-in" id="contact-title">Have a product in mind?<br>Let's build the experience.</h2>
+      <div class="reach">
+        <p>Write to me at</p>
+        <a class="mail" href="mailto:nithinmhere@gmail.com">nithinmhere@gmail.com</a>
+        <p class="links" style="color:#fff"><a href="https://www.linkedin.com/in/nithinmhere/" target="_blank" rel="noopener">LinkedIn<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a> <a href="assets/resume/Nithin_Mohan_Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF)">Résumé<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+      </div>
     </div>
-  </section>
-
-  <section id="contact" class="duo" aria-labelledby="contact-title">
-    <h2 class="title" id="contact-title">Have a product in mind?<br>Let's build the experience.</h2>
-    <p class="side reach">
-      <a href="mailto:nithinmhere@gmail.com">nithinmhere@gmail.com<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
-      <a href="https://www.linkedin.com/in/nithinmhere/" target="_blank" rel="noopener">LinkedIn<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
-    </p>
   </section>
 </main>
 
-<footer class="duo">
+<footer class="foot">
   <span>© <span class="yr">2027</span> Nithin Mohan</span>
-  <span>Human-led design. AI-assisted execution.</span>
+  <a href="#top">Back to top</a>
 </footer>
 
 </body>

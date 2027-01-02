@@ -1,0 +1,179 @@
+/* Styles for the home page (index.html), paired with stars.js.
+   The case studies and the article use style.css, so nothing in here reaches them. */
+
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme:dark;
+  --space:#0a0a0c;          /* behind the stars */
+  --night:#010007;          /* behind the projects */
+  --violet:#8400ff;
+  --violet-soft:#a566ff;    /* the same violet, light enough for small arrows on black */
+  --grey:#888888;
+  --line-dark:#353535;
+  --line-light:#dadada;
+  --edge:6vw;
+  --big:"Bebas Neue","Arial Narrow",sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --out:cubic-bezier(.215,.61,.355,1);
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night);scrollbar-width:none;-webkit-text-size-adjust:100%}
+html::-webkit-scrollbar{display:none}
+body{font:500 18px/1.3 var(--sans);letter-spacing:-.03em;color:#fff;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:400}
+ul{list-style:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}   /* sections focused by in-page links */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ne{flex:none;width:10px;height:10px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.4;transition:transform .3s var(--out)}
+a:hover>.ne{transform:translate(2px,-2px)}
+
+/* ---------- Menu ---------- */
+/* stars.js sets data-tone from what is behind the bar: sky (stars, then the growing white card: the text inverts against whatever it is on),
+   light (About scrolling under it), paper (white turning violet), glow (the violet) or dark (the projects) */
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding-inline:var(--edge);font-size:16px}
+.bar[data-tone=sky]{mix-blend-mode:difference}
+.bar:is([data-tone=light],[data-tone=paper]){color:#000}
+.bar[data-tone=light]{background:#ffffffd9}
+.bar[data-tone=paper]{transition:background-color .2s}
+.bar[data-tone=glow]{transition:color .2s}
+.bar[data-tone=dark]{background:#010007d1;transition:background-color .3s}
+.bar:is([data-tone=light],[data-tone=dark]){-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bar ul{display:flex;gap:clamp(14px,2.2vw,32px)}
+.bar a{display:inline-flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap}
+.bar .bar-name{gap:0}
+.bar li a{opacity:.72;transition:opacity .2s}
+.bar li a:hover,.bar li a:focus-visible{opacity:1}
+
+/* ---------- Hero ---------- */
+/* The sky and the headline stay still behind the page. .hero is the scrolling room in which the stars gather into the sphere (see SPHERE in
+   stars.js), then .dusk fades everything to black from the bottom up. */
+.hero{height:calc(100vh + 200px);height:calc(100svh + 200px)}
+#sky{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;background:var(--space)}
+.hero-text{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.hero-text h1{margin-top:40vh;font:300 6vw/1 var(--big);letter-spacing:-1px;text-align:center;animation:appear 1.2s .1s var(--out) both}
+.hero-sub{margin:3px 0 37px;font:italic 400 26px/1.15 var(--serif);letter-spacing:normal;color:#f0f0f0}
+.hero-arrow{display:block;padding:4px;margin:-4px -4px 0;pointer-events:auto}
+.hero-arrow svg{display:block}
+.covered :is(#sky,.hero-text){visibility:hidden}   /* once the page has scrolled over them */
+@keyframes appear{from{opacity:0}}
+.dusk{position:relative;z-index:2;height:450px;background:linear-gradient(transparent 60%,var(--space) 95%);pointer-events:none}
+
+/* ---------- Letters that come into focus one after another ---------- */
+.blur-in .word{display:inline-block;white-space:nowrap}
+.blur-in .char{display:inline-block;opacity:0;filter:blur(3px);transform:translateY(-10px);transition:opacity .55s var(--out),filter .55s var(--out),transform .55s var(--out);transition-delay:calc(var(--i)*40ms)}
+.blur-in.seen .char{opacity:1;filter:none;transform:none}
+
+/* ---------- About ---------- */
+.about{position:relative;z-index:2;background:var(--space)}
+.about-card{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:100vh;padding:var(--edge);background:#fff;color:#000}
+.about-head{display:flex;align-items:center;padding:24px 0;border-bottom:1px solid var(--line-light)}
+.about h2{font:400 clamp(42px,4.6vw,66px)/1 var(--serif);letter-spacing:-.04em;color:#2c2c2c}
+.about-body{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;padding:36px 0}
+.about-body img{flex:none;width:200px;height:230px;object-fit:cover;border-radius:6px}
+.about-text{width:45%;color:#686868}
+.about-name{margin-bottom:16px;color:#010007}
+.links{display:flex;flex-wrap:wrap;gap:0 28px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.about .links{margin-top:10px;color:#010007}
+.about .ne{stroke:var(--violet)}
+
+/* The card that grows into the page. stars.js moves it with the scroll; without the script, About is simply a white section.
+   .about is taller than the window by the distance the card stays pinned (see CARD in stars.js). */
+@media (min-width:577px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
+  .js .about{height:174vh}
+  .js .about-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+  .js .about-card{height:100%;min-height:0;background:var(--space);clip-path:inset(25% round 30px);will-change:clip-path}
+  .js :is(.about-head,.about-body){height:50%;opacity:0}
+}
+
+/* ---------- White, through violet, to night ---------- */
+.glow{position:relative;z-index:2;height:300px;margin-block:-1px;background:linear-gradient(#fff,#8f00ff 40%,#281896 75%,var(--night))}
+
+/* ---------- Projects ---------- */
+.work,.contact,.foot{position:relative;z-index:2;background:var(--night)}
+.work{scroll-margin-top:20px}
+.work-head{display:flex;align-items:flex-end;justify-content:space-between;padding:36px var(--edge)}
+.work h2,.contact h2{font:400 clamp(52px,5vw,72px)/1 var(--serif);letter-spacing:-.04em}
+.work-head p{width:45%;padding:0 40px 6px 0;color:var(--grey)}
+.rows{padding:20px var(--edge) 20px}
+.row{position:relative;display:flex;padding:36px 0 80px;border-top:1px solid var(--line-dark);scroll-margin-top:64px}
+.shot{width:55%;aspect-ratio:5/3}
+.shot span{display:block;width:90%;height:100%;overflow:hidden;border-radius:6px}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%);transition:transform .8s var(--out)}
+.row:hover .shot img{transform:scale(1.02)}
+.row-text{display:flex;flex-direction:column;justify-content:space-between;gap:32px;width:45%;padding-right:40px}
+.kind{display:flex;align-items:center;gap:8px;color:var(--grey)}
+.kind i{width:6px;height:6px;border-radius:50%;background:var(--violet)}
+.row h3{margin-bottom:24px;font-size:clamp(28px,2.8vw,40px);line-height:1.1;letter-spacing:-.04em}
+/* The name is the link, and its click area covers the whole row. The links below sit on top of it. */
+.row h3 a::after{content:"";position:absolute;inset:0}
+.row h3 a:focus-visible{outline:none}
+.row h3 a:focus-visible::after{outline:2px solid #fff;outline-offset:-2px}
+.about-it{color:var(--grey)}
+.about-it b{font-weight:500;color:#fff}
+.row .links{width:fit-content;margin:10px 0 -12px}
+.row .links a{position:relative}
+.row .ne,.contact .ne{stroke:var(--violet-soft)}
+.row:hover h3+.about-it+.links a:first-child .ne{transform:translate(2px,-2px)}
+
+/* ---------- Contact and footer ---------- */
+.contact{padding-inline:var(--edge)}
+.contact-in{display:flex;justify-content:space-between;padding:60px 0 140px;border-top:1px solid var(--line-dark)}
+.reach{width:45%;padding-top:8px}
+.reach p{color:var(--grey)}
+.mail{display:inline-block;margin:20px 0 14px;font-size:clamp(24px,2.8vw,40px);line-height:1.2;letter-spacing:-.04em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:#ffffff59;transition:text-decoration-color .2s}
+.mail:hover{text-decoration-color:#fff}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:16px var(--edge) 28px;font-size:16px;color:var(--grey)}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.foot a:hover{color:#fff}
+
+/* ---------- Tablets ---------- */
+@media (max-width:900px){
+  .row-text{padding-right:0}
+  .work-head p{padding-right:0}
+}
+
+/* ---------- Phones ---------- */
+@media (max-width:768px){
+  .hero-text h1{font-size:15vw}
+}
+@media (max-width:576px){
+  body{font-size:16px}
+  .bar{height:56px;padding-inline:20px;font-size:15px}
+  .hero{height:calc(100vh + 160px);height:calc(100svh + 160px)}
+  .dusk{height:300px}
+  .about-card{min-height:0;padding:72px 20px 24px}
+  .about h2{font-size:clamp(34px,10.8vw,42px)}
+  .about-body{flex-direction:column;gap:20px}
+  .about-body img{width:100%;height:350px}
+  .about-text{width:100%}
+  .work-head{display:block}
+  .work-head p{width:100%;padding:20px 0 0}
+  .row{flex-direction:column;padding-bottom:60px}
+  .shot{width:100%;height:250px;aspect-ratio:auto}
+  .shot span{width:100%}
+  .row-text{display:block;width:100%}
+  .kind{margin-top:24px;font-size:18px}
+  .row h3{margin:48px 0 16px}
+  .contact-in{display:block;padding:48px 0 80px}
+  .contact h2{font-size:44px}
+  .reach{width:100%;padding-top:32px}
+}
+
+/* The narrowest phones: first name only, and a tighter menu */
+@media (max-width:380px){
+  .bar{gap:10px;padding-inline:16px;font-size:14px}
+  .bar ul{gap:12px}
+  .last-name{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-text h1{animation:none}
+  .ne,.shot img,.blur-in .char{transition:none}
+}
