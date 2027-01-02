@@ -17,6 +17,11 @@
   --out:cubic-bezier(.215,.61,.355,1);
 }
 
+/* The colours of the projects. Registered as colours so that they can fade: the section turns from white to black in one go. */
+@property --ground{syntax:"<color>";inherits:true;initial-value:#010007}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#fff}
+@property --line{syntax:"<color>";inherits:true;initial-value:#353535}
+
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--night);scrollbar-width:none;-webkit-text-size-adjust:100%}
@@ -33,12 +38,12 @@ ul{list-style:none}
 a:hover>.ne{transform:translate(2px,-2px)}
 
 /* ---------- Menu ---------- */
-/* stars.js sets data-tone from what is behind the bar: sky (stars, About coming up over them, and the edge between About and the projects:
-   the text inverts against whatever it is on), light (About scrolling under it) or dark (the projects) */
+/* stars.js sets data-tone from what is behind the bar: sky (stars, the projects coming up over them, and the top and bottom edge of About:
+   the text inverts against whatever it is on), light (About scrolling under it) or dark (the projects and the contact part) */
 .bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding-inline:var(--edge);font-size:16px}
 .bar[data-tone=sky]{mix-blend-mode:difference}
 .bar[data-tone=light]{color:#000;background:#ffffffd9}
-.bar[data-tone=dark]{background:#010007d1;transition:background-color .3s}
+.bar[data-tone=dark]{background:#010007d1;transition:background-color .6s}   /* as long as the projects take to turn black */
 .bar:is([data-tone=light],[data-tone=dark]){-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .bar ul{display:flex;gap:clamp(14px,2.2vw,32px)}
 .bar a{display:inline-flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap}
@@ -48,7 +53,7 @@ a:hover>.ne{transform:translate(2px,-2px)}
 
 /* ---------- Hero ---------- */
 /* The sky, the pictures and the headline stay still behind the page. .hero is the scrolling room in which the white pixels gather into the first
-   picture and the pictures follow each other (stars.js sets --hero-room), then About comes up over them. */
+   picture and the pictures follow each other (stars.js sets --hero-room), then the projects come up over them. */
 .hero{height:calc(100vh + var(--hero-room,200px));height:calc(100svh + var(--hero-room,200px))}
 #sky{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;background:var(--space)}
 /* The pictures share one frame, to the right of the headline and standing on the same line. stars.js fades and blurs them. */
@@ -70,16 +75,19 @@ a:hover>.ne{transform:translate(2px,-2px)}
 .blur-in .char{display:inline-block;opacity:0;filter:blur(3px);transform:translateY(-10px);transition:opacity .55s var(--out),filter .55s var(--out),transform .55s var(--out);transition-delay:calc(var(--i)*40ms)}
 .blur-in.seen .char{opacity:1;filter:none;transform:none}
 
-/* ---------- About ---------- */
-/* It comes up over the hero as a card and is the page by the time it reaches the top, as the white part of the article does (.paper in its article.css).
+/* ---------- White cards ---------- */
+/* The projects come up over the hero as a card and are the page by the time they reach the top, as the white part of the article does (.paper in
+   its article.css). About does the same after the projects. It is nearly full width by 28%, so that it does not cut off the heading and the buttons.
    Browsers that can't tie this to the scroll just show the page coming up. */
-.about{position:relative;z-index:2;background:#fff;color:#000}
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
-    .about{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    .work,.about{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
   }
 }
-@keyframes grow{from{clip-path:inset(0 25% round 30px)}60%{clip-path:inset(0 4% round 30px)}to{clip-path:inset(0 0 round 0px)}}
+@keyframes grow{from{clip-path:inset(0 25% round 30px)}28%{clip-path:inset(0 4% round 30px)}to{clip-path:inset(0 0 round 0px)}}
+
+/* ---------- About ---------- */
+.about{position:relative;z-index:2;background:#fff;color:#000}
 .about-card{padding:var(--edge)}
 :is(.about-head,.about-body){min-height:calc(50vh - var(--edge))}   /* half of the window each */
 .about-head{display:flex;align-items:center;padding:24px 0;border-bottom:1px solid var(--line-light)}
@@ -98,19 +106,22 @@ a:hover>.ne{transform:translate(2px,-2px)}
 
 /* ---------- Projects ---------- */
 .work,.contact,.foot{position:relative;z-index:2;background:var(--night)}
+/* White while they come up over the hero, black from the moment they fill the window: stars.js takes "paper" away then, and puts it back on the way up */
+.work{background:var(--ground);color:var(--ink);transition:--ground .6s,--ink .6s,--line .6s}
+.work.paper{--ground:#fff;--ink:#010007;--line:var(--line-light)}
 .work-head{display:flex;align-items:flex-end;justify-content:space-between;padding:max(72px,var(--edge)) var(--edge) 36px}
 .work h2,.contact h2{font:400 clamp(52px,5vw,72px)/1 var(--serif);letter-spacing:-.04em}
 .work-side{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;width:45%;padding-bottom:6px}
 .work-side p{max-width:520px;color:var(--grey)}
 /* The switch between one and two projects in a row. It needs the script, and phones always show one. */
-.layout{display:none;flex:none;gap:2px;padding:3px;border:1px solid var(--line-dark);border-radius:10px}
+.layout{display:none;flex:none;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px}
 .js .layout{display:flex}
 .layout button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:7px;background:none;color:var(--grey);cursor:pointer;transition:color .2s,background-color .2s}
-.layout button:hover{color:#fff}
-.layout button[aria-pressed=true]{background:#ffffff1f;color:#fff}
+.layout button:hover{color:var(--ink)}
+.layout button[aria-pressed=true]{background:#8888883d;color:var(--ink)}
 .layout svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}
 .rows{padding:20px var(--edge) 20px}
-.row{position:relative;display:flex;padding:36px 0 80px;border-top:1px solid var(--line-dark);scroll-margin-top:64px}
+.row{position:relative;display:flex;padding:36px 0 80px;border-top:1px solid var(--line);scroll-margin-top:64px}
 .shot{width:55%;aspect-ratio:5/3}
 .shot span{display:block;width:90%;height:100%;overflow:hidden;border-radius:6px}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%);transition:transform .8s var(--out)}
@@ -122,9 +133,9 @@ a:hover>.ne{transform:translate(2px,-2px)}
 /* The name is the link, and its click area covers the whole row. The links below sit on top of it. */
 .row h3 a::after{content:"";position:absolute;inset:0}
 .row h3 a:focus-visible{outline:none}
-.row h3 a:focus-visible::after{outline:2px solid #fff;outline-offset:-2px}
+.row h3 a:focus-visible::after{outline:2px solid var(--ink);outline-offset:-2px}
 .about-it{font-size:16px;color:var(--grey)}
-.about-it b{font-weight:500;color:#fff}
+.about-it b{font-weight:500;color:var(--ink)}
 .row .links{width:fit-content;margin:10px 0 -12px;font-size:18px}
 .row .links a{position:relative}
 .row .ne,.contact .ne{stroke:var(--violet-soft)}
@@ -143,7 +154,7 @@ a:hover>.ne{transform:translate(2px,-2px)}
 
 /* ---------- Contact and footer ---------- */
 .contact{padding-inline:var(--edge)}
-.contact-in{display:flex;justify-content:space-between;padding:60px 0 140px;border-top:1px solid var(--line-dark)}
+.contact-in{display:flex;justify-content:space-between;padding:max(72px,var(--edge)) 0 140px}
 .reach{width:45%;padding-top:8px}
 .reach p{color:var(--grey)}
 .mail{display:inline-block;margin:20px 0 14px;font-size:clamp(24px,2.8vw,40px);line-height:1.2;letter-spacing:-.04em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:#ffffff59;transition:text-decoration-color .2s}
@@ -184,7 +195,7 @@ a:hover>.ne{transform:translate(2px,-2px)}
   .row-text{display:block;width:100%}
   .kind{margin-top:24px;font-size:18px}
   .row h3{margin:48px 0 16px}
-  .contact-in{display:block;padding:48px 0 80px}
+  .contact-in{display:block;padding:72px 0 80px}
   .contact h2{font-size:44px}
   .reach{width:100%;padding-top:32px}
 }

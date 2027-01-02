@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nithin Mohan portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a product designer and front-end developer, with a space theme. The dark opening screen shows white square pixels drifting behind the headline “Human-led design. AI-assisted execution.”; scrolling gathers them into a picture, which blurs into three more, one after another: healthcare, entertainment, a fashion model and productivity. A card then grows into a white about section, and a list of projects on black follows, each with a large mockup that opens its case study, then contact. Also known as a designer portfolio, personal site or case study page.">
+<meta name="claude:search" content="A personal portfolio website for a product designer and front-end developer, with a space theme. The dark opening screen shows white square pixels drifting behind the headline “Human-led design. AI-assisted execution.”; scrolling gathers them into a picture, which blurs into three more, one after another: healthcare, entertainment, a fashion model and productivity. A white card with the projects then grows over it and turns black once it fills the window; each project has a large mockup that opens its case study. A white about section follows, then contact. Also known as a designer portfolio, personal site or case study page.">
 <meta name="description" content="Nithin Mohan — product designer and front-end developer creating experiences with code and creativity.">
 <meta name="theme-color" content="#0a0a0c">
 <!-- The preview shown when the link is shared. These addresses must be complete, so change them if the site moves -->
@@ -41,8 +41,8 @@
   <a class="bar-name" href="#top" aria-label="Nithin Mohan, back to top">Nithin<span class="last-name">&nbsp;Mohan</span></a>
   <nav aria-label="Main">
     <ul>
-      <li><a href="#about">About</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="assets/resume/Nithin_Mohan_Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF)">Résumé<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></li>
     </ul>
@@ -50,7 +50,7 @@
 </header>
 
 <main>
-  <!-- Hero. On scroll, white pixels (drawn by stars.js) gather into the first picture, and each picture blurs into the next. Then About comes up over it.
+  <!-- Hero. On scroll, white pixels (drawn by stars.js) gather into the first picture, and each picture blurs into the next. Then the projects come up over it.
        The pictures are 720 by 800. With a new first picture, also replace FIRST_SMALL in stars.js.
        The industry on each picture is white; "on-light" makes it black and "on-both" inverts it against what is behind it. -->
   <section class="hero" aria-labelledby="title">
@@ -66,22 +66,8 @@
     </div>
   </section>
 
-  <!-- About. It comes up over the hero as a white card, which grows into the page. The article links back to #process -->
-  <section class="about" id="about" aria-labelledby="about-title">
-    <div class="about-card" id="process">
-      <div class="about-head"><h2 class="blur-in" id="about-title">Thinker and <br>a problem solver</h2></div>
-      <div class="about-body">
-        <img src="assets/images/portrait.webp" width="900" height="1195" alt="Nithin Mohan in sunglasses and a light green sweatshirt, looking to the side in front of a colourful fish mural">
-        <div class="about-text">
-          <p class="about-name">I'm Nithin Mohan, a UI/UX design engineer.</p>
-          <p>At <a href="https://waib3tech.com/" target="_blank" rel="noopener">Waib3 Tech</a>, I've led the design and development of <b>2</b>&nbsp;quality management software products, redesigned <b>20+</b> websites, and improved website performance up to <b>85</b> on PageSpeed and <a href="#work" aria-label="More of my work">more</a>.</p>
-          <p class="links"><a href="writing/ai-in-my-design-process/index.html" target="_blank" rel="noopener">How I work with AI<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects. The name's link covers its whole row. Case studies link back to the ids. -->
+  <!-- Projects. They come up over the hero as a white card, which turns black once it fills the window ("paper", see stars.js).
+       The name's link covers its whole row. Case studies link back to the ids. -->
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="work-head">
       <h2 class="blur-in" id="work-title">Here are some of <br>my projects</h2>
@@ -156,6 +142,21 @@
         </div>
       </article>
 
+    </div>
+  </section>
+
+  <!-- About. It comes up after the projects as a white card, which grows into the page. The article links back to #process -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about-card" id="process">
+      <div class="about-head"><h2 class="blur-in" id="about-title">Thinker and <br>a problem solver</h2></div>
+      <div class="about-body">
+        <img src="assets/images/portrait.webp" width="900" height="1195" alt="Nithin Mohan in sunglasses and a light green sweatshirt, looking to the side in front of a colourful fish mural">
+        <div class="about-text">
+          <p class="about-name">I'm Nithin Mohan, a UI/UX design engineer.</p>
+          <p>At <a href="https://waib3tech.com/" target="_blank" rel="noopener">Waib3 Tech</a>, I've led the design and development of <b>2</b>&nbsp;quality management software products, redesigned <b>20+</b> websites, and improved website performance up to <b>85</b> on PageSpeed and <a href="#work" aria-label="More of my work">more</a>.</p>
+          <p class="links"><a href="writing/ai-in-my-design-process/index.html" target="_blank" rel="noopener">How I work with AI<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+        </div>
+      </div>
     </div>
   </section>
 

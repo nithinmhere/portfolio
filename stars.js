@@ -242,7 +242,7 @@
   });
 
   /* ---------- Everything that follows the scroll ---------- */
-  const bar = $(".bar"), about = $(".about"), work = $(".work");
+  const bar = $(".bar"), work = $(".work"), about = $(".about");
   const pictureFrame = $(".pictures"), title = $("#title");
   const draw = makeSky($("#sky"));
   const easeInOut = t => t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
@@ -254,8 +254,10 @@
     last = now;
     if (lenis) lenis.raf(now);
 
-    const covered = about.getBoundingClientRect().top < 1;
+    /* The projects come up over the hero in white and turn black once they fill the window, see .paper in stars.css */
+    const covered = work.getBoundingClientRect().top < 1;
     root.classList.toggle("covered", covered);
+    work.classList.toggle("paper", !covered && !calm);
     seen += (clamp(scrollY / HERO) * HERO - seen) * (calm || first ? 1 : 1 - Math.exp(-dt / LAG));
     if (!covered) {
       const box = pictureFrame.getBoundingClientRect();
@@ -265,9 +267,9 @@
       if (now !== hung) { setPictures(Number(seen.toFixed(1)), box.width); hung = now; }
     }
 
-    /* The menu, see .bar in stars.css. 64 is its height: while the edge of the projects passes through it, its text inverts */
-    const workTop = work.getBoundingClientRect().top;
-    const tone = workTop < 1 ? "dark" : workTop > 64 && covered ? "light" : "sky";
+    /* The menu, see .bar in stars.css. 64 is its height: while the top or the bottom edge of About passes through it, its text inverts */
+    const { top, bottom } = about.getBoundingClientRect();
+    const tone = !covered ? "sky" : top > 64 || bottom < 1 ? "dark" : top < 1 && bottom > 64 ? "light" : "sky";
     if (bar.dataset.tone !== tone) bar.dataset.tone = tone;
 
     requestAnimationFrame(frame);
