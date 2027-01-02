@@ -1,97 +1,132 @@
 /* Temporary groups case study.
-   The look comes from two stylesheets loaded before this one: the home page's (../../../style.css, turned on by <body class="front">)
-   and the Design Control case study's (../../design-control/case-study/assets/css/styles.css, <body class="case">), which has the tiles
-   and facts. This file only adds what this page needs on top. */
-.wa { --leaf: #a8e4bc; --app: #1dab61; --rust: #c8350c; }   /* the tiles' green, the app's green, and orange for small text */
-.wa .green { --tone: var(--leaf); }
-.wa .whole { white-space: nowrap; }
+   The look comes from the Design Control case study's stylesheet, loaded before this one (../../design-control/case-study/assets/css/case.css):
+   the home page's edges, type, menu and hairlines, in white. This file turns it dark, in the colors the home page has behind its projects
+   (stars.css), and adds what only this page needs. Violet marks what the feature adds; green belongs to the app and is only used for its parts. */
 
-/* ---------- Top bar ---------- */
-/* This page's menu is short enough to leave room for the resume, which Design Control's hides at these widths */
-@media (min-width: 1081px) and (max-width: 1340px) { .wa .topbar .cv { display: flex; } }
+/* ---------- Dark, as the home page's projects ---------- */
+:root{
+  color-scheme:dark;
+  --night:#010007;
+  --ink:#fff;
+  --head:#fff;
+  --grey:#888888;
+  --line:#353535;
+  --wall:#15141c;           /* behind the phones and the drawings */
+  --violet-soft:#a566ff;    /* the violet, light enough for thin lines on black */
+  --known:#8d8c96;          /* what WhatsApp has already, in the drawings */
+  --space:clamp(8px,.9vw,14px);   /* between tiles */
+  --app:"Roboto",var(--sans);
+}
+html{background:var(--night)}
+.bar{background:#010007d1}
+.ne{stroke:var(--violet-soft)}
+.big{text-decoration-color:#ffffff59}
+.cover img{object-position:50% 50%}
+.whole{white-space:nowrap}
 
-/* ---------- Hero ---------- */
-/* The tile is peach because the photo is blended into it, and green would tint the hand.
-   The phone stands on the page's middle line and runs off the bottom edge. In the photo its center is 66.7% from the left. */
-.wa .cover { --w: 51%; aspect-ratio: 1340 / 690; padding: 5.2% 0 0; }
-.wa .held { position: relative; width: var(--w); margin-left: calc(50% - var(--w) * .667); }
-.wa .held img { width: 100%; mix-blend-mode: multiply; }
-.wa .held img + img { position: absolute; inset: 0; mix-blend-mode: normal; clip-path: inset(1.25% 9.4% 13.1% 42.9% round 6.7% / 5.6%); }   /* cut along the black bezel */
+/* ---------- Problem: the plan ends, the group goes on ---------- */
+.tile.draw{padding:0}
+.draw svg{display:block;width:100%;height:auto}
+.d-known,.d-go,.d-flag{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.d-known{stroke:var(--known);stroke-width:2;stroke-dasharray:5 7}
+.d-go{stroke:var(--violet-soft);stroke-width:4;stroke-dasharray:1 2}
+.d-flag{stroke:var(--violet-soft);stroke-width:3}
+.d-faint{fill:none;stroke:var(--known);stroke-width:1.5}
+.d-words{fill:none;stroke:#15141c;stroke-width:4}
+.draw text{fill:#fff;font:500 15px/1 var(--sans);letter-spacing:-.03em}
+.draw .d-late{fill:#a3a2ab}
 
-/* ---------- Solution: two tiles that meet at the middle line, like the home page's ---------- */
-.wa .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mid); margin-top: var(--step); padding-inline: var(--edge); }
-.wa .pair .tile { padding: 9% 14% 0; }
-.wa .pair figcaption { padding-top: 16px; font-size: 16px; font-weight: 500; line-height: 1.4; }
-/* The list: a slice of the app, cut off by the bottom of the tile */
-.wa .mock { position: relative; height: 420px; overflow: hidden; padding: 20px 18px 0; background: #fff; font-size: 15px; line-height: 1.3; }
-.wa .mock-top { padding: 0 6px 6px; font-size: 18px; font-weight: 500; }
-.wa .mock li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 1px 12px; align-items: center; min-height: 62px; padding: 8px 6px; }
-.wa .mock b { font-weight: 500; }
-.wa .mock li b { grid-column: 2; align-self: end; }
-.wa .mock li > span:not(.ava) { grid-column: 2; grid-row: 2; align-self: start; color: var(--soft); font-size: 14px; }
-.wa .ava { grid-row: 1 / 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #e6e6ea; color: #8a8a8f; }
-.wa .ava svg { width: 24px; height: 24px; fill: currentColor; }
-.wa .ava.live { background: var(--app); color: #fff; }
-.wa .old b { color: var(--soft); }
-.wa :is(.count, .left) { grid-column: 3; grid-row: 1 / 3; font-size: 13px; font-style: normal; font-weight: 500; }
-.wa .count { display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; background: var(--app); color: #04210f; }
-.wa .grey .mock::after { content: ""; position: absolute; inset: auto 0 0; height: 96px; background: linear-gradient(#fff0, #fff); }
-/* Orange means time */
-.wa .ava.ring { background: radial-gradient(#fff2ec 60%, #0000 62%), conic-gradient(var(--orange) 43%, #f8d5c5 0); color: var(--rust); }
-.wa .left { padding: 6px 10px; border-radius: 999px; background: #fff2ec; color: var(--rust); }
-.wa .toast { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 1px 12px; align-items: center; margin-bottom: 20px; padding: 12px 16px; border-radius: 12px; background: var(--ink); color: #fff; }
-.wa .toast svg { grid-row: 1 / 3; width: 24px; height: 24px; fill: none; stroke: var(--orange); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.wa .toast span { color: #c7c7cc; font-size: 14px; }
-.wa .keep { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 6px 0 62px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
-.wa .keep b { padding: 9px 14px; border-radius: 999px; background: #d9fbe5; color: #0b5a32; }
+/* ---------- Solution: the same group list twice. Each is a slice of the app, cut off by the bottom of its tile ---------- */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space)}
+.pair .tile{padding:9% 14% 0}
+.pair figcaption,.shots h4{margin-top:16px;font-size:18px;font-weight:500;line-height:1.35;letter-spacing:-.03em}
+.mock{--soft:#5b6368;--app-green:#1dab61;position:relative;height:420px;overflow:hidden;padding:20px 18px 0;border-radius:18px 18px 0 0;background:#fff;color:#0a0a0a;font:400 15px/1.3 var(--app);letter-spacing:0}
+.mock-top{padding:0 6px 6px;font-size:19px;font-weight:500}
+.mock b{font-weight:500}
+.mock li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:1px 12px;align-items:center;height:62px;padding:8px 6px}
+.mock li b{grid-column:2;align-self:end}
+.mock li>span:not(.ava){grid-column:2;grid-row:2;align-self:start;overflow:hidden;color:var(--soft);font-size:14px;text-overflow:ellipsis;white-space:nowrap}
+.ava{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e6e6ea;color:#85858b}
+.ava svg{width:24px;height:24px;fill:currentColor}
+.ava.live{background:var(--app-green);color:#fff}
+.old b{color:var(--soft)}
+.mock :is(.count,.left){grid-column:3;grid-row:1/3;font-size:13px;font-style:normal;font-weight:500}
+.count{display:grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--app-green);color:#04210f}
+.endless::after{content:"";position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(#fff0,#fff)}
+/* Violet is the time a group has left */
+.ava.ring{background:radial-gradient(#f4ebff 60%,#0000 62%),conic-gradient(var(--violet) 43%,#ddc7fb 0);color:#6a00cc}
+.left{padding:6px 10px;border-radius:999px;background:#f4ebff;color:#6a00cc}
+.toast{display:grid;grid-template-columns:24px minmax(0,1fr);gap:1px 12px;align-items:center;margin-bottom:20px;padding:12px 16px;border-radius:12px;background:#15141c;color:#fff}
+.toast svg{grid-row:1/3;width:24px;height:24px;fill:none;stroke:var(--violet-soft);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.toast span{color:#c7c7cc;font-size:14px}
+.keep{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:6px 6px 0 62px;padding-top:12px;border-top:1px solid #e4e4e7;color:var(--soft);font-size:14px}
+.keep b{padding:9px 14px;border-radius:999px;background:#d8fdd2;color:#15603e}
+/* The group whose time is up is in the list until case-study.js sees the tile. Then it folds away and the notification drops in,
+   pushing the list down. 83px is the notification and the space under it */
+.mock .gone{height:0;padding-block:0;overflow:hidden;opacity:0;transition:height .6s .9s var(--out),padding .6s .9s var(--out),opacity .4s .7s}
+.toast{transition:opacity .5s 1.2s,margin .6s 1s var(--out)}
+.waiting .gone{height:62px;padding-block:8px;opacity:1;transition:none}
+.waiting .toast{margin-top:-83px;opacity:0;transition:none}
 
-/* ---------- Screens: two rows of three, grey for what exists and green for what is new ---------- */
-.wa .row-name { margin: var(--step) var(--edge) 14px; font: 500 14px/20px var(--body); }
-.wa .steps + .row-name { margin-top: clamp(56px, 6vw, 120px); }
-.wa .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mid); padding-inline: var(--edge); }
-.wa .steps .tile { padding: 11% 18%; }
-/* A thin orange line runs from each step to the next */
-.wa .steps h3 { display: flex; align-items: center; gap: 14px; margin-top: 20px; font: 400 clamp(26px, 2.2vw, 48px)/1.05 var(--serif); letter-spacing: -.018em; }
-.wa .steps:not(.last) h3::before, .wa .last li:not(:last-child) h3::before { content: ""; order: 1; flex: 1 0 20px; height: 1px; background: var(--orange); }
-.wa .steps:not(.last) h3::after, .wa .last li:not(:last-child) h3::after { content: ""; order: 2; flex: none; width: 7px; height: 7px; margin-left: -21px; border: solid var(--orange); border-width: 1px 1px 0 0; transform: rotate(45deg); }
-.wa .steps p { max-width: 24em; margin-top: 8px; padding-right: 20px; color: var(--soft); font-size: 16px; line-height: 1.5; }
+/* ---------- Screens in a row, with a dot for every step under its picture. The phone is part of each picture ---------- */
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space)}
+.shots .tile{padding:11% 19%}
+.shots .tile img{border-radius:0;box-shadow:none}
+.track{--step-color:var(--violet);--step-line:var(--violet-soft)}
+.track.known{--step-color:var(--known);--step-line:var(--line)}
+.track h4{position:relative;margin-top:28px;padding-top:22px}
+.track h4::before{content:"";position:absolute;top:0;left:0;right:calc(-1*var(--space));height:1px;background:var(--step-line)}
+.track li:last-child h4::before{right:0}
+.track h4::after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:var(--step-color);box-shadow:0 0 0 6px var(--night)}
+.track p{padding-right:20px;font-size:16px}
 
-/* ---------- User flow: a grey line for the path people know, an orange one for what the feature adds ---------- */
-.wa .legend { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 20px; font-size: 16px; font-weight: 500; }
-.wa .legend li { display: flex; align-items: center; gap: 10px; }
-.wa .legend li::before { content: ""; width: 24px; height: 1px; background: #8a8a8f; }
-.wa .legend .now { color: var(--rust); }
-.wa .legend .now::before { height: 2px; background: var(--orange); }
-.wa .flow-box { margin-top: var(--step); padding-inline: var(--edge); }
-.wa .flow { display: block; width: 100%; height: auto; }
-.wa .flow path { fill: none; stroke: #a1a1a6; stroke-width: 1; }
-.wa .flow circle { fill: var(--ink); stroke: #fff; stroke-width: 4; paint-order: stroke; }
-.wa .flow text { fill: var(--ink); font: 400 15px/1 var(--body); }
-.wa .flow .now path { stroke: var(--orange); stroke-width: 1.5; }
-.wa .flow .now circle { fill: var(--orange); }
-.wa .flow .now text { fill: var(--rust); font-weight: 500; }
-.wa .flow-tall { display: none; max-width: 400px; }
+/* ---------- User flow: a grey line for the path people know, a violet one for what the feature adds ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:20px}
+.legend li{display:flex;align-items:center;gap:10px}
+.legend li::before{content:"";width:24px;height:1px;background:var(--known)}
+.legend .now::before{height:2px;background:var(--violet-soft)}
+.flow{display:block;width:100%;height:auto}
+.flow path{fill:none;stroke:#6b6b70;stroke-width:1}
+.flow circle{fill:#fff;stroke:var(--night);stroke-width:4;paint-order:stroke}
+.flow text{fill:var(--ink);font:500 15px/1 var(--sans);letter-spacing:-.03em}
+.flow .now path{stroke:var(--violet-soft);stroke-width:1.5;stroke-dasharray:1 2}
+.flow .now circle{fill:var(--violet-soft)}
+.flow-tall{display:none;max-width:400px}
+
+/* ---------- Violet lines draw themselves the first time they are seen ---------- */
+/* case-study.js puts .waiting on them, and takes it off when they come into view */
+:is(.d-go,.now path){transition:stroke-dashoffset 1.6s .3s ease}
+.waiting :is(.d-go,.now path){stroke-dashoffset:1.02;transition:none}
 
 /* ---------- Narrow screens ---------- */
-@media (max-width: 959px) {
-  .wa .flow-wide { display: none; }
-  .wa .flow-tall { display: block; }
+@media (max-width:959px){
+  .flow-wide{display:none}
+  .flow-tall{display:block}
 }
-@media (max-width: 900px) {
-  .wa .pair .tile { padding: 9% 6% 0; }
-  .wa .steps .tile { padding: 11% 10%; }
+@media (max-width:900px){
+  .pair .tile{padding:9% 6% 0}
+  .shots .tile{padding:11% 9%}
 }
-@media (max-width: 800px) {
-  /* Swipe through the screens in order instead of shrinking them */
-  .wa .steps { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); padding-bottom: 12px; }
-  .wa .steps li { flex: none; width: min(280px, 74vw); scroll-snap-align: start; }
-  .wa .steps .tile { padding: 28px 32px; }
+@media (max-width:800px){
+  /* Swipe through the screens instead of shrinking them; they run off the window's right edge */
+  .shots{display:flex;margin-right:calc(-1*var(--edge));padding-right:var(--edge);overflow-x:auto;scroll-snap-type:x mandatory}
+  .shots li{flex:none;width:min(280px,74vw);scroll-snap-align:start}
+  .shots .tile{padding:28px 28px}
 }
-@media (max-width: 700px) {
-  .wa .cover { --w: 122%; aspect-ratio: 1 / 1.24; padding-top: 9%; }
-  .wa .pair { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
-  .wa .pair .tile { padding: 28px 20px 0; }
+@media (max-width:700px){
+  .pair{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .pair .tile{padding:28px 20px 0}
 }
-@media (max-width: 400px) {
-  .wa .keep { margin-left: 6px; }
+@media (max-width:576px){
+  .cover img{aspect-ratio:1;object-position:50% 50%}
+  .pair figcaption,.shots h4{font-size:17px}
+  .draw text{font-size:22px}   /* the drawing shrinks here, its words shouldn't */
+  .draw .d-late{transform:translateY(7px)}
+}
+@media (max-width:400px){
+  .keep{margin-left:6px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .gone,.toast,.d-go,.now path{transition:none}
 }

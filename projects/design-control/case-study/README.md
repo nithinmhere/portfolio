@@ -23,9 +23,9 @@ come into focus. `case.css` stands on its own, so a change to the home page does
 In running text, wrap the phrases that matter in `<b>` and they turn black while the rest stays grey.
 The favicon, the Lenis script and the links back to the portfolio point to folders above this one.
 
-The Eventzy and Focus case studies load `case.css` as well, and their own `case-study.css` turns it dark. Check those pages after a change to `case.css`.
+The Eventzy, Focus and WhatsApp case studies load `case.css` as well, and their own `case-study.css` turns it dark. Check those pages after a change to `case.css`.
 
-`styles.css` is loaded by the Document Control, WhatsApp and Pinpoint case studies. Keep it until they have moved on.
+`styles.css` is loaded by the Document Control and Pinpoint case studies. Keep it until they have moved on.
 
 ## Interactive demo
 

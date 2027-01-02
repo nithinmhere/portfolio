@@ -1,6 +1,7 @@
-/* Exports the pictures drawn in screens.html: the six phone screens and the two hand photos (the case study's cover and the
-   home page's tile). Needs Node 22 or newer, Google Chrome and an internet connection (the fonts come from Google Fonts).
+/* Exports the pictures drawn in screens.html: the six phone screens, the case study's cover, and the hand photo on white in two sizes.
+   Needs Node 22 or newer, Google Chrome and an internet connection (the fonts come from Google Fonts).
      node projects/whatsapp/case-study/screens-source/render.mjs
+   Add file names to export only those: render.mjs cover chats
    If Chrome is somewhere else, set CHROME to its path. */
 import { spawn } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -14,12 +15,14 @@ const chrome = process.env.CHROME || {
 
 const page = new URL("screens.html", import.meta.url).href;
 const images = new URL("../images/", import.meta.url);
-const phone = { width: 462, height: 896, scale: 802 / 462 };
+const phone = { width: 488, height: 920, scale: 1.75 };
+const names = process.argv.slice(2);
 const jobs = [
   ...["chats", "select-contact", "members", "group-type", "lifespan", "created"].map(name => ({ query: "only=" + name, to: new URL(name + ".webp", images), ...phone })),
+  { query: "photo=cover&wide", to: new URL("cover.webp", images), width: 2680, height: 1508, scale: 1 },
   { query: "photo=cover", to: new URL("cover-hand.webp", images), width: 1420, height: 1683, scale: 1 },
   { query: "photo=home", to: new URL("../../../../assets/images/whatsapp_casestudy.png", import.meta.url), width: 1328, height: 900, scale: 1 }
-];
+].filter(job => !names.length || names.includes(job.to.pathname.split("/").pop().replace(/\.\w+$/, "")));
 
 const profile = await mkdtemp(join(tmpdir(), "screens-"));
 const browser = spawn(chrome, ["--headless=new", "--no-first-run", "--remote-debugging-port=0", "--user-data-dir=" + profile, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });

@@ -13,13 +13,23 @@
 * { box-sizing: border-box; margin: 0; }
 body { display: flex; flex-wrap: wrap; gap: 24px; background: #a8e4bc; color: var(--ink); font: 400 16px/1.3 Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
 body.export { display: block; background: none; }
-/* .art is one exported picture: the phone, with room at the sides for the enlarged part */
-.art { position: relative; width: 462px; height: 896px; }
-.phone { position: absolute; left: 25px; top: 1px; width: 412px; height: 894px; overflow: hidden; border-radius: 46px; background: #fff; }
+/* .art is one exported picture: the phone in its black frame, with room at the sides for the enlarged part.
+   The thin grey edge keeps the frame visible on the case study's dark tiles. */
+.art { position: relative; width: 488px; height: 920px; }
+.art .phone { box-shadow: 0 0 0 10px #000, 0 0 0 11.5px #5d5c66; }
+.phone { position: absolute; left: 38px; top: 13px; width: 412px; height: 894px; overflow: hidden; border-radius: 46px; background: #fff; }
 /* The hand photos: --x, --y, --w, --h and --r are where the phone's screen is in the photo, in its own pixels */
 .photo { position: relative; }
 .photo > img { display: block; }
 .photo .phone { left: var(--x); top: var(--y); width: 412px; height: calc(var(--h) / var(--w) * 412px); border-radius: calc(var(--r) / var(--w) * 412px); transform: scale(calc(var(--w) / 412)); transform-origin: 0 0; }
+/* The case study's cover: the same hand, on a wide wall of chat doodles. It uses zoom because a transform would keep the photo's white from blending into the wall */
+.wide { position: relative; width: 2680px; height: 1508px; overflow: hidden; background: radial-gradient(ellipse 62% 80% at 50% 42%, #e3e5e2, #b9bcb8); }
+.wide .photo > img { mix-blend-mode: multiply; }
+/* The doodles are a white sheet blended into the wall. A white shape of the hand lies on the sheet, so they don't show through the real one */
+.wide .sheet { position: absolute; inset: 0; isolation: isolate; background: #fff; mix-blend-mode: multiply; }
+.wide .sheet::before { content: ""; position: absolute; inset: 0; background: url("../images/doodles.svg") 50% 0 / 640px; opacity: .15; filter: brightness(0); }
+.wide .sheet .photo > img { filter: grayscale(1) brightness(.57) contrast(9) invert(1); mix-blend-mode: screen; }
+.wide .photo { position: absolute; left: 629px; bottom: 0; zoom: .85; }
 .ms { display: block; font: 400 24px/1 "Material Symbols Outlined"; font-variation-settings: "FILL" 0, "wght" 500; user-select: none; }
 .fill { font-variation-settings: "FILL" 1, "wght" 500; }
 svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; }
@@ -188,14 +198,15 @@ const created = `${status}
 
 const screens = { chats, "select-contact": select, members, "group-type": form("Permanent"), lifespan: form("Permanent").replace('data-pop="wide"', "") + dialog, created };
 
-/* For render.mjs: ?only=name shows one picture on a transparent page, ?photo=name puts the lifespan screen on the phone in a hand photo */
+/* For render.mjs: ?only=name shows one picture on a transparent page, ?photo=name puts the lifespan screen on the phone in a hand photo,
+   and &wide puts that photo on the wall of doodles */
 const photos = {
   cover: ["hand-cover.webp", "--x:617px;--y:29px;--w:658.5;--h:1422;--r:88"],
   home: ["hand-home.png", "--x:455.5px;--y:83.5px;--w:286.5;--h:617;--r:38"]
 };
 const only = params.get("only"), hand = photos[params.get("photo")];
 if (only || hand) document.body.classList.add("export");
-if (hand) document.body.insertAdjacentHTML("beforeend", `<div class="photo" style="${hand[1]}"><img src="${hand[0]}" alt=""><div class="phone">${screens.lifespan}</div></div>`);
+if (hand) document.body.insertAdjacentHTML("beforeend", `<div class="${params.has("wide") ? "wide" : ""}">${params.has("wide") ? `<div class="sheet"><div class="photo"><img src="${hand[0]}" alt=""></div></div>` : ""}<div class="photo" style="${hand[1]}"><img src="${hand[0]}" alt=""><div class="phone">${screens.lifespan}</div></div></div>`);
 else document.body.insertAdjacentHTML("beforeend", Object.entries(screens).filter(([name]) => !only || name === only)
   .map(([name, html]) => `<div class="art${params.has("bare") ? " bare" : ""}" id="${name}"><div class="phone">${html}</div></div>`).join(""));
 
@@ -205,7 +216,7 @@ const lift = () => document.querySelectorAll("[data-pop]").forEach(el => {
   const w = kind === "wide" ? 450 : r.width * by + pad * 2, h = r.height * by + pad * 2;
   const pop = document.createElement("div");
   pop.className = "pop";
-  const left = Math.min(r.left - a.left + r.width / 2 - w / 2, 456 - w);
+  const left = Math.min(r.left - a.left + r.width / 2 - w / 2, 482 - w);
   pop.style.cssText = `left:${left}px;top:${r.top - a.top + r.height / 2 - h / 2}px;width:${w}px;height:${h}px;display:grid;place-content:center`;
   const copy = el.cloneNode(true);
   copy.style.cssText += `;width:${r.width}px;height:${r.height}px;max-width:none;margin:0;box-shadow:none;transform:scale(${by})`;

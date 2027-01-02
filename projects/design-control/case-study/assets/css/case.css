@@ -1,5 +1,5 @@
 /* Design Control case study: the overview and the 9 gate pages.
-   The Eventzy and Focus case studies (../../../../<project>/case-study) load this file too and turn it dark: check them after a change.
+   The Eventzy, Focus and WhatsApp case studies (../../../../<project>/case-study) load this file too and turn it dark: check them after a change.
    The home page's look (stars.css in the portfolio's root) in white: the same edges, type, menu, hairlines and violet.
    This file stands on its own. The home page's stylesheet is not loaded here, so a change there has to be repeated by hand.
    The product screens drawn in HTML keep the app's own look, see screens.css.
