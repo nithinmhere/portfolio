@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nithin Mohan portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean editorial style. The white opening screen introduces the designer with a serif headline, an abstract silk image and a short text, which an AI appears to draft while the designer directs it into its final layout. The rest of the page keeps that layout: headlines ending on a centre line, square flat tiles and small captions with orange arrows. The page then shows two selected works, a medical device design-controls app and a goal accountability app, followed by more projects and contact. Also known as a designer portfolio, personal site or case study page.">
+<meta name="claude:search" content="A personal portfolio website for a UI/UX designer and front-end developer, in a clean editorial style. The white opening screen introduces the designer with a serif headline, an abstract silk image and a short text, which an AI appears to draft while the designer directs it into its final layout. The rest of the page keeps that layout: headlines ending on a centre line, square flat tiles and small captions with orange arrows. The page then shows all projects in one works section, led by a medical device design-controls app and a goal accountability app, followed by contact. Also known as a designer portfolio, personal site or case study page.">
 <meta name="description" content="Nithin Mohan — UI/UX designer and front-end developer creating experiences with code and creativity.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -29,8 +29,7 @@
   <div class="slot">
     <nav aria-label="Main">
       <ul>
-        <li><a href="#major">Selected Works</a></li>
-        <li><a href="#work">Work</a></li>
+        <li><a href="#work">Works</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -42,7 +41,7 @@
 <main>
   <!-- Every section is drawn like the hero: a line down the middle of the page, a headline that ends on it, and flat tiles hung from it -->
 
-  <!-- Hero, which is also the about section. This is the finished version. hero.js plays how it was made each time the page loads: an AI drafts it,
+  <!-- Hero, which is also the about section. This is the finished version. hero.js plays how it was made, once per browser: an AI drafts it,
        Nithin directs it, and these same elements end up where they are here. Without the script, or with reduced motion, it just shows. -->
   <section id="about" class="opening" aria-labelledby="about-title">
     <div class="duo me">
@@ -50,21 +49,15 @@
       <div class="photo"><span class="frame"><img src="assets/images/about-silk.webp" width="1200" height="1600" alt="Abstract render of folds of orange, pink and violet silk" fetchpriority="high" decoding="async"></span></div>
       <div class="bio">
         <p>I'm Nithin Mohan, a product designer and front-end developer. I bring a blend of product design and front-end development expertise. I take products from the first user flow to a working interface, ensuring the ideas we test are the ones that ship. My experience spans healthcare, entertainment, fintech, edtech, and technology.</p>
-        <p class="links"><a class="btn solid" href="#major">My projects</a>
+        <p class="links"><a class="btn solid" href="#work">My projects</a>
           <a class="btn outline" href="writing/ai-in-my-design-process/index.html" target="_blank" rel="noopener">How I work with AI<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
       </div>
     </div>
   </section>
 
-  <section id="major" aria-labelledby="major-title">
-    <div class="duo"><h2 class="title" id="major-title">Selected Works</h2></div>
-    <!-- Filled in by script.js: Design Control and Focus -->
-    <div class="pieces" id="majors"></div>
-  </section>
-
+  <!-- Filled in by script.js, which also adds a "View more" button when there are more than six projects -->
   <section id="work" aria-labelledby="work-title">
-    <div class="duo"><h2 class="title" id="work-title">More selected work</h2></div>
-    <!-- Filled in by script.js -->
+    <div class="duo"><h2 class="title" id="work-title">Works</h2></div>
     <div class="pieces" id="projects"></div>
   </section>
 

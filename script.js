@@ -21,47 +21,47 @@
 }
 
 addEventListener("DOMContentLoaded", () => {
-  /* The two major projects. "id" is what the case studies link back to (Document Control, below, has one too). Both pictures are mockups that fill their tile.
-     In a "desc", *stars* around a phrase make it dark; the rest stays grey. */
-  const majors = [
+  /* The Works section, most important first. Three to a row; the first six show, and a "View more" button brings in the rest.
+     "id" is what the case studies link back to. Add href to a project once it has a case study to open, and demo once it has an interactive demo.
+     In a "desc", *stars* around a phrase make it dark; the rest stays grey.
+     The picture fills its tile: "at" is the part that stays in view when the sides are cut off, "wall" the colour behind it until it loads,
+     and onWhite is for a picture on plain white, which would vanish into the page. */
+  const projects = [
     {
       id: "design-control",
-      name: "Design Control",
-      size: "first",
+      name: "Design Control (QMS)",
       href: "projects/design-control/case-study/index.html",
       demo: "projects/design-control/demo/index.html",
       img: "assets/images/design_control_mockup.webp",
+      at: "33% 50%",
+      wall: "#98a1ae",
       alt: "Design Control app on a desktop monitor, showing the design inputs of an infusion pump in progress",
       desc: "Design Control is a module within an *electronic quality management system (eQMS)* platform that helps *medical device* design and manufacturing organizations manage the *entire product development lifecycle*, from initial planning through to market release."
     },
     {
       id: "focus",
       name: "Focus",
-      size: "second",
       href: "projects/focus/case-study/index.html",
       demo: "projects/focus/demo/index.html",
       img: "assets/images/focus_app_casestudy_v2.png",
+      at: "36% 50%",
+      wall: "#b4b6ba",
       alt: "Focus app on a phone, showing the New Community screen with members being added",
       desc: "A productivity app that helps people stay accountable to their goals through community-driven groups, with AI-powered support."
-    }
-  ];
-
-  /* More selected work, most important first. "size" sets how much room a project gets (lead, large or medium;
-     see "More work" in style.css). Add href to a project once it has a case study to open, and demo once it has an interactive demo. */
-  const projects = [
+    },
     {
       id: "document-control",
       name: "Document Control",
-      size: "lead",
       href: "projects/document-control/case-study/index.html",
       demo: "projects/document-control/demo/index.html",
       img: "assets/images/document_control_monitor.webp",
+      at: "43% 50%",
+      wall: "#e9e9ea",
       alt: "Document Control app on a desktop monitor seen from below on an aluminium plinth, showing the quality manager’s list of drafts with two documents that need action",
       desc: "Document Control is a module within an *electronic quality management system (eQMS)* platform that helps *medical device* organizations manage *controlled documents* in compliance with *ISO 13485 and FDA 21 CFR Part 820* through structured review, approval, and release workflows."
     },
     {
       name: "Eventzy",
-      size: "large",
       href: "projects/eventzy/case-study/index.html",
       demo: "projects/eventzy/demo/index.html",
       img: "assets/images/eventzy_billboard.webp",
@@ -70,9 +70,10 @@ addEventListener("DOMContentLoaded", () => {
     },
     {
       name: "Temporary groups",
-      size: "medium",
       href: "projects/whatsapp/case-study/index.html",
       img: "assets/images/whatsapp_casestudy.png",
+      at: "36% 50%",
+      onWhite: true,
       alt: "Phone showing a New group screen with a Group type dialog: permanent, or temporary for 24 hours, 7 days or 90 days",
       desc: "A feature concept for a messaging app: group chats that close themselves after 24 hours, 7 days or 90 days."
     }
@@ -81,8 +82,10 @@ addEventListener("DOMContentLoaded", () => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const arrow = `<svg class="ne" aria-hidden="true"><use href="#ne"/></svg>`;
-  const draw = (list, where) => document.getElementById(where).innerHTML = list.map(p => `
-    <article class="piece ${esc(p.size)}"${p.id ? ` id="${esc(p.id)}"` : ""}>
+  const shown = 6;
+  const grid = document.getElementById("projects");
+  grid.innerHTML = projects.map((p, i) => `
+    <article class="piece${p.onWhite ? " on-white" : ""}"${p.id ? ` id="${esc(p.id)}"` : ""}${i < shown ? "" : " hidden"} style="--at:${esc(p.at || "50% 50%")};--wall:${esc(p.wall || "#dfe0e2")}">
       <a href="${esc(p.href || "#work")}"${p.href ? ` target="_blank" rel="noopener"` : ""} aria-label="${esc(p.name)}${p.href ? " case study" : ""}">
         <span class="shot"><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy"></span>
         <h3>${esc(p.name)}</h3>
@@ -90,8 +93,20 @@ addEventListener("DOMContentLoaded", () => {
       <p class="desc">${esc(p.desc).replace(/\*(.+?)\*/g, "<b>$1</b>")}</p>
       ${p.href || p.demo ? `<p class="links">${p.href ? `<a class="btn solid" href="${esc(p.href)}" target="_blank" rel="noopener" aria-label="View ${esc(p.name)} case study">Case study${arrow}</a>` : ""}${p.demo ? `<a class="btn outline" href="${esc(p.demo)}" target="_blank" rel="noopener" aria-label="Try the interactive demo of ${esc(p.name)}">Interactive demo${arrow}</a>` : ""}</p>` : ""}
     </article>`).join("");
-  draw(majors, "majors");
-  draw(projects, "projects");
+
+  /* "View more" shows the rest and goes away. Coming back from a case study to a project in the rest shows them right away. */
+  const rest = [...grid.children].slice(shown);
+  const showRest = () => rest.forEach(piece => { piece.hidden = false; });
+  if (rest.some(piece => piece.id && "#" + piece.id === location.hash)) showRest();
+  else if (rest.length) {
+    grid.insertAdjacentHTML("afterend", `<p class="links more"><button class="btn outline" type="button" aria-controls="projects">View more</button></p>`);
+    const more = grid.nextElementSibling;
+    more.firstElementChild.addEventListener("click", () => {
+      showRest();
+      more.remove();
+      rest[0].querySelector("a").focus({ preventScroll: true });   /* the button had the focus, so hand it to the first new project */
+    });
+  }
 
   /* Tiles open the first time they come into view (.seen in style.css) */
   const watch = new IntersectionObserver(seen => seen.forEach(e => {

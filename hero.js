@@ -1,8 +1,9 @@
 /* The hero (which is also the about section, #about) making itself. An AI drafts it in the site's own style, Nithin directs it (the headline,
    the layout, some motion), and what is left standing is the real section from index.html: the headline, picture
    and text are the same elements all the way through, only their layout changes (data-look, see "Hero" in style.css).
-   Plays once every time the page is loaded or refreshed, when the section comes into view. Nothing is stored, so a refresh always
-   plays it again. The prompt is only there while it plays. Skip ends it at any point. */
+   Plays once per browser, when the section first comes into view; after that (remembered in localStorage) the page opens with the
+   finished section. The prompt is only there while it plays. Skip ends it at any point, and the small replay button beside the
+   picture starts it over. */
 addEventListener("DOMContentLoaded", () => {
   const about = document.getElementById("about");
   if (!about || !about.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -15,7 +16,7 @@ addEventListener("DOMContentLoaded", () => {
     motion: ["Now add some motion.", "Adding motion", "How's that?"],
     done: "That's the one."
   };
-  const firstTitle = ["Product designer", "and developer."];   /* the AI's own headline, before it is told how Nithin works */
+  const firstTitle = ["UI/UX designer", "and developer."];   /* the AI's own headline, before it is told how Nithin works */
 
   const make = html => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
   const me = about.querySelector(".me"), photo = me.querySelector(".photo"), frame = photo.querySelector(".frame"), img = frame.querySelector("img");
@@ -25,6 +26,7 @@ addEventListener("DOMContentLoaded", () => {
   title.append(...firstTitle.map(text => make(`<span class="ln was" aria-hidden="true"><span>${text}</span></span>`)));
   const words = lines.map(l => l.firstElementChild), oldWords = [...title.querySelectorAll(".was > span")];
   const pick = make(`<span class="pick" aria-hidden="true"></span>`);
+  const again = make(`<button class="again" type="button" aria-label="Replay animation"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10.800 6a4.800 4.800 0 1 1-1.500-3.500M9.600 0v2.800H6.800"/></svg><span class="tip" aria-hidden="true">Replay animation</span></button>`);
   const desk = make(`<div class="desk">
     <span class="mark" aria-hidden="true"></span>
     <span class="hand" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M2 2l15 7.500-6.500 2L7.500 18z"/></svg><span>Nithin</span></span>
@@ -34,7 +36,7 @@ addEventListener("DOMContentLoaded", () => {
       <b aria-hidden="true">AI</b><span class="reply" aria-hidden="true"></span><button type="button" aria-label="Skip the animation">Skip</button>
     </div>
   </div>`);
-  photo.append(pick);
+  photo.append(pick, again);
   const mark = desk.querySelector(".mark"), hand = desk.querySelector(".hand"), prompt = desk.querySelector(".prompt");
   const say = prompt.querySelector(".say"), send = prompt.querySelector(".send"), reply = prompt.querySelector(".reply"), skip = prompt.querySelector("button");
 
@@ -167,7 +169,7 @@ addEventListener("DOMContentLoaded", () => {
     return dpr;
   };
   const prepare = () => {
-    if (brush && !brush.gl.isContextLost()) return;   /* already made */
+    if (brush && !brush.gl.isContextLost()) return;   /* kept for the next showing */
     brush = null;
     const canvas = document.createElement("canvas");
     fit(canvas);   /* before there is a context: resizing one that is in use stalls the page */
@@ -280,17 +282,25 @@ addEventListener("DOMContentLoaded", () => {
     title.classList.remove("old");
     about.classList.remove("live");
     about.style.minHeight = "";
-    if (focused) bio.querySelector("a").focus({ preventScroll: true });   /* Skip is gone, so its focus moves on to the first button */
+    play(again, { opacity: [0, 1] }, 600, { fill: "none" });
+    if (focused) again.focus({ preventScroll: true });   /* Skip is gone, so its focus moves on to the replay button */
   };
 
-  const show = async () => {
+  const show = async replay => {
     const mine = ++showing;
     hold = ms => new Promise((ok, no) => setTimeout(() => mine === showing ? ok() : no(STOP), ms));
     try {
       about.append(desk);
       play(prompt, [{ opacity: 0, transform: "translateY(36px) scale(.94)" }, { opacity: 1, transform: "none" }], 800);
       prepare();
-      await hold(450);
+      if (replay) {
+        /* What is there drifts off (no blur here: it stalls the page) */
+        skip.focus({ preventScroll: true });
+        if (about.getBoundingClientRect().top < 0) about.scrollIntoView({ behavior: "smooth" });
+        [title, photo, bio].forEach((el, i) => play(el, { opacity: 0, transform: "translateY(-14px) scale(.985)" }, 560, { delay: i * 70, easing: "ease-in-out" }));
+        await hold(720);
+        blank();
+      } else await hold(450);
 
       /* 1. The first draft */
       await type(script.draft[0]);
@@ -374,18 +384,27 @@ addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  /* Once per page load: the first time the section is in view, and then not again until the page is refreshed */
-  setUp();
-  blank();
-  if (window.requestIdleCallback) requestIdleCallback(prepare); else setTimeout(prepare, 1000);
-  const watch = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    watch.disconnect();
-    if (about.classList.contains("live")) show();
-  }, { rootMargin: "0px 0px -40%" });
-  watch.observe(about);
+  /* Remembers, in this browser, that the visitor has had their showing. Where storage is blocked, it plays on every visit. */
+  const KEY = "hero-seen";
+  const seen = () => { try { return localStorage.getItem(KEY) !== null; } catch { return false; } };
+  const remember = () => { try { localStorage.setItem(KEY, "1"); } catch { /* storage is blocked */ } };
+
+  if (!seen()) {   /* otherwise the finished section just stays, with the replay button */
+    setUp();
+    blank();
+    if (window.requestIdleCallback) requestIdleCallback(prepare); else setTimeout(prepare, 1000);
+    const watch = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      watch.disconnect();
+      if (!about.classList.contains("live")) return;
+      remember();
+      show();
+    }, { rootMargin: "0px 0px -40%" });
+    watch.observe(about);
+  }
 
   skip.addEventListener("click", finish);
+  again.addEventListener("click", () => { setUp(); show(true); });
 
   /* The pointer and its boxes are measured for one width. If that changes halfway, go straight to the result.
      (Height alone changes all the time on phones, as the address bar comes and goes.) */
