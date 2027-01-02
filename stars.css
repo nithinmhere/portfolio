@@ -12,7 +12,6 @@
   --line-dark:#353535;
   --line-light:#dadada;
   --edge:6vw;
-  --big:"Bebas Neue","Arial Narrow",sans-serif;
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --out:cubic-bezier(.215,.61,.355,1);
@@ -34,14 +33,11 @@ ul{list-style:none}
 a:hover>.ne{transform:translate(2px,-2px)}
 
 /* ---------- Menu ---------- */
-/* stars.js sets data-tone from what is behind the bar: sky (stars, then the growing white card: the text inverts against whatever it is on),
-   light (About scrolling under it), paper (white turning violet), glow (the violet) or dark (the projects) */
+/* stars.js sets data-tone from what is behind the bar: sky (stars, the growing white card, and the edge between About and the projects:
+   the text inverts against whatever it is on), light (About scrolling under it) or dark (the projects) */
 .bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding-inline:var(--edge);font-size:16px}
 .bar[data-tone=sky]{mix-blend-mode:difference}
-.bar:is([data-tone=light],[data-tone=paper]){color:#000}
-.bar[data-tone=light]{background:#ffffffd9}
-.bar[data-tone=paper]{transition:background-color .2s}
-.bar[data-tone=glow]{transition:color .2s}
+.bar[data-tone=light]{color:#000;background:#ffffffd9}
 .bar[data-tone=dark]{background:#010007d1;transition:background-color .3s}
 .bar:is([data-tone=light],[data-tone=dark]){-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .bar ul{display:flex;gap:clamp(14px,2.2vw,32px)}
@@ -55,13 +51,10 @@ a:hover>.ne{transform:translate(2px,-2px)}
    stars.js), then .dusk fades everything to black from the bottom up. */
 .hero{height:calc(100vh + 200px);height:calc(100svh + 200px)}
 #sky{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;background:var(--space)}
-.hero-text{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.hero-text h1{margin-top:40vh;font:300 6vw/1 var(--big);letter-spacing:-1px;text-align:center;animation:appear 1.2s .1s var(--out) both}
-.hero-sub{margin:3px 0 37px;font:italic 400 26px/1.15 var(--serif);letter-spacing:normal;color:#f0f0f0}
-.hero-arrow{display:block;padding:4px;margin:-4px -4px 0;pointer-events:auto}
-.hero-arrow svg{display:block}
+/* The headline stands in the bottom left corner, in line with the name in the menu and a little above the edge */
+.hero-text{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 var(--edge) 12vh;padding-bottom:12svh;pointer-events:none}
+.hero-text h1{margin-left:-.02em;font:400 6.6vw/1 var(--serif);letter-spacing:-.04em}
 .covered :is(#sky,.hero-text){visibility:hidden}   /* once the page has scrolled over them */
-@keyframes appear{from{opacity:0}}
 .dusk{position:relative;z-index:2;height:450px;background:linear-gradient(transparent 60%,var(--space) 95%);pointer-events:none}
 
 /* ---------- Letters that come into focus one after another ---------- */
@@ -92,13 +85,9 @@ a:hover>.ne{transform:translate(2px,-2px)}
   .js :is(.about-head,.about-body){height:50%;opacity:0}
 }
 
-/* ---------- White, through violet, to night ---------- */
-.glow{position:relative;z-index:2;height:300px;margin-block:-1px;background:linear-gradient(#fff,#8f00ff 40%,#281896 75%,var(--night))}
-
 /* ---------- Projects ---------- */
 .work,.contact,.foot{position:relative;z-index:2;background:var(--night)}
-.work{scroll-margin-top:20px}
-.work-head{display:flex;align-items:flex-end;justify-content:space-between;padding:36px var(--edge)}
+.work-head{display:flex;align-items:flex-end;justify-content:space-between;padding:max(72px,var(--edge)) var(--edge) 36px}
 .work h2,.contact h2{font:400 clamp(52px,5vw,72px)/1 var(--serif);letter-spacing:-.04em}
 .work-head p{width:45%;padding:0 40px 6px 0;color:var(--grey)}
 .rows{padding:20px var(--edge) 20px}
@@ -141,12 +130,13 @@ a:hover>.ne{transform:translate(2px,-2px)}
 
 /* ---------- Phones ---------- */
 @media (max-width:768px){
-  .hero-text h1{font-size:15vw}
+  .hero-text h1{font-size:11vw}
 }
 @media (max-width:576px){
   body{font-size:16px}
   .bar{height:56px;padding-inline:20px;font-size:15px}
   .hero{height:calc(100vh + 160px);height:calc(100svh + 160px)}
+  .hero-text{padding-inline:20px}
   .dusk{height:300px}
   .about-card{min-height:0;padding:72px 20px 24px}
   .about h2{font-size:clamp(34px,10.8vw,42px)}
@@ -174,6 +164,5 @@ a:hover>.ne{transform:translate(2px,-2px)}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .hero-text h1{animation:none}
   .ne,.shot img,.blur-in .char{transition:none}
 }

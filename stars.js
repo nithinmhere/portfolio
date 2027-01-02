@@ -145,7 +145,12 @@
       e.target.classList.add("seen");
       watch.unobserve(e.target);
     }), { rootMargin: "0px 0px -15% 0px" });
-    document.querySelectorAll(".blur-in").forEach(el => { splitLetters(el); watch.observe(el); });
+    document.querySelectorAll(".blur-in").forEach(el => {
+      splitLetters(el);
+      /* The hero's lines stand still at the bottom of the window, where the watcher doesn't look, so they just start */
+      if (el.closest(".hero")) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("seen")));
+      else watch.observe(el);
+    });
   }
 
   /* ---------- Smooth scrolling ---------- */
@@ -189,7 +194,7 @@
   });
 
   /* ---------- Everything that follows the scroll ---------- */
-  const bar = $(".bar"), card = $(".about-card"), head = $(".about-head"), body = $(".about-body"), glow = $(".glow"), work = $(".work");
+  const bar = $(".bar"), card = $(".about-card"), head = $(".about-head"), body = $(".about-body"), work = $(".work");
   const draw = makeSky($("#sky"));
   const easeInOut = t => t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
   const easeOut = t => 1 - (1 - t) ** 3;
@@ -244,11 +249,10 @@
     } else if (wasPinned) clearCard();
     wasPinned = pinned.matches;
 
-    const glowTop = glow.getBoundingClientRect().top;
-    const tone = work.getBoundingClientRect().top <= 64 ? "dark"
-      : glowTop <= -70 ? "glow"
-      : glowTop <= 64 ? "paper"
-      : (pinned.matches ? glowTop < high - 2 : covered) ? "light" : "sky";
+    /* The menu, see .bar in stars.css. 64 is its height: while the edge of the projects passes through it, its text inverts */
+    const workTop = work.getBoundingClientRect().top;
+    const tone = workTop < 1 ? "dark"
+      : workTop > 64 && (pinned.matches ? workTop < high - 2 : covered) ? "light" : "sky";
     if (bar.dataset.tone !== tone) bar.dataset.tone = tone;
 
     requestAnimationFrame(frame);
