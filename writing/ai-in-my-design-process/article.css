@@ -1,173 +1,224 @@
 /* "How AI changed the way I design".
-   The look comes from the home page: its stylesheet (../../style.css) is loaded first, and <body class="front"> turns on its
-   sections (.duo, .title, .side, .sub, .facts, .links, the top bar). This file only adds what the article needs on top. */
-.article{--violet:#b9b0fb;--peach:#ffc7a6;--grey:#dfe0e2;--step:clamp(40px,5vw,96px)}
-.article :is(figure,dl,dd,ol,ul){margin:0;padding:0}
-.article main :is(ol,ul){list-style:none}
-.article main{padding-top:0}
-.article .intro{padding-top:clamp(32px,5.6vw,108px)}
+   The look comes from the Design Control case study's stylesheet, loaded before this one (../../projects/design-control/case-study/assets/css/case.css):
+   the home page's edges, type, menu and hairlines, in white. This file adds the rest of the home page's story (stars.css): the pixel sky,
+   the card that grows into the white page and the black that follows. And it has the article's drawings. */
 
-/* ---------- Top bar ---------- */
-/* Its links stay visible: they are this page's contents */
-.article .topbar nav a.on{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:1300px){.article .topbar nav ul{gap:20px}}
-@media (max-width:1080px){.article .topbar nav{display:none}}
+/* ---------- The page's four grounds: sky, paper, night, and the sky again ---------- */
+:root{
+  color-scheme:dark;
+  --space:#0a0a0c;          /* behind the pixels */
+  --night:#010007;
+  --violet-soft:#a566ff;    /* the violet, light enough for thin lines on black */
+  --mark:var(--violet);     /* Nithin's hand in the drawings */
+}
+html{background:var(--space)}
+body{color:#fff}
+#sky{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;background:var(--space)}
+main,.foot{position:relative}
+.paper{color-scheme:light;position:relative;z-index:2;background:#fff;color:var(--ink)}
+.night,.opening,.closing,.foot{--ink:#fff;--head:#fff;--grey:#888888;--line:#353535;--wall:#15141c;--mark:var(--violet-soft);color:var(--ink)}
+.night{position:relative;z-index:2;background:var(--night)}
+.night .split>h2{position:static}   /* the texts beside them are short, so there is nothing to keep them in view for */
+:is(.night,.closing) .ne{stroke:var(--violet-soft)}
+/* The sections inside them are laid out as the case studies' */
+:is(.paper,.night)>section{margin-inline:var(--edge);padding:max(56px,4.4vw) 0 var(--room);border-top:1px solid var(--line)}
+:is(.paper,.night)>section:first-child{border:0;padding-top:max(112px,9vw)}
 
-/* ---------- Type ---------- */
-.article .title{text-wrap:balance}
-.article .text{max-width:34em;font-size:clamp(16px,1.1vw,20px);line-height:1.5}
-.article :is(.sub,.text)+.text{margin-top:1em}
-.article figcaption{padding-top:14px;font-size:14px;line-height:20px}
+/* ---------- Menu: the same tones as the home page's ---------- */
+.bar[data-tone=sky]{color:#fff;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;mix-blend-mode:difference}
+.bar[data-tone=light]{color:#000}
+.bar[data-tone=dark]{color:#fff;background:#010007d1}
 
-/* ---------- Tiles ---------- */
-.article .tile{display:grid;place-items:center;overflow:hidden}
-.article .grey{background:var(--grey)}
-.article .violet{background:var(--violet)}
-.article .peach{background:var(--peach)}
-.article .tile svg{display:block;overflow:visible}
-.article .plate.wide{margin:var(--step) var(--edge) 0}
+/* ---------- Opening ---------- */
+/* .opening-pin stays in the window while the pixels gather and the pictures follow each other (article.js sets --hero-room),
+   and for one more window, in which the white card comes up over it */
+main>.opening{height:calc(200vh + var(--hero-room,0px));height:calc(200svh + var(--hero-room,0px));margin:0;padding:0;border:0}
+.opening-pin{position:sticky;top:0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;height:100vh;height:100svh;padding:calc(var(--bar) + 8px) var(--edge) 8vh;padding-bottom:8svh}
+.opening-text{position:relative;z-index:1;align-self:end}
+.opening h1{font-size:6.6vw}
+.opening-text p{margin-top:clamp(20px,2vw,32px);color:#a3a3a8}
+/* The frame takes the room that is left, standing on the headline's line with its caption below */
+.pictures{container-type:size}
+.frame{--h:min(100cqh - 52px,100cqw/.9,46vw);position:absolute;right:0;bottom:52px;height:var(--h);width:calc(var(--h)*.9)}
+.pictures{position:relative}
+.frame svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;will-change:opacity,filter,transform}
+.frame figcaption{position:absolute;right:0;bottom:-52px;line-height:1.35;white-space:nowrap;opacity:0}
+@media (scripting:none){.frame figure:last-child>*{opacity:1}}
 
-/* Opening: each tile is a step larger than the last, and the third starts on the middle line */
-.trio{display:flex;align-items:flex-end;gap:var(--mid);margin:var(--step) var(--edge) clamp(32px,3.4vw,64px)}
-.trio figure{flex:none;width:calc((50% - 2*var(--mid))*.4)}
-.trio figure:nth-child(2){width:calc((50% - 2*var(--mid))*.6)}
-.trio figure:nth-child(3){width:50%}
-.trio .tile{aspect-ratio:1/1.25}
-.trio :nth-child(2)>.tile{aspect-ratio:1/1.2}
-.trio :nth-child(3)>.tile{aspect-ratio:1/.92}
-.trio svg{width:59%}
-.trio :nth-child(3) svg{width:49%}
-/* The first caption can take two lines here; every caption gets the room, so the tiles still end on one line */
-@media (max-width:1100px){.article .trio figcaption{min-height:54px;text-wrap:balance}}
+/* ---------- Paper ---------- */
+/* It comes up as a card and is the page by the time it reaches the top. Browsers that can't tie this to the scroll just show the page coming up. */
+.paper{margin-top:-100vh;margin-top:-100svh}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .paper{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  }
+}
+@keyframes grow{from{clip-path:inset(0 25% round 30px)}60%{clip-path:inset(0 4% round 30px)}to{clip-path:inset(0 0 round 0px)}}
+
+/* The drawings stand on boards */
+.board{display:grid;place-items:center;overflow:hidden;border-radius:6px;background:var(--wall)}
+.board svg{display:block;overflow:visible}
 
 /* Before AI: the canvas stays beside the list while the stages go by */
-.article .by-hand{margin-top:var(--step)}
-.article .by-hand .plate{position:sticky;top:84px;align-self:start;margin-right:var(--mid)}
-.article .by-hand .tile{height:min(41vw,100svh - 116px);min-height:380px;padding:6%}
+.by-hand{position:sticky;top:calc(var(--bar) + 24px);height:min(36vw,100vh - var(--bar) - 56px);height:min(36vw,100svh - var(--bar) - 56px);min-height:340px;margin-top:clamp(40px,4.4vw,72px);padding:5%}
 .d-canvas{width:100%;height:100%}
-.steps{display:grid;gap:clamp(28px,2.9vw,56px)}
-.steps dt{font:400 clamp(30px,2.8vw,60px)/1.08 var(--serif);letter-spacing:-.018em;transition:color .3s}
-.steps dd{max-width:28em;margin-top:6px;color:var(--soft);font-size:16px;line-height:1.5}
-@media (min-width:901px){.moves .steps div:not(.now) dt{color:#8a8a8f}}   /* beside the canvas, the stage being drawn stands out */
-.article .label{margin-top:clamp(56px,6vw,120px);font:500 16px/1.4 var(--body)}
-.article .say{max-width:20em;margin-top:8px;font:400 clamp(26px,2.3vw,50px)/1.16 var(--serif);letter-spacing:-.012em}
+.steps>div{padding:20px 0 24px;border-top:1px solid var(--line)}
+.steps>div:last-child{border-bottom:1px solid var(--line)}
+.steps dt{font:400 clamp(32px,2.9vw,46px)/1.1 var(--serif);letter-spacing:-.04em;transition:color .3s}
+.steps dd{max-width:30em;margin-top:8px;color:var(--grey)}
+@media (min-width:901px){.js .steps>div:not(.now) dt{color:#8a8a8f}}   /* beside the canvas, the stage being drawn stands out */
+h3.kind{font-size:18px;line-height:1.35;letter-spacing:-.03em;font-weight:500}
+.quote{max-width:19em}
 
+/* ---------- Night ---------- */
 /* After AI: three rounds of many options, one choice */
-.article .rounds{grid-template-columns:repeat(3,minmax(0,1fr));padding:5% 5% 3%}
+.rounds{grid-template-columns:repeat(3,minmax(0,1fr));padding:5.5% 5% 3%}
 .rounds>div,.rounds svg{width:100%}
-.rounds p{padding-top:18px;font-size:16px;font-weight:500;text-align:center}
-.article .halves{margin-top:clamp(72px,8vw,150px)}
-.halves>:first-child{padding-right:clamp(24px,3vw,64px)}
-.article .halves h3{margin-bottom:clamp(24px,2.4vw,48px);font:400 clamp(30px,2.8vw,60px)/1.05 var(--serif);letter-spacing:-.018em}
-.halves dt{font-size:16px;font-weight:500;line-height:1.4}
-.halves dd{margin-top:4px;color:var(--soft);font-size:16px;line-height:1.5}
-.mine{display:grid;gap:clamp(16px,1.5vw,30px)}
-.mine li{max-width:25em;font-size:clamp(18px,1.4vw,26px);line-height:1.42;text-wrap:pretty}
+.rounds p{padding-top:22px;text-align:center}
+.night figcaption{margin-top:16px;color:var(--grey);font-size:16px}
+.halves>:first-child{padding-right:var(--gap)}
+.mine{font-size:clamp(28px,2.5vw,40px);line-height:1.1}
+.mine li{padding:18px 0 22px;border-top:1px solid var(--line);text-wrap:balance}
+.mine li:last-child{padding-bottom:0}
 
-/* The cycle: a tile per step, and a line running back from the last to the first */
-.article .loop{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--mid);margin:var(--step) var(--edge) clamp(40px,4.4vw,84px);padding-bottom:46px}
-.loop .tile{aspect-ratio:1}
+/* The cycle: a board per step, and a line running back from the last to the first */
+.loop{--line-back:#5d5c66;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,.9vw,14px);padding-bottom:48px}
+.loop .board{aspect-ratio:1}
 .loop svg{width:100%}
-.loop .name{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font:400 clamp(28px,2.6vw,58px)/1.1 var(--serif);letter-spacing:-.018em}
-.loop li:not(:last-child) .name::after{content:"→" / "";padding-right:.2em;color:var(--orange);font:400 .6em/1 var(--body)}
-.loop small{display:block;margin-top:2px;color:var(--soft);font-size:14px}
-.loop::before{content:"";position:absolute;inset:auto 10% 0 24px;height:20px;border:1px solid var(--orange);border-top:0}
-.loop::after{content:"";position:absolute;left:21px;bottom:14px;width:7px;height:7px;border:solid var(--orange);border-width:1px 0 0 1px;transform:rotate(45deg)}
+.loop .name{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font-size:clamp(28px,2.6vw,40px);line-height:1.1}
+.loop li:not(:last-child) .name::after{content:"→" / "";padding-right:.3em;color:var(--violet-soft);font:400 .55em/1 var(--sans)}
+.loop small{display:flex;align-items:center;gap:8px;margin-top:4px;color:var(--grey);font-size:16px}
+.loop small::before{content:"";width:6px;height:6px;background:#5d5c66}     /* AI is a pixel, Nithin is the home page's violet dot */
+.loop .me::before{border-radius:50%;background:var(--violet)}
+.loop::before{content:"";position:absolute;inset:auto 10% 0 24px;height:20px;border:1px solid var(--line-back);border-top:0}
+.loop::after{content:"";position:absolute;left:21px;bottom:14px;width:7px;height:7px;border:solid var(--line-back);border-width:1px 0 0 1px;transform:rotate(45deg)}
 
 /* Outcome: execution and thinking trade places */
-.shift{grid-area:2/1;margin:clamp(14px,1.4vw,28px) var(--mid) 0 0!important}
-.shift p{padding-bottom:8px;font-size:14px;font-weight:500;line-height:20px}
-.shift div{display:flex;height:clamp(88px,8.4vw,170px)}
-.shift div+p{margin-top:20px!important}
-.shift span{flex:1 1 0;padding:12px 14px;font-size:16px;font-weight:500;line-height:1.3;transition:flex-grow 1.3s var(--ease)}
-.shift .big{flex-grow:2.8}
-.moves .shift:not(.in) .big{flex-grow:1}
-.article .shift figcaption{color:var(--soft)}
-.article .gains{display:grid;align-content:start;gap:clamp(12px,1.1vw,22px);grid-area:2/2;padding-top:clamp(14px,1.4vw,28px);font-size:clamp(18px,1.4vw,26px);line-height:1.42}
+.shift{margin-top:clamp(36px,4vw,64px)}
+.shift p{padding-bottom:10px;color:var(--grey)}
+.shift div{display:flex;gap:4px;height:clamp(84px,7.6vw,124px)}
+.shift div+p{margin-top:24px}
+.shift span{flex:1 1 0;padding:12px 16px;border-radius:6px;background:#24232d;transition:flex-grow 1.3s var(--out)}
+.shift .mind{background:var(--violet)}
+.shift .big-part{flex-grow:2.8}
+.shift.wait .big-part{flex-grow:1}
+.gains li{padding:18px 0;border-top:1px solid var(--line)}
+.gains li:last-child{border-bottom:1px solid var(--line)}
 
-/* Closing: one sentence on each side of the middle line */
-.article .closing{margin-top:clamp(88px,9vw,176px)}
-.closing p:not(.links){font:400 clamp(44px,5.6vw,124px)/1 var(--serif);letter-spacing:-.022em;text-wrap:balance}
-.closing p:first-child{margin-right:var(--mid)!important;color:#8a8a8f;text-align:right}
-.closing p:nth-child(2){grid-area:2/2}
-.article .closing .links{grid-area:3/2;padding-top:clamp(20px,2vw,40px)}
+/* ---------- The sky again ---------- */
+.closing{position:relative;display:flex;align-items:flex-end;min-height:100vh;min-height:100svh;padding:calc(var(--bar) + 120px) var(--edge) 9vh;padding-bottom:9svh}
+.closing::before{content:"";position:absolute;inset:0 0 auto;height:220px;background:linear-gradient(var(--night),transparent);pointer-events:none}
+.closing-text{position:relative}
+.closing .blur-in{margin-left:-.02em;font:400 clamp(44px,5.6vw,108px)/1 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+.closing .blur-in:first-child{color:#8f8f95}
+.closing .links{margin-top:clamp(20px,2.4vw,36px)}
+.foot{color:#9a9a9f;background:linear-gradient(transparent,var(--space) 45%)}   /* the pixels fade out behind it, so it stays easy to read */
+.foot a:hover{color:#fff}
 
 /* ---------- Drawings ---------- */
 .d-pencil{fill:none;stroke:#4a4a4e;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.d-serif{font:400 19px var(--serif);letter-spacing:-.02em;fill:var(--ink)}
-.d-small{font:400 7.5px var(--body);fill:var(--soft)}
-.d-btn{font:500 8.5px var(--body);text-anchor:middle;fill:#fff}
-.d-tag{font:500 8px var(--body);text-anchor:middle;fill:#fff}
-.d-say{font:400 7px var(--body);fill:var(--ink)}
-.d-cursor{fill:var(--orange);stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
-.d-frame{fill:none;stroke:var(--orange)}
-.d-knob,.d-stop{fill:var(--orange)}
-.d-hand,.d-caret{fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.d-caret{stroke-width:1}
+.board text,.frame text{letter-spacing:-.02em}
+.d-serif{font:400 19px var(--serif);fill:#010007}
+.d-small{font:400 7.5px var(--sans);fill:#686868}
+.d-btn{font:500 8.5px var(--sans);text-anchor:middle;fill:#fff}
+.d-tag{font:500 8px var(--sans);text-anchor:middle;fill:#fff}
+.d-say{font:500 7px var(--sans);fill:#010007}
+.d-cursor{fill:var(--violet);stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+.d-frame{fill:none;stroke:var(--violet)}
+.d-knob{fill:var(--violet)}
+.d-stop{fill:var(--mark)}
+.d-hand,.d-caret{fill:none;stroke:var(--mark);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.d-caret{stroke:var(--violet);stroke-width:1}
 .d-ok{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .d-thin{stroke-width:1.2}
-.d-spec{fill:none;stroke:#c8350c;stroke-width:1}
+.d-spec{fill:none;stroke:var(--mark);stroke-width:1}
 .d-spec [fill]{stroke:none}
+.d-back{fill:var(--space)}   /* dims the drafts that stand further back */
 .d-layer{transition:opacity .6s ease}
 .d-layer.off{opacity:0}
 .d-canvas:not([data-stage="3"]) .d-sketch{opacity:0}   /* the pencil wireframe gives way to the finished screen */
-.d-fan{fill:none;stroke:#fff;stroke-width:1.2}
-.d-pick{fill:none;stroke:var(--orange);stroke-width:2.4;stroke-dasharray:1 2}
-.d-idea{fill:#cfc7f3}
+.d-fan{fill:none;stroke:#85848e;stroke-width:1.8;stroke-dasharray:1.8 6.2}   /* square dashes: the sky's pixels, in a row */
+.d-pick{fill:none;stroke:var(--mark);stroke-width:2.2;stroke-dasharray:1 2}
+.d-idea{fill:#cfcfd5}
 .d-card{fill:#fff}
-.d-ln{fill:none;stroke:#8b80d6;stroke-width:1.2}
-.d-chosen .d-card{stroke:var(--orange);stroke-width:2.4}
+.d-ln{fill:none;stroke:#8f8f95;stroke-width:1.2}
+.d-chosen .d-card{stroke:var(--mark);stroke-width:2.6}
 
 /* ---------- Motion ---------- */
-/* .moves is set by article.js; tiles and drawings get .in when they come into view */
+/* article.js puts .wait on what should play once, and takes it off when it comes into view */
 @media (prefers-reduced-motion:no-preference){
-  .article h1 .w>span{animation:rise 1.3s var(--ease) .1s both}
-  .article h1 .w:last-child>span{animation-delay:.24s}
-  .moves .article .tile{clip-path:inset(100% 0 0)}
-  .moves .article .tile.in{clip-path:none;animation:unveil 1.3s var(--ease) both}
-  .moves .trio :nth-child(2)>.tile.in{animation-delay:.13s}
-  .moves .trio :nth-child(3)>.tile.in{animation-delay:.26s}
+  /* The pixels run along the lines to the options, then the picks are drawn one after another */
+  .js .rounds:not(.wait) .d-fan{animation:stream 4.5s var(--out)}
+  .rounds>div{--t:.5s}
+  .rounds>:nth-child(2){--t:1.2s}
+  .rounds>:nth-child(3){--t:1.9s}
+  .rounds .d-pick{transition:stroke-dashoffset .8s ease var(--t)}
+  .rounds.wait .d-pick{stroke-dashoffset:1.02}
+  /* The steps come into focus in turn, as the letters do */
+  .loop .board svg{transition:opacity .7s var(--out),filter .7s var(--out),transform .7s var(--out);transition-delay:calc(var(--n,0)*130ms)}
+  .loop>:nth-child(2){--n:1}
+  .loop>:nth-child(3){--n:2}
+  .loop>:nth-child(4){--n:3}
+  .loop>:nth-child(5){--n:4}
+  .loop.wait .board svg{opacity:0;filter:blur(10px);transform:scale(1.06)}
 }
-.moves .rounds>div{--t:.5s}
-.moves .rounds>:nth-child(2){--t:1.2s}
-.moves .rounds>:nth-child(3){--t:1.9s}
-.moves .rounds .d-pick{stroke-dashoffset:1.02;transition:stroke-dashoffset .8s ease var(--t)}
-.moves .rounds.in .d-pick{stroke-dashoffset:0}
+@keyframes stream{from{stroke-dashoffset:320}to{stroke-dashoffset:0}}
 
 /* ---------- Narrow screens ---------- */
 @media (max-width:900px){
-  .trio{flex-wrap:wrap;row-gap:28px}
-  .trio figure:nth-child(n){width:calc(42% - var(--mid)/2)}
-  .trio figure:nth-child(2){width:calc(58% - var(--mid)/2)}
-  .trio figure:nth-child(3){width:100%}
-  .article .by-hand .plate{position:static;margin:0 0 40px}
-  .article .by-hand .tile{height:auto;min-height:0}
-  .article .halves{row-gap:64px}
-  .halves>:first-child{padding:0}
-  .shift{margin:0 0 32px!important}
-  .article .gains{padding-top:0}
-  .closing p:not(.links){font-size:min(12vw,84px)}
-  .closing p:first-child{margin:0 0 .35em!important;text-align:left}
+  .halves>:first-child{padding-right:0}
+  .halves{row-gap:72px}
+  .by-hand{position:static;height:auto;min-height:0;aspect-ratio:4/3}
+}
+@media (max-width:1100px) and (orientation:portrait){
+  /* The pictures go above the headline, as on the home page's phones. Here tablets do the same, because the screen is taller than it is wide */
+  .opening-pin{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;row-gap:28px}
+  .pictures{order:-1}
+  .frame{--h:min(100cqh - 36px,100cqw/.9);bottom:36px}
+  .frame figcaption{bottom:-36px}
+  .opening h1{font-size:11vw}
 }
 @media (max-width:640px){
   /* The rounds stack, each one complete in itself */
-  .article .rounds{grid-template-columns:minmax(0,1fr);gap:32px;padding:32px 20px 24px}
-  .rounds p{padding-top:8px}
-  .moves .rounds>div:nth-child(n){--t:.6s}
-  /* The cycle stands on end: tiles on the left, names beside them, the line back up the right side */
-  .article .loop{grid-template-columns:minmax(0,1fr);gap:12px;padding:0 36px 0 0}
+  .rounds{grid-template-columns:minmax(0,1fr);gap:32px;padding:32px 24px 24px}
+  .rounds p{padding-top:10px}
+  .rounds>div:nth-child(n){--t:.6s}
+  /* The cycle stands on end: boards on the left, names beside them, the line back up the right side */
+  .loop{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 36px 0 0}
   .loop li{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:18px}
-  .loop .tile{grid-row:1/3}
+  .loop .board{grid-row:1/3}
   .loop .name{align-self:end;margin:0;font-size:34px}
+  .loop small{align-self:start}
   .loop li:not(:last-child) .name::after{content:"↓" / ""}
-  .loop::before{inset:64px 0 64px auto;width:20px;height:auto;border:1px solid var(--orange);border-left:0}
+  .loop::before{inset:64px 0 64px auto;width:20px;height:auto;border:1px solid var(--line-back);border-left:0}
   .loop::after{left:auto;right:14px;top:61px;bottom:auto;transform:rotate(-45deg)}
 }
-@media (prefers-reduced-motion:reduce){
-  .steps dt,.shift span{transition:none}
+@media (max-width:576px){
+  h3.kind{font-size:16px}
+  .closing .blur-in{font-size:12vw}
+  .foot{row-gap:0}
 }
+@media (max-height:500px){.frame{--h:min(100cqh - 30px,100cqw/.9);bottom:30px}.frame figcaption{bottom:-30px;font-size:14px}}   /* phones on their side */
+
+@media (prefers-reduced-motion:reduce){
+  .steps dt,.shift span,.d-layer{transition:none}
+}
+/* On paper everything is black on white, and what hasn't played yet is shown finished */
 @media print{
-  .article .topbar{display:none}
-  .moves .article .tile{clip-path:none}
-  .d-layer.off{opacity:1}
+  :root{color-scheme:light}
+  html{background:#fff}
+  #sky,.opening .pictures,.closing::before{display:none}
+  main>.opening,.opening-pin,.closing{height:auto;min-height:0}
+  .opening-pin,.by-hand{position:static}
+  .paper{margin:0;animation:none}
+  .night,.opening,.closing,.foot{--ink:#010007;--head:#2c2c2c;--grey:#686868;--line:#dadada;--wall:#f3f3f5;--mark:var(--violet);background:none}
+  .opening-text p,.foot,.closing .blur-in:first-child{color:#686868}
+  .js .steps>div:not(.now) dt{color:var(--ink)}
+  .shift span{background:#dadada}
+  .shift .mind{color:#fff}
+  .shift.wait .big-part{flex-grow:2.8}
+  .d-layer.off,.loop.wait .board svg{opacity:1}
+  .loop.wait .board svg{filter:none;transform:none}
+  .rounds.wait .d-pick{stroke-dashoffset:0}
+  .board,.shift,.loop li,.steps>div,.points>div,.mine li{break-inside:avoid}
 }

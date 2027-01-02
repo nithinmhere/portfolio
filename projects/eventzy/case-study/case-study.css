@@ -1,148 +1,149 @@
 /* Eventzy case study.
-   The look comes from two stylesheets loaded before this one: the home page's (../../../style.css, turned on by <body class="front">)
-   and the Design Control case study's (../../design-control/case-study/assets/css/styles.css, <body class="case">), which has the tiles
-   and facts. This file turns both dark, in the app's own warm near-black, and adds what only this page needs. */
-:root {
-  color-scheme: dark;
-  --bg: #0c0606;
-  --ink: #fff;
-  --soft: #b9adaa;
-  --line: #3a2b28;
+   The look comes from the Design Control case study's stylesheet, loaded before this one (../../design-control/case-study/assets/css/case.css):
+   the home page's edges, type, menu and hairlines, in white. This file turns it dark, in the colors the home page has behind its projects
+   (stars.css), and adds what only this page needs. Orange belongs to the product: it is only used in the tickets and the specimens. */
+
+/* ---------- Dark, as the home page's projects ---------- */
+:root{
+  color-scheme:dark;
+  --night:#010007;
+  --ink:#fff;
+  --head:#fff;
+  --grey:#888888;
+  --line:#353535;
+  --wall:#15141c;           /* behind the product screens */
+  --violet-soft:#a566ff;    /* the violet, light enough for thin lines on black */
+  --hot:#f4562a;            /* the product's orange */
 }
-.ez { --brown: #221614; --hot: #f4562a; --on-hot: #1a0703; --tone: var(--brown); }   /* the app's surface and orange, for the tiles */
-.ez .topbar { background: var(--bg); }
-.ez .hot { --tone: var(--hot); }
-.ez .sub + .text { color: var(--soft); }
-.ez .side > .text { color: var(--soft); }
-.ez .side > .text b { color: var(--ink); }
-.ez .links + .fine { margin-top: 24px; }
+html{background:var(--night)}
+.bar{background:#010007d1}
+.ne{stroke:var(--violet-soft)}
+.big{text-decoration-color:#ffffff59}
+.cover img{aspect-ratio:16/9;object-position:50% 50%}   /* the billboard is never cropped, on phones either */
 
 /* ---------- Screens on tiles. Each opens full size ---------- */
-.ez .tile a { display: block; cursor: zoom-in; }
+.tile a{display:block;cursor:zoom-in}
+:is(.plate,.shots) .tile img{box-shadow:0 0 0 1px #ffffff1a,0 30px 60px -36px #000}
+.tile a:focus-visible{outline-color:var(--violet-soft)}
 
-/* The hero's billboard is a photo, so it fills its tile edge to edge and is never cropped */
-.ez .intro .plate.wide .tile { padding: 0; }
+/* ---------- Problem: a fan of tickets under the headline ---------- */
+.tickets .tile{padding:7% 16% 4%}
+.tickets svg{display:block;width:100%;height:auto;overflow:visible}
+.tk{transform-origin:100px 390px;transition:transform 1.1s .2s var(--out)}
+.tk-l{transform:translate(-34px,16px) rotate(-15deg)}
+.tk-r{transform:translate(34px,16px) rotate(15deg)}
+.folded .tk{transform:none}   /* case-study.js takes this off when the tickets come into view */
+.tk-name{font:400 31px/1 var(--serif);letter-spacing:-.01em}
+.tk-meta{font:500 14px/1 var(--sans);letter-spacing:0}
 
-/* ---------- Problem: a fan of tickets on the left of the middle line ---------- */
-.ez .beside { grid-area: 3/1; align-self: start; margin: clamp(24px, 2.4vw, 52px) var(--mid) 0 0; }
-.ez .beside + .side { padding-top: clamp(20px, 2.2vw, 48px); }
-.ez .draw { padding: 5% 14% 3%; }
-.ez .draw svg { display: block; width: 100%; height: auto; overflow: visible; }
-.ez .tk { transform-origin: 100px 390px; }
-.ez .tk-l { transform: translate(-34px, 16px) rotate(-15deg); }
-.ez .tk-r { transform: translate(34px, 16px) rotate(15deg); }
-.ez .tk-name { font: 400 31px/1 var(--serif); letter-spacing: -.01em; }
-.ez .tk-meta { font: 500 14px/1 var(--body); }
+/* ---------- Competitors: the last column starts where the text on the right does ---------- */
+.compare{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.compare :is(th,td){padding:24px var(--gap) 28px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:500}
+.compare tr>:nth-child(1){width:22%}
+.compare tr>:nth-child(2){width:33%}
+.compare tr>:nth-child(3){width:45%;padding-right:0}
+.compare thead th{padding-block:0 16px;border:0;color:var(--grey)}
+.compare tbody th{padding-top:18px;font:400 clamp(30px,2.6vw,40px)/1.15 var(--serif);letter-spacing:-.04em}
+.compare td:nth-child(2){color:var(--grey)}
 
-/* ---------- Competitors: a table on the page's four columns, so the third starts on the middle line ---------- */
-.ez .compare-box { margin-top: var(--step); padding-inline: var(--edge); }
-.ez .compare { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
-.ez .compare :is(th, td) { width: 25%; padding: 24px clamp(16px, 2vw, 40px) 28px 0; border-top: 1px solid var(--line); vertical-align: top; font-size: 16px; font-weight: 400; line-height: 1.5; }
-.ez .compare tr > :last-child { width: 50%; }
-.ez .compare thead th { padding-block: 0 14px; border: 0; font-weight: 500; line-height: 1.4; }
-.ez .compare tbody th { padding-top: 18px; font: 400 clamp(28px, 2.2vw, 48px)/1.15 var(--serif); letter-spacing: -.018em; }
-.ez .compare td { color: var(--soft); }
-.ez .compare td:last-child { color: var(--ink); }
-.ez .source { max-width: none; margin-top: 32px; padding-inline: var(--edge); }
+/* ---------- Two audiences ---------- */
+.pair>:first-child{padding-right:var(--gap)}
+.pair h3{margin-bottom:14px;font-size:18px;font-weight:500;line-height:1.35;letter-spacing:-.03em;color:var(--grey)}
+.pair li{padding:14px 0 16px;border-top:1px solid var(--line);font-size:clamp(30px,2.9vw,46px);line-height:1.1}
+.pair li:last-child{border-bottom:1px solid var(--line)}
 
-/* ---------- Two audiences: a list on each side of the middle line ---------- */
-.ez .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--step); padding-inline: var(--edge); }
-.ez .pair > :first-child { margin-right: var(--mid); }
-.ez .pair h3 { margin-bottom: 14px; font: 500 16px/1.4 var(--body); color: var(--orange); }
-.ez .pair li { padding-block: 12px 14px; border-top: 1px solid var(--line); font: 400 clamp(28px, 2.6vw, 58px)/1.15 var(--serif); letter-spacing: -.018em; }
+/* ---------- Process: one line with a dot for every step ---------- */
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:40px}
+.steps li{position:relative;padding:24px 20px 0 0;border-top:1px solid var(--line)}
+.steps li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 6px var(--night)}
+.steps li:first-child::before{box-shadow:6px 0 0 var(--night)}
+.steps p{font-size:16px}
 
-/* ---------- Process: a thin orange line runs from each step to the next ---------- */
-.ez .steps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 40px var(--mid); margin-top: var(--step); padding-inline: var(--edge); }
-.ez .steps h3 { display: flex; align-items: center; gap: 12px; font: 400 clamp(26px, 2vw, 44px)/1.05 var(--serif); letter-spacing: -.018em; }
-.ez .steps h3::before { content: ""; order: 1; flex: 1 0 12px; height: 1px; background: var(--orange); }
-.ez .steps h3::after { content: ""; order: 2; flex: none; width: 7px; height: 7px; margin-left: -19px; border: solid var(--orange); border-width: 1px 1px 0 0; transform: rotate(45deg); }
-.ez .steps li:last-child h3::before, .ez .steps li:last-child h3::after { content: none; }
-.ez .steps p { max-width: 22em; margin-top: 10px; padding-right: 12px; color: var(--soft); font-size: 16px; line-height: 1.5; }
+/* ---------- User flow: violet outlines are decisions, the filled ones are where a journey starts and ends ---------- */
+.flow-box h3{margin-bottom:28px}
+.flow-scroll{overflow-x:auto}
+.flow{display:block;width:100%;min-width:980px;height:auto}
+.flow text{fill:var(--ink);font:500 15px/1 var(--sans);letter-spacing:-.02em;text-anchor:middle}
+.flow .n :is(rect,path){fill:var(--wall);stroke:none}
+.flow .n rect:not([rx]){rx:6px}
+.flow .q path{fill:var(--night);stroke:var(--violet-soft);stroke-width:1.3;stroke-linejoin:round}
+.flow .s rect{fill:#fff}
+.flow .s text{fill:var(--night)}
+.flow .e rect{fill:var(--violet)}
+.flow .l{fill:none;stroke:#6b6b70;stroke-width:1;marker-end:var(--m)}
+.flow marker path{fill:#9a9a9f}
+.flow .t{fill:#9a9a9f;font-size:14px}
 
-/* ---------- User flow: orange outlines are decisions, the filled ones are where a journey starts and ends ---------- */
-.ez .flow-box { margin-top: var(--step); padding-inline: var(--edge); }
-.ez .flow-box h3 { margin-bottom: 24px; font: 400 clamp(28px, 2.2vw, 48px)/1.05 var(--serif); letter-spacing: -.018em; }
-.ez .flow-scroll { overflow-x: auto; }
-.ez .flow-scroll:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-.ez .flow { display: block; width: 100%; min-width: 980px; height: auto; }
-.ez .flow text { fill: var(--ink); font: 400 15px/1 var(--body); text-anchor: middle; }
-.ez .flow .n :is(rect, path) { fill: var(--brown); stroke: none; }
-.ez .flow .q path { fill: var(--bg); stroke: var(--orange); stroke-width: 1.5; }
-.ez .flow .s rect { fill: var(--ink); }
-.ez .flow .s text { fill: var(--bg); }
-.ez .flow .e rect { fill: var(--hot); }
-.ez .flow .e text { fill: var(--on-hot); font-weight: 500; }
-.ez .flow .l { fill: none; stroke: #8d7f7b; stroke-width: 1; marker-end: var(--m); }
-.ez .flow .t { fill: var(--soft); font-size: 14px; }
+/* ---------- Typography and color: the product's own typefaces and colors ---------- */
+.style-row{--space:clamp(8px,.9vw,14px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space)}
+:is(.faces,.palette){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space)}
+.face{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(20px,2vw,36px);border-radius:6px;background:var(--wall);letter-spacing:0}
+.face-name{font-size:clamp(110px,11vw,220px);font-weight:700;line-height:1.1;letter-spacing:-.05em}
+.face h3{font:700 clamp(20px,1.6vw,28px)/1.2 var(--sans);letter-spacing:-.02em}
+.anton :is(.face-name,h3){font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:0}
+.anton .face-name{color:var(--hot)}
+.face div p{margin-top:8px;color:var(--grey);font-size:16px;letter-spacing:-.03em}
+.face ul{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:14px;font-size:14px;line-height:1.5}
+.palette li{display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(112px,9vw,180px);padding:clamp(14px,1.2vw,22px);border-radius:6px;background:var(--c);color:var(--t);font-size:14px;line-height:20px;letter-spacing:-.02em}
+.palette li:first-child{grid-column:1/-1}
+.palette .edge{box-shadow:inset 0 0 0 1px var(--line)}
+.palette b{font-weight:500}
 
-/* ---------- Typography and color: the typefaces on the left of the middle line, the colors on its right ---------- */
-.ez .style-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mid); margin-top: var(--step); padding-inline: var(--edge); }
-.ez :is(.faces, .palette) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mid); }
-.ez .face { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(20px, 2vw, 40px); background: var(--brown); font-family: Inter, var(--body); }
-.ez .face-name { font-size: clamp(110px, 11vw, 240px); font-weight: 700; line-height: 1.1; letter-spacing: -.05em; }
-.ez .face h3 { font: 700 clamp(20px, 1.6vw, 32px)/1.2 Inter, var(--body); }
-.ez .anton :is(.face-name, h3) { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 0; }
-.ez .anton .face-name { color: var(--hot); }
-.ez .face div p { margin-top: 8px; color: var(--soft); font-size: 15px; line-height: 1.45; }
-.ez .face ul { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 14px; font-size: 14px; line-height: 1.5; }
-.ez .palette li { display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(112px, 9vw, 200px); padding: clamp(14px, 1.2vw, 24px); background: var(--c); color: var(--t); font-size: 14px; line-height: 20px; }
-.ez .palette li:first-child { grid-column: 1/-1; }
-.ez .palette .edge { box-shadow: inset 0 0 0 1px var(--line); }
-.ez .palette b { font-weight: 500; }
-
-/* ---------- Screens in a row stand on one band ---------- */
-.ez .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--step); padding-inline: var(--edge); }
-.ez .shots.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.ez .shots li:not(:last-child) .tile { box-shadow: 1px 0 var(--tone); }   /* closes the hairline between two tiles */
-.js .ez .shots .tile.seen { animation-fill-mode: backwards; }   /* once open, nothing clips that pixel */
-.ez .shots .tile { padding: 12% 22%; }
-.ez .shots.four .tile { padding: 14% 10%; }
-.ez .shots h4 { margin: 16px 0 0; font: 500 16px/1.4 var(--body); }
-.ez .four img { border-radius: 4% / 2.1%; }   /* the sheet's own corners */
-.ez .phones a { padding: 2.6%; background: #000; border-radius: 13% / 6.2%; box-shadow: 0 0 0 1px #6a5d5a; }
-.ez .phones img { border-radius: 11% / 5.1%; }
+/* ---------- Screens in a row ---------- */
+.shots{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:clamp(8px,.9vw,14px)}
+.sheets{--n:4}
+.shots .tile{padding:12% 22%}
+.sheets .tile{padding:12% 11%}
+.shots :is(h3,h4){margin-top:16px;font-size:18px;font-weight:500;line-height:1.35;letter-spacing:-.03em}
+.sheets .tile img{border-radius:4%/2.1%}   /* the sheet's own corners */
+.phones a{padding:2.6%;border-radius:13%/6.2%;background:#000;box-shadow:0 0 0 1px #5d5c66}
+.shots.phones .tile img{border-radius:11%/5.1%;box-shadow:none}
 
 /* ---------- Development ---------- */
-.ez .did { margin: clamp(32px, 4vw, 76px) 0 12px; font: 500 16px/1.4 var(--body); }
-.ez .lines li { max-width: 34em; padding-block: 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: 16px; line-height: 1.5; }
-
-/* ---------- Motion: the tickets fan out once their tile has opened ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .js .ez .seen :is(.tk-l, .tk-r) { animation: fan 1.1s .5s var(--ease) backwards; }
-}
-@keyframes fan { from { transform: none; } }
+.did{margin:clamp(36px,3.6vw,56px) 0 14px;font-size:18px;font-weight:500;line-height:1.35;letter-spacing:-.03em}
+.did-list li{padding:14px 0;border-top:1px solid var(--line);color:var(--grey)}
+.did-list li:last-child{padding-bottom:0}
 
 /* ---------- Narrow screens ---------- */
-@media (max-width: 1200px) {
-  .ez .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width:1200px){
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media (max-width: 900px) {
-  .ez .beside { margin: 0 0 32px; }
-  .ez .beside + .side { padding-top: 0; }
-  .ez .style-row { grid-template-columns: minmax(0, 1fr); }
-  .ez .shots .tile { padding: 11% 10%; }
+@media (max-width:900px){
+  .pair>:first-child{padding-right:0}
+  .pair{row-gap:48px}
+  .style-row{grid-template-columns:minmax(0,1fr)}
+  .shots .tile{padding:11% 10%}
 }
-@media (max-width: 800px) {
-  .ez .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* Swipe through the screens instead of shrinking them */
-  .ez .shots:is(*, .four) { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); padding-bottom: 12px; }
-  .ez .shots li { flex: none; width: min(280px, 74vw); scroll-snap-align: start; }
-  .ez .shots:is(*, .four) .tile { padding: 28px 32px; }
+@media (max-width:800px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* Swipe through the screens instead of shrinking them; they run off the window's right edge */
+  .shots{display:flex;margin-right:calc(-1*var(--edge));padding-right:var(--edge);overflow-x:auto;scroll-snap-type:x mandatory}
+  .shots li{flex:none;width:min(280px,74vw);scroll-snap-align:start}
+  .shots .tile{padding:28px 32px}
   /* Each platform becomes a stacked entry with its own labels */
-  .ez .compare :is(tbody, tr, th, td), .ez .compare { display: block; }
-  .ez .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .ez .compare tbody tr { padding-block: 20px 28px; border-top: 1px solid var(--line); }
-  .ez .compare tbody tr > :nth-child(n) { width: auto; padding: 0; border: 0; }
-  .ez .compare td { margin-top: 14px; }
-  .ez .compare td::before { content: attr(data-label); display: block; color: var(--ink); font-weight: 500; }
-  .ez .compare td:last-child { color: var(--soft); }
+  .compare,.compare :is(tbody,tr,th,td){display:block}
+  .compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .compare tbody tr{padding-block:20px 28px;border-top:1px solid var(--line)}
+  .compare tbody tr>:nth-child(n){width:auto;padding:0;border:0}
+  .compare td{margin-top:14px}
+  .compare td:last-child{color:var(--ink)}
+  .compare td::before{content:attr(data-label);display:block;color:var(--grey)}
+  .compare td:nth-child(2)::before{color:var(--ink)}
 }
-@media (max-width: 640px) {
-  .ez .plate.wide .tile { padding: 20px 14px; }
-  .ez .pair { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
-  .ez .pair > :first-child { margin: 0; }
+@media (max-width:640px){
+  .swipe>a{width:720px}
+  .tickets .tile{padding:9% 14% 5%}
+  .shots .tile{padding:28px 32px}
 }
-@media (max-width: 480px) {
-  .ez .steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .ez .steps h3::before, .ez .steps h3::after { content: none; }   /* stacked, so there is nothing to point at */
+@media (max-width:576px){
+  .pair h3,.did,.shots :is(h3,h4){font-size:17px}
 }
+@media (max-width:480px){
+  /* One step under the other, with the line down the side */
+  .steps{grid-template-columns:minmax(0,1fr);row-gap:0}
+  .steps li{padding:0 0 28px 24px;border:0;border-left:1px solid var(--line)}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before,.steps li:first-child::before{top:6px;left:-4px;box-shadow:0 0 0 5px var(--night)}
+}
+
+@media (prefers-reduced-motion:reduce){.tk{transition:none}}

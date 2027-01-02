@@ -47,14 +47,23 @@ a:hover>.ne{transform:translate(2px,-2px)}
 .bar li a:hover,.bar li a:focus-visible{opacity:1}
 
 /* ---------- Hero ---------- */
-/* The sky and the headline stay still behind the page. .hero is the scrolling room in which the stars gather into the sphere (see SPHERE in
-   stars.js), then .dusk fades everything to black from the bottom up. */
-.hero{height:calc(100vh + 200px);height:calc(100svh + 200px)}
+/* The sky, the pictures and the headline stay still behind the page. .hero is the scrolling room in which the white pixels gather into the first
+   picture and the pictures follow each other (stars.js sets --hero-room), then .dusk fades everything to black from the bottom up. */
+.hero{height:calc(100vh + var(--hero-room,200px));height:calc(100svh + var(--hero-room,200px))}
 #sky{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;background:var(--space)}
+/* The pictures share one frame, to the right of the headline and standing on the same line. stars.js fades and blurs them. */
+.pictures{position:fixed;right:var(--edge);bottom:12vh;bottom:12svh;height:calc(min(88vh - 96px,45.5vw)*.75);height:calc(min(88svh - 96px,45.5vw)*.75);aspect-ratio:9/10;overflow:hidden;pointer-events:none}
+.pictures img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,filter,transform}
+/* The industry, in the bottom right corner of each picture */
+.pictures figcaption{position:absolute;right:20px;bottom:18px;font-size:22px;line-height:1;color:#fff;opacity:0}
+.pictures .on-light{color:#010007}
+.pictures .on-both{mix-blend-mode:difference}
+@media (max-height:500px){.pictures figcaption{right:10px;bottom:10px;font-size:15px}}   /* phones on their side, where the pictures are small */
+@media (scripting:none){.pictures figure:first-child>*{opacity:1}}
 /* The headline stands in the bottom left corner, in line with the name in the menu and a little above the edge */
 .hero-text{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 var(--edge) 12vh;padding-bottom:12svh;pointer-events:none}
 .hero-text h1{margin-left:-.02em;font:400 6.6vw/1 var(--serif);letter-spacing:-.04em}
-.covered :is(#sky,.hero-text){visibility:hidden}   /* once the page has scrolled over them */
+.covered :is(#sky,.pictures,.hero-text){visibility:hidden}   /* once the page has scrolled over them */
 .dusk{position:relative;z-index:2;height:450px;background:linear-gradient(transparent 60%,var(--space) 95%);pointer-events:none}
 
 /* ---------- Letters that come into focus one after another ---------- */
@@ -151,14 +160,16 @@ a:hover>.ne{transform:translate(2px,-2px)}
 }
 
 /* ---------- Phones ---------- */
-@media (max-width:768px){
+@media (max-width:768px) and (orientation:portrait){
   .hero-text h1{font-size:11vw}
+  /* The pictures go above the headline, which is two lines of 11vw */
+  .pictures{--free:100vh - 12vh - 22vw - 108px;--free:100svh - 12svh - 22vw - 108px;right:auto;left:var(--edge);bottom:calc(12vh + 22vw + 28px);bottom:calc(12svh + 22vw + 28px);width:calc(min(100vw - 2*var(--edge),(var(--free))*.9)*.75);height:auto}
 }
 @media (max-width:576px){
   body{font-size:16px}
   .bar{height:56px;padding-inline:20px;font-size:15px}
-  .hero{height:calc(100vh + 160px);height:calc(100svh + 160px)}
   .hero-text{padding-inline:20px}
+  .pictures{--edge:20px}
   .dusk{height:300px}
   .about-card{min-height:0;padding:72px 20px 24px}
   .about h2{font-size:clamp(34px,10.8vw,42px)}

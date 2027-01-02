@@ -1,14 +1,12 @@
-/* Home page script, paired with stars.css: the star sky, the About card that grows into the page, the letters, the menu and the smooth scrolling.
+/* Home page script, paired with stars.css: the pixels that gather into the hero pictures, the About card that grows into the page, the letters, the menu and the smooth scrolling.
    No libraries except Lenis (MIT, in assets/vendor/lenis). Without this script the page still shows everything, standing still. */
 (() => {
   "use strict";
 
   /* ---------- Settings ---------- */
-  const SPHERE = 400;                         // pixels of scrolling in which the stars gather into the sphere
   const CARD = { early: 0.22, length: 0.9 };  // the card starts this much of a window before it is pinned, and is done after this much scrolling.
                                               // .about in stars.css is 100vh + (length - early) + a short rest, so change them together
   const LAG = 0.25;                           // seconds the animations trail behind the scroll, which makes them feel soft
-  const STARS = 12000;
 
   const root = document.documentElement;
   const $ = selector => document.querySelector(selector);
@@ -17,55 +15,76 @@
   const pinned = matchMedia("(min-width:577px) and (min-height:560px) and (prefers-reduced-motion:no-preference)");   // same as in stars.css
   root.classList.add("js");
 
-  /* ---------- Star sky ---------- */
-  /* Every star knows two places and two colours: scattered and grey, or on the sphere and blue to violet. The graphics card mixes them. */
+  /* The hero, in pixels of scrolling: the white pixels gather into the first picture, it turns sharp and stays a while,
+     and then each picture blurs into the next. The pictures themselves are in index.html (.pictures). */
+  const GATHER = calm ? 0 : 600, SHARPEN = 120, STAY = 180, BLEND = 300;
+  const pictures = [...document.querySelectorAll(".pictures img")], labels = document.querySelectorAll(".pictures figcaption");
+  const HERO = GATHER + SHARPEN + STAY + (pictures.length - 1) * (BLEND + STAY);
+  root.style.setProperty("--hero-room", HERO - 200 + "px");   // .dusk only starts to show about 200px after this
+
+  const COLUMNS = 90, ROWS = 100;             // the pixels that make the first picture, in its own 9:10 shape
+  const ADRIFT = 600;                         // and the ones that never join
+  /* A 90 by 100 copy of healthcare.webp, for the colour of each pixel. It is in here as text because browsers don't let a script
+     read the colours of an image file when the page is opened straight from a folder. Replace it together with the first picture. */
+  const FIRST_SMALL = "data:image/webp;base64,UklGRnACAABXRUJQVlA4IGQCAACwDgCdASpaAGQAPj0ejEQiIaEU/OwAIAPEsoHYDjL1ARDEKacvXQyABWJwzGe7Mqv//AFDIB5f9F8hUZx8MQ8dsB5DX6AD0HsmzphpCiqsEX6UFKpBNLmcfiv8i7u1o7xIZObMdHjhVZkO4Rmj9G4SZOgW9uvD/O9GmiAQRqAA/u/5jw1//q0P/lof/LQ/c+//mwP5dfvR10RjCk5bG25/xtj7mZTcIESf407owuWAraLxYYYflfQv1jxX2Z6qR+qyLfPBMojIDNNnZ2zKonSt8EUQVuTlVEO1E86xEfyIQDrmbQ75Ub+QEC4Y0O6It8IyEr1AeIqJsP0k+StnSqQz1NamkCnhZwmYszbZ9fQG8gqVe9FMHE66vjwLf9XuP+v/P/FtiK1Ru0S7fdn7BDfAt8xIWj9+jlidVqIoeSdOUL61dhTGbwGH5N0ZepsulMa+xGbWNnFpINBPvN7CUkeXwbQ+NEXkTMe1C3jkwHH/RdELX6RnvtFYP0EIKrUa+8TtYtZYDx1o2sRXEpQ6u5kasuH2LzDTcJurzpsTU/3CavYVYyUM9IH+o8Gid4fx6iTp79KBPAYY3sdgMAQdqv+9HCO5a/bZ63m9X14t03hCi/tx7FTJ2nWH5sFB+lWhwi453mBG1ghhf2DvSCagqldHEjae49MDEnO2zH6SPqnMDC5VxUQXZs76ZZdW8PqEm3WVdreWjLuGYfMvoJtCybZXuPUIHhR7wEoT65FO723SvfQgRUWENoGqCU9rgDfL+L0W+jB8hfl+Sk6v6D/K6MU5K8wD4t9gBKy7H0h5KLq35rkAAAA=";
+
+  /* ---------- Pixel sky ---------- */
+  /* Every pixel knows two places: adrift in space and a soft white, or in its own spot in the first picture and in that spot's colour.
+     The graphics card moves them from one to the other. A few never join, so there is always something adrift around the pictures. */
   function makeSky(canvas) {
     const gl = canvas.getContext("webgl", { alpha: false, antialias: true });
-    if (!gl) return null;   // the plain dark background stays
+    if (!gl) return null;   // the plain dark background stays, and the pictures still come and go
 
-    const hsl = (h, s, l) => [0, 8, 4].map(n => {
-      const k = (n + h * 12) % 12;
-      return l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1));
-    });
-    const onBall = (r, theta, phi) => [r * Math.cos(theta) * Math.sin(phi), r * Math.sin(theta) * Math.sin(phi), r * Math.cos(phi)];
-    const data = new Float32Array(STARS * 12);
-    for (let i = 0; i < STARS; i++) {
-      const phi = Math.acos(-1 + 2 * i / STARS);
+    /* from (3 numbers), spot (2), tint (3), wait (1), grain (1) */
+    const SIZE = 10, count = ADRIFT + COLUMNS * ROWS;
+    const data = new Float32Array(count * SIZE);
+    for (let i = 0; i < count; i++) {
+      const cell = i - ADRIFT, row = Math.floor(cell / COLUMNS);
+      const r = 11 + Math.random() * 16, theta = Math.random() * Math.PI * 2, phi = Math.acos(2 * Math.random() - 1);
       data.set([
-        ...onBall(11 + Math.random() * 16, Math.random() * Math.PI * 2, Math.acos(2 * Math.random() - 1)),
-        ...onBall(11 + (Math.random() - 0.5) * 0.3, Math.sqrt(STARS * Math.PI) * phi, phi),
-        ...hsl(Math.random(), 0.1, 0.55),
-        ...hsl(0.54 + i / STARS * 0.18, 0.85, 0.44 + i / STARS * 0.2)
-      ], i * 12);
+        r * Math.cos(theta) * Math.sin(phi), r * Math.sin(theta) * Math.sin(phi), r * Math.cos(phi),
+        (cell % COLUMNS + 0.5) / COLUMNS, (row + 0.5) / ROWS,
+        1, 1, 1,
+        cell < 0 ? 99 : Math.random() * 0.6 + (1 - row / ROWS) * 0.4,   // the picture builds up from the bottom; 99 never sets off
+        0.7 + 2.2 * Math.random() ** 9   // its own size: most are tiny, a few are bigger
+      ], i * SIZE);
     }
 
     const vertex = `
-      attribute vec3 from, to, fromTint, toTint;
-      uniform float morph, size, most, aspect;
-      uniform vec2 turn, tilt;
-      varying vec3 tint;
-      varying float across;
+      attribute vec3 from, tint;
+      attribute vec2 spot;
+      attribute float wait, grain;
+      uniform float gather, size, most, tile, bar;
+      uniform vec2 turn, view;
+      uniform vec4 box, title;
+      varying vec4 paint;
+      /* 0 on a text, 1 away from it */
+      float clear(vec2 p, vec4 text, float edge) {
+        vec2 off = max(max(text.xy - p, p - text.xy - text.zw), 0.0);
+        return smoothstep(0.0, edge, length(off));
+      }
       void main() {
-        vec3 p = mix(from, to, morph);
-        p = vec3(turn.x * p.x + turn.y * p.z, p.y, turn.x * p.z - turn.y * p.x);
-        p = vec3(p.x, tilt.x * p.y - tilt.y * p.z, tilt.y * p.y + tilt.x * p.z - 28.0);
-        gl_Position = vec4(p.x * 1.7320508 / aspect, p.y * 1.7320508, -1.0002 * p.z - 0.20002, -p.z);
-        across = min(size / -p.z, most);
-        gl_PointSize = across;
-        tint = mix(fromTint, toTint, morph);
+        float t = clamp(gather * 1.7 - wait * 0.7, 0.0, 1.0);
+        t = t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(2.0 - 2.0 * t, 3.0) / 2.0;
+        float away = 28.0 - turn.x * from.z + turn.y * from.x;
+        vec2 adrift = vec2(turn.x * from.x + turn.y * from.z, from.y) * 1.7320508 / away * vec2(view.y / view.x, 1.0);
+        vec2 joined = ((box.xy + spot * box.zw) / view * 2.0 - 1.0) * vec2(1.0, -1.0);
+        gl_Position = vec4(mix(adrift, joined, t), 0.0, 1.0);
+        gl_PointSize = mix(clamp(size * grain / away, 1.0, most), tile, t);
+        /* Loose pixels are fainter further away, and behind the headline and the menu, so those stay easy to read */
+        vec2 p = (gl_Position.xy * vec2(0.5, -0.5) + 0.5) * view;
+        float quiet = min(clear(p, title, tile * 6.0), clear(p, vec4(0.0, 0.0, view.x, bar), tile * 3.0));
+        float faint = clamp(1.25 - away / 55.0, 0.35, 1.0) * mix(0.35, 1.0, quiet);
+        paint = vec4(mix(vec3(0.76), tint, smoothstep(0.6, 1.0, t)), mix(faint, 1.0, t * t));
       }`;
-    /* Points are drawn as squares. From about three pixels up that shows, so those are cut round, with a soft edge. */
+    /* Points are drawn as squares, which is just what a pixel should be */
     const fragment = `
       precision mediump float;
-      varying vec3 tint;
-      varying float across;
-      void main() {
-        float d = length(gl_PointCoord - 0.5) * 2.0;
-        float disc = 1.0 - smoothstep(1.0 - min(0.9, 2.5 / across), 1.0, d);
-        gl_FragColor = vec4(tint, 0.9 * mix(1.0, disc, step(2.0, across)));
-      }`;
+      varying vec4 paint;
+      void main() { gl_FragColor = paint; }`;
 
     let at;
+    const upload = () => gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
     const build = () => {
       const program = gl.createProgram();
       for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
@@ -78,15 +97,15 @@
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
       gl.useProgram(program);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      ["from", "to", "fromTint", "toTint"].forEach((name, i) => {
+      upload();
+      [["from", 3, 0], ["spot", 2, 3], ["tint", 3, 5], ["wait", 1, 8], ["grain", 1, 9]].forEach(([name, length, start]) => {
         const place = gl.getAttribLocation(program, name);
         gl.enableVertexAttribArray(place);
-        gl.vertexAttribPointer(place, 3, gl.FLOAT, false, 48, i * 12);
+        gl.vertexAttribPointer(place, length, gl.FLOAT, false, SIZE * 4, start * 4);
       });
-      at = Object.fromEntries(["morph", "size", "most", "aspect", "turn", "tilt"].map(name => [name, gl.getUniformLocation(program, name)]));
+      at = Object.fromEntries(["gather", "size", "most", "tile", "bar", "turn", "view", "box", "title"].map(name => [name, gl.getUniformLocation(program, name)]));
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.clearColor(10 / 255, 10 / 255, 12 / 255, 1);
       return true;
     };
@@ -94,22 +113,57 @@
     canvas.addEventListener("webglcontextlost", e => e.preventDefault());
     canvas.addEventListener("webglcontextrestored", build);
 
-    return (morph, angle) => {
+    /* The colours, read from the small copy of the first picture. Until then, or if that fails, the pixels stay white. */
+    const small = new Image();
+    small.onload = () => {
+      const paper = document.createElement("canvas");
+      paper.width = COLUMNS; paper.height = ROWS;
+      const pen = paper.getContext("2d");
+      pen.drawImage(small, 0, 0, COLUMNS, ROWS);
+      const colours = pen.getImageData(0, 0, COLUMNS, ROWS).data;
+      for (let i = 0; i < COLUMNS * ROWS; i++)
+        for (let c = 0; c < 3; c++) data[(ADRIFT + i) * SIZE + 5 + c] = colours[i * 4 + c] / 255;
+      if (!gl.isContextLost()) upload();
+    };
+    small.src = FIRST_SMALL;
+
+    /* box is where the picture stands in the window, title where the headline does, and bar is the height of the menu. Once the real picture covers the joined pixels (covered), only the loose ones are drawn. */
+    return (gather, angle, box, title, bar, covered) => {
       if (gl.isContextLost()) return;
       const dpr = Math.min(devicePixelRatio, 2);
       const width = Math.round(canvas.clientWidth * dpr), height = Math.round(canvas.clientHeight * dpr);
       if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
-      const tilt = Math.sin(angle * 0.25) * 0.1 * morph;
+      const tile = box.height * dpr / ROWS;
       gl.viewport(0, 0, width, height);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform1f(at.morph, morph);
+      gl.uniform1f(at.gather, gather);
       gl.uniform1f(at.size, 0.035 * height);
-      gl.uniform1f(at.most, 9 * dpr);
-      gl.uniform1f(at.aspect, width / height);
+      gl.uniform1f(at.most, 5 * dpr);
+      gl.uniform1f(at.bar, bar * dpr);
+      gl.uniform1f(at.tile, tile * (0.74 + 0.26 * clamp((gather - 0.8) / 0.2)) + gather);   // small gaps, which close at the end
       gl.uniform2f(at.turn, Math.cos(angle), Math.sin(angle));
-      gl.uniform2f(at.tilt, Math.cos(tilt), Math.sin(tilt));
-      gl.drawArrays(gl.POINTS, 0, STARS);
+      gl.uniform2f(at.view, width, height);
+      [["box", box], ["title", title]].forEach(([name, r]) => gl.uniform4f(at[name], r.left * dpr, r.top * dpr, r.width * dpr, r.height * dpr));
+      gl.drawArrays(gl.POINTS, 0, covered ? ADRIFT : count);
     };
+  }
+
+  /* ---------- Hero pictures ---------- */
+  /* at is how far the hero has been scrolled. The first picture takes over from the pixels; after that, each one blurs away
+     while the next comes into focus on top of it. */
+  function setPictures(at, width) {
+    const last = pictures.length - 1;
+    const turnTo = i => clamp((at - GATHER - SHARPEN - STAY - (i - 1) * (BLEND + STAY)) / BLEND);   // how far the change to picture i has come
+    pictures.forEach((picture, i) => {
+      const come = i ? turnTo(i) : 1, go = i < last ? turnTo(i + 1) : 0;
+      const shown = (i ? clamp((come - 0.3) / 0.35) : clamp((at - GATHER) / SHARPEN)) * (go < 1);
+      const soft = calm ? 0 : Math.max(easeInOut(clamp(go / 0.65)), 1 - easeInOut(clamp((come - 0.35) / 0.65)));
+      labels[i].style.opacity = (i ? clamp((come - 0.65) / 0.35) : shown) * (1 - clamp(go / 0.3));   // gone before the next picture shows, back once it is there
+      picture.style.visibility = shown ? "" : "hidden";
+      picture.style.opacity = shown;
+      picture.style.filter = soft ? `blur(${soft * width * 0.05}px)` : "none";
+      picture.style.transform = soft ? `scale(${1 + soft * 0.14})` : "none";   // keeps the blurred edges outside the frame
+    });
   }
 
   /* ---------- Letters ---------- */
@@ -211,6 +265,7 @@
 
   /* ---------- Everything that follows the scroll ---------- */
   const bar = $(".bar"), card = $(".about-card"), head = $(".about-head"), body = $(".about-body"), work = $(".work");
+  const pictureFrame = $(".pictures"), title = $("#title");
   const draw = makeSky($("#sky"));
   const easeInOut = t => t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
   const easeOut = t => 1 - (1 - t) ** 3;
@@ -238,7 +293,7 @@
     [card, head, body].forEach(part => part.removeAttribute("style"));
   }
 
-  let morph = 0, grown = 0, angle = 0, last = 0, drawn = "", wasPinned = false;
+  let seen = 0, grown = 0, angle = 0, last = 0, hung = "", drawn = "", wasPinned = false;
   function frame(now) {
     const first = !last;
     const dt = first ? 0 : Math.min(0.1, (now - last) / 1000);
@@ -251,10 +306,13 @@
 
     const covered = aboutTop <= 0;
     root.classList.toggle("covered", covered);
-    morph += (clamp(scrollY / SPHERE) - morph) * (calm ? 1 : follow);
-    if (!covered && draw) {
-      if (!calm) angle += dt * (0.06 + morph * 0.3);   // turns faster as the sphere forms
-      draw(morph, angle);
+    seen += (clamp(scrollY / HERO) * HERO - seen) * (calm ? 1 : follow);
+    if (!covered) {
+      const box = pictureFrame.getBoundingClientRect();
+      if (!calm) angle += dt * 0.05;
+      if (draw) draw(calm ? 0 : clamp(seen / GATHER), angle, box, title.getBoundingClientRect(), bar.offsetHeight, !calm && seen >= GATHER + SHARPEN - 1 && pictures[0].naturalWidth > 0);
+      const now = seen.toFixed(1) + "/" + box.width;
+      if (now !== hung) { setPictures(Number(seen.toFixed(1)), box.width); hung = now; }
     }
 
     if (pinned.matches) {

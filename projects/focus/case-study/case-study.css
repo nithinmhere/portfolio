@@ -1,204 +1,197 @@
 /* Focus case study.
-   The look comes from two stylesheets loaded before this one: the home page's (../../../style.css, turned on by <body class="front">)
-   and the Design Control case study's (../../design-control/case-study/assets/css/styles.css, <body class="case">), which has the tiles
-   and facts. This file only adds what this page needs on top. */
-@property --cut { syntax: "<percentage>"; inherits: true; initial-value: 100%; }   /* where the wireframe ends and the final screen begins */
-.fo { --sky: #b4c6ff; --rust: #c8350c; }   /* the tiles' blue, from the app's, and orange for small text */
-.fo .sky { --tone: var(--sky); }
-.fo .night { --tone: var(--ink); }
-/* One quiet background for every drawing and screen. Orange is the only accent */
-.fo .calm { --tone: #f2f3f7; }
+   The look comes from the Design Control case study's stylesheet, loaded before this one (../../design-control/case-study/assets/css/case.css):
+   the home page's edges, type, menu and hairlines, in white. This file turns it dark, in the colors the home page has behind its projects
+   (stars.css), and adds what only this page needs. Violet is the page's; blue belongs to the app and is only used for its parts. */
+@property --cut{syntax:"<percentage>";inherits:true;initial-value:100%}   /* where the wireframe ends and the final screen begins */
+
+/* ---------- Dark, as the home page's projects ---------- */
+:root{
+  color-scheme:dark;
+  --night:#010007;
+  --ink:#fff;
+  --head:#fff;
+  --grey:#888888;
+  --line:#353535;
+  --wall:#15141c;           /* behind the product screens and the drawings */
+  --violet-soft:#a566ff;    /* the violet, light enough for thin lines on black */
+  --space:clamp(8px,.9vw,14px);   /* between tiles */
+  --app:"Inter Tight",var(--sans);
+}
+html{background:var(--night)}
+.bar{background:#010007d1}
+.ne{stroke:var(--violet-soft)}
+.big{text-decoration-color:#ffffff59}
+.cover img{object-position:43.5% 50%}   /* the phone stands a little left of the middle */
 
 /* ---------- Drawings ---------- */
-.fo .tile.draw { padding: 0; }
-.fo .draw svg { display: block; width: 100%; height: auto; }
-.fo .d-pencil { fill: none; stroke: #4a4a4e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.fo .d-dash { stroke-dasharray: 5 7; }
-.fo .d-hand, .fo .d-go { fill: none; stroke: var(--orange); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.fo .d-go { stroke-width: 4; stroke-dasharray: 1 2; }
-.fo .d-track { fill: none; stroke: #dcdfe8; stroke-width: 4; }
-.fo .d-wide { stroke-width: 14; stroke-linecap: butt; }
-.fo .d-line { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.fo circle.d-line { fill: none; }
-.fo .d-dot { fill: var(--orange); }
-.fo .d-ink { fill: var(--ink); }
-.fo .d-ok { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.fo .d-goal { fill: var(--ink); font: 600 19px "Inter Tight", var(--body); letter-spacing: -.02em; }
-.fo .d-pill { fill: #2f55e6; font: 600 12px "Inter Tight", var(--body); text-anchor: middle; }
-.fo .d-day { fill: #fff; font: 600 15px "Inter Tight", var(--body); text-anchor: middle; }
+.tile.draw{padding:0}
+.draw svg{display:block;width:100%;height:auto}
+.d-pencil,.d-hand,.d-go,.d-track,.d-edge{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.d-pencil{stroke:#8d8c96;stroke-width:2}
+.d-dash{stroke-dasharray:5 7}
+.d-hand{stroke:var(--violet-soft);stroke-width:3}
+.d-go{stroke:var(--violet-soft);stroke-width:4;stroke-dasharray:1 2}
+.on-white{stroke:var(--violet)}
+.d-edge{stroke:var(--wall);stroke-width:11}   /* keeps the violet line apart from the white it crosses */
+.d-track{stroke:#3a3945;stroke-width:4}
+.d-wide{stroke-width:14;stroke-linecap:butt}
+.d-line{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.d-dot{fill:var(--violet)}
+.d-ok{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.d-goal{fill:#12131a;font:600 19px var(--app);letter-spacing:-.02em}
+.d-pill{fill:#2f55e6;font:600 12px var(--app);letter-spacing:0;text-anchor:middle}
+.d-day{fill:#fff;font:600 15px var(--app);letter-spacing:0;text-anchor:middle}
 
-/* A drawing beside the text, on the left of the middle line. The interview one stays in view while the questions go by */
-.fo .beside { grid-area: 3/1; align-self: start; display: grid; gap: var(--mid); margin: clamp(24px, 2.4vw, 52px) var(--mid) 0 0; }
-.fo .beside + .side { padding-top: clamp(20px, 2.2vw, 48px); }
-.fo .asks { position: sticky; top: 84px; }
-.fo .asks .q { opacity: 0; transition: opacity .45s ease; }
-.fo .asks .q.on { opacity: 1; }
-.fo .say { max-width: 20em; margin-top: 14px; font: 400 clamp(26px, 2.3vw, 50px)/1.16 var(--serif); letter-spacing: -.012em; }
-.fo .questions { display: grid; gap: clamp(28px, 2.9vw, 56px); margin-top: clamp(40px, 4.4vw, 84px); }
-.fo .questions h3 { max-width: 24em; font: 500 clamp(17px, 1.3vw, 24px)/1.4 var(--body); text-wrap: pretty; }
-.fo .questions p { max-width: 28em; margin-top: 6px; color: var(--soft); font-size: 16px; line-height: 1.5; }
+/* ---------- Competitors: the third column starts where the text on the right does ---------- */
+.compare{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.compare :is(th,td){padding:24px clamp(20px,2.6vw,44px) 28px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:500}
+.compare tr>:nth-child(1){width:22%}
+.compare tr>:nth-child(2){width:33%}
+.compare tr>:nth-child(n+3){width:22.5%}
+.compare tr>:last-child{padding-right:0}
+.compare thead th{padding-block:0 16px;border:0;color:var(--grey)}
+.compare tbody th{padding-top:18px;font:400 clamp(30px,2.6vw,40px)/1.15 var(--serif);letter-spacing:-.04em}
+.compare td{color:var(--grey);font-size:16px}
+.compare td:last-child{color:var(--ink)}
 
-
-/* ---------- Hero: a photo that fills its tile, cropped around the phone on narrow screens ---------- */
-.fo .wide .cover { aspect-ratio: 1340 / 690; padding: 0; }
-.fo .cover img { height: 100%; object-fit: cover; object-position: 43.5% 50%; }
-.js .fo .wide .cover { clip-path: none; animation: none; }   /* the hero stands still */
-
-/* ---------- Competitors: a table on the page's four columns, so the third starts on the middle line ---------- */
-.fo .compare-box { margin-top: var(--step); padding-inline: var(--edge); }
-.fo .compare { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
-.fo .compare :is(th, td) { padding: 24px clamp(16px, 2vw, 40px) 28px 0; border-top: 1px solid var(--line); vertical-align: top; font-size: 16px; font-weight: 400; line-height: 1.5; }
-.fo .compare thead th { padding-block: 0 14px; border: 0; font-weight: 500; line-height: 1.4; }
-.fo .compare tbody th { padding-top: 18px; font: 400 clamp(28px, 2.2vw, 48px)/1.15 var(--serif); letter-spacing: -.018em; }
-.fo .compare td { color: var(--soft); }
-.fo .compare td:last-child { color: var(--ink); }
+/* ---------- Interviews ---------- */
+.asks{position:sticky;top:calc(var(--bar) + 32px)}
+.asks .q{opacity:0;transition:opacity .45s ease}
+.asks .q.on{opacity:1}
+.say{max-width:16em;margin-top:clamp(28px,2.6vw,40px);font-size:clamp(30px,2.9vw,46px);line-height:1.1;text-wrap:balance}
+.questions{margin-top:clamp(36px,3.6vw,56px)}
+.questions h3{max-width:26em}
 
 /* ---------- Personas: three columns, with matching rows in line ---------- */
-.fo .personas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--mid); margin-top: var(--step); padding-inline: var(--edge); }
-.fo .personas article { display: grid; grid-template-rows: subgrid; grid-row: span 7; }
-.fo .personas article > :not(:first-child) { padding-right: clamp(0px, 3vw, 64px); }
-.fo .personas dl { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
-.fo :is(.personas, .story) h3 { font: 400 clamp(28px, 2.2vw, 48px)/1.05 var(--serif); letter-spacing: -.018em; }
-.fo .personas .mini { display: block; width: clamp(104px, 8.4vw, 160px); height: auto; padding: 0 !important; background: #f2f3f7; }
-.fo .personas h3 { padding-top: 18px; }
-.fo .story h3 { margin-top: 20px; }
-.fo .personas .who { margin: 8px 0 12px; color: var(--soft); font-size: 16px; }
-.fo .personas dl > div { padding-top: 18px; font-size: 16px; line-height: 1.5; }
-.fo .personas dt { font-weight: 500; }
-.fo .personas dd { max-width: 26em; margin-top: 2px; color: var(--soft); }
-.fo .personas dl > :last-child dd { color: var(--ink); }
+.split>.kind{align-self:start}   /* a label with no text under it stays at the top */
+.personas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,48px)}
+.personas article{display:grid;grid-template-rows:subgrid;grid-row:span 7}
+.personas dl{display:grid;grid-template-rows:subgrid;grid-row:span 4}
+.mini{display:block;width:clamp(104px,10vw,160px);height:auto;border-radius:6px;background:var(--wall)}
+.personas h3{padding-top:20px;font-size:clamp(30px,2.6vw,40px);line-height:1.15}
+.who{margin:4px 0 24px;color:var(--grey);font-size:16px}
+.personas dl>div{padding:18px 0 20px;border-top:1px solid var(--line)}
+.personas dl>:last-child{padding-bottom:0}
+.personas dd{font-size:16px;text-wrap:pretty}
+.personas dl>:last-child dd{color:var(--ink)}
 
-/* ---------- Steps: a thin orange line runs from each one to the next ---------- */
-.fo .story { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px var(--mid); margin-top: var(--step); padding-inline: var(--edge); }
-.fo .story p { max-width: 24em; margin-top: 10px; padding-right: 16px; color: var(--soft); font-size: 16px; line-height: 1.5; }
-.fo :is(.story h3, .path h4) { display: flex; align-items: center; gap: 14px; }
-.fo :is(.story h3, .path h4)::before { content: ""; order: 1; flex: 1 0 16px; height: 1px; background: var(--orange); }
-.fo :is(.story h3, .path h4)::after { content: ""; order: 2; flex: none; width: 7px; height: 7px; margin-left: -21px; border: solid var(--orange); border-width: 1px 1px 0 0; transform: rotate(45deg); }
-.fo :is(.story, .path) li:last-child > :is(h3, h4)::before, .fo :is(.story, .path) li:last-child > :is(h3, h4)::after { content: none; }
+/* ---------- Steps: a line with a dot for every one, under its picture ---------- */
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px var(--space)}
+.track :is(h3,h4){position:relative;margin-top:28px;padding-top:22px}
+.track :is(h3,h4)::before{content:"";position:absolute;top:0;left:0;right:calc(-1*var(--space));height:1px;background:var(--line)}
+.track li:last-child :is(h3,h4)::before{right:0}
+.track :is(h3,h4)::after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 6px var(--night)}
+.track p{padding-right:20px;font-size:16px}
 
-/* ---------- User flow: a grey line for the main path, an orange one for the optional step ---------- */
-.fo .legend { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 20px; font-size: 16px; font-weight: 500; }
-.fo .legend li { display: flex; align-items: center; gap: 10px; }
-.fo .legend li::before { content: ""; width: 24px; height: 1px; background: #8a8a8f; }
-.fo .legend .now { color: var(--rust); }
-.fo .legend .now::before { height: 2px; background: var(--orange); }
-.fo .flow-box { margin-top: var(--step); padding-inline: var(--edge); }
-.fo .flow { display: block; width: 100%; height: auto; }
-.fo .flow path { fill: none; stroke: #a1a1a6; stroke-width: 1; }
-.fo .flow circle { fill: var(--ink); stroke: #fff; stroke-width: 4; paint-order: stroke; }
-.fo .flow text { fill: var(--ink); font: 400 15px/1 var(--body); }
-.fo .flow .now path { stroke: var(--orange); stroke-width: 1.5; }
-.fo .flow .now circle { fill: var(--orange); }
-.fo .flow .now text { fill: var(--rust); font-weight: 500; }
-.fo .flow-tall { display: none; max-width: 400px; }
+/* ---------- User flow: a grey line for the main path, a violet one for the optional step ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:20px}
+.legend li{display:flex;align-items:center;gap:10px}
+.legend li::before{content:"";width:24px;height:1px;background:#8d8c96}
+.legend .now::before{height:2px;background:var(--violet-soft)}
+.flow{display:block;width:100%;height:auto}
+.flow path{fill:none;stroke:#6b6b70;stroke-width:1}
+.flow circle{fill:#fff;stroke:var(--night);stroke-width:4;paint-order:stroke}
+.flow text{fill:var(--ink);font:500 15px/1 var(--sans);letter-spacing:-.03em}
+.flow .now path{stroke:var(--violet-soft);stroke-width:1.5;stroke-dasharray:1 2}
+.flow .now circle{fill:var(--violet-soft)}
+.flow-tall{display:none;max-width:400px}
 
-/* ---------- Screens: phones on tiles. The bezel is part of each picture ---------- */
-.fo .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mid); margin-top: var(--step); padding-inline: var(--edge); }
-.fo .shots:not(.night) { column-gap: 0; }   /* the screens in a row stand on one band */
-.fo .shots:not(.night) li:not(:last-child) .tile { box-shadow: 1px 0 var(--tone); }   /* closes the hairline between two tiles */
-.js .fo .shots .tile.seen { animation-fill-mode: backwards; }   /* once open, nothing clips that pixel */
-.fo .path li:not(:last-child) h4 { padding-right: 14px; }
-.fo .shots .tile { padding: 12% 22%; }
-.fo .shots.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.fo .shots.two .tile { padding: 8% 31%; }
-.fo .shots.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.fo .shots.four .tile { padding: 13% 16%; }
-.fo .shots h4 { margin: 16px 0 0; font: 500 16px/1.4 var(--body); }
-.fo .shots.path h4 { margin-top: 20px; font: 400 clamp(26px, 2.2vw, 48px)/1.05 var(--serif); letter-spacing: -.018em; }
-.fo .shots p { max-width: 24em; margin-top: 8px; padding-right: 20px; color: var(--soft); font-size: 16px; line-height: 1.5; }
-.fo .shots + .quad { margin-top: clamp(36px, 3.6vw, 72px); }
+/* ---------- Screens in a row. The phone is part of each picture ---------- */
+.shots{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:var(--space)}
+.shots.four{--n:4}
+.shots .tile{padding:12% 22%}
+.shots.two .tile{padding:8% 30.5%}
+.shots.four .tile{padding:13% 15%}
+.shots .tile img{border-radius:0;box-shadow:none}
+.shots:not(.track) :is(h3,h4){margin-top:16px;font-size:18px;font-weight:500;line-height:1.35;letter-spacing:-.03em}
 
 /* Wireframes: the final screen lies over each one and is uncovered from the right. Without the script only the wireframe shows */
-.fo .cmp { position: relative; }
-.fo .cmp .after, .fo .modes .lite { position: absolute; inset: 0; }
-.fo .cmp .after { clip-path: inset(0 0 0 var(--cut)); }
-.fo .cmp :is(input, i) { display: none; }
-.js .fo .cmp input { display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
-.js .fo .cmp i { display: block; position: absolute; inset: -3% auto -3% var(--cut); width: 2px; margin-left: -1px; background: var(--orange); pointer-events: none; }
-.js .fo .cmp i::before { content: ""; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='white' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 12l-5 5 5 5M21 12l5 5-5 5'/%3E%3C/svg%3E"); }
-.fo .cmp:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 6px; }
-.js .fo .tile.seen .cmp { --cut: 64%; transition: --cut 1.2s var(--ease) .5s; }
-.js .fo .tile.seen .cmp.held { transition: none; }
-.fo .hint { margin-top: 16px; }
-html:not(.js) .fo :is(.hint, .switch) { display: none; }
+.cmp,.mode{position:relative}
+.cmp .final,.mode .lite{position:absolute;inset:0}
+.shots .cmp>img:first-child{border-radius:15%/7.1%;box-shadow:0 0 0 1px #45434f;filter:grayscale(1)}   /* black phones need an edge here, and two have a blue fade left from an earlier background */
+.cmp .final{clip-path:inset(0 0 0 var(--cut))}
+.cmp :is(input,i){display:none}
+.js .cmp{--cut:64%;transition:--cut 1.2s .3s var(--out)}
+.js .waiting .cmp{--cut:100%}   /* until case-study.js sees it come into view */
+.js .cmp.held{transition:none}
+.js .cmp input{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.js .cmp i{display:block;position:absolute;inset:-3% auto -3% var(--cut);width:2px;margin-left:-1px;background:var(--violet);pointer-events:none}
+.js .cmp i::before{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;border-radius:50%;transform:translate(-50%,-50%);background:var(--violet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='white' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 12l-5 5 5 5M21 12l5 5-5 5'/%3E%3C/svg%3E")}
+.cmp:has(:focus-visible){outline:2px solid var(--violet-soft);outline-offset:8px;border-radius:15%/7.1%}
+.hint{margin-top:20px}
+html:not(.js) :is(.hint,.switch){display:none}
 
-/* Dark mode: the switch swaps the four screens for their light versions */
-.fo .modes { position: relative; }
-.fo .modes .lite { opacity: 0; transition: opacity .5s ease; }
-.fo .night .tile { transition: background .5s ease; }
-.fo .night.day { --tone: var(--sky); }
-.fo .day .lite { opacity: 1; }
-.fo .switch { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 12px; padding: 0; border: 0; background: none; color: var(--ink); font: 500 16px/1.4 var(--body); cursor: pointer; }
-.fo .switch i { position: relative; width: 46px; height: 26px; border-radius: 13px; background: #a1a1a6; transition: background .3s; }
-.fo .switch i::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .35s var(--ease); }
-.fo .switch[aria-checked=true] i { background: var(--ink); }
-.fo .switch[aria-checked=true] i::before { transform: translateX(20px); }
+/* Dark mode: the switch swaps the four screens for their light versions, and lights the wall behind them */
+.mode .lite{opacity:0;transition:opacity .5s ease}
+.modes .tile{transition:background-color .5s ease}
+.modes.day .tile{background:#e6e8f1}
+.day .lite{opacity:1}
+.switch{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:10px;padding:0;border:0;background:none;color:var(--ink);font:inherit;letter-spacing:inherit;cursor:pointer}
+.switch i{position:relative;width:46px;height:26px;border-radius:13px;background:#4a4954;transition:background-color .3s}
+.switch i::before{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .35s var(--out)}
+.switch[aria-checked=true] i{background:var(--violet)}
+.switch[aria-checked=true] i::before{transform:translateX(20px)}
 
-/* Two wireframes have a blue fade in the picture, left from an earlier background */
-.fo .shots img[src*="wire-"] { filter: grayscale(1); }
+/* ---------- Typography and color: the app's own typeface and colors ---------- */
+.style-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space)}
+.face{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(20px,2.4vw,44px);border-radius:6px;background:var(--wall);font-family:var(--app);letter-spacing:0}
+.face-name{font-size:clamp(120px,13vw,260px);font-weight:600;line-height:.9;letter-spacing:-.05em}
+.face h3{font-size:clamp(20px,1.6vw,28px);font-weight:600;line-height:1.2;letter-spacing:-.02em}
+.face div p{margin-top:8px;color:var(--grey);font-size:clamp(15px,1.2vw,20px);font-weight:400;line-height:1.45;overflow-wrap:anywhere}
+.palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space)}
+.palette li{display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(112px,10vw,200px);padding:clamp(14px,1.2vw,22px);border-radius:6px;background:var(--c);color:var(--t);font-size:14px;line-height:20px;letter-spacing:-.02em}
+.palette .edge{box-shadow:inset 0 0 0 1px var(--line)}
+.palette b{font-weight:500}
 
-/* ---------- Typography and color: the typeface on the left of the middle line, the colors on its right ---------- */
-.fo .style-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mid); margin-top: var(--step); padding-inline: var(--edge); }
-.fo .face { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(20px, 2.8vw, 56px); background: #f2f3f7; font-family: "Inter Tight", var(--body); }
-.fo .face-name { font-size: clamp(120px, 13vw, 280px); font-weight: 600; line-height: .8; letter-spacing: -.05em; }
-.fo .face h3 { font: 600 clamp(20px, 1.6vw, 32px)/1.2 "Inter Tight", var(--body); }
-.fo .face p:not(.face-name) { margin-top: 8px; font-size: clamp(15px, 1.2vw, 22px); line-height: 1.45; overflow-wrap: anywhere; }
-.fo .palette { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mid); }
-.fo .palette li { display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(104px, 9vw, 200px); padding: clamp(14px, 1.2vw, 24px); background: var(--c); font-size: 14px; line-height: 20px; }
-.fo .palette .on { color: #fff; }
-.fo .palette b { font-weight: 500; }
-
-.fo .links + .fine { margin-top: 24px; }
-.fo .text + .text { margin-top: 1em; }
-
-/* ---------- Motion: orange lines draw themselves the first time they are seen ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .fo .now path { stroke-dasharray: 1 2; }
-  .js .fo :is(.d-go, .now path) { stroke-dashoffset: 1.02; }
-  .js .fo .seen :is(.d-go, .now path) { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s ease .7s; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fo :is(.q, .cmp, .modes .lite, .night .tile, .switch i, .switch i::before) { transition: none !important; }
-}
+/* ---------- Violet lines draw themselves the first time they are seen ---------- */
+/* case-study.js puts .waiting on them, and takes it off when they come into view */
+:is(.d-go,.now path){transition:stroke-dashoffset 1.6s .3s ease}
+.waiting :is(.d-go,.now path){stroke-dashoffset:1.02;transition:none}
 
 /* ---------- Narrow screens ---------- */
-@media (max-width: 1080px) {
-  .fo .story { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width:1080px){
+  .story{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .story li:nth-child(2n) h3::before{right:0}
 }
-@media (max-width: 959px) {
-  .fo .flow-wide { display: none; }
-  .fo .flow-tall { display: block; }
+@media (max-width:959px){
+  .flow-wide{display:none}
+  .flow-tall{display:block}
 }
-@media (max-width: 900px) {
-  .fo .beside { margin: 0 0 32px; }
-  .fo .beside + .side { padding-top: 0; }
-  .fo .asks { position: static; }
-  .fo .shots .tile { padding: 11% 10%; }
-  .fo .shots.two .tile { padding: 9% 16%; }
+@media (max-width:900px){
+  .asks{position:static}
+  .style-row{grid-template-columns:minmax(0,1fr)}
+  .shots .tile{padding:11% 10%}
+  .shots.two .tile{padding:9% 16%}
 }
-@media (max-width: 800px) {
-  /* Swipe through the screens instead of shrinking them */
-  .fo .shots:is(*, .two, .four) { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); padding-bottom: 12px; }
-  .fo .shots li { flex: none; width: min(280px, 74vw); scroll-snap-align: start; }
-  .fo .shots:is(*, .two, .four) .tile { padding: 28px 32px; }
-  .fo .personas { grid-template-columns: minmax(0, 1fr); row-gap: 56px; }
-  .fo .personas :is(article, dl) { display: block; }
-  .fo .shots.four.reveal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 0; padding-bottom: 0; }   /* a swipe here moves the handle, so these don't scroll sideways */
-  .fo .shots.four.reveal li { width: auto; }
-  .fo .shots.four.reveal .tile { padding: 20px 18px; }
-    /* Each app becomes a stacked entry with its own labels */
-  .fo .compare :is(tbody, tr, th, td), .fo .compare { display: block; }
-  .fo .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .fo .compare tbody tr { padding-block: 20px 28px; border-top: 1px solid var(--line); }
-  .fo .compare tbody tr > * { padding: 0; border: 0; }
-  .fo .compare td { margin-top: 14px; }
-  .fo .compare td::before { content: attr(data-label); display: block; color: var(--ink); font-weight: 500; }
+@media (max-width:800px){
+  /* Swipe through the screens instead of shrinking them; they run off the window's right edge */
+  .shots{display:flex;margin-right:calc(-1*var(--edge));padding-right:var(--edge);overflow-x:auto;scroll-snap-type:x mandatory}
+  .shots li{flex:none;width:min(280px,74vw);scroll-snap-align:start}
+  .shots:is(*,.two,.four) .tile{padding:28px 32px}
+  /* A swipe here moves the handle, so these don't scroll sideways */
+  .shots.reveal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px;margin-right:0;padding-right:0;overflow:visible}
+  .reveal li{width:auto}
+  .shots.four.reveal .tile{padding:20px 18px}
+  .personas{grid-template-columns:minmax(0,1fr);row-gap:56px}
+  .personas :is(article,dl){display:block}
+  /* Each app becomes a stacked entry with its own labels */
+  .compare,.compare :is(tbody,tr,th,td){display:block}
+  .compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .compare tbody tr{padding-block:20px 28px;border-top:1px solid var(--line)}
+  .compare tbody tr>:nth-child(n){width:auto;padding:0;border:0}
+  .compare td{margin-top:14px}
+  .compare td::before{content:attr(data-label);display:block;color:var(--ink)}
+  .compare td:last-child::before{color:var(--grey)}
 }
-@media (max-width: 700px) {
-  .fo .wide .cover { aspect-ratio: 1 / 1.1; }
-  .fo .style-row { grid-template-columns: minmax(0, 1fr); }
+@media (max-width:576px){
+  .cover img{aspect-ratio:1;object-position:45% 50%}
+  .shots:not(.track) :is(h3,h4){font-size:17px}
 }
-@media (max-width: 480px) {
-  .fo .story { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .fo .story h3::before, .fo .story h3::after { content: none; }   /* stacked, so there is nothing to point at */
+@media (max-width:480px){
+  .story{grid-template-columns:minmax(0,1fr)}
+  .story li h3::before{right:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .js .cmp,.asks .q,.mode .lite,.modes .tile,.switch i,.switch i::before{transition:none}
 }

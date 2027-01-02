@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- The star sphere from the home page (stars.js), in its colours, with few enough dots to stay clear in a browser tab -->
-  <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="58" y2="0"><stop offset="0" stop-color="#2fc5f4"/><stop offset="0.25" stop-color="#3e98f5"/><stop offset="0.5" stop-color="#4e73f6"/><stop offset="0.75" stop-color="#665ef7"/><stop offset="1" stop-color="#9a6ef7"/></linearGradient>
-  <rect width="64" height="64" rx="14" fill="#0a0a0c"/>
-  <g fill="url(#g)">
-    <circle cx="32" cy="32" r="2.6"/>
-    <circle cx="41.96" cy="37.75" r="3"/><circle cx="32" cy="43.5" r="3"/><circle cx="22.04" cy="37.75" r="3"/><circle cx="22.04" cy="26.25" r="3"/><circle cx="32" cy="20.5" r="3"/><circle cx="41.96" cy="26.25" r="3"/>
-    <circle cx="55" cy="32" r="4.7"/><circle cx="51.92" cy="43.5" r="4.7"/><circle cx="43.5" cy="51.92" r="4.7"/><circle cx="32" cy="55" r="4.7"/><circle cx="20.5" cy="51.92" r="4.7"/><circle cx="12.08" cy="43.5" r="4.7"/><circle cx="9" cy="32" r="4.7"/><circle cx="12.08" cy="20.5" r="4.7"/><circle cx="20.5" cy="12.08" r="4.7"/><circle cx="32" cy="9" r="4.7"/><circle cx="43.5" cy="12.08" r="4.7"/><circle cx="51.92" cy="20.5" r="4.7"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- Sixteen pixels, from white in the top left corner to black in the bottom right, with a little space around them.
+       The grid is that of a 16px browser tab icon, so every edge is sharp there -->
+  <path fill="#ffffff" d="M2 2h3v3h-3z"/><path fill="#d5d5d5" d="M5 2h3v3h-3z"/><path fill="#aaaaaa" d="M8 2h3v3h-3z"/><path fill="#808080" d="M11 2h3v3h-3z"/>
+  <path fill="#d5d5d5" d="M2 5h3v3h-3z"/><path fill="#aaaaaa" d="M5 5h3v3h-3z"/><path fill="#808080" d="M8 5h3v3h-3z"/><path fill="#555555" d="M11 5h3v3h-3z"/>
+  <path fill="#aaaaaa" d="M2 8h3v3h-3z"/><path fill="#808080" d="M5 8h3v3h-3z"/><path fill="#555555" d="M8 8h3v3h-3z"/><path fill="#2a2a2a" d="M11 8h3v3h-3z"/>
+  <path fill="#808080" d="M2 11h3v3h-3z"/><path fill="#555555" d="M5 11h3v3h-3z"/><path fill="#2a2a2a" d="M8 11h3v3h-3z"/><path fill="#000000" d="M11 11h3v3h-3z"/>
 </svg>

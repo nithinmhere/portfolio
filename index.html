@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nithin Mohan portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a product designer and front-end developer, with a space theme. The dark opening screen shows a sky of stars behind the headline “Human-led design. AI-assisted execution.”; scrolling gathers the stars into a glowing blue and violet sphere. A card then grows into a white about section, and a list of projects on black follows, each with a large mockup that opens its case study, then contact. Also known as a designer portfolio, personal site or case study page.">
+<meta name="claude:search" content="A personal portfolio website for a product designer and front-end developer, with a space theme. The dark opening screen shows white square pixels drifting behind the headline “Human-led design. AI-assisted execution.”; scrolling gathers them into a picture, which blurs into three more, one after another: healthcare, entertainment, a fashion model and productivity. A card then grows into a white about section, and a list of projects on black follows, each with a large mockup that opens its case study, then contact. Also known as a designer portfolio, personal site or case study page.">
 <meta name="description" content="Nithin Mohan — product designer and front-end developer creating experiences with code and creativity.">
 <meta name="theme-color" content="#0a0a0c">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -36,9 +36,17 @@
 </header>
 
 <main>
-  <!-- Hero. The stars (drawn by stars.js) gather into a sphere on scroll, then .dusk fades it all to black -->
+  <!-- Hero. On scroll, white pixels (drawn by stars.js) gather into the first picture, and each picture blurs into the next. Then .dusk fades it all to black.
+       The pictures are 720 by 800. With a new first picture, also replace FIRST_SMALL in stars.js.
+       The industry on each picture is white; "on-light" makes it black and "on-both" inverts it against what is behind it. -->
   <section class="hero" aria-labelledby="title">
     <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="pictures">
+      <figure><img src="assets/images/hero/healthcare.webp" width="720" height="800" alt=""><figcaption class="on-light">Healthcare</figcaption></figure>
+      <figure><img src="assets/images/hero/entertainment.webp" width="720" height="800" alt=""><figcaption>Entertainment</figcaption></figure>
+      <figure><img src="assets/images/hero/model.webp" width="720" height="800" alt=""><figcaption class="on-both">Fashion</figcaption></figure>
+      <figure><img src="assets/images/hero/productivity.webp" width="720" height="800" alt=""><figcaption>Productivity</figcaption></figure>
+    </div>
     <div class="hero-text">
       <h1 class="blur-in" id="title">Human-led design. <br>AI-assisted execution.</h1>
     </div>

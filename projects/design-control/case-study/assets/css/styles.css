@@ -1,7 +1,7 @@
 /* ==========================================================
    The earlier case study look. Design Control itself no longer uses this file: its pages are styled by case.css.
-   The Document Control, WhatsApp, Focus, Eventzy and Pinpoint case studies (../../../../<project>/case-study) still load it,
-   so don't delete it, and check them all after a change. Eventzy's is dark.
+   The Document Control, WhatsApp and Pinpoint case studies (../../../../<project>/case-study) still load it,
+   so don't delete it, and check them all after a change.
    It adds to the portfolio's style.css (../../../../../style.css), which those pages load first: <body class="front">
    turns on its sections (.duo, .title, .side, .strip, .facts, .links, .rail, the top bar).
    ========================================================== */

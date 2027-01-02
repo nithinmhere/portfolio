@@ -5,64 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Focus case study · Nithin Mohan</title>
 <meta name="description" content="Focus case study: a mobile accountability app that helps people reach their goals through social support and goal tracking. With an interactive demo.">
+<meta name="theme-color" content="#010007">
 <link rel="icon" href="../../../favicon.ico" sizes="32x32">
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Inter Tight is the app's typeface, for the type specimen only -->
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- The home page's stylesheet gives this page its look, the Design Control case study's adds the parts the case studies share,
-     and case-study.css has what only this page needs -->
-<link rel="stylesheet" href="../../../style.css">
-<link rel="stylesheet" href="../../design-control/case-study/assets/css/styles.css">
+<!-- Instrument Serif and Inter are the page's. Inter Tight is the app's, for the type specimen and the app's parts in the drawings only -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:opsz,wght@14..32,400..500&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<!-- The Design Control case study's stylesheet has the home page's look in white; case-study.css turns it dark and adds what only this page needs -->
+<link rel="stylesheet" href="../../design-control/case-study/assets/css/case.css">
 <link rel="stylesheet" href="case-study.css">
-<!-- Tiles only wait to open when this script can run -->
-<script>document.documentElement.classList.add("js")</script>
+<script src="../../../assets/vendor/lenis/lenis.min.js" defer></script>
 <script src="case-study.js" defer></script>
 </head>
-<body class="front case fo">
+<body id="top">
 
 <!-- The arrow used on every link, as on the home page -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ne" viewBox="0 0 10 10"><path d="M.5 9.500l9-9M1.500.5h8v8"/></symbol>
-  <!-- A person, used all through the drawings. In them grey is going it alone, orange is moving forward, and red and yellow rings are the app's reminders -->
-  <symbol id="f-who" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="var(--p,#fff)"/><circle cx="20" cy="15.500" r="6.500" fill="#1d1d1f"/><path fill="#1d1d1f" d="M7 35.200C7.600 28.400 12.800 24.500 20 24.500s12.400 3.900 13 10.700A20 20 0 0 1 7 35.200z"/></symbol>
+  <!-- A person, used all through the drawings. In them grey is going it alone, violet is moving forward, and white and blue are the app -->
+  <symbol id="f-who" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><circle cx="20" cy="15.500" r="6.500" fill="#15141c"/><path fill="#15141c" d="M7 35.200C7.600 28.400 12.800 24.500 20 24.500s12.400 3.900 13 10.700A20 20 0 0 1 7 35.200z"/></symbol>
   <symbol id="f-bell" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.500a6.500 6.500 0 0 0-6.500 6.500c0 5.500-2 7.500-2 7.500h17s-2-2-2-7.500A6.500 6.500 0 0 0 12 2.500zM9.500 18.500a2.500 2.500 0 0 0 5 0z"/></symbol>
   <symbol id="f-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.500c1 6.300 3.300 9 10 10.500-6.700 1.500-9 4.200-10 10.500-1-6.300-3.300-9-10-10.500 6.700-1.500 9-4.200 10-10.500Z"/></symbol>
 </svg>
 
-<header class="topbar" id="topbar">
-  <a class="name" href="../../../index.html#focus">Back to portfolio</a>
-  <div class="slot">
-    <nav aria-label="On this page">
-      <ul>
-        <li><a href="#problem">Problem</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#flow">User flow</a></li>
-        <li><a href="#style">Style</a></li>
-        <li><a href="#screens">Screens</a></li>
-      </ul>
-    </nav>
-  </div>
-  <a class="cv" href="../demo/index.html" target="_blank" rel="noopener">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+<header class="bar">
+  <div class="crumbs"><a href="../../../index.html#focus" aria-label="Nithin Mohan, back to the portfolio">Nithin<span class="last-name">&nbsp;Mohan</span></a></div>
+  <nav aria-label="On this page">
+    <ul>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#flow">User flow</a></li>
+      <li><a href="#style">Style</a></li>
+      <li><a href="#screens">Screens</a></li>
+    </ul>
+  </nav>
+  <a class="bar-demo" href="../demo/index.html" target="_blank" rel="noopener">Interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
 </header>
 
+<!-- In running text, the phrases that matter are in <b>: they are white, the rest is grey.
+     The screens are captures of the interactive demo (../demo); the wireframes are the originals. -->
 <main>
-  <!-- Laid out like the home page: a line down the middle, headlines that end on it, text that starts one step down on its other side.
-       The screens in this page are captures of the interactive demo (../demo); the wireframes are the originals. -->
-
-  <!-- ============ Hero ============ -->
-  <section class="intro" aria-labelledby="intro-title">
-    <div class="duo">
-      <h1 class="title" id="intro-title"><span class="w"><span>Focus</span></span></h1>
-      <div class="side">
-        <p class="sub">An accountability app that helps people reach their goals through social support and goal tracking.</p>
-        <p class="links"><a class="btn solid" href="../demo/index.html" target="_blank" rel="noopener">Try the interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+  <!-- ============ Opening ============ -->
+  <section class="hero" aria-labelledby="intro-title">
+    <div class="split hero-head">
+      <h1 class="blur-in" id="intro-title">Focus</h1>
+      <div>
+        <p class="kind">Product Design <i></i> Productivity Tech</p>
+        <p class="text">An accountability app that helps people reach their goals through <b>social support</b> and <b>goal tracking</b>.</p>
+        <p class="links"><a href="../demo/index.html" target="_blank" rel="noopener">Try the interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
       </div>
     </div>
-    <!-- assets/images/focus_app_casestudy_v2.png, with its backdrop extended to both sides so the whole phone fits a wide tile -->
-    <figure class="plate wide"><div class="tile cover"><img src="images/hero-hand.webp" width="2680" height="1380" fetchpriority="high" alt="A hand holding a phone with the Focus app open. The New Community sheet shows a community called UIUX Study, with four of seven members selected and a Create button"></div></figure>
-    <dl class="facts quad">
+    <!-- assets/images/focus_app_casestudy_v2.png, with its backdrop extended to both sides so the whole phone fits a wide picture -->
+    <figure class="cover"><img src="images/hero-hand.webp" width="2680" height="1380" fetchpriority="high" alt="A hand holding a phone with the Focus app open. The New Community sheet shows a community called UIUX Study, with four of seven members selected and a Create button"></figure>
+    <dl class="facts after">
       <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
       <div><dt>Scope</dt><dd>Research, design and prototyping</dd></div>
       <div><dt>Platform</dt><dd>Mobile app, light and dark</dd></div>
@@ -72,16 +68,18 @@
 
   <!-- ============ Problem ============ -->
   <section id="problem" aria-labelledby="problem-title">
-    <div class="duo">
-      <div class="strip"><p>The problem</p></div>
-      <h2 class="title" id="problem-title">Goals are hard to keep alone.</h2>
-      <figure class="beside"><div class="tile calm draw"><svg viewBox="0 0 520 280" role="img" aria-label="Two paths from the same start. Alone, the line tangles and fades out. With friends beside it, the other line reaches a flag">
+    <div class="split">
+      <div>
+        <h2 class="blur-in" id="problem-title">Goals are hard to keep alone.</h2>
+        <figure class="far"><div class="tile draw"><svg viewBox="0 0 520 280" role="img" aria-label="Two paths from the same start. Alone, the line tangles and fades out. With friends beside it, the other line reaches a flag">
           <path class="d-pencil" d="M50 176C96 176 112 214 164 214c26 0 40-24 58-14s-6 34-20 22 12-40 34-26 2 42-14 32"/><path class="d-pencil d-dash" d="M258 216C310 236 370 214 430 226"/><g transform="translate(164 212) scale(0.95)"><use href="#f-who" x="-20" y="-20" width="40" height="40"/></g>
-          <path class="d-go" pathLength="1" d="M50 176C110 176 126 116 186 116S268 132 322 98 406 62 462 62"/><path class="d-hand" d="M462 44V14l22 9-22 9"/><g transform="translate(254 76) scale(0.85)"><use href="#f-who" x="-20" y="-20" width="40" height="40"/></g><g transform="translate(372 122) scale(0.85)"><use href="#f-who" x="-20" y="-20" width="40" height="40"/></g><g transform="translate(462 62) scale(1.1)"><use href="#f-who" x="-20" y="-20" width="40" height="40"/></g><circle class="d-ink" cx="50" cy="176" r="8"/>
+          <path class="d-go" pathLength="1" d="M50 176C110 176 126 116 186 116S268 132 322 98 406 62 462 62"/><path class="d-hand" d="M462 44V14l22 9-22 9"/><g transform="translate(254 76) scale(0.85)"><use href="#f-who" x="-20" y="-20" width="40" height="40"/></g><g transform="translate(372 122) scale(0.85)"><use href="#f-who" x="-20" y="-20" width="40" height="40"/></g><g transform="translate(462 62) scale(1.1)"><use href="#f-who" x="-20" y="-20" width="40" height="40"/></g><circle fill="#fff" cx="50" cy="176" r="8"/>
         </svg></div></figure>
-      <div class="side">
-        <p class="sub">People struggle to stay committed to their goals. Habit apps track the habit, but often miss the people who keep you going.</p>
-        <ul class="facts rows">
+      </div>
+      <div>
+        <p class="kind"><i></i> The problem</p>
+        <p class="text">People struggle to <b>stay committed to their goals</b>. Habit apps track the habit, but often miss <b>the people who keep you going</b>.</p>
+        <ul class="points lines after">
           <li><h3>The goal</h3><p>Design an app that combines goal tracking with social interaction, so people can share their goals with friends or colleagues and support each other through challenges.</p></li>
           <li><h3>Who it is for</h3><p>Young adults who are comfortable with technology, active on social media, and want tools that balance personal accountability with social motivation.</p></li>
         </ul>
@@ -91,12 +89,14 @@
 
   <!-- ============ Research: competitors, interviews, personas ============ -->
   <section id="research" aria-labelledby="market-title">
-    <div class="duo">
-      <div class="strip"><p>Competitor analysis</p></div>
-      <h2 class="title" id="market-title">Three apps, each solving one part.</h2>
-      <div class="side"><p class="sub">I compared three popular apps with similar features. Each solves one part of the problem well. None of them puts goals, progress and people at the center together.</p></div>
+    <div class="split">
+      <h2 class="blur-in" id="market-title">Three apps, each solving one part.</h2>
+      <div>
+        <p class="kind"><i></i> Competitor analysis</p>
+        <p class="text">I compared <b>three popular apps</b> with similar features. Each solves one part of the problem well. None of them puts <b>goals, progress and people</b> at the center together.</p>
+      </div>
     </div>
-    <div class="compare-box">
+    <div class="far">
       <table class="compare">
         <thead><tr><th scope="col">App</th><th scope="col">What it does well</th><th scope="col">Where it falls short</th><th scope="col">What Focus does</th></tr></thead>
         <tbody>
@@ -109,22 +109,23 @@
   </section>
 
   <section aria-labelledby="interview-title">
-    <div class="duo">
-      <div class="strip"><p>User interviews</p></div>
-      <h2 class="title" id="interview-title">What gets in the way of a goal?</h2>
-      <figure class="beside asks">
-        <div class="tile calm draw"><svg viewBox="0 0 440 374" data-at="0" role="img" aria-label="A drawing for each question: an empty goal waiting to be filled in, a goal cut into five parts, a path that misses its target, a reminder inside a progress ring, and a goal left a third of the way through">
-          <g class="q on"><circle class="d-pencil d-dash" cx="220" cy="187" r="104"/><rect x="128" y="162" width="184" height="50" rx="14" fill="#fff"/><path class="d-hand" d="M148 176v22"/></g>
-          <g class="q"><g fill="#fff"><path transform="translate(8.6 2.8)" d="M220 187L307.5 158.6A92 92 0 0 1 274.1 261.4Z"/><path transform="translate(0 9)" d="M220 187L274.1 261.4A92 92 0 0 1 165.9 261.4Z"/><path transform="translate(-8.6 2.8)" d="M220 187L165.9 261.4A92 92 0 0 1 132.5 158.6Z"/><path transform="translate(-5.3 -7.3)" d="M220 187L132.5 158.6A92 92 0 0 1 220 95Z"/></g><g class="d-dot"><path transform="translate(15.3 -21)" d="M220 187L220 95A92 92 0 0 1 307.5 158.6Z"/></g></g>
-          <g class="q"><circle cx="214" cy="212" r="92" fill="#fff"/><circle cx="214" cy="212" r="52" fill="#f2f3f7"/><circle class="d-ink" cx="214" cy="212" r="12"/><path class="d-hand" d="M44 330C104 316 146 282 146 232S150 128 214 104 316 86 350 48M328 50l22-2 1 22"/></g>
-          <g class="q"><circle class="d-track d-wide" cx="220" cy="187" r="100"/><path class="d-hand d-wide" d="M220 87A100 100 0 1 1 141.2 248.6"/><use href="#f-bell" x="184" y="151" width="72" height="72" style="color:#1d1d1f"/></g>
+    <div class="split">
+      <div>
+        <h2 class="blur-in" id="interview-title">What gets in the way of a goal?</h2>
+        <!-- Stays in view while the questions go by, and shows a drawing for the one being read -->
+        <figure class="asks far"><div class="tile draw"><svg viewBox="0 0 440 374" role="img" aria-label="A drawing for each question: an empty goal waiting to be filled in, a goal cut into five parts, a path that misses its target, a reminder inside a progress ring, and a goal left a third of the way through">
+          <g class="q on"><circle class="d-pencil d-dash" cx="220" cy="187" r="104"/><rect x="128" y="162" width="184" height="50" rx="14" fill="#fff"/><path class="d-hand on-white" d="M148 176v22"/></g>
+          <g class="q"><g fill="#fff"><path transform="translate(8.6 2.8)" d="M220 187L307.5 158.6A92 92 0 0 1 274.1 261.4Z"/><path transform="translate(0 9)" d="M220 187L274.1 261.4A92 92 0 0 1 165.9 261.4Z"/><path transform="translate(-8.6 2.8)" d="M220 187L165.9 261.4A92 92 0 0 1 132.5 158.6Z"/><path transform="translate(-5.3 -7.3)" d="M220 187L132.5 158.6A92 92 0 0 1 220 95Z"/></g><path class="d-dot" transform="translate(15.3 -21)" d="M220 187L220 95A92 92 0 0 1 307.5 158.6Z"/></g>
+          <g class="q"><circle cx="214" cy="212" r="92" fill="#fff"/><circle cx="214" cy="212" r="52" fill="#15141c"/><circle cx="214" cy="212" r="12" fill="#fff"/><path class="d-edge" d="M44 330C104 316 146 282 146 232S150 128 214 104 316 86 350 48"/><path class="d-hand" d="M44 330C104 316 146 282 146 232S150 128 214 104 316 86 350 48M328 50l22-2 1 22"/></g>
+          <g class="q"><circle class="d-track d-wide" cx="220" cy="187" r="100"/><path class="d-hand d-wide" d="M220 87A100 100 0 1 1 141.2 248.6"/><use href="#f-bell" x="184" y="151" width="72" height="72"/></g>
           <g class="q"><circle class="d-pencil d-dash" cx="220" cy="173" r="100"/><path class="d-pencil d-wide" d="M220 73A100 100 0 0 1 298.8 234.6"/><circle class="d-dot" cx="318" cy="318" r="13"/><path class="d-pencil" d="M288 332h60"/></g>
-        </svg></div>
-      </figure>
-      <div class="side">
-        <p class="sub">I spoke with friends who were learning to code, working on their fitness, or trying to move to their dream company. They all had a goal.</p>
-        <p class="say">Most of the time they got distracted, and ended up giving up.</p>
-        <ol class="questions">
+        </svg></div></figure>
+      </div>
+      <div>
+        <p class="kind"><i></i> User interviews</p>
+        <p class="text">I spoke with friends who were <b>learning to code</b>, <b>working on their fitness</b>, or trying to <b>move to their dream company</b>. They all had a goal.</p>
+        <p class="say serif">Most of the time they got distracted, and ended up giving up.</p>
+        <ol class="points lines questions">
           <li><h3>What challenges do you face when setting up your goals in the app?</h3><p>To understand the difficulties people meet during goal setup.</p></li>
           <li><h3>How easy is it for you to break down large goals into smaller, manageable tasks?</h3><p>To see if people struggle to turn goals into steps they can act on.</p></li>
           <li><h3>Do you find it difficult to stay on track with your goals? If so, what usually causes you to lose focus?</h3><p>To uncover what distracts people or makes it hard to stay consistent.</p></li>
@@ -136,16 +137,16 @@
   </section>
 
   <section aria-labelledby="persona-title">
-    <div class="duo">
-      <div class="strip"><p>User personas</p></div>
-      <h2 class="title" id="persona-title">Three people with something to finish.</h2>
+    <div class="split">
+      <h2 class="blur-in" id="persona-title">Three people with something to finish.</h2>
+      <p class="kind"><i></i> User personas</p>
     </div>
-    <div class="personas">
+    <div class="personas far">
       <article>
-        <svg class="mini" viewBox="0 0 120 84" aria-hidden="true"><g class="d-line"><rect x="36" y="18" width="48" height="34" rx="3" fill="#fff"/><path d="M27 60h66"/></g><path stroke="#ff4c1f" stroke-width="3" d="M44 30h16"/><path stroke="#c9cbd4" stroke-width="3" d="M44 39h26"/></svg>
-        <h3>The career switcher</h3>
+        <svg class="mini" viewBox="0 0 120 84" aria-hidden="true"><g class="d-line"><rect x="36" y="18" width="48" height="34" rx="3"/><path d="M27 60h66"/></g><path stroke="#a566ff" stroke-width="3" d="M44 30h16"/><path stroke="#6b6b70" stroke-width="3" d="M44 39h26"/></svg>
+        <h3 class="serif">The career switcher</h3>
         <p class="who">Associate engineer</p>
-        <dl>
+        <dl class="points">
           <div><dt>Goal</dt><dd>Land a job at a dream company by building stronger programming and systems design skills.</dd></div>
           <div><dt>Pain points</dt><dd>Demanding work hours leave little time for study, and motivation comes and goes.</dd></div>
           <div><dt>Motivation</dt><dd>Personal growth, better work-life balance, and the feeling of reaching a clear milestone.</dd></div>
@@ -153,10 +154,10 @@
         </dl>
       </article>
       <article>
-        <svg class="mini" viewBox="0 0 120 84" aria-hidden="true"><circle cx="60" cy="42" r="24" fill="#fff"/><path fill="#1d1d1f" d="M60 18a24 24 0 0 1 0 48z"/><circle class="d-line" cx="60" cy="42" r="24"/><path stroke="#ff4c1f" stroke-width="3" stroke-linecap="round" fill="none" d="M60 27v15l9 9"/></svg>
-        <h3>The shift worker</h3>
+        <svg class="mini" viewBox="0 0 120 84" aria-hidden="true"><path fill="#fff" d="M60 18a24 24 0 0 0 0 48z"/><circle class="d-line" cx="60" cy="42" r="24"/><path stroke="#a566ff" stroke-width="3" stroke-linecap="round" fill="none" d="M60 27v15l9 9"/></svg>
+        <h3 class="serif">The shift worker</h3>
         <p class="who">Staff nurse</p>
-        <dl>
+        <dl class="points">
           <div><dt>Goal</dt><dd>Follow a training and nutrition plan consistently alongside long hospital shifts.</dd></div>
           <div><dt>Pain points</dt><dd>Irregular hours, uncertainty about the right plan, and low energy after work.</dd></div>
           <div><dt>Motivation</dt><dd>Better health, more confidence, and progress that is easy to see.</dd></div>
@@ -164,10 +165,10 @@
         </dl>
       </article>
       <article>
-        <svg class="mini" viewBox="0 0 120 84" aria-hidden="true"><g class="d-line"><rect x="38" y="20" width="44" height="13" fill="#fff"/><rect x="34" y="33" width="46" height="13" fill="#ff4c1f"/><rect x="38" y="46" width="48" height="13" fill="#fff"/></g></svg>
-        <h3>The exam taker</h3>
+        <svg class="mini" viewBox="0 0 120 84" aria-hidden="true"><g class="d-line"><rect x="38" y="20" width="44" height="13"/><rect x="34" y="33" width="46" height="13" style="fill:#8400ff"/><rect x="38" y="46" width="48" height="13"/></g></svg>
+        <h3 class="serif">The exam taker</h3>
         <p class="who">Preparing for the GATE entrance exam</p>
-        <dl>
+        <dl class="points">
           <div><dt>Goal</dt><dd>Earn a top rank and a place on a master's program at an IIT.</dd></div>
           <div><dt>Pain points</dt><dd>A vast syllabus, college work to balance, and no clear sense of what to study first.</dd></div>
           <div><dt>Motivation</dt><dd>A future in research or a top job, and a love of solving hard problems.</dd></div>
@@ -179,30 +180,32 @@
 
   <!-- ============ How it works, and the flow ============ -->
   <section aria-labelledby="works-title">
-    <div class="duo">
-      <div class="strip"><p>How Focus works</p></div>
-      <h2 class="title" id="works-title">One goal, from plan to habit.</h2>
-      <div class="side"><p class="sub">Meet Raj, an IT professional with long working hours and a coding certification to pass in three months. He needs a structured plan, and a reason to stick to it.</p></div>
+    <div class="split">
+      <h2 class="blur-in" id="works-title">One goal, from plan to habit.</h2>
+      <div>
+        <p class="kind"><i></i> How Focus works</p>
+        <p class="text">Meet <b>Raj</b>, an IT professional with long working hours and a <b>coding certification to pass in three months</b>. He needs a structured plan, and a reason to stick to it.</p>
+      </div>
     </div>
-    <ol class="story">
-      <li><div class="tile calm draw"><svg viewBox="0 20 240 200" aria-hidden="true"><rect x="28" y="50" width="184" height="140" rx="16" fill="#fff"/><circle cx="56" cy="80" r="11" fill="none" stroke="#3d63f5" stroke-width="3"/><circle cx="56" cy="80" r="4" fill="#3d63f5"/><text class="d-goal" x="45" y="120">Pass coding</text><text class="d-goal" x="45" y="142">certification</text><rect x="45" y="156" width="74" height="22" rx="11" fill="#e9eeff"/><text class="d-pill" x="82" y="171">3 months</text></svg></div><h3>Set a goal</h3><p>Raj adds “Pass coding certification in 3 months.” Focus prompts him to split it up: review syntax in week one, practice algorithms in week two.</p></li>
-      <li><div class="tile calm draw"><svg viewBox="0 20 240 200" aria-hidden="true"><path fill="#3d63f5" d="M84 34h114a12 12 0 0 1 12 12v32H84a12 12 0 0 1-12-12V46a12 12 0 0 1 12-12z"/><rect x="88" y="48" width="96" height="5" fill="#fff"/><rect x="88" y="60" width="62" height="5" fill="#fff"/><rect x="30" y="92" width="158" height="116" rx="14" fill="#fff"/><use href="#f-spark" x="166" y="78" width="38" height="38" style="color:#ff4c1f"/><circle cx="54" cy="117" r="10" fill="#e9eeff"/><text class="d-pill" x="54" y="121">1</text><rect x="74" y="110" width="62" height="5" fill="#1d1d1f"/><rect x="74" y="120" width="88" height="4" fill="#d9dbe6"/><circle cx="54" cy="149" r="10" fill="#e9eeff"/><text class="d-pill" x="54" y="153">2</text><rect x="74" y="142" width="78" height="5" fill="#1d1d1f"/><rect x="74" y="152" width="64" height="4" fill="#d9dbe6"/><circle cx="54" cy="181" r="10" fill="#e9eeff"/><text class="d-pill" x="54" y="185">3</text><rect x="74" y="174" width="52" height="5" fill="#1d1d1f"/><rect x="74" y="184" width="82" height="4" fill="#d9dbe6"/></svg></div><h3>Ask AI</h3><p>Unsure where to begin with algorithms, he asks. The AI answers with a step-by-step guide and resources, and he can follow up whenever he gets stuck.</p></li>
-      <li><div class="tile calm draw"><svg viewBox="0 20 240 200" aria-hidden="true"><path class="d-track" d="M120 120L58 76M120 120l62-44M120 120v64"/><path class="d-go" pathLength="1" d="M182 76L120 120"/><circle cx="120" cy="120" r="30" fill="#fff"/><circle cx="120" cy="120" r="16" fill="none" stroke="#3d63f5" stroke-width="4"/><circle cx="120" cy="120" r="5" fill="#3d63f5"/><g transform="translate(56 74) scale(1.05)"><use href="#f-who" x="-20" y="-20" width="40" height="40"/></g><g transform="translate(184 74) scale(1.05)"><use href="#f-who" x="-20" y="-20" width="40" height="40"/></g><g transform="translate(120 186) scale(1.05)"><use href="#f-who" x="-20" y="-20" width="40" height="40"/></g></svg></div><h3>Bring in friends</h3><p>He shares the goal with friends. They challenge each other to finish weekly tasks, and Focus checks in when someone falls behind.</p></li>
-      <li><div class="tile calm draw"><svg viewBox="0 20 240 200" aria-hidden="true"><rect x="40" y="46" width="160" height="148" rx="14" fill="#fff"/><path fill="#1d1d1f" d="M54 46h132a14 14 0 0 1 14 14v24H40V60a14 14 0 0 1 14-14z"/><text class="d-day" x="120" y="72">Monday</text><circle class="d-dot" cx="66" cy="116" r="12"/><path class="d-ok" d="M61.2 116.6l3.6 3.8 6.6-7.9"/><circle class="d-dot" cx="102" cy="116" r="12"/><path class="d-ok" d="M97.2 116.6l3.6 3.8 6.6-7.9"/><circle class="d-dot" cx="138" cy="116" r="12"/><path class="d-ok" d="M133.2 116.6l3.6 3.8 6.6-7.9"/><circle cx="174" cy="116" r="11" fill="none" stroke="#c3c8dc" stroke-width="2"/><path stroke="#e9eeff" stroke-width="10" d="M56 160h128"/><path class="d-go" style="stroke-width:10;stroke-linecap:butt" pathLength="1" d="M56 160h96"/><circle cx="200" cy="48" r="21" fill="#fff"/><use href="#f-bell" x="187" y="35" width="26" height="26" style="color:#ff4c1f"/></svg></div><h3>Stay on track</h3><p>Every Monday a reminder asks him to review the week. Progress on each task keeps him moving, even through busy ones.</p></li>
+    <ol class="points track story far">
+      <li><div class="tile draw"><svg viewBox="0 20 240 200" aria-hidden="true"><rect x="28" y="50" width="184" height="140" rx="16" fill="#fff"/><circle cx="56" cy="80" r="11" fill="none" stroke="#3d63f5" stroke-width="3"/><circle cx="56" cy="80" r="4" fill="#3d63f5"/><text class="d-goal" x="45" y="120">Pass coding</text><text class="d-goal" x="45" y="142">certification</text><rect x="45" y="156" width="74" height="22" rx="11" fill="#e9eeff"/><text class="d-pill" x="82" y="171">3 months</text></svg></div><h3>Set a goal</h3><p>Raj adds “Pass coding certification in 3 months.” Focus prompts him to split it up: review syntax in week one, practice algorithms in week two.</p></li>
+      <li><div class="tile draw"><svg viewBox="0 20 240 200" aria-hidden="true"><path fill="#3d63f5" d="M84 34h114a12 12 0 0 1 12 12v32H84a12 12 0 0 1-12-12V46a12 12 0 0 1 12-12z"/><rect x="88" y="48" width="96" height="5" fill="#fff"/><rect x="88" y="60" width="62" height="5" fill="#fff"/><rect x="30" y="92" width="158" height="116" rx="14" fill="#fff"/><use href="#f-spark" x="169" y="75" width="38" height="38" style="color:#a566ff"/><circle cx="54" cy="117" r="10" fill="#e9eeff"/><text class="d-pill" x="54" y="121">1</text><rect x="74" y="110" width="62" height="5" fill="#12131a"/><rect x="74" y="120" width="88" height="4" fill="#d9dbe6"/><circle cx="54" cy="149" r="10" fill="#e9eeff"/><text class="d-pill" x="54" y="153">2</text><rect x="74" y="142" width="78" height="5" fill="#12131a"/><rect x="74" y="152" width="64" height="4" fill="#d9dbe6"/><circle cx="54" cy="181" r="10" fill="#e9eeff"/><text class="d-pill" x="54" y="185">3</text><rect x="74" y="174" width="52" height="5" fill="#12131a"/><rect x="74" y="184" width="82" height="4" fill="#d9dbe6"/></svg></div><h3>Ask AI</h3><p>Unsure where to begin with algorithms, he asks. The AI answers with a step-by-step guide and resources, and he can follow up whenever he gets stuck.</p></li>
+      <li><div class="tile draw"><svg viewBox="0 20 240 200" aria-hidden="true"><path class="d-track" d="M120 120L58 76M120 120l62-44M120 120v64"/><path class="d-go" pathLength="1" d="M182 76L120 120"/><circle cx="120" cy="120" r="30" fill="#fff"/><circle cx="120" cy="120" r="16" fill="none" stroke="#3d63f5" stroke-width="4"/><circle cx="120" cy="120" r="5" fill="#3d63f5"/><g transform="translate(56 74) scale(1.05)"><use href="#f-who" x="-20" y="-20" width="40" height="40"/></g><g transform="translate(184 74) scale(1.05)"><use href="#f-who" x="-20" y="-20" width="40" height="40"/></g><g transform="translate(120 186) scale(1.05)"><use href="#f-who" x="-20" y="-20" width="40" height="40"/></g></svg></div><h3>Bring in friends</h3><p>He shares the goal with friends. They challenge each other to finish weekly tasks, and Focus checks in when someone falls behind.</p></li>
+      <li><div class="tile draw"><svg viewBox="0 20 240 200" aria-hidden="true"><rect x="40" y="46" width="160" height="148" rx="14" fill="#fff"/><path fill="#3d63f5" d="M54 46h132a14 14 0 0 1 14 14v24H40V60a14 14 0 0 1 14-14z"/><text class="d-day" x="120" y="72">Monday</text><circle class="d-dot" cx="66" cy="116" r="12"/><path class="d-ok" d="M61.2 116.6l3.6 3.8 6.6-7.9"/><circle class="d-dot" cx="102" cy="116" r="12"/><path class="d-ok" d="M97.2 116.6l3.6 3.8 6.6-7.9"/><circle class="d-dot" cx="138" cy="116" r="12"/><path class="d-ok" d="M133.2 116.6l3.6 3.8 6.6-7.9"/><circle cx="174" cy="116" r="11" fill="none" stroke="#c3c8dc" stroke-width="2"/><path stroke="#e9eeff" stroke-width="10" d="M56 160h128"/><path class="d-go on-white" style="stroke-width:10;stroke-linecap:butt" pathLength="1" d="M56 160h96"/><circle cx="200" cy="48" r="21" fill="#15141c"/><use href="#f-bell" x="187" y="35" width="26" height="26" style="color:#a566ff"/></svg></div><h3>Stay on track</h3><p>Every Monday a reminder asks him to review the week. Progress on each task keeps him moving, even through busy ones.</p></li>
     </ol>
   </section>
 
   <section id="flow" aria-labelledby="flow-title">
-    <div class="duo">
-      <div class="strip"><p>Major user flow</p></div>
-      <h2 class="title" id="flow-title">From first launch to an announced goal.</h2>
-      <div class="side">
-        <p class="sub">Ask AI sits beside the challenge form as an optional step. People who know their plan can announce straight away, and people who don't can get help without losing their place.</p>
+    <div class="split">
+      <h2 class="blur-in" id="flow-title">From first launch to an announced goal.</h2>
+      <div>
+        <p class="kind"><i></i> Major user flow</p>
+        <p class="text"><b>Ask AI</b> sits beside the challenge form as an <b>optional step</b>. People who know their plan can announce straight away, and people who don't can get help <b>without losing their place</b>.</p>
         <ul class="legend"><li>Main path</li><li class="now">Optional help</li></ul>
       </div>
     </div>
     <!-- Same flow twice: across on wide screens, down on narrow ones. CSS shows one. -->
-    <div class="flow-box">
+    <div class="flow-box far">
       <svg class="flow flow-wide" viewBox="0 0 1100 170" role="img" aria-label="User flow. Splash screen, onboarding, then log in or sign up, then home. From home: create a community, add members, tap New challenge and fill in the challenge form. From the form, announce directly, or ask AI first and then announce.">
         <g>
           <path d="M8 60H1090"/><path d="M210 60V96Q210 110 224 110H306Q320 110 320 96V60"/>
@@ -224,59 +227,65 @@
 
   <!-- ============ Wireframes ============ -->
   <section aria-labelledby="wire-title">
-    <div class="duo">
-      <div class="strip"><p>Wireframes</p></div>
-      <h2 class="title" id="wire-title">Structure first, in grayscale.</h2>
-      <div class="side"><p class="sub">I worked out structure and hierarchy before any color. These four screens carry the core loop: find your community, create one, set a goal, and get help with it.</p><p class="fine hint">Drag across any screen to see where it ended up.</p></div>
+    <div class="split">
+      <h2 class="blur-in" id="wire-title">Structure first, in grayscale.</h2>
+      <div>
+        <p class="kind"><i></i> Wireframes</p>
+        <p class="text">I worked out <b>structure and hierarchy</b> before any color. These four screens carry the <b>core loop</b>: find your community, create one, set a goal, and get help with it.</p>
+        <p class="fine hint">Drag across any screen to see where it ended up.</p>
+      </div>
     </div>
-    <ul class="shots calm four reveal">
-        <li><div class="tile"><div class="cmp"><img src="images/wire-home.webp" width="377" height="794" loading="lazy" alt="Home wireframe: a list of communities with member avatars, an add button and Community and AI Chats tabs"><img class="after" src="images/home.webp" width="830" height="1748" loading="lazy" alt=""><input type="range" min="0" max="100" value="64" aria-label="Home: slide between the final screen and the wireframe"><i aria-hidden="true"></i></div></div><h4>Home</h4></li>
-        <li><div class="tile"><div class="cmp"><img src="images/wire-community.webp" width="377" height="794" loading="lazy" alt="New Community wireframe: a sheet with name, description, member search and a Create button"><img class="after" src="images/new-community.webp" width="830" height="1748" loading="lazy" alt=""><input type="range" min="0" max="100" value="64" aria-label="New community: slide between the final screen and the wireframe"><i aria-hidden="true"></i></div></div><h4>New community</h4></li>
-        <li><div class="tile"><div class="cmp"><img src="images/wire-goal.webp" width="377" height="794" loading="lazy" alt="Goal form wireframe: goal name, two checkpoints, a voice note and an Announce button"><img class="after" src="images/announce.webp" width="830" height="1748" loading="lazy" alt=""><input type="range" min="0" max="100" value="64" aria-label="Goal form: slide between the final screen and the wireframe"><i aria-hidden="true"></i></div></div><h4>Goal form</h4></li>
-        <li><div class="tile"><div class="cmp"><img src="images/wire-ai.webp" width="377" height="794" loading="lazy" alt="AI chat wireframe: a question about learning Python, answered with a card of weekly checkpoints"><img class="after" src="images/ask-ai.webp" width="830" height="1748" loading="lazy" alt=""><input type="range" min="0" max="100" value="64" aria-label="AI chat: slide between the final screen and the wireframe"><i aria-hidden="true"></i></div></div><h4>AI chat</h4></li>
-      </ul>
+    <ul class="shots four reveal far">
+      <li><div class="tile"><div class="cmp"><img src="images/wire-home.webp" width="377" height="794" loading="lazy" alt="Home wireframe: a list of communities with member avatars, an add button and Community and AI Chats tabs"><img class="final" src="images/home.webp" width="830" height="1748" loading="lazy" alt=""><input type="range" min="0" max="100" value="64" aria-label="Home: slide between the final screen and the wireframe"><i aria-hidden="true"></i></div></div><h3>Home</h3></li>
+      <li><div class="tile"><div class="cmp"><img src="images/wire-community.webp" width="377" height="794" loading="lazy" alt="New Community wireframe: a sheet with name, description, member search and a Create button"><img class="final" src="images/new-community.webp" width="830" height="1748" loading="lazy" alt=""><input type="range" min="0" max="100" value="64" aria-label="New community: slide between the final screen and the wireframe"><i aria-hidden="true"></i></div></div><h3>New community</h3></li>
+      <li><div class="tile"><div class="cmp"><img src="images/wire-goal.webp" width="377" height="794" loading="lazy" alt="Goal form wireframe: goal name, two checkpoints, a voice note and an Announce button"><img class="final" src="images/announce.webp" width="830" height="1748" loading="lazy" alt=""><input type="range" min="0" max="100" value="64" aria-label="Goal form: slide between the final screen and the wireframe"><i aria-hidden="true"></i></div></div><h3>Goal form</h3></li>
+      <li><div class="tile"><div class="cmp"><img src="images/wire-ai.webp" width="377" height="794" loading="lazy" alt="AI chat wireframe: a question about learning Python, answered with a card of weekly checkpoints"><img class="final" src="images/ask-ai.webp" width="830" height="1748" loading="lazy" alt=""><input type="range" min="0" max="100" value="64" aria-label="AI chat: slide between the final screen and the wireframe"><i aria-hidden="true"></i></div></div><h3>AI chat</h3></li>
+    </ul>
   </section>
 
   <!-- ============ Typography and color: the values the demo uses ============ -->
   <section id="style" aria-labelledby="style-title">
-    <div class="duo">
-      <div class="strip"><p>Typography and color</p></div>
-      <h2 class="title" id="style-title">One typeface, one blue.</h2>
-      <div class="side"><p class="sub">Blue marks the main action on every screen. Red and yellow are kept for the people who are falling behind.</p></div>
+    <div class="split">
+      <h2 class="blur-in" id="style-title">One typeface, one blue.</h2>
+      <div>
+        <p class="kind"><i></i> Typography and color</p>
+        <p class="text"><b>Blue</b> marks the main action on every screen. <b>Red and yellow</b> are kept for the people who are falling behind.</p>
+      </div>
     </div>
-    <div class="style-row">
+    <div class="style-row far">
       <div class="face">
         <p class="face-name" aria-hidden="true">Aa</p>
         <div><h3>Inter Tight</h3><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p></div>
       </div>
       <ul class="palette">
-        <li style="--c:#3d63f5" class="on"><b>Action</b><span>#3D63F5</span></li>
-        <li style="--c:#cad5ff"><b>Brand tint</b><span>#CAD5FF</span></li>
-        <li style="--c:#12131a" class="on"><b>Ink</b><span>#12131A</span></li>
-        <li style="--c:#f4f5fa"><b>Background</b><span>#F4F5FA</span></li>
-        <li style="--c:#f7c600"><b>Due soon</b><span>#F7C600</span></li>
-        <li style="--c:#ff3b30"><b>Overdue</b><span>#FF3B30</span></li>
+        <li style="--c:#3d63f5;--t:#fff"><b>Action</b><span>#3D63F5</span></li>
+        <li style="--c:#cad5ff;--t:#12131a"><b>Brand tint</b><span>#CAD5FF</span></li>
+        <li style="--c:#12131a;--t:#fff" class="edge"><b>Ink</b><span>#12131A</span></li>
+        <li style="--c:#f4f5fa;--t:#12131a"><b>Background</b><span>#F4F5FA</span></li>
+        <li style="--c:#f7c600;--t:#12131a"><b>Due soon</b><span>#F7C600</span></li>
+        <li style="--c:#ff3b30;--t:#12131a"><b>Overdue</b><span>#FF3B30</span></li>
       </ul>
     </div>
   </section>
 
   <!-- ============ Final design ============ -->
   <section id="screens" aria-labelledby="final-title">
-    <div class="duo">
-      <div class="strip"><p>Final design</p></div>
-      <h2 class="title" id="final-title">The people come first.</h2>
-      <div class="side">
-        <p class="sub">Every screen here is from the working demo, so you can try each one yourself.</p>
-        <p class="links"><a class="btn outline" href="../demo/index.html" target="_blank" rel="noopener">Open the demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+    <div class="split">
+      <h2 class="blur-in" id="final-title">The people come first.</h2>
+      <div>
+        <p class="kind"><i></i> Final design</p>
+        <p class="text">Every screen here is from the <b>working demo</b>, so you can try each one yourself.</p>
+        <p class="links"><a href="../demo/index.html" target="_blank" rel="noopener">Open the demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
       </div>
     </div>
+    <div class="far">
 
     <article class="decision">
-      <div class="duo">
-        <h3 class="title small">Three ideas in three screens</h3>
-        <p class="side text">Onboarding introduces what the app is for: announce a goal, ask AI, and get reminders. Skip is always there.</p>
+      <div class="split">
+        <h3>Three ideas in three screens</h3>
+        <p class="text">Onboarding introduces what the app is for: <b>announce a goal</b>, <b>ask AI</b>, and <b>get reminders</b>. Skip is always there.</p>
       </div>
-      <ol class="shots calm ">
+      <ol class="shots after">
         <li><div class="tile"><img src="images/onboarding-announce.webp" width="830" height="1748" loading="lazy" alt="Onboarding screen one, Announce: share your goals with your community, with a megaphone illustration"></div><h4>Announce</h4></li>
         <li><div class="tile"><img src="images/onboarding-ai.webp" width="830" height="1748" loading="lazy" alt="Onboarding screen two, Ask AI, with a friendly robot illustration"></div><h4>Ask AI</h4></li>
         <li><div class="tile"><img src="images/onboarding-reminders.webp" width="830" height="1748" loading="lazy" alt="Onboarding screen three, Reminders: get reminders on your community to stay on track, with a calendar illustration"></div><h4>Reminders</h4></li>
@@ -284,11 +293,11 @@
     </article>
 
     <article class="decision">
-      <div class="duo">
-        <h3 class="title small">One thing per screen</h3>
-        <p class="side text">New users enter their details, confirm a six-digit code, and they are in. Google, Facebook, X and Apple offer a shortcut.</p>
+      <div class="split">
+        <h3>One thing per screen</h3>
+        <p class="text">New users enter their details, confirm a <b>six-digit code</b>, and they are in. Google, Facebook, X and Apple offer a <b>shortcut</b>.</p>
       </div>
-      <ul class="shots calm ">
+      <ul class="shots after">
         <li><div class="tile"><img src="images/signup.webp" width="830" height="1748" loading="lazy" alt="Sign up screen with name, email and password fields, and four social sign-up buttons"></div><h4>Sign up</h4></li>
         <li><div class="tile"><img src="images/signup-otp.webp" width="830" height="1748" loading="lazy" alt="Check your email screen asking for a six-digit code"></div><h4>Confirm the code</h4></li>
         <li><div class="tile"><img src="images/login.webp" width="830" height="1748" loading="lazy" alt="Log in screen with email and password fields"></div><h4>Log in</h4></li>
@@ -296,15 +305,15 @@
     </article>
 
     <article class="decision">
-      <div class="duo">
-        <h3 class="title small">The group is the first thing you see</h3>
-        <p class="side text">Home opens with whoever needs a reminder, then lists every community with the people in it.</p>
+      <div class="split">
+        <h3>The group is the first thing you see</h3>
+        <p class="text">Home opens with <b>whoever needs a reminder</b>, then lists every community with the people in it.</p>
       </div>
-      <ul class="shots calm two">
+      <ul class="shots two after">
         <li><div class="tile"><img src="images/home.webp" width="830" height="1748" loading="lazy" alt="Home screen: five people under Needs a reminder, with red rings for overdue and yellow for due soon, above a list of communities"></div><h4>Home</h4></li>
         <li><div class="tile"><img src="images/new-community.webp" width="830" height="1748" loading="lazy" alt="New Community sheet for Marathon Crew, with three members picked and a Create button"></div><h4>New community</h4></li>
       </ul>
-      <ul class="facts quad three">
+      <ul class="points cols ruled after">
         <li><h4>Reminders on faces</h4><p>Red and yellow rings show who is overdue or due soon, without opening the chat.</p></li>
         <li><h4>One clear action</h4><p>The plus button floats beside the tabs and opens the community form.</p></li>
         <li><h4>A form in one sheet</h4><p>Name, description and members fit in a single step.</p></li>
@@ -312,11 +321,11 @@
     </article>
 
     <article class="decision">
-      <div class="duo">
-        <h3 class="title small">Goals live in the conversation</h3>
-        <p class="side text">Everyday chat and commitments share one place, so a goal is always announced to people who will notice.</p>
+      <div class="split">
+        <h3>Goals live in the conversation</h3>
+        <p class="text">Everyday chat and commitments share <b>one place</b>, so a goal is always announced to <b>people who will notice</b>.</p>
       </div>
-      <ol class="shots calm path">
+      <ol class="points shots track after">
         <li><div class="tile"><img src="images/chat.webp" width="830" height="1748" loading="lazy" alt="UIUX Study community chat, with a New button beside the message box"></div><h4>Tap New</h4><p>Announcing a goal is as close as sending a message.</p></li>
         <li><div class="tile"><img src="images/announce.webp" width="830" height="1748" loading="lazy" alt="New goal form: UI Study, with Color Theory and Typography checkpoints at five days each, an Ask AI button and Announce"></div><h4>Set checkpoints</h4><p>Each step gets its own number of days or weeks. A voice note can explain the goal in your own voice.</p></li>
         <li><div class="tile"><img src="images/announced.webp" width="830" height="1748" loading="lazy" alt="The community chat with the UI Study goal announced as a card, and a member replying: Love this. I'll check in with you after Color Theory"></div><h4>Announce it</h4><p>The goal lands in the chat as a card, with progress the whole group can follow.</p></li>
@@ -324,51 +333,56 @@
     </article>
 
     <article class="decision">
-      <div class="duo">
-        <h3 class="title small">A plan, not a wall of text</h3>
-        <div class="side">
-          <p class="text">Big goals are hard to start. Describe one, and Ask AI breaks it into checkpoints, offers tailored advice and suggests resources.</p>
-          <p class="text">One tap exports the plan to the community, ready to be announced.</p>
+      <div class="split">
+        <h3>A plan, not a wall of text</h3>
+        <div>
+          <p class="text">Big goals are hard to start. Describe one, and Ask AI <b>breaks it into checkpoints</b>, offers tailored advice and suggests resources.</p>
+          <p class="text"><b>One tap</b> exports the plan to the community, ready to be announced.</p>
         </div>
       </div>
-      <ol class="shots calm two path">
+      <ol class="points shots two track after">
         <li><div class="tile"><img src="images/ask-ai.webp" width="830" height="1748" loading="lazy" alt="AI chat: asked how to learn UI/UX design in three months, the assistant replies with five checkpoints and an Export this to Community button"></div><h4>Ask AI</h4></li>
         <li><div class="tile"><img src="images/exported.webp" width="830" height="1748" loading="lazy" alt="The goal form filled in with the five checkpoints from the AI plan, ready to announce"></div><h4>Export the plan</h4></li>
       </ol>
     </article>
 
     <article class="decision">
-      <div class="duo">
-        <h3 class="title small">The same app after dark</h3>
-        <div class="side">
-          <p class="text">The same layouts on near-black surfaces. Brand blue still marks every main action.</p>
+      <div class="split">
+        <h3>The same app after dark</h3>
+        <div>
+          <p class="text">The same layouts on <b>near-black surfaces</b>. Brand blue still marks every main action.</p>
           <button type="button" class="switch" role="switch" aria-checked="true" aria-controls="modes"><i aria-hidden="true"></i>Dark mode</button>
         </div>
       </div>
-      <ul class="shots night four" id="modes">
-        <li><div class="tile"><div class="modes"><img src="images/dark-home.webp" width="830" height="1748" loading="lazy" alt="Home screen in dark mode"><img class="lite" src="images/home.webp" width="830" height="1748" loading="lazy" alt=""></div></div><h4>Home</h4></li>
-        <li><div class="tile"><div class="modes"><img src="images/dark-community.webp" width="830" height="1748" loading="lazy" alt="New Community sheet in dark mode"><img class="lite" src="images/new-community.webp" width="830" height="1748" loading="lazy" alt=""></div></div><h4>New community</h4></li>
-        <li><div class="tile"><div class="modes"><img src="images/dark-goal.webp" width="830" height="1748" loading="lazy" alt="New goal form in dark mode"><img class="lite" src="images/announce.webp" width="830" height="1748" loading="lazy" alt=""></div></div><h4>New goal</h4></li>
-        <li><div class="tile"><div class="modes"><img src="images/dark-ai.webp" width="830" height="1748" loading="lazy" alt="AI chat in dark mode, with a goal broken into five checkpoints"><img class="lite" src="images/ask-ai.webp" width="830" height="1748" loading="lazy" alt=""></div></div><h4>Ask AI</h4></li>
+      <ul class="shots four modes after" id="modes">
+        <li><div class="tile"><div class="mode"><img src="images/dark-home.webp" width="830" height="1748" loading="lazy" alt="Home screen in dark mode"><img class="lite" src="images/home.webp" width="830" height="1748" loading="lazy" alt=""></div></div><h4>Home</h4></li>
+        <li><div class="tile"><div class="mode"><img src="images/dark-community.webp" width="830" height="1748" loading="lazy" alt="New Community sheet in dark mode"><img class="lite" src="images/new-community.webp" width="830" height="1748" loading="lazy" alt=""></div></div><h4>New community</h4></li>
+        <li><div class="tile"><div class="mode"><img src="images/dark-goal.webp" width="830" height="1748" loading="lazy" alt="New goal form in dark mode"><img class="lite" src="images/announce.webp" width="830" height="1748" loading="lazy" alt=""></div></div><h4>New goal</h4></li>
+        <li><div class="tile"><div class="mode"><img src="images/dark-ai.webp" width="830" height="1748" loading="lazy" alt="AI chat in dark mode, with a goal broken into five checkpoints"><img class="lite" src="images/ask-ai.webp" width="830" height="1748" loading="lazy" alt=""></div></div><h4>Ask AI</h4></li>
       </ul>
     </article>
+
+    </div>
   </section>
 
-  <!-- ============ Closing ============ -->
-  <section class="duo" aria-labelledby="outro-title">
-    <h2 class="title" id="outro-title">Announce a goal<br>of your own.</h2>
-    <div class="side">
-      <p class="sub">Create a community, ask AI for a plan, and see who answers.</p>
-      <p class="links"><a class="btn solid" href="../demo/index.html" target="_blank" rel="noopener">Try the interactive demo<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
-        <a class="btn outline" href="../../../index.html#work">See more work<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
-      <p class="fine">The demo is a prototype with sample people and data. AI answers and voice notes are simulated.</p>
+  <!-- ============ Closing, laid out like the home page's contact section ============ -->
+  <section class="end" aria-labelledby="outro-title">
+    <div class="split">
+      <h2 class="blur-in" id="outro-title">Announce a goal<br>of your own.</h2>
+      <div class="reach">
+        <p class="text">Create a community, ask AI for a plan, and see who answers.</p>
+        <a class="big" href="../demo/index.html" target="_blank" rel="noopener">Try the interactive demo</a>
+        <p class="fine">The demo is a prototype with sample people and data. AI answers and voice notes are simulated.</p>
+        <p class="links"><a href="../../../index.html#work">See more work<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="duo">
+<footer class="foot">
   <span>© 2027 Nithin Mohan</span>
   <span>Human-led design. AI-assisted execution.</span>
+  <a href="#top">Back to top</a>
 </footer>
 
 </body>
