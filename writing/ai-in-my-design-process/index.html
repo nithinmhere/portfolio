@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How AI changed the way I design · Nithin Mohan</title>
 <meta name="description" content="How Nithin Mohan moved from a manual design workflow to a human-led, AI-assisted one: what AI handles, and what stays with the designer.">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:opsz,wght@14..32,400..500&display=swap" rel="stylesheet">
-<!-- The Design Control case study's stylesheet has the home page's look in white; article.css adds the sky, the black part and what only this page needs -->
+<!-- The Design Control case study's stylesheet has the home page's look in white; article.css adds the black part, the sky and what only this page needs -->
 <link rel="stylesheet" href="../../projects/design-control/case-study/assets/css/case.css">
 <link rel="stylesheet" href="article.css">
 <script src="../../assets/vendor/lenis/lenis.min.js" defer></script>
+<!-- blocking="render": the finished opening must not flash before opening.js clears it for the first draft -->
+<script src="opening.js" defer blocking="render"></script>
 <script src="article.js" defer></script>
 </head>
 <body id="top">
@@ -31,7 +33,6 @@
     <g id="a-photo" clip-path="url(#a-pic)"><image href="../../assets/images/hero/entertainment.webp" x="10" y="2" width="130" height="144.400"/></g>
     <g id="a-fan"><path d="M0 110C80 110 70 35 150 35H250C330 35 320 110 400 110"/><path d="M0 110C80 110 70 72 150 72H250C330 72 320 110 400 110"/><path d="M0 110C80 110 70 110 150 110H250C330 110 320 110 400 110"/><path d="M0 110C80 110 70 148 150 148H250C330 148 320 110 400 110"/><path d="M0 110C80 110 70 185 150 185H250C330 185 320 110 400 110"/></g>
   </defs>
-  <!-- article.js reads these paths too: they are what the pixels of the opening gather into -->
   <symbol id="a-sketch" viewBox="0 0 150 236"><g class="d-pencil">
     <path fill="#fff" d="M14 3C52 1 101 4 137 2c8 0 11 4 11 11 1 70-2 140 0 209 0 8-4 12-11 12C98 235 51 232 13 234c-8 0-11-4-11-11C1 152 4 84 2 13 2 6 6 3 14 3z"/>
     <path d="M10 12c42 2 86-2 130 0-2 39 1 78-1 118-43-2-85 2-128 0 2-40-2-79-1-118zM11 13c41 37 86 79 127 116M139 12C96 50 54 92 12 129"/>
@@ -49,11 +50,11 @@
     <text class="d-serif" x="10" y="153">Folds of light</text><text class="d-small" x="11" y="169">Exhibition, until 30 June</text><rect x="11" y="196" width="128" height="28" rx="4" fill="#010007"/><text class="d-btn" x="75" y="213">Book a visit</text></symbol>
 </svg>
 
-<!-- The pixel sky, drawn by article.js. It stands still behind the page and shows in the opening and at the end -->
+<!-- The pixel sky, drawn by article.js. It stands still behind the page and shows at the end -->
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <!-- It changes colour with what is behind it (data-tone, see article.js), as on the home page -->
-<header class="bar" data-tone="sky">
+<header class="bar" data-tone="light">
   <div class="crumbs"><a href="../../index.html#process" aria-label="Nithin Mohan, back to the portfolio">Nithin<span class="last-name">&nbsp;Mohan</span></a></div>
   <nav aria-label="On this page">
     <ul>
@@ -69,24 +70,15 @@
 
 <!-- In running text, the phrases that matter are in <b>: they are black on white and white on black, the rest is grey -->
 <main>
-  <!-- ============ Opening: the home page's hero. On scroll the pixels gather into the sketch, and each picture blurs into the next ============ -->
+  <!-- ============ Opening: white, one screen. This is the finished version. opening.js plays how it was made, once per browser: an AI drafts it,
+       Nithin directs it, and these same elements end up where they are here. Without the script, or with reduced motion, it just shows. ============ -->
   <section class="opening" aria-labelledby="intro-title">
-    <div class="opening-pin">
-      <div class="opening-text">
-        <h1 class="blur-in" id="intro-title">How AI changed <br>the way I design</h1>
-        <p>From manual execution to AI-driven product design</p>
-      </div>
-      <!-- The pictures are 225 by 250, and the pixels are a grid of 90 by 100 over the first one. The screen stands on the right edge -->
-      <div class="pictures"><div class="frame">
-        <figure><svg viewBox="0 0 225 250" role="img" aria-label="An app screen as a rough pencil sketch"><use href="#a-sketch" x="75" y="14" width="150" height="236"/></svg><figcaption>Creating wireframes with AI</figcaption></figure>
-        <figure><svg viewBox="0 0 225 250" role="img" aria-label="Three plain wireframes of the same screen, each with a different layout"><use href="#a-draft-c" x="0" y="61" width="120" height="188.800"/><rect class="d-back" opacity=".62" x="0" y="61" width="120" height="188.800" rx="8"/><use href="#a-draft-b" x="36" y="37" width="135" height="212.400"/><rect class="d-back" opacity=".34" x="36" y="37" width="135" height="212.400" rx="9"/><use href="#a-draft" x="75" y="14" width="150" height="236"/></svg><figcaption>Creating variants with AI</figcaption></figure>
-        <figure><svg viewBox="0 0 225 250" role="img" aria-label="The same screen finished, with a picture, a headline and a button. A pointer labelled Nithin has its headline selected"><use href="#a-done" x="75" y="14" width="150" height="236"/>
-          <g transform="translate(75 14)"><path class="d-frame" d="M5 135h103v40H5z"/><path class="d-knob" d="M3 133h4v4H3zM106 133h4v4h-4zM3 173h4v4H3zM106 173h4v4h-4z"/><use class="d-cursor" href="#a-cursor" x="107" y="174"/><rect x="119" y="186" width="36" height="14" rx="2" fill="#8400ff"/><text class="d-tag" x="137" y="195.700">Nithin</text></g></svg><figcaption>Evaluating and optimizing</figcaption></figure>
-      </div></div>
-    </div>
+    <h1 id="intro-title"><span class="ln"><span>How AI changed</span></span> <span class="ln"><span>the way I design</span></span></h1>
+    <div class="photo"><span class="frame"><img src="../../assets/images/about-silk.webp" width="1200" height="1600" alt="Abstract render of folds of orange, pink and violet silk" fetchpriority="high" decoding="async"></span></div>
+    <div class="bio"><p>From manual execution to AI-driven product design</p></div>
   </section>
 
-  <!-- ============ White: a card that grows into the page, as About does on the home page ============ -->
+  <!-- ============ White ============ -->
   <div class="paper">
     <section aria-labelledby="lead-title">
       <div class="split">
@@ -256,7 +248,7 @@
     </section>
   </div>
 
-  <!-- ============ The sky again, with the last words where the first ones were ============ -->
+  <!-- ============ The pixel sky, with the last words ============ -->
   <div class="closing">
     <div class="closing-text">
       <p class="blur-in">AI helps me create faster.</p>

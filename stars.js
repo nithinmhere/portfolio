@@ -5,6 +5,7 @@
 
   /* ---------- Settings ---------- */
   const LAG = 0.25;                           // seconds the hero trails behind the scroll, which makes it feel soft
+  const TURN = 0.55;                          // the page turns white once About has come up to here: 0 is the top of the window, 1 the bottom
 
   const root = document.documentElement;
   const $ = selector => document.querySelector(selector);
@@ -254,10 +255,14 @@
     last = now;
     if (lenis) lenis.raf(now);
 
-    /* The projects come up over the hero in white and turn black once they fill the window, see .paper in stars.css */
+    /* The projects come up over the hero in white, turn black once they fill the window, and turn white again together with About,
+       see .paper in stars.css. With reduced motion nothing turns: the projects are black and About is white. */
     const covered = work.getBoundingClientRect().top < 1;
+    const { top, bottom } = about.getBoundingClientRect();
+    const turned = !calm && top < innerHeight * TURN;
     root.classList.toggle("covered", covered);
-    work.classList.toggle("paper", !covered && !calm);
+    work.classList.toggle("paper", turned || !covered && !calm);
+    about.classList.toggle("paper", turned || calm);
     seen += (clamp(scrollY / HERO) * HERO - seen) * (calm || first ? 1 : 1 - Math.exp(-dt / LAG));
     if (!covered) {
       const box = pictureFrame.getBoundingClientRect();
@@ -267,10 +272,10 @@
       if (now !== hung) { setPictures(Number(seen.toFixed(1)), box.width); hung = now; }
     }
 
-    /* The menu, see .bar in stars.css. 64 is its height: while the top or the bottom edge of About passes through it, its text inverts */
-    const { top, bottom } = about.getBoundingClientRect();
-    const tone = !covered ? "sky" : top > 64 || bottom < 1 ? "dark" : top < 1 && bottom > 64 ? "light" : "sky";
-    if (bar.dataset.tone !== tone) bar.dataset.tone = tone;
+    /* The menu, see .bar in stars.css. 64 is its height: while an edge between black and white passes through it, its text inverts */
+    const inBar = edge => edge >= 1 && edge <= 64;
+    const tone = !covered || inBar(bottom) || calm && inBar(top) ? "sky" : bottom > 64 && (turned || top < 1) ? "light" : "dark";
+    if (bar.dataset.tone !== tone) { bar.dataset.from = bar.dataset.tone; bar.dataset.tone = tone; }
 
     requestAnimationFrame(frame);
   }

@@ -17,7 +17,7 @@
   --out:cubic-bezier(.215,.61,.355,1);
 }
 
-/* The colours of the projects. Registered as colours so that they can fade: the section turns from white to black in one go. */
+/* The colours of the projects and About. Registered as colours so that they can fade: a section turns from white to black, or back, in one go. */
 @property --ground{syntax:"<color>";inherits:true;initial-value:#010007}
 @property --ink{syntax:"<color>";inherits:true;initial-value:#fff}
 @property --line{syntax:"<color>";inherits:true;initial-value:#353535}
@@ -38,12 +38,14 @@ ul{list-style:none}
 a:hover>.ne{transform:translate(2px,-2px)}
 
 /* ---------- Menu ---------- */
-/* stars.js sets data-tone from what is behind the bar: sky (stars, the projects coming up over them, and the top and bottom edge of About:
-   the text inverts against whatever it is on), light (About scrolling under it) or dark (the projects and the contact part) */
+/* stars.js sets data-tone from what is behind the bar: sky (stars, the projects coming up over them, and the bottom edge of About:
+   the text inverts against whatever it is on), light (from the moment the page turns white for About) or dark (the projects and the contact part).
+   data-from is the tone before it. */
 .bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding-inline:var(--edge);font-size:16px}
 .bar[data-tone=sky]{mix-blend-mode:difference}
 .bar[data-tone=light]{color:#000;background:#ffffffd9}
-.bar[data-tone=dark]{background:#010007d1;transition:background-color .6s}   /* as long as the projects take to turn black */
+.bar[data-tone=dark]{background:#010007d1}
+.bar:is([data-tone=dark],[data-tone=light][data-from=dark]){transition:background-color .6s,color .6s}   /* as long as the page takes to turn */
 .bar:is([data-tone=light],[data-tone=dark]){-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .bar ul{display:flex;gap:clamp(14px,2.2vw,32px)}
 .bar a{display:inline-flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap}
@@ -75,42 +77,42 @@ a:hover>.ne{transform:translate(2px,-2px)}
 .blur-in .char{display:inline-block;opacity:0;filter:blur(3px);transform:translateY(-10px);transition:opacity .55s var(--out),filter .55s var(--out),transform .55s var(--out);transition-delay:calc(var(--i)*40ms)}
 .blur-in.seen .char{opacity:1;filter:none;transform:none}
 
-/* ---------- White cards ---------- */
+/* ---------- White card ---------- */
 /* The projects come up over the hero as a card and are the page by the time they reach the top, as the white part of the article does (.paper in
-   its article.css). About does the same after the projects. It is nearly full width by 28%, so that it does not cut off the heading and the buttons.
+   its article.css). It is nearly full width by 28%, so that it does not cut off the heading and the buttons.
    Browsers that can't tie this to the scroll just show the page coming up. */
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
-    .work,.about{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    .work{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
   }
 }
 @keyframes grow{from{clip-path:inset(0 25% round 30px)}28%{clip-path:inset(0 4% round 30px)}to{clip-path:inset(0 0 round 0px)}}
 
+/* ---------- Sections that turn between black and white ---------- */
+/* "paper" makes them white, and stars.js sets it. The projects are white while they come up over the hero and black once they fill the window.
+   When About reaches the middle of the window, both turn white together, so that no edge shows between them. On the way up it all goes back. */
+.work,.about{position:relative;z-index:2;background:var(--ground);color:var(--ink);transition:--ground .6s,--ink .6s,--line .6s}
+.paper{--ground:#fff;--ink:#010007;--line:var(--line-light)}
+
 /* ---------- About ---------- */
-.about{position:relative;z-index:2;background:#fff;color:#000}
-.about-card{padding:var(--edge)}
-:is(.about-head,.about-body){min-height:calc(50vh - var(--edge))}   /* half of the window each */
-.about-head{display:flex;align-items:center;padding:24px 0;border-bottom:1px solid var(--line-light)}
-.about h2{font:400 clamp(42px,4.6vw,66px)/1 var(--serif);letter-spacing:-.04em;color:#2c2c2c}
-.about-body{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;padding:36px 0}
-.about-body img{flex:none;width:200px;height:230px;object-fit:cover;border-radius:6px}
-.about-text{width:45%;color:var(--grey)}
-.about-name{margin-bottom:16px;color:#010007}
-/* In the grey text, the numbers and the links are black, and the links are underlined */
-.about-text b{font-weight:inherit;color:#000}
-.about-text p:not(.links) a{color:#000;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.about-card{padding:max(84px,var(--edge)) var(--edge) var(--edge)}   /* at least clear of the menu */
+/* Built like a project: the picture on the left, and on the right a line at its top and the text at its foot */
+.about-body{display:flex;justify-content:space-between;gap:32px;margin-top:36px;padding-top:36px;border-top:1px solid var(--line)}
+.about-body img{flex:none;width:clamp(220px,min(30vw,48vh),520px);height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px}   /* so that the section fits in the window, or nearly */
+.about-text{display:flex;flex-direction:column;justify-content:space-between;gap:40px;width:45%;color:var(--grey)}
+.about-line{font:400 clamp(32px,3.2vw,46px)/1.05 var(--serif);letter-spacing:-.03em;color:var(--ink)}
+.about-name{margin-bottom:16px;color:var(--ink)}
+/* In the grey text, the numbers and the links stand out, and the links are underlined */
+.about-text b{font-weight:inherit;color:var(--ink)}
+.about-text p:not(.links) a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .links{display:flex;flex-wrap:wrap;gap:0 28px}
 .links a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
-.about .links{margin-top:10px;color:#010007}
+.about .links{margin-top:10px;color:var(--ink)}
 .about .ne{stroke:var(--violet)}
 
 /* ---------- Projects ---------- */
-.work,.contact,.foot{position:relative;z-index:2;background:var(--night)}
-/* White while they come up over the hero, black from the moment they fill the window: stars.js takes "paper" away then, and puts it back on the way up */
-.work{background:var(--ground);color:var(--ink);transition:--ground .6s,--ink .6s,--line .6s}
-.work.paper{--ground:#fff;--ink:#010007;--line:var(--line-light)}
 .work-head{display:flex;align-items:flex-end;justify-content:space-between;padding:max(72px,var(--edge)) var(--edge) 36px}
-.work h2,.contact h2{font:400 clamp(52px,5vw,72px)/1 var(--serif);letter-spacing:-.04em}
+.work h2,.about h2,.contact h2{font:400 clamp(52px,5vw,72px)/1 var(--serif);letter-spacing:-.04em}
 .work-side{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;width:45%;padding-bottom:6px}
 .work-side p{max-width:520px;color:var(--grey)}
 /* The switch between one and two projects in a row. It needs the script, and phones always show one. */
@@ -118,7 +120,7 @@ a:hover>.ne{transform:translate(2px,-2px)}
 .js .layout{display:flex}
 .layout button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:7px;background:none;color:var(--grey);cursor:pointer;transition:color .2s,background-color .2s}
 .layout button:hover{color:var(--ink)}
-.layout button[aria-pressed=true]{background:#8888883d;color:var(--ink)}
+.layout button[aria-pressed=true]{background:#8888883d;color:var(--ink);transition:none}   /* it turns with the section, without trailing behind */
 .layout svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}
 .rows{padding:20px var(--edge) 20px}
 .row{position:relative;display:flex;padding:36px 0 80px;border-top:1px solid var(--line);scroll-margin-top:64px}
@@ -135,10 +137,18 @@ a:hover>.ne{transform:translate(2px,-2px)}
 .row h3 a:focus-visible{outline:none}
 .row h3 a:focus-visible::after{outline:2px solid var(--ink);outline-offset:-2px}
 .about-it{font-size:16px;color:var(--grey)}
-.about-it b{font-weight:500;color:var(--ink)}
-.row .links{width:fit-content;margin:10px 0 -12px;font-size:18px}
-.row .links a{position:relative}
-.row .ne,.contact .ne{stroke:var(--violet-soft)}
+/* Two buttons: the case study is filled, the demo is outlined. They take the colours of the section, so they turn with it from white to black.
+   The hover colour is a layer of its own that fades in; a transition on the button's own colours would trail behind that turn. */
+.row .links{gap:10px 8px;width:fit-content;margin-top:20px;font-size:14px}
+.row .links a{position:relative;isolation:isolate;justify-content:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid #88888899;border-radius:7px;white-space:nowrap}
+.row .links a::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:#88888833;opacity:0;transition:opacity .2s}
+.row .links a::after{content:"";position:absolute;inset:-6px 0}   /* 44px to tap, a little more than what shows */
+.row .links a:hover::before{opacity:1}
+.row .links a:focus-visible{outline-color:var(--ink)}
+.row .links a:first-child{border-color:transparent;background:var(--ink) border-box;color:var(--ground)}
+.row .links a:first-child::before{background:var(--violet)}
+.row .links a:first-child:hover{color:#fff}
+.contact .ne{stroke:var(--violet-soft)}
 .row:hover h3+.about-it+.links a:first-child .ne{transform:translate(2px,-2px)}
 /* Two in a row: the mockup on top, the text under it, and the links of both on one line */
 @media (min-width:577px){
@@ -149,10 +159,11 @@ a:hover>.ne{transform:translate(2px,-2px)}
   .two .row-text{flex:1;justify-content:flex-start;gap:20px;width:100%;padding-right:0}
   .two .row-text>div{display:flex;flex:1;flex-direction:column}
   .two .row h3{margin-bottom:16px}
-  .two .links{margin-top:auto;padding-top:10px}
+  .two .links{margin-top:auto;padding-top:24px}
 }
 
 /* ---------- Contact and footer ---------- */
+.contact,.foot{position:relative;z-index:2;background:var(--night)}
 .contact{padding-inline:var(--edge)}
 .contact-in{display:flex;justify-content:space-between;padding:max(72px,var(--edge)) 0 140px}
 .reach{width:45%;padding-top:8px}
@@ -180,12 +191,10 @@ a:hover>.ne{transform:translate(2px,-2px)}
   .bar{height:56px;padding-inline:20px;font-size:15px}
   .hero-text{padding-inline:20px}
   .pictures{--edge:20px}
-  .about-card{padding:72px 20px 24px}
-  :is(.about-head,.about-body){min-height:0}
-  .about h2{font-size:clamp(34px,10.8vw,42px)}
-  .about-body{flex-direction:column;gap:20px}
-  .about-body img{width:100%;height:350px}
-  .about-text{width:100%}
+  .about-card{padding:72px 20px 60px}
+  .about-body{flex-direction:column;gap:28px;margin-top:28px;padding-top:28px}
+  .about-body img{width:100%;height:auto;aspect-ratio:1}
+  .about-text{gap:24px;width:100%}
   .work-head{display:block}
   .work-side{width:100%;padding:20px 0 0}
   .js .layout{display:none}
@@ -195,6 +204,8 @@ a:hover>.ne{transform:translate(2px,-2px)}
   .row-text{display:block;width:100%}
   .kind{margin-top:24px;font-size:18px}
   .row h3{margin:48px 0 16px}
+  .row .links{width:auto}
+  .row .links a{flex:1 1 auto;padding-inline:12px}
   .contact-in{display:block;padding:72px 0 80px}
   .contact h2{font-size:44px}
   .reach{width:100%;padding-top:32px}
@@ -208,5 +219,5 @@ a:hover>.ne{transform:translate(2px,-2px)}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .ne,.shot img,.blur-in .char,.layout button{transition:none}
+  .ne,.shot img,.blur-in .char,.layout button,.row .links a::before{transition:none}
 }
