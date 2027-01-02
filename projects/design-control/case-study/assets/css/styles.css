@@ -1,10 +1,9 @@
 /* ==========================================================
-   Design Control — UX case study: overview + 9 gate pages.
-   The look comes from the home page: its stylesheet (../../../../../style.css) is loaded first, and <body class="front">
-   turns on its sections (.duo, .title, .side, .strip, .facts, .links, .rail, the top bar). This file only adds what the
-   case study needs on top. The product screens drawn in HTML are styled in screens.css.
-   The Document Control, WhatsApp, Focus, Eventzy and Pinpoint case studies (../../../../<project>/case-study) load this file too:
-   check them all after a change. Eventzy's is dark.
+   The earlier case study look. Design Control itself no longer uses this file: its pages are styled by case.css.
+   The Document Control, WhatsApp, Focus, Eventzy and Pinpoint case studies (../../../../<project>/case-study) still load it,
+   so don't delete it, and check them all after a change. Eventzy's is dark.
+   It adds to the portfolio's style.css (../../../../../style.css), which those pages load first: <body class="front">
+   turns on its sections (.duo, .title, .side, .strip, .facts, .links, .rail, the top bar).
    ========================================================== */
 .case { --violet: #b9b0fb; --peach: #ffc7a6; --grey: #dfe0e2; --step: clamp(40px, 5vw, 96px); }
 .case :is(figure, dl, dd, ol, ul) { margin: 0; padding: 0; }

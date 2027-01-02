@@ -1,0 +1,321 @@
+/* Design Control case study: the overview and the 9 gate pages.
+   The home page's look (stars.css in the portfolio's root) in white: the same edges, type, menu, hairlines and violet.
+   This file stands on its own. The home page's stylesheet is not loaded here, so a change there has to be repeated by hand.
+   The product screens drawn in HTML keep the app's own look, see screens.css.
+   styles.css, next to this file, is the earlier look. Other case studies still load it; these pages don't. */
+
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme:light;
+  --ink:#010007;
+  --head:#2c2c2c;
+  --grey:#686868;
+  --line:#dadada;
+  --wall:#f3f3f5;           /* behind the product screens */
+  --violet:#8400ff;
+  --edge:6vw;
+  --gap:clamp(24px,4vw,64px);
+  --room:clamp(88px,9vw,150px);
+  --bar:64px;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --out:cubic-bezier(.215,.61,.355,1);
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{background:#fff;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+body{font:500 18px/1.35 var(--sans);letter-spacing:-.03em;color:var(--ink);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-weight:400}
+ul,ol{list-style:none}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}   /* sections focused by in-page links */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ne{flex:none;width:10px;height:10px;overflow:visible;fill:none;stroke:var(--violet);stroke-width:1.4;transition:transform .3s var(--out)}
+a:hover>.ne{transform:translate(2px,-2px)}
+.ui{font-weight:400;letter-spacing:0}   /* the drawn screens don't take the page's type */
+.lenis-smooth iframe{pointer-events:none}   /* so the demo doesn't catch the wheel while the page is still gliding */
+
+/* ---------- Menu ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(14px,2.2vw,32px);height:var(--bar);padding-inline:var(--edge);font-size:16px;background:#ffffffd9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bar a{display:inline-flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap}
+.bar .crumbs{display:flex;align-items:center;gap:10px;margin-right:auto}
+.bar .crumbs a{gap:0}
+.bar ul{display:flex;gap:clamp(14px,2.2vw,32px)}
+.bar :is(li a,.bar-demo){opacity:.72;transition:opacity .2s}
+.bar :is(li a,.bar-demo):is(:hover,:focus-visible),.bar li a[aria-current]{opacity:1}
+.bar .ne{stroke:currentColor}
+/* The links are the first to go when there is no room for everything; gate pages have longer ones */
+@media (max-width:960px){.bar nav{display:none}}
+@media (max-width:1200px){[data-gate] .bar nav{display:none}}
+
+/* ---------- Letters that come into focus one after another ---------- */
+/* main.js sets --step, so a long headline takes no longer than a short one */
+.blur-in .word{display:inline-block;white-space:nowrap}
+.blur-in .char{display:inline-block;opacity:0;filter:blur(3px);transform:translateY(-10px);transition:opacity .55s var(--out),filter .55s var(--out),transform .55s var(--out);transition-delay:calc(var(--i)*var(--step,40ms))}
+.blur-in.seen .char{opacity:1;filter:none;transform:none}
+
+/* ---------- Sections ---------- */
+/* A hairline, then the headline on the left and its text on the right, where the home page has them */
+main>section{margin-inline:var(--edge);padding:max(56px,4.4vw) 0 var(--room);border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr)}
+.split>:first-child:not(:only-child){padding-right:var(--gap)}
+.split>.right{grid-column:2}
+/* Beside a long list, the headline stays in view */
+@media (min-width:901px){.split>h2{position:sticky;top:calc(var(--bar) + 32px);align-self:start}}
+h1,h2,.serif{font-family:var(--serif);letter-spacing:-.04em;color:var(--head)}
+h1{margin-left:-.02em;font-size:clamp(56px,6.6vw,128px);line-height:1}
+h2{font-size:clamp(42px,4.6vw,66px);line-height:1;text-wrap:balance}
+h3{font-size:32px;line-height:1.1;letter-spacing:-.04em;text-wrap:balance}
+.kind{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-bottom:clamp(20px,2vw,28px);color:var(--grey)}
+.kind i,.crumbs i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--violet)}
+/* Running text is grey, and the phrases that matter are black: wrap them in <b> */
+.text{max-width:36em;color:var(--grey)}
+.text b{font-weight:500;color:var(--ink)}
+.text+.text{margin-top:1em}
+.fine{max-width:38em;color:var(--grey);font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:10px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.after{margin-top:clamp(28px,2.6vw,40px)}   /* space above whatever follows a section's opening */
+.far{margin-top:clamp(56px,5.6vw,88px)}
+
+/* Points: a short name in black and a line of grey, either under each other with hairlines between, or side by side */
+.points :is(h3,h4,dt){font-size:18px;font-weight:500;line-height:1.35;letter-spacing:-.03em;color:var(--ink)}
+.points :is(p,dd){max-width:30em;margin-top:4px;color:var(--grey)}
+.points.lines>*{padding:20px 0;border-top:1px solid var(--line)}
+.points.lines>:last-child{padding-bottom:0}
+.points.cols{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:32px clamp(24px,3vw,48px)}
+.four{--n:4}
+.two{--n:2}
+.points.cols.ruled>*{padding-top:20px;border-top:1px solid var(--line)}
+
+/* Wide rows, as the projects on the home page: a large name on the left, its text on the right */
+.entries>*{padding:36px 0;border-top:1px solid var(--line)}
+.entries>:last-child{padding-bottom:0}
+.solves{display:flex;align-items:center;gap:8px;margin-top:16px}
+.solves::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--violet)}
+
+/* ---------- Opening ---------- */
+main>.hero{margin:0;padding-top:var(--bar);border:0}
+.hero>*{margin-inline:var(--edge)}
+.hero-head{align-items:end;min-height:min(62vh,600px);min-height:min(62svh,600px);padding:56px 0 clamp(36px,4vw,56px)}
+.hero-head .links{margin-bottom:-12px}
+/* The picture opens from the page's edges to the window's in the first stretch of scrolling, as the card on the home page does.
+   Browsers that can't tie this to the scroll show it standing still, with its rounded corners. */
+.cover{margin-inline:0}
+.cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 20%;clip-path:inset(0 var(--edge) round 6px)}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .cover img{animation:open linear both;animation-timeline:scroll(root);animation-range:0 45vh}
+  }
+}
+@keyframes open{from{clip-path:inset(0 var(--edge) round 6px)}to{clip-path:inset(0 0 round 0px)}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(24px,3vw,48px)}
+.facts.pair{grid-template-columns:minmax(0,55fr) minmax(0,45fr);column-gap:0}
+.facts.pair>:first-child{padding-right:var(--gap)}
+.facts dt{color:var(--grey)}
+.facts dd{max-width:24em;margin-top:4px}
+.refs span{white-space:nowrap}
+
+/* ---------- Product screens ---------- */
+.tile{overflow:hidden;padding:5.5% 8%;border-radius:6px;background:var(--wall)}
+.open .tile{padding-bottom:0}   /* no floor: the screen runs off the bottom edge */
+.tile img{width:100%;height:auto}
+.tile :is(.mock-fit,img){border-radius:6px;box-shadow:0 0 0 1px #0000000f,0 30px 60px -36px #01000759}
+.open .tile :is(.mock-fit,img){border-radius:6px 6px 0 0}
+.swipe:has(>.mock-fit){isolation:isolate}
+/* Numbered callouts, placed over the screenshots as percentages */
+.shot-pins{position:relative}
+.pin,.pdot{display:grid;place-items:center;border-radius:50%;background:var(--violet);color:#fff;font:500 13px/1 var(--sans);letter-spacing:0}
+.pin{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);box-shadow:0 0 0 3px #fff}
+.pdot{width:22px;height:22px;margin-bottom:14px;font-size:12px}
+
+/* ---------- Key design decisions (overview) ---------- */
+.decision{padding:36px 0 80px;border-top:1px solid var(--line)}
+.decision:last-child{padding-bottom:0}
+
+/* ---------- The workflow (overview), and the list of gates that closes a gate page ---------- */
+.stages a{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.stages li:last-child a{border-bottom:1px solid var(--line)}
+.stages b{font-size:clamp(34px,3.3vw,50px);font-weight:400;line-height:1.1;transition:color .3s}
+.stage-what{display:flex;align-items:center;gap:24px;color:var(--grey)}
+.stage-what small{margin-left:auto;font-size:16px;text-align:right;white-space:nowrap;color:var(--ink)}
+.stages a:hover .ne{transform:translate(2px,-2px)}
+@media (hover:hover){.stages:hover a:not(:hover) b{color:#a3a3a3}}
+
+.concepts h3{margin-bottom:12px}
+.owners>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.owners dd{color:var(--grey)}
+.trace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 0;padding:14px 0 24px;border-top:1px solid var(--line);color:var(--grey)}
+.trace b{display:block;font-weight:500;color:var(--ink)}
+.trace li:not(:last-child) b::after{content:"→" / "";margin-left:12px;color:var(--violet)}
+
+/* ---------- Interactive demo: the live app in a tablet ---------- */
+/* The app needs 1340px, so main.js scales it down to the screen. Every part is sized from --tw, the tablet's width. */
+.tablet{
+  --tw:min(1280px,100vw - 2*var(--edge));
+  --rim:2px;                                 /* aluminium edge */
+  --bezel:clamp(7px,var(--tw)*.0105,13px);   /* black glass around the screen */
+  --r:clamp(12px,var(--tw)*.015,19px);       /* screen corner; the outer corners follow it */
+  --metal:#b9bbc0;
+  position:relative;isolation:isolate;width:100%;max-width:var(--tw);aspect-ratio:1.52;margin-inline:auto;padding:var(--rim);
+  border-radius:calc(var(--r) + var(--bezel) + var(--rim));
+  background:linear-gradient(135deg,#f4f5f7 0%,#a9abb1 14%,#d3d5d9 32%,#9a9ca2 55%,#d0d2d6 78%,#85878d 100%);
+}
+.tab-glass{position:relative;height:100%;padding:var(--bezel);border-radius:calc(var(--r) + var(--bezel));background:#08080a;box-shadow:inset 0 0 0 1px #000,inset 0 0 1px 1.5px #ffffff29}
+.tab-cam{position:absolute;top:calc(var(--bezel)/2);left:50%;width:5px;height:5px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 36% 32%,#7d8fc4 0,#27335c 34%,#0d1020 70%);box-shadow:0 0 0 1px #17181d}
+/* Side buttons: the glass covers all but a sliver */
+.tab-btn{position:absolute;z-index:-1;border-radius:2px;background:linear-gradient(var(--dir,90deg),#8d8f95,var(--metal) 12%,#d9dade 50%,var(--metal) 88%,#8d8f95);box-shadow:0 0 0 .5px #1e1f2480}
+.tab-vol{top:-2.5px;left:7.5%;width:4.6%;height:6px}
+.tab-vol.next{left:12.9%}
+.tab-power{--dir:180deg;left:-2.5px;top:8%;width:6px;height:6.5%}
+.try-app{position:relative;isolation:isolate;height:100%;border-radius:var(--r);overflow:auto hidden;background:#fff;scroll-margin:calc(var(--bezel) + 12px) 0}
+.try-fit{height:100%;overflow:hidden}
+.try-fit iframe{display:block;border:0;transform-origin:0 0}
+.try-fit iframe[hidden],.try-poster[hidden]{display:none}
+.try-poster{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.try-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;opacity:.4}
+.try-start{position:relative;display:flex;align-items:center;gap:28px;padding:16px 26px;border-radius:10px;background:var(--ink);color:#fff}
+.try-start:focus-visible{outline-color:var(--violet)}
+.try-start small{display:block;margin-top:2px;font-size:15px;color:#b3b3b8}
+.try-start .ne{stroke:#a566ff}
+/* Covers the screen while the demo loads. The ring waits a moment, so quick loads don't flash it */
+.try-load{position:absolute;inset:var(--bezel);display:grid;place-items:center;border-radius:var(--r);background:#fff;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.try-load.on{opacity:1;visibility:visible;transition:none}
+.try-load.on::before{content:"";width:28px;height:28px;border:2.5px solid var(--line);border-top-color:var(--violet);border-radius:50%;animation:try-spin .8s linear infinite,try-in .2s .15s backwards}
+.try-load span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@keyframes try-spin{to{transform:rotate(1turn)}}
+@keyframes try-in{from{opacity:0}}
+@keyframes try-pulse{50%{opacity:.35}}
+.try-foot{display:none;margin-top:20px}
+@media (max-width:800px){.try-foot{display:block}}
+@media (max-width:640px){
+  /* Held upright on phones: the buttons and camera turn with it */
+  .tablet{aspect-ratio:1/1.52}
+  .tab-cam{top:50%;left:calc(100% - var(--bezel)/2);width:4px;height:4px}
+  .tab-vol{--dir:180deg;left:auto;right:-2.5px;top:7.5%;width:6px;height:4.6%}
+  .tab-vol.next{left:auto;top:12.9%}
+  .tab-power{--dir:90deg;left:auto;right:8%;top:-2.5px;width:6.5%;height:6px}
+}
+
+/* ---------- Design process and timeline: a 10-week grid ----------
+   Each item sets --c (start week), --s (weeks spanned), --r (row). */
+.tl-phases,.tl-items,.tl-lines,.tl-axis{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
+.tl-phases span{grid-column:var(--c)/span var(--s);padding-bottom:16px;font-size:clamp(26px,2.4vw,36px);line-height:1.1}
+.tl-body{position:relative;padding:14px 0;border-top:1px solid var(--line)}
+.tl-lines{position:absolute;inset:0;pointer-events:none}
+.tl-lines i{border-left:1px solid var(--line)}
+.tl-items{position:relative;row-gap:12px}
+.tl-items li{grid-column:var(--c)/span var(--s);grid-row:var(--r);display:flex;align-items:flex-start;gap:12px;margin-right:10px;padding:14px 16px;border-radius:6px;background:var(--wall)}
+.tl-items li>div{flex:1}
+.tl-items b{display:block;font-size:16px;font-weight:500;line-height:1.3}
+.tl-items small{display:block;margin-top:4px;color:#5f5f63;font-size:14px;line-height:1.35;letter-spacing:-.02em}
+.tl-ico svg{display:block;width:18px;height:18px;fill:none;stroke:var(--violet);stroke-width:1.5}
+.tl-items .key{background:var(--ink);color:#fff}
+.tl-items .key small{color:#b3b3b8}
+.tl-items .key svg{stroke:#a566ff}
+.tl-axis{padding-top:10px;color:var(--grey);font-size:14px}
+
+/* ---------- Closing and footer ---------- */
+.quote{font-size:clamp(28px,2.6vw,40px);line-height:1.12;letter-spacing:-.03em}
+.end h2{font-size:clamp(44px,5vw,72px)}
+.reach{padding-top:8px}
+.big{display:inline-block;margin:20px 0 14px;font-size:clamp(24px,2.8vw,40px);line-height:1.2;letter-spacing:-.04em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:#01000759;transition:text-decoration-color .2s}
+.big:hover{text-decoration-color:currentColor}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:16px var(--edge) 28px;font-size:16px;color:var(--grey)}
+.foot p{max-width:44em}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.foot a:hover{color:var(--ink)}
+
+/* ---------- Gate pages ---------- */
+[data-gate] .hero-head{min-height:min(48vh,440px);min-height:min(48svh,440px)}   /* no picture under it */
+.gates ol{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.gates a{display:block;padding-block:10px;color:var(--grey);font-size:14px;line-height:1.3}
+.gates a::before{content:"";display:block;height:3px;margin-bottom:12px;border-radius:2px;background:var(--line);transition:background-color .2s}
+.gates a:hover{color:var(--ink)}
+.gates a:hover::before{background:#b9b9bd}
+.gates [aria-current]{color:var(--ink)}
+.gates [aria-current]::before{background:var(--violet)}
+.reqs p{color:var(--ink)}
+.reqs .refs{display:block;margin-top:4px;color:var(--grey);font-size:16px}
+.screen{padding:36px 0 80px;border-top:1px solid var(--line)}
+.screen:last-child{padding-bottom:0}
+.screen .tile{padding:6%}
+.screen .text{margin-top:20px}
+.screen-copy ul{margin-top:28px}
+.screen-copy li{padding:12px 0;border-top:1px solid var(--line)}
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:16/10;padding:24px;background:#fff;text-align:center;font-size:15px}
+.ph small{color:var(--grey)}
+.rail a{display:flex;align-items:center;gap:14px;padding:3px 0;color:#767676;font-size:clamp(32px,3.1vw,46px);line-height:1.15;transition:color .3s}
+.rail :is(a:hover,[aria-current]){color:var(--head)}
+.rail [aria-current]::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--violet)}
+
+/* ---------- Tablets ---------- */
+@media (max-width:1080px){
+  .four{--n:2}
+  /* The timeline becomes a list in week order */
+  .tl-phases,.tl-lines,.tl-axis{display:none}
+  .tl-body{padding:0;border:0}
+  .tl-items{display:flex;flex-direction:column;row-gap:8px}
+  .tl-items li{margin:0}
+}
+@media (max-width:900px){
+  .split,.facts.pair{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .split>:first-child:not(:only-child),.facts.pair>:first-child{padding-right:0}
+  .split>.right{grid-column:1}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-head{align-content:end;min-height:0;padding-top:clamp(72px,14vw,120px)}
+  .stages a{grid-template-columns:minmax(0,1fr);gap:4px}
+  .concepts{row-gap:64px}
+  /* Only the bars; the names are in the list at the end of the page */
+  .gates a{padding-block:20px}
+  .gates a::before{margin:0}
+  .gates a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
+/* ---------- Phones ---------- */
+@media (max-width:640px){
+  .points.cols{grid-template-columns:minmax(0,1fr);gap:24px}
+  .points.cols.ruled{gap:20px}
+  /* Screens keep a readable size and scroll sideways, running off the tile's right edge */
+  .tile,.screen .tile{padding:24px 0 24px 20px}
+  .open .tile{padding-bottom:0}
+  .swipe{overflow-x:auto}
+  .shot-pins{width:720px}
+  .pin{width:22px;height:22px;font-size:12px}
+  .mock-fit{width:fit-content;overflow:visible}
+  .plate:has(.swipe)::before{content:"Swipe to explore the screen →";display:block;margin-bottom:10px;color:var(--grey);font-size:14px}
+}
+@media (max-width:576px){
+  :root{--edge:20px;--bar:56px;--room:72px}
+  body{font-size:16px}
+  .bar{font-size:15px}
+  h1{font-size:clamp(44px,15vw,72px)}
+  h2{font-size:clamp(34px,10.8vw,42px)}
+  .end h2{font-size:44px}
+  .points :is(h3,h4,dt){font-size:17px}
+  .cover img{aspect-ratio:4/3;object-position:36% 20%}
+  .decision,.screen{padding-bottom:60px}
+  .owners>div{grid-template-columns:minmax(0,1fr);gap:0}
+  .trace{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage-what{flex-wrap:wrap;gap:2px 16px}
+  .stage-what small{width:100%;margin:0;text-align:left;font-size:15px}
+  .stage-what .ne{display:none}
+  .try-start{gap:18px;padding:14px 18px}
+}
+/* The narrowest phones: first name only, as on the home page. Gate pages have two names in the menu, so there it happens sooner */
+@media (max-width:420px){[data-gate] .last-name{display:none}}
+@media (max-width:340px){.last-name{display:none} .bar{gap:10px;font-size:14px}}
+
+@media (prefers-reduced-motion:reduce){
+  .ne,.bar a,.stages b,.rail a,.gates a::before,.big{transition:none}
+  .try-load.on::before{animation:try-pulse 1.6s ease-in-out infinite}
+}
+@media print{
+  .bar,.gates,.tablet{display:none}
+  .blur-in .char{opacity:1;filter:none;transform:none}
+  .cover img{animation:none}
+}

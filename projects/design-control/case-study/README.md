@@ -9,24 +9,27 @@ No build step. Open `index.html` in a browser.
 index.html                  Overview: problem → solution → design decisions → workflow → demo → timeline → outcome
 gates/<gate>.html           One page per gate (thin shell, rendered from data.js)
 assets/js/data.js           All gate content: edit text here
-assets/js/main.js           Shared top bar, gate layout, workflow list, interactive demo
-assets/css/styles.css       The case study's own page styles, on top of the home page's
+assets/js/main.js           Shared menu, gate layout, workflow list, interactive demo, letters and smooth scrolling
+assets/css/case.css         The page styles, for the overview and the gates
+assets/css/styles.css       The earlier look. Not used here, but other case studies still load it
 assets/css/screens.css      The product screens drawn in HTML
 assets/screens/             Your UI screenshots go here
 ```
 
 ## Look and feel
 
-The pages look like the portfolio's home page because they use its stylesheet: every page loads `../../../style.css` first and has
-`<body class="front case">`. `front` turns on the home page's sections (the line down the middle, serif headlines that end on it,
-the facts, links and top bar), and `styles.css` adds what only the case study has. So a change to the `.front` styles in `style.css`
-also changes these pages: check both. The favicon, the stylesheet and the links back to the portfolio point three folders up.
+The pages follow the portfolio's home page (`stars.css`) in white: the same edges, type, menu, hairlines, violet and letters that
+come into focus. `case.css` stands on its own, so a change to the home page does not reach these pages: repeat it there by hand.
+In running text, wrap the phrases that matter in `<b>` and they turn black while the rest stays grey.
+The favicon, the Lenis script and the links back to the portfolio point to folders above this one.
+
+`styles.css` is loaded by the Document Control, WhatsApp, Focus, Eventzy and Pinpoint case studies. Keep it until they have moved on.
 
 ## Interactive demo
 
 The "Interactive demo" section on the overview runs `../demo` in an iframe, so the `demo` folder must be published next to `case-study`.
 The button on the tablet opens `../demo/index.html?start=explore`: an empty project, as the project manager. Start links are defined in `../demo/assets/js/modules/demo.js`.
-The tablet around it is drawn in CSS (`.tablet` in `styles.css`), landscape on desktop and upright on phones; there is no image to replace.
+The tablet around it is drawn in CSS (`.tablet` in `case.css`), landscape on desktop and upright on phones; there is no image to replace.
 `main.js` shows the app at 80% inside the tablet (`ZOOM`), and smaller still on narrow screens. The demo itself is not changed.
 
 ## Adding screenshots
